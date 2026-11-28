@@ -132,6 +132,12 @@
           <table class="cipher-table"><caption>Letter prediction in Reddy &amp; Knight (2011), Table 2</caption><thead><tr><th>Text</th><th>Correct guesses using the preceding letter</th></tr></thead><tbody><tr><td>Voynich B</td><td>40.02%</td></tr><tr><td>English</td><td>22.62%</td></tr><tr><td>Arabic</td><td>24.78%</td></tr><tr><td>Pinyin Chinese</td><td>38.92%</td></tr></tbody></table>
           <figcaption class="figure-caption">Held-out word-type prediction averaged over ten folds. These sample-dependent results do not identify the manuscript’s language.</figcaption>
         </figure>
+        <details id="naibbe-comparison">
+          <summary>How closely can a cipher imitate Voynich words?</summary>
+          <p>Rod Kinnison tested a Latin passage encoded with a modern cipher based on Naibbe. Inside a word, the next character was about as predictable in the encoded Latin as in the Takahashi transcription of the manuscript. The average prediction cost was 3.38 bits for the cipher and 3.36 for Voynich.</p>
+          <p>Word similarity told a different story. In the cipher sample, 99.84% of the distinct words in the test set matched a word in the training set exactly or with one character inserted, deleted or replaced. For Voynich, the figure was 88.40%. The experiment shows how closely a known Latin text can imitate one pattern while leaving the meaning of the manuscript’s words an open question.</p>
+          <p class="source-note">Figures from Kinnison’s author preprint, §§3.6–3.7, 4.2 (all folios) and 4.5. <a href="https://doi.org/10.1080/01611194.2026.2697318">Published study in <cite>Cryptologia</cite> (2026)</a>.</p>
+        </details>
       </div>
     </div>
 

@@ -5578,8 +5578,8 @@
     {
       "path": "ciphers/voynich.html",
       "title": "The Voynich Manuscript (c. 1404–1438) — The Cipher Museum",
-      "words": 1528,
-      "sha256": "5fbf869c8af19071306800ed24f2c3594fb65724c28f18f2fcf4880e50bbaf73",
+      "words": 1667,
+      "sha256": "7a8e1333741163cf94ac08aa6b5f17c84cf61568d641fe18ee3b86e2460806f6",
       "status": "bounded review and local release validation complete",
       "sources": [
         "REDDY-KNIGHT-2011",
@@ -5588,9 +5588,10 @@
         "BAX-2014",
         "BRISTOL-2019",
         "YALE-MS408-PHYSICAL",
-        "HODGINS-2009"
+        "HODGINS-2009",
+        "KINNISON-VOYNICH-2026"
       ],
-      "notes": "Final corpus_utilities consistency reread covered the complete public prose, metadata, displayed examples, sidebars and related cards. Corrections and exact review limits are recorded in tmp/final-s-z-handoff.md. Existing source checks apply only to their recorded passages; no every-fact certification.",
+      "notes": "Final corpus_utilities consistency reread covered the complete public prose, metadata, displayed examples, sidebars and related cards. Corrections and exact review limits are recorded in tmp/final-s-z-handoff.md. Existing source checks apply only to their recorded passages; no every-fact certification. 28 November 2026: Added an optional Naibbe comparison using the all-folio Takahashi and constructed Latin cipher results in Kinnison’s preprint, with distinct-word overlap distinguished from token-weighted overlap.",
       "browser_smoke": "Seventh batch:1280/390page loads without script errors or document overflow; four classical vectors and puzzle controls exercised. See browser-puzzles-seventh.json.",
       "final_prose_review": {
         "reader": "corpus_utilities",

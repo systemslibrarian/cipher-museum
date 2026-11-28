@@ -2619,5 +2619,20 @@
       "Doc ID 6857247, printed p. 48 and note 33 (PDF p. 60)"
     ],
     "scope": "July 1945 identification of reverse-digit reuse in early-1942 Red Code trade messages longer than one pad page and shorter than three."
+  },
+  "KINNISON-VOYNICH-2026": {
+    "title": "The Voynich Manuscript’s Positional Entropy Collapse: Comparative Evidence from Languages and Ciphers",
+    "authors": [
+      "Rod Kinnison"
+    ],
+    "year": 2026,
+    "edition": "Author preprint. The DOI identifies the published Cryptologia article.",
+    "doi": "10.1080/01611194.2026.2697318",
+    "passages_read": [
+      "Preprint §§3.6–3.7, positional cross-entropy and edit-distance overlap definitions",
+      "Preprint §4.2, Takahashi transcription, all folios, recto to verso",
+      "Preprint §4.5, Naibbe-based Latin cipher control, 50/50 split"
+    ],
+    "scope": "Reported results for within-word character transitions and distinct test words within one edit of a training word."
   }
 }
