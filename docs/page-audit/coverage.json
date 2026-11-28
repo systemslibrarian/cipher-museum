@@ -1427,15 +1427,15 @@
     {
       "path": "ciphers/colossus.html",
       "title": "Colossus — The Cipher Museum",
-      "words": 891,
-      "sha256": "051ed150e063c955561c7d1d05a41eb8b1fff1906ffab50cd7c6166666b89f3b",
+      "words": 961,
+      "sha256": "d9e1ff177cc0b256e639b6a5a9041a65006db087d05bb2429f86899a19546c1f",
       "status": "ebook follow-up implementation and local validation complete",
       "sources": [
         "TNMOC-TUNNY",
         "TUNNY-1945",
         "GANNON-2014"
       ],
-      "notes": "Final exhibit_final_read consistency reread covered the complete public prose, metadata, displayed examples, sidebars and related cards. Corrections and exact review limits are recorded in tmp/exhibit-final-handoff.md. Existing source checks apply only to their recorded passages; no every-fact certification.",
+      "notes": "Final exhibit_final_read consistency reread covered the complete public prose, metadata, displayed examples, sidebars and related cards. Corrections and exact review limits are recorded in tmp/exhibit-final-handoff.md. Existing source checks apply only to their recorded passages; no every-fact certification. 28 November 2026: Added the January 1945 education committee and voluntary off-duty seminars for Colossus operators. Checked the committee membership, date and format against the Newmanry extract of the General Report on Tunny, §31G, printed p. 279 (PDF p. 5).",
       "browser_smoke": "Sixth batch: desktop1280/mobile390 loaded without script errors or overflow. Colossus and three manual-cipher controls exercised; source vectors checked independently in Node. External resources blocked.",
       "final_prose_review": {
         "reader": "exhibit_final_read",
