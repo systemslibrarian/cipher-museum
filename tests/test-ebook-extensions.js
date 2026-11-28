@@ -42,6 +42,17 @@ async function wiring(page, scripts, run, result, text){
  assert(report.substitution.every(r=>r.evaluations===report.budget));
  assert(report.transposition.every(r=>r.evaluations<=report.budget));
  assert.equal(new Set(report.transposition.map(r=>r.variant)).size,5);
- for(const f of ['ciphers/colossus.html','ciphers/columnar.html'])assert(!/href="[^"]*(?:annas|\.pdf)/i.test(read(f)),'Book references must not link ebook copies.');
+ const tunnyEducation = 'https://www.codesandciphers.org.uk/documents/newman/newman.pdf#page=5';
+ for (const page of ['ciphers/colossus.html', 'ciphers/columnar.html']) {
+   const document = new JSDOM(read(page)).window.document;
+   const primarySource = page === 'ciphers/colossus.html' && document.querySelector('#operator-seminars a');
+   if (page === 'ciphers/colossus.html') {
+     assert.equal(primarySource?.getAttribute('href'), tunnyEducation, 'Link the operator seminars to §31G of the Tunny report.');
+   }
+   for (const link of document.querySelectorAll('[href]')) {
+     if (link === primarySource) continue;
+     assert.doesNotMatch(link.getAttribute('href'), /annas|\.pdf/i, 'Book references must not link ebook copies.');
+   }
+ }
  console.log('Ebook experiments: arithmetic, seeded budgets, incomplete rectangles, controls and DOM wiring passed.');
 })().catch(e=>{console.error(e);process.exitCode=1;});
