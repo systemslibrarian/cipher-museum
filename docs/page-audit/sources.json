@@ -2523,5 +2523,65 @@
       "Printed pp. 776–777, especially the decision on p. 777"
     ],
     "scope": "The Pearl Harbor agreement of 20 December 1944 on intelligence for the British Pacific Fleet, including Japanese orders of battle and the request for the Daily Book of Translations."
+  },
+  "ERSKINE-PURPLE-1997": {
+    "title": "When a Purple Machine Went Missing: How Japan Nearly Discovered America’s Greatest Secret",
+    "authors": [
+      "Ralph Erskine"
+    ],
+    "year": 1997,
+    "url": "https://doi.org/10.1080/02684529708432438",
+    "passages_read": [
+      "Printed pp. 185–186"
+    ],
+    "scope": "Marshall’s assessment of Ōshima’s reports and the conflicting accounts of the replica shipment in Singapore."
+  },
+  "CHRISTENSEN-GROTJAN-2023": {
+    "title": "Genevieve Grotjan’s “great discovery”",
+    "authors": [
+      "Chris Christensen"
+    ],
+    "year": 2023,
+    "url": "https://doi.org/10.1080/01611194.2022.2060052",
+    "passages_read": [
+      "Printed pp. 313–316"
+    ],
+    "scope": "The six messages reduced to a common basis and Grotjan’s recollection of three letters recurring at the same intervals."
+  },
+  "BURES-HOMOLOGS-2023": {
+    "title": "Cracking PURPLE: the identification of homologs in the cryptanalysis of the Angooki Taipu B cipher machine",
+    "authors": [
+      "Kenneth J. Bures"
+    ],
+    "year": 2023,
+    "url": "https://doi.org/10.1080/01611194.2022.2064200",
+    "passages_read": [
+      "Printed pp. 444–446"
+    ],
+    "scope": "How corresponding letters under different plugboard settings let analysts compare messages."
+  },
+  "CHRISTENSEN-JN25-2026": {
+    "title": "Bletchley Park’s work on JN-25",
+    "authors": [
+      "Chris Christensen"
+    ],
+    "year": 2026,
+    "url": "https://doi.org/10.1080/01611194.2025.2547612",
+    "passages_read": [
+      "Printed pp. 451–453"
+    ],
+    "scope": "Introduction of the naval system and early work in Hong Kong, London, Washington and the Philippines. HYPO joined after the Japanese attacks, and CAST personnel reorganized with Australian codebreakers in Melbourne."
+  },
+  "ERSKINE-HOLDEN-1999": {
+    "title": "The Holden Agreement on Naval Sigint: The First BRUSA?",
+    "authors": [
+      "Ralph Erskine"
+    ],
+    "year": 1999,
+    "url": "https://doi.org/10.1080/02684529908432545",
+    "passages_read": [
+      "Printed p. 187"
+    ],
+    "scope": "The February 1941 exchange of the partially reconstructed JN-25B codebook and Japanese merchant shipping material."
   }
 }

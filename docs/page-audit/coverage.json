@@ -2899,14 +2899,16 @@
     {
       "path": "ciphers/jn-25.html",
       "title": "JN-25 (Japanese Naval Code) - The Cipher Museum",
-      "words": 784,
-      "sha256": "851ce9ff55a7657fc8c33c6c1902412c1857405707720255ddc97cc85472b980",
+      "words": 839,
+      "sha256": "09beb7063ddd2b52139b520cdc508449ef7d972cb48dc82d8671182581fd62a2",
       "status": "bounded review and local release validation complete",
       "sources": [
         "ROCHEFORT-WATER-2021",
-        "ROBB-WEBB-PACIFIC-2007"
+        "ROBB-WEBB-PACIFIC-2007",
+        "CHRISTENSEN-JN25-2026",
+        "ERSKINE-HOLDEN-1999"
       ],
-      "notes": "Removed claim additives must be fully stripped before any usefulstatistics; AF report contributedtoassessment, notsoledeploymentcause; codebookeditionsvaried. Final public-prose consistency reread completed by teaching_pages; source and runtime limits remain separate. Developmental book revision, November 2026: added Driscoll and Rochefort context with bibliographic sources. Book invitation follow-up (2026-11-02): sourced routes/context and working reader exercises; see docs/book-companion-invitations.md for scope and validation. 28 November 2026: Added the December 1944 decision on sharing intelligence with the British Pacific Fleet, checked against Robb-Webb, pp. 776–777.",
+      "notes": "Removed claim additives must be fully stripped before any usefulstatistics; AF report contributedtoassessment, notsoledeploymentcause; codebookeditionsvaried. Final public-prose consistency reread completed by teaching_pages; source and runtime limits remain separate. Developmental book revision, November 2026: added Driscoll and Rochefort context with bibliographic sources. Book invitation follow-up (2026-11-02): sourced routes/context and working reader exercises; see docs/book-companion-invitations.md for scope and validation. 28 November 2026: Added the December 1944 decision on sharing intelligence with the British Pacific Fleet, checked against Robb-Webb, pp. 776–777. 28 November 2026: Distinguished the early British and U.S. attacks, the Singapore exchange, the work in Melbourne and HYPO’s later entry.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
       "final_prose_review": {
         "reader": "teaching_pages",
@@ -4209,11 +4211,15 @@
     {
       "path": "ciphers/purple.html",
       "title": "Purple (Type 97) — The Cipher Museum",
-      "words": 1041,
-      "sha256": "19b0146d1380d85e9d7ac4c4cfc44b252542a72cd1012451b012ef1a1cc08c48",
+      "words": 1215,
+      "sha256": "3760e4b1d3062e848542930dae9a0b16a351353494d66ca01314144d85dbbe43",
       "status": "bounded review and local release validation complete",
-      "sources": [],
-      "notes": "Final research_cases consistency reread covered the complete public prose, metadata, displayed examples, sidebars and related cards. Corrections and exact review limits are recorded in tmp/final-read-n-r-handoff.md. Existing source checks apply only to their recorded passages; no every-fact certification.\n3 November 2026: Grotjan's date. The page keeps 20 September 1940 (Mundy, Code Girls; Bauer, Decrypted Secrets; Bigelow, INSCOM Command Historian, 2023) and now says that Rowlett's memoir, already in its References, recalls the day as shortly before Labor Day. Checked against the text of Rowlett, Mundy and Bauer and the public DVIDS article. Three references added, by title. Guarded in tests/test-page-audit-claims.js.\n4 November 2026 follow-up: corrected the unverified Rowlett quotation on both public pages, retained the memoir date discrepancy, and added seven title-only reading routes. See docs/SOURCE_READING_FOLLOWUPS_2026-11-04.md for bounded source verification and regression coverage.\n4 November 2026 hosted narrow-view audit: made both horizontally scrolling table panels labeled keyboard-focusable regions; no accessibility rule was suppressed. 5 November 2026: the Keyspace fact now reads \"Nominal, under a simple model: …. Not an attack cost — see How It Was Broken.\"; the number and the plugboard model are unchanged. The fact had stated the count with no qualifier while the body says the effective keyspace was not simply halved; whether the plugboard-as-any-permutation model matches Rowlett/Budiansky is an open question, not asserted. Source register: pending. The page’s References list Rowlett, The Story of Magic (1998); NSA, The Friedman Legacy (2006); Budiansky, Battle of Wits (2000), ch. 5–6; Mundy, Code Girls (2017); Bauer, Decrypted Secrets (2007); Bigelow, INSCOM (2023). None has a register identity yet (BAUER-LINK-MOLLE-2016 is a different Bauer work), and none is created here. 5 November 2026 (later): the Keyspace fact now names the model its 26! term assumes - the external alphabet connections (plugboard) treated as any permutation of 26 letters. Whether the cited Rowlett (The Story of Magic) and Budiansky (Battle of Wits, ch. 5–6) accounts support that model could not be checked: no copy of either is available in the repository or on the reviewing machine, and the register records no passages from them. The number is unchanged; the model is stated, not asserted as historical.",
+      "sources": [
+        "ERSKINE-PURPLE-1997",
+        "CHRISTENSEN-GROTJAN-2023",
+        "BURES-HOMOLOGS-2023"
+      ],
+      "notes": "Final research_cases consistency reread covered the complete public prose, metadata, displayed examples, sidebars and related cards. Corrections and exact review limits are recorded in tmp/final-read-n-r-handoff.md. Existing source checks apply only to their recorded passages; no every-fact certification.\n3 November 2026: Grotjan's date. The page keeps 20 September 1940 (Mundy, Code Girls; Bauer, Decrypted Secrets; Bigelow, INSCOM Command Historian, 2023) and now says that Rowlett's memoir, already in its References, recalls the day as shortly before Labor Day. Checked against the text of Rowlett, Mundy and Bauer and the public DVIDS article. Three references added, by title. Guarded in tests/test-page-audit-claims.js.\n4 November 2026 follow-up: corrected the unverified Rowlett quotation on both public pages, retained the memoir date discrepancy, and added seven title-only reading routes. See docs/SOURCE_READING_FOLLOWUPS_2026-11-04.md for bounded source verification and regression coverage.\n4 November 2026 hosted narrow-view audit: made both horizontally scrolling table panels labeled keyboard-focusable regions; no accessibility rule was suppressed. 5 November 2026: the Keyspace fact now reads \"Nominal, under a simple model: …. Not an attack cost — see How It Was Broken.\"; the number and the plugboard model are unchanged. The fact had stated the count with no qualifier while the body says the effective keyspace was not simply halved; whether the plugboard-as-any-permutation model matches Rowlett/Budiansky is an open question, not asserted. Source register: pending. The page’s References list Rowlett, The Story of Magic (1998); NSA, The Friedman Legacy (2006); Budiansky, Battle of Wits (2000), ch. 5–6; Mundy, Code Girls (2017); Bauer, Decrypted Secrets (2007); Bigelow, INSCOM (2023). None has a register identity yet (BAUER-LINK-MOLLE-2016 is a different Bauer work), and none is created here. 5 November 2026 (later): the Keyspace fact now names the model its 26! term assumes - the external alphabet connections (plugboard) treated as any permutation of 26 letters. Whether the cited Rowlett (The Story of Magic) and Budiansky (Battle of Wits, ch. 5–6) accounts support that model could not be checked: no copy of either is available in the repository or on the reviewing machine, and the register records no passages from them. The number is unchanged; the model is stated, not asserted as historical. 28 November 2026: Added the Singapore shipment and the evidence for the unresolved fate of the replica. Clarified the use of the Berlin reports, the service name, the comparison of messages and Grotjan’s pattern.",
       "wording_updates_2026_11_24": {
         "scope": "Replaced the claim that Purple was reconstructed from intercept traffic alone with the narrower claim that the SIS did not have access to the original machine. Friedman’s October 14, 1940 report, §6 (PDF p. 5), records that documents quoted in some messages helped reconstruct portions of their plaintext.",
         "evidence": "https://www.nsa.gov/portals/75/documents/news-features/declassified-documents/friedman-documents/reports-research/FOLDER_211/41760789079992.pdf#page=5",
@@ -4326,11 +4332,13 @@
     {
       "path": "ciphers/red-type-a.html",
       "title": "Red (Type A) - The Cipher Museum",
-      "words": 499,
-      "sha256": "b57368dca6a29a50e5274d47d7200b6b316db72b5cf806546f5f44795d4b8b25",
+      "words": 504,
+      "sha256": "620951fcbc133bc2ef5cd8c3c25391fe42c8a05d5ea4cf802fd67434dd98f03f",
       "status": "bounded review and local release validation complete",
-      "sources": [],
-      "notes": "Final research_cases consistency reread covered the complete public prose, metadata, displayed examples, sidebars and related cards. Corrections and exact review limits are recorded in tmp/final-read-n-r-handoff.md. Existing source checks apply only to their recorded passages; no every-fact certification. 28 November 2026: Updated the visitor-facing Kryha label to distinguish the Standard from the later pocket model.",
+      "sources": [
+        "ERSKINE-PURPLE-1997"
+      ],
+      "notes": "Final research_cases consistency reread covered the complete public prose, metadata, displayed examples, sidebars and related cards. Corrections and exact review limits are recorded in tmp/final-read-n-r-handoff.md. Existing source checks apply only to their recorded passages; no every-fact certification. 28 November 2026: Updated the visitor-facing Kryha label to distinguish the Standard from the later pocket model. 28 November 2026: Corrected the formal name of the U.S. Army Signal Intelligence Service.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
       "final_prose_review": {
         "reader": "research_cases",
@@ -5966,8 +5974,8 @@
     {
       "path": "cryptanalysis.html",
       "title": "Cryptanalysis Techniques — The Cipher Museum",
-      "words": 2269,
-      "sha256": "698269f1ca749fa9a8fa155dcbc24be1c9fa0643b731e759c373e6e7692ac5bf",
+      "words": 2437,
+      "sha256": "8ada248953346666106950426f77467085f88ce71d8669f8ea4c45a03c478e7b",
       "status": "4 November 2026 research-follow-up implementation; validation scoped in the linked receipt",
       "sources": [
         "HOLDEN-2017",
@@ -5975,9 +5983,10 @@
         "SHANNON-1949",
         "BENSON-VENONA",
         "COPPERSMITH-1994",
-        "LASRY-2018"
+        "LASRY-2018",
+        "ERSKINE-PURPLE-1997"
       ],
-      "notes": "Complete static/SVG/dynamic explanation review. Frequency and IC overclaims removed; Kasiski final-substring and annealing current-state acceptance bugs corrected; candidate HTML escaped. Playground 137/137, IC 0/1 and short-input checks, Kasiski endpoint, additive known answer and independent seeded annealing trace passed.",
+      "notes": "Complete static/SVG/dynamic explanation review. Frequency and IC overclaims removed; Kasiski final-substring and annealing current-state acceptance bugs corrected; candidate HTML escaped. Playground 137/137, IC 0/1 and short-input checks, Kasiski endpoint, additive known answer and independent seeded annealing trace passed. 28 November 2026: Corrected the name of the U.S. Army Signal Intelligence Service in the Purple account.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
       "final_prose_review": {
         "reader": "teaching_pages",
