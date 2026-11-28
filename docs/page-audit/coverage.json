@@ -1883,15 +1883,17 @@
     {
       "path": "ciphers/diffie-hellman.html",
       "title": "Diffie-Hellman Key Exchange — The Cipher Museum",
-      "words": 1535,
-      "sha256": "6bd971aa32cd82dcf05ecb6257af5c84b5c4f26d34eadad6f0724364d61bff21",
+      "words": 1544,
+      "sha256": "c2ce03031096c3eadd806fc9a72bbe484bb56bba0e6172ac726c9418afe1749c",
       "status": "bounded review and local release validation complete; revised in the 29 October 2026 research review",
       "sources": [
         "LOGJAM-2015",
         "BONEH-SHOUP-2023",
-        "WONG-2021"
+        "WONG-2021",
+        "WILLIAMSON-1974",
+        "WILLIAMSON-1976"
       ],
-      "notes": "Final exhibit_final_read consistency reread covered the complete public prose, metadata, displayed examples, sidebars and related cards. Corrections and exact review limits are recorded in tmp/exhibit-final-handoff.md. Existing source checks apply only to their recorded passages; no every-fact certification. 29 Oct 2026 research review R12: added a paragraph separating small-subgroup confinement from static private-key recovery, with the 2016 measurement study figures, and cross-linked the comparison cards. Existing protocol explanation unchanged. Book invitation follow-up (2026-11-02): sourced routes/context and working reader exercises; see docs/book-companion-invitations.md for scope and validation.",
+      "notes": "Final exhibit_final_read consistency reread covered the complete public prose, metadata, displayed examples, sidebars and related cards. Corrections and exact review limits are recorded in tmp/exhibit-final-handoff.md. Existing source checks apply only to their recorded passages; no every-fact certification. 29 Oct 2026 research review R12: added a paragraph separating small-subgroup confinement from static private-key recovery, with the 2016 measurement study figures, and cross-linked the comparison cards. Existing protocol explanation unchanged. Book invitation follow-up (2026-11-02): sourced routes/context and working reader exercises; see docs/book-companion-invitations.md for scope and validation. 28 November 2026: Corrected the dates and methods of Williamson’s classified reports and linked to the explanation.",
       "browser_smoke": "Eighth batch:68 desktop/mobile page checks across34pages without page errors or document overflow; LWE and ECDSA controls exercised. See browser-foundations-eighth.json.",
       "final_prose_review": {
         "reader": "exhibit_final_read",
@@ -2414,14 +2416,16 @@
     {
       "path": "ciphers/gchq-trio.html",
       "title": "The GCHQ Trio — Ellis, Cocks, and Williamson — The Cipher Museum",
-      "words": 521,
-      "sha256": "f2fc3b8f50e47f8ea8057a987809fa9d6eaeedadaf305dfa3e6b2d8aa857165b",
+      "words": 651,
+      "sha256": "b30515b78fc73e50fb04e42325bdb61ce06beb903dc612c17f7ce73813fd0552",
       "status": "bounded review and local release validation complete",
       "sources": [
         "COCKS-RSAC",
-        "IEEE-GCHQ-MILESTONE"
+        "IEEE-GCHQ-MILESTONE",
+        "WILLIAMSON-1974",
+        "WILLIAMSON-1976"
       ],
-      "notes": "Corrected CB versusCMG,1970–1974range, proposal versusimplementation and unsupported universalacknowledgement. Final public-prose consistency reread completed by exhibit_final_read; source and runtime limits remain separate.",
+      "notes": "Corrected CB versusCMG,1970–1974range, proposal versusimplementation and unsupported universalacknowledgement. Final public-prose consistency reread completed by exhibit_final_read; source and runtime limits remain separate. 28 November 2026: Distinguished the dated three-pass encryption report from the later public-power exchange and cited both original documents.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
       "final_prose_review": {
         "reader": "exhibit_final_read",
@@ -5366,16 +5370,17 @@
     {
       "path": "ciphers/venona.html",
       "title": "VENONA Project — The Cipher Museum",
-      "words": 1580,
-      "sha256": "884780404d9dcbb11ae5ecf7976ac86e8eb5b2a3bd95b26b0c4ce567505b9ef5",
+      "words": 1631,
+      "sha256": "0b541350b4fee56d1d24bc916067a71349fee54c9f5631529e922cafcc24d75e",
       "status": "bounded review and local release validation complete",
       "sources": [
         "CAIRNCROSS-TNA",
         "BENSON-VENONA",
         "UKUS-1953",
-        "5UCO-CRYPTOMUSEUM"
+        "5UCO-CRYPTOMUSEUM",
+        "BENSON-PHILLIPS-RED-REVERSE"
       ],
-      "notes": "Final corpus_utilities consistency reread covered the complete public prose, metadata, displayed examples, sidebars and related cards. Corrections and exact review limits are recorded in tmp/final-s-z-handoff.md. Existing source checks apply only to their recorded passages; no every-fact certification. Developmental book revision, November 2026: added Phillips, Gardner and Weisband context with sources. Book invitation follow-up (2026-11-02): sourced routes/context and working reader exercises; see docs/book-companion-invitations.md for scope and validation.",
+      "notes": "Final corpus_utilities consistency reread covered the complete public prose, metadata, displayed examples, sidebars and related cards. Corrections and exact review limits are recorded in tmp/final-s-z-handoff.md. Existing source checks apply only to their recorded passages; no every-fact certification. Developmental book revision, November 2026: added Phillips, Gardner and Weisband context with sources. Book invitation follow-up (2026-11-02): sourced routes/context and working reader exercises; see docs/book-companion-invitations.md for scope and validation. 28 November 2026: Specified the traffic, message lengths, order of digits and discovery date in the Red Reverse finding.",
       "browser_smoke": "Sixth batch: desktop1280/mobile390 loaded without script errors or overflow. Colossus and three manual-cipher controls exercised; source vectors checked independently in Node. External resources blocked.",
       "final_prose_review": {
         "reader": "corpus_utilities",
@@ -6784,11 +6789,14 @@
     {
       "path": "halls/codebreakers.html",
       "title": "Hall X: Hall of Codebreakers — The Cipher Museum",
-      "words": 2866,
-      "sha256": "33721699259958f1d9bea4eec9186168f281093362264e16fe9d798c51f114e0",
+      "words": 2919,
+      "sha256": "f8f4e31bb0e4eddb45bf28b111a473e380c8bae33f480f5bb183f4281054eafe",
       "status": "bounded review and local release validation complete",
-      "sources": [],
-      "notes": "Navigation/tour final reread reconciled dates, card summaries, count categories, teaching-model limits and mathematical assumptions with corrected exhibits. Five tours/51stops,12flow routes, quizzes and normal/blocked/malformed storage checked in targeted tests.\n3 November 2026: the Grotjan card keeps 20 September 1940 and now notes that Rowlett's memoir recalls the day as shortly before Labor Day. Guarded in tests/test-page-audit-claims.js. The card's quotation \"one of the great breaks of the war\" was not found in Rowlett's memoir, Code Girls or Decrypted Secrets; left unchanged and flagged.\n4 November 2026 follow-up: corrected the unverified Rowlett quotation on both public pages, retained the memoir date discrepancy, and added seven title-only reading routes. See docs/SOURCE_READING_FOLLOWUPS_2026-11-04.md for bounded source verification and regression coverage.",
+      "sources": [
+        "WILLIAMSON-1974",
+        "WILLIAMSON-1976"
+      ],
+      "notes": "Navigation/tour final reread reconciled dates, card summaries, count categories, teaching-model limits and mathematical assumptions with corrected exhibits. Five tours/51stops,12flow routes, quizzes and normal/blocked/malformed storage checked in targeted tests.\n3 November 2026: the Grotjan card keeps 20 September 1940 and now notes that Rowlett's memoir recalls the day as shortly before Labor Day. Guarded in tests/test-page-audit-claims.js. The card's quotation \"one of the great breaks of the war\" was not found in Rowlett's memoir, Code Girls or Decrypted Secrets; left unchanged and flagged.\n4 November 2026 follow-up: corrected the unverified Rowlett quotation on both public pages, retained the memoir date discrepancy, and added seven title-only reading routes. See docs/SOURCE_READING_FOLLOWUPS_2026-11-04.md for bounded source verification and regression coverage. 28 November 2026: Updated the GCHQ exhibit card to distinguish Williamson’s two reports.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
       "final_prose_review": {
         "reader": "navigation_tours",

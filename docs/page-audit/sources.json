@@ -2583,5 +2583,41 @@
       "Printed p. 187"
     ],
     "scope": "The February 1941 exchange of the partially reconstructed JN-25B codebook and Japanese merchant shipping material."
+  },
+  "WILLIAMSON-1974": {
+    "title": "Non-Secret Encryption Using a Finite Field",
+    "authors": [
+      "Malcolm J. Williamson"
+    ],
+    "year": 1974,
+    "url": "https://cryptocellar.org/cesg/secenc.pdf",
+    "passages_read": [
+      "21 January 1974, p. 1, “The method,” steps a–d"
+    ],
+    "scope": "Three transmissions convey a sender-chosen value using secret exponents and their inverses."
+  },
+  "WILLIAMSON-1976": {
+    "title": "Thoughts on Cheaper Non-Secret Encryption",
+    "authors": [
+      "Malcolm J. Williamson"
+    ],
+    "year": 1976,
+    "url": "https://cryptocellar.org/cesg/cheapnse.pdf",
+    "passages_read": [
+      "10 August 1976, p. 1, §§1–2"
+    ],
+    "scope": "Exchange of public powers for a jointly derived shared value and the author’s stated uncertainty about proving security."
+  },
+  "BENSON-PHILLIPS-RED-REVERSE": {
+    "title": "VENONA, Volume One",
+    "authors": [
+      "Robert Louis Benson",
+      "Cecil Phillips"
+    ],
+    "url": "https://media.defense.gov/2024/Sep/20/2003550786/-1/-1/0/DOCID_6857247_SEALED_OK.PDF",
+    "passages_read": [
+      "Doc ID 6857247, printed p. 48 and note 33 (PDF p. 60)"
+    ],
+    "scope": "July 1945 identification of reverse-digit reuse in early-1942 Red Code trade messages longer than one pad page and shorter than three."
   }
 }

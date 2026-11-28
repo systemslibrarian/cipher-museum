@@ -980,7 +980,7 @@
       "region": "Global",
       "usedBy": "See the exhibit for historical participants and source evidence",
       "keyType": "Varies by system",
-      "keyIdea": "Ellis’s January 1970 non-secret encryption report, Cocks’s 1973 construction, and Williamson’s 1974 key-agreement work, disclosed publicly in 1997.",
+      "keyIdea": "Ellis proposed non-secret encryption in 1970. Cocks described a construction in 1973. Williamson documented three-pass encryption in 1974 and shared-key derivation in 1976.",
       "trust": null,
       "securityFailure": null,
       "modernLesson": "Security depends on design quality, key management, and implementation."

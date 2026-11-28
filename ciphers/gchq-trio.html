@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The GCHQ Trio — Ellis, Cocks, and Williamson — The Cipher Museum</title>
-  <meta name="description" content="Ellis’s January 1970 non-secret encryption report, Cocks’s 1973 construction, and Williamson’s 1974 key-agreement work, disclosed publicly in 1997.">
+  <meta name="description" content="Ellis proposed non-secret encryption in 1970. Cocks described a construction in 1973. Williamson documented three-pass encryption in 1974 and shared-key derivation in 1976.">
   <meta property="og:title" content="The GCHQ Trio — Ellis, Cocks, and Williamson — The Cipher Museum">
-  <meta property="og:description" content="Ellis’s January 1970 non-secret encryption report, Cocks’s 1973 construction, and Williamson’s 1974 key-agreement work, disclosed publicly in 1997.">
+  <meta property="og:description" content="Ellis proposed non-secret encryption in 1970. Cocks described a construction in 1973. Williamson documented three-pass encryption in 1974 and shared-key derivation in 1976.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ciphermuseum.com/ciphers/gchq-trio.html">
   <meta property="og:image" content="https://ciphermuseum.com/images/og/og-default.png">
@@ -15,7 +15,7 @@
   <meta property="og:image:alt" content="The Cipher Museum — an interactive history of encryption">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="The GCHQ Trio — Ellis, Cocks, and Williamson — The Cipher Museum">
-  <meta name="twitter:description" content="Ellis’s January 1970 non-secret encryption report, Cocks’s 1973 construction, and Williamson’s 1974 key-agreement work, disclosed publicly in 1997.">
+  <meta name="twitter:description" content="Ellis proposed non-secret encryption in 1970. Cocks described a construction in 1973. Williamson documented three-pass encryption in 1974 and shared-key derivation in 1976.">
   <meta name="twitter:image" content="https://ciphermuseum.com/images/og/og-default.png">
   <meta name="theme-color" content="#0a0a0f">
   <link rel="canonical" href="https://ciphermuseum.com/ciphers/gchq-trio.html">
@@ -76,12 +76,12 @@
     <span class="badge era-coldwar">Cold War · GCHQ</span>
   </div>
   <h1 class="page-title">The GCHQ Trio — Ellis, Cocks, and Williamson</h1>
-  <p class="page-tagline">Classified public-key discoveries in 1970–1974, disclosed publicly in 1997.</p>
+  <p class="page-tagline">Classified reports from 1970–1976, made public in 1997.</p>
   <p class="exhibit-status-note">Invention Biography</p>
   <div class="exhibit-facts">
     <div class="fact"><span class="fact-label">James Ellis</span><span class="fact-value">1924–1997 — proposed non-secret encryption concept, report dated January 1970</span></div>
     <div class="fact"><span class="fact-label">Clifford Cocks</span><span class="fact-value">b. 1950 — proposed an RSA-related construction, 1973</span></div>
-    <div class="fact"><span class="fact-label">Malcolm Williamson</span><span class="fact-value">b. 1950 — developed finite-field key agreement, 1974</span></div>
+    <div class="fact"><span class="fact-label">Malcolm Williamson</span><span class="fact-value">b. 1950 — three-pass encryption (1974) and shared-key derivation (1976)</span></div>
     <div class="fact"><span class="fact-label">Organization</span><span class="fact-value">GCHQ (Government Communications Headquarters), Cheltenham</span></div>
     <div class="fact"><span class="fact-label">Classification</span><span class="fact-value">Top secret until 1997</span></div>
     <div class="fact"><span class="fact-label">Public credit</span><span class="fact-value">Diffie & Hellman (1976), Rivest, Shamir & Adleman (1977)</span></div>
@@ -92,8 +92,8 @@
   <div class="bio-portrait">🔑</div>
   <div class="bio-intro">
     <h2>The GCHQ Trio — Ellis, Cocks, and Williamson</h2>
-    <div class="bio-dates">1970 – 1974</div>
-    <p>James Ellis’s classified report on the possibility of non-secret encryption is dated <strong>January 1970</strong>. Clifford Cocks proposed an RSA-related construction in 1973, and Malcolm Williamson developed finite-field key agreement in 1974. Their work remained classified while public academic research independently developed public-key cryptography. Public disclosure of the GCHQ work came in 1997.</p>
+    <div class="bio-dates">1970 – 1976</div>
+    <p>James Ellis’s classified report on the possibility of non-secret encryption is dated <strong>January 1970</strong>. Clifford Cocks proposed an RSA-related construction in 1973. Malcolm Williamson explored how people could exchange secrets using arithmetic in a finite field. Their work remained classified while public academic research independently developed public-key cryptography. Public disclosure of the GCHQ work came in 1997.</p>
   </div>
 </div>
 <div class="exhibit-layout">
@@ -101,6 +101,13 @@
     <div class="cipher-significance"><h3>Why This Person Matters</h3><p>The episode distinguishes private discovery from publication and public adoption. Public-key methods became central to internet authentication and key establishment, but a mathematical proposal is not the same as a deployed, authenticated, securely encoded protocol. Counterfactual claims that earlier publication would have advanced the entire field by an exact number of years cannot be established.</p></div>
     <div class="panel"><div class="panel-head"><span class="panel-icon" aria-hidden="true"><svg class="icon" width="17" height="17"><use href="../images/icons.svg#i-scroll"/></svg></span><span class="panel-title">James Ellis's Insight</span></div><div class="panel-body"><p>Ellis’s <a href="https://nsarchive.gwu.edu/document/21971-document-02">January 1970 report, <em>The Possibility of Secure Non-Secret Digital Encryption</em></a>, argued that the idea was possible without supplying a practical construction. This date is the report’s date, distinct from accounts of his earlier thought process.</p></div></div>
     <div class="panel"><div class="panel-head"><span class="panel-icon" aria-hidden="true"><svg class="icon" width="17" height="17"><use href="../images/icons.svg#i-lens"/></svg></span><span class="panel-title">Clifford Cocks’s Construction</span></div><div class="panel-body"><p>Cocks’s 1973 work used modular exponentiation with a composite modulus, closely related to the later RSA construction. Knowledge of the factors enables the needed private computation. It is not established that every possible attack on RSA inversion must factor the modulus, nor that Cocks’s formulation and every later RSA protocol were identical in every detail.</p></div></div>
+    <section class="panel" aria-labelledby="williamson-reports">
+      <div class="panel-body">
+        <h3 id="williamson-reports">What changed between Williamson’s two reports?</h3>
+        <p>On 21 January 1974, Williamson described how to send a value in three transmissions. The sender and receiver each applied a secret exponent, then removed their own in turn. The receiver recovered the value the sender had chosen. <a href="https://cryptocellar.org/cesg/secenc.pdf">Williamson’s 1974 report, p. 1</a>.</p>
+        <p>In his 10 August 1976 note, each party chose a secret exponent and sent one public power. Each raised the public value they had received to their own secret exponent. Both obtained the same result. This is the operation readers will recognize from Diffie–Hellman. Williamson also recorded his doubts about proving the method secure. <a href="https://cryptocellar.org/cesg/cheapnse.pdf">Williamson’s 1976 report, §§1–2</a>.</p>
+      </div>
+    </section>
     <div class="panel"><div class="panel-head"><span class="panel-icon" aria-hidden="true"><svg class="icon" width="17" height="17"><use href="../images/icons.svg#i-globe"/></svg></span><span class="panel-title">Recognition and Impact</span></div><div class="panel-body"><p>The classified discoveries were disclosed in 1997, after independent public research had established public-key cryptography. Ellis died shortly before that disclosure. The IEEE dedicated a milestone to the GCHQ work in 2010. Cocks was appointed Companion of the Order of the Bath (CB) in 2008 and elected a Fellow of the Royal Society in 2015.</p></div></div>
   </div>
   <div class="exhibit-side">
@@ -108,7 +115,7 @@
       <div class="panel-head" style="background:var(--gold-glow);border-color:var(--gold-b);">
         <span class="panel-icon" aria-hidden="true"><svg class="icon" width="17" height="17"><use href="../images/icons.svg#i-swords"/></svg></span><span class="panel-title" style="color:var(--gold);">Quick Facts</span>
       </div>
-      <div class="panel-body"><table class="cipher-table"><tbody><tr><td>James Ellis</td><td>1924–1997 — proposed non-secret encryption concept, report dated January 1970</td></tr><tr><td>Clifford Cocks</td><td>b. 1950 — proposed an RSA-related construction, 1973</td></tr><tr><td>Malcolm Williamson</td><td>b. 1950 — developed finite-field key agreement, 1974</td></tr><tr><td>Organization</td><td>GCHQ (Government Communications Headquarters), Cheltenham</td></tr><tr><td>Classification</td><td>Top secret until 1997</td></tr><tr><td>Public credit</td><td>Diffie & Hellman (1976), Rivest, Shamir & Adleman (1977)</td></tr><tr><td>Recognition</td><td>Clifford Cocks: CB 2008</td></tr></tbody></table></div>
+      <div class="panel-body"><table class="cipher-table"><tbody><tr><td>James Ellis</td><td>1924–1997 — proposed non-secret encryption concept, report dated January 1970</td></tr><tr><td>Clifford Cocks</td><td>b. 1950 — proposed an RSA-related construction, 1973</td></tr><tr><td>Malcolm Williamson</td><td>b. 1950 — three-pass encryption (1974) and shared-key derivation (1976)</td></tr><tr><td>Organization</td><td>GCHQ (Government Communications Headquarters), Cheltenham</td></tr><tr><td>Classification</td><td>Top secret until 1997</td></tr><tr><td>Public credit</td><td>Diffie & Hellman (1976), Rivest, Shamir & Adleman (1977)</td></tr><tr><td>Recognition</td><td>Clifford Cocks: CB 2008</td></tr></tbody></table></div>
     </div>
   </div>
 </div>
@@ -118,7 +125,7 @@
   <h2 class="related-exhibits__heading">Related Exhibits</h2>
   <div class="related-exhibits__grid">
     <a href="../ciphers/rsa.html" class="related-card"><span class="related-card__number">Related</span><span class="related-card__name">RSA</span><span class="related-card__tag">The public-equivalent published in 1977</span></a>
-    <a href="../ciphers/diffie-hellman.html" class="related-card"><span class="related-card__number">Related</span><span class="related-card__name">Diffie-Hellman</span><span class="related-card__tag">Williamson's public equivalent</span></a>
+    <a href="../ciphers/diffie-hellman.html" class="related-card"><span class="related-card__number">Related</span><span class="related-card__name">Diffie-Hellman</span><span class="related-card__tag">Compare the shared-key calculation</span></a>
     <a href="../ciphers/kerckhoffs.html" class="related-card"><span class="related-card__number">Related</span><span class="related-card__name">Kerckhoffs's Principle</span><span class="related-card__tag">Why published security beats secret security</span></a>
   </div>
 </section>
