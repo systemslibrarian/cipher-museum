@@ -976,8 +976,8 @@
     {
       "path": "ciphers/bifid.html",
       "title": "Bifid Cipher — The Cipher Museum",
-      "words": 1148,
-      "sha256": "a0ddc276fffaae5952ea476db07c5dece79cbdab71f1db4d6d043e070009d67d",
+      "words": 1165,
+      "sha256": "91801043befd460881980685a1ff5f088f94a76b57017306286e588c14022e79",
       "status": "bounded review and local release validation complete",
       "sources": [
         "GAINES-1956",
@@ -1017,9 +1017,14 @@
       "wichita_case_2026_12_01": {
         "date": "2026-12-01",
         "scope": "Added \"Case file: the 2004 Wichita cipher\" inside the existing bifid exhibit (no new exhibit; counts unchanged): the 2004 ciphertext, CRRU's failed attempt and 2012 break, Rader's square with its J/K and X/Y/Y cells, the three deviations, the PJ PIANO encipherment, seven test vectors, and an \"Analyst's assumptions\" panel (js/bifid-math.js, js/wichita-case.js, css/wichita-case.css). Every factual claim is from the single source; no images or handwriting reproduced.",
-        "source": "Jeanne Anderson, \"Breaking the BTK Killer's Cipher,\" Cryptologia 37(3):204–209 (2013), https://doi.org/10.1080/01611194.2013.797047 — the only source and the only external link for this content, by the owner's sourcing rule.",
+        "source": "Jeanne Anderson, Cryptologia 37(3):204–209 (2013), https://doi.org/10.1080/01611194.2013.797047 — the only source and the only external link for this content, by the owner's sourcing rule.",
         "validation": "tests/test-wichita-case.js: 7 article vectors, all 16 assumption combinations, panel wiring through the real controls, sourcing and tone guards; ten deliberate mutations each failed it.",
         "limits": "Earlier review and release fields describe earlier snapshots; this record does not assert deployment."
+      },
+      "wichita_followup_2026_12_01": {
+        "date": "2026-12-01",
+        "scope": "Follow-up at the owner's request: the \"Analyst's assumptions\" readout now shows a status line per message (one can open before the other, since each mistake affects only its own message), and the overall verdict no longer says nothing is readable when one message is. Citation shortened to author, journal, volume, pages, year and DOI; the article title is no longer shown.",
+        "validation": "tests/test-wichita-case.js extended; four new deliberate mutations each failed it."
       }
     },
     {
@@ -7174,8 +7179,8 @@
     {
       "path": "lab/decipherment-cases.html",
       "title": "How a Decipherment Becomes Evidence — The Cipher Museum",
-      "words": 3928,
-      "sha256": "968fcbc6264ad672ee4130b1d0b550a2a16346fa0b64aa092bdd2920ffa68758",
+      "words": 3923,
+      "sha256": "312048bdad34cfceee72d0bfdfb548adc9b61f344f57690fdf5ed6889f47aaca",
       "status": "4 November 2026 research-follow-up implementation; validation scoped in the linked receipt",
       "sources": [
         "PIERROT-HISTOCRYPT-2023"
@@ -7245,9 +7250,14 @@
       "wichita_case_2026_12_01": {
         "date": "2026-12-01",
         "scope": "Added a short #wichita entry linking to the bifid case file; meta description, hero line, closing comparison and search index updated to name it.",
-        "source": "Jeanne Anderson, \"Breaking the BTK Killer's Cipher,\" Cryptologia 37(3):204–209 (2013), https://doi.org/10.1080/01611194.2013.797047 — the only source and the only external link for this content, by the owner's sourcing rule.",
+        "source": "Jeanne Anderson, Cryptologia 37(3):204–209 (2013), https://doi.org/10.1080/01611194.2013.797047 — the only source and the only external link for this content, by the owner's sourcing rule.",
         "validation": "tests/test-decipherment-summary.js and tests/test-wichita-case.js.",
         "limits": "Earlier review and release fields describe earlier snapshots; this record does not assert deployment."
+      },
+      "wichita_followup_2026_12_01": {
+        "date": "2026-12-01",
+        "scope": "Citation shortened to author, journal, volume, pages, year and DOI, matching the bifid case file.",
+        "validation": "tests/test-wichita-case.js."
       }
     },
     {

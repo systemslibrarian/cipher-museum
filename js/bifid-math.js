@@ -5,8 +5,7 @@
    Exposed on window.BifidMath (browser) and module.exports (Node/CI).
 
    Source for the Wichita square, conventions and test vectors:
-   Jeanne Anderson, "Breaking the BTK Killer's Cipher," Cryptologia 37(3):
-   204–209 (2013). https://doi.org/10.1080/01611194.2013.797047
+   Jeanne Anderson, Cryptologia 37(3):204–209 (2013). https://doi.org/10.1080/01611194.2013.797047
    ========================================================================== */
 (function (root) {
   "use strict";

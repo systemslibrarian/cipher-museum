@@ -30,11 +30,21 @@
         : W.second;
       $("wichita-pt1").textContent = r.first;
       $("wichita-pt2").textContent = r.second;
+      // Each message has its own lock: say which one is open, in words as well
+      // as a symbol, so the live region announces it plainly.
+      [[r.firstReads, "wichita-status1", W.plaintexts[0]], [r.secondReads, "wichita-status2", W.plaintexts[1]]]
+        .forEach(function (m) {
+          var el = $(m[1]);
+          el.dataset.reads = String(m[0]);
+          el.textContent = m[0] ? "✓ Readable: " + m[2] : "✗ Still scrambled";
+        });
       var verdict = $("wichita-verdict");
       verdict.dataset.solved = String(r.solved);
       verdict.textContent = r.solved
         ? "Both groups read: " + W.plaintexts[0] + " / " + W.plaintexts[1] + ". Every assumption now matches what the writer actually did."
-        : "No readable plaintext yet. Both groups read only when every assumption matches what the writer actually did.";
+        : (r.firstReads || r.secondReads
+          ? "One message is open, the other is still locked. Both read only when every assumption matches what the writer actually did."
+          : "No readable plaintext yet. Both groups read only when every assumption matches what the writer actually did.");
     }
 
     form.addEventListener("change", render);

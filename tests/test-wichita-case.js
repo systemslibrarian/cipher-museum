@@ -2,8 +2,8 @@
 /* Bifid exhibit — case file: the 2004 Wichita cipher (ciphers/bifid.html#wichita-case-file)
  * and its short entry in lab/decipherment-cases.html#wichita.
  *
- * Single source, by the owner's sourcing rule: Jeanne Anderson, "Breaking the BTK Killer's
- * Cipher," Cryptologia 37(3):204–209 (2013), https://doi.org/10.1080/01611194.2013.797047.
+ * Single source, by the owner's sourcing rule: Jeanne Anderson,
+ * Cryptologia 37(3):204–209 (2013), https://doi.org/10.1080/01611194.2013.797047.
  * Every vector below is from that article. The DOI is the only citation or external link
  * the case may carry.
  *
@@ -125,6 +125,7 @@ test('readout is a polite live region', () => {
   const r = $('wichita-readout');
   assert.equal(r.getAttribute('aria-live'), 'polite');
   assert.equal(r.getAttribute('role'), 'status');
+  for (const id of ['wichita-status1', 'wichita-status2']) assert.ok(r.contains($(id)), id + ' is announced');
 });
 test('every control is a native, labelled, keyboard-operable input', () => {
   const inputs = [...doc.querySelectorAll('#wichita-controls input')];
@@ -142,6 +143,11 @@ test('initial state: textbook assumptions, the real ciphertext, no reading', () 
   assert.equal($('wichita-ct2').textContent, 'TNLTRDEITBSFAV');
   assert.equal($('wichita-verdict').dataset.solved, 'false');
   assert.doesNotMatch(readout(), /PJ PIANO|LET BEATTIE KNOW/);
+  for (const id of ['wichita-status1', 'wichita-status2']) {
+    assert.equal($(id).dataset.reads, 'false');
+    assert.equal($(id).textContent, '✗ Still scrambled');
+  }
+  assert.match($('wichita-verdict').textContent, /^No readable plaintext yet/);
 });
 test('three of four is not enough', () => {
   choose(radio('wichita-square', 'rader'));
@@ -150,6 +156,9 @@ test('three of four is not enough', () => {
   assert.equal($('wichita-pt1').textContent, 'P(J/K)PIANO');
   assert.equal($('wichita-pt2').textContent, 'ENTQNDLTWE(J/K)INW');
   assert.equal($('wichita-verdict').dataset.solved, 'false');
+  assert.equal($('wichita-status1').textContent, '✓ Readable: PJ PIANO', 'message 1 opens on its own three locks');
+  assert.equal($('wichita-status2').textContent, '✗ Still scrambled');
+  assert.match($('wichita-verdict').textContent, /^One message is open/, 'verdict must not say nothing is readable');
   assert.doesNotMatch(readout(), /PJ PIANO \/ LET BEATTIE KNOW/);
 });
 test('all four read PJ PIANO / LET BEATTIE KNOW', () => {
@@ -159,11 +168,16 @@ test('all four read PJ PIANO / LET BEATTIE KNOW', () => {
   assert.equal($('wichita-pt2').textContent, 'LETBEATTIE(J/K)NOW');
   assert.equal($('wichita-verdict').dataset.solved, 'true');
   assert.match(readout(), /PJ PIANO \/ LET BEATTIE KNOW/);
+  assert.equal($('wichita-status1').dataset.reads, 'true');
+  assert.equal($('wichita-status2').textContent, '✓ Readable: LET BEATTIE KNOW');
 });
 test('undoing one assumption hides the reading again', () => {
   choose($('wichita-restore-p'), false);
   assert.equal($('wichita-pt1').textContent, 'VAGIAN');
   assert.equal($('wichita-verdict').dataset.solved, 'false');
+  assert.equal($('wichita-status1').textContent, '✗ Still scrambled');
+  assert.equal($('wichita-status2').textContent, '✓ Readable: LET BEATTIE KNOW', 'message 2 stays open without the P');
+  assert.match($('wichita-verdict').textContent, /^One message is open/);
 });
 test('static markup matches the first render', () => {
   const fresh = new JSDOM(bifidHtml).window.document;
@@ -211,14 +225,15 @@ for (const [where, el] of [['bifid case file', section], ['decipherment entry', 
     const external = [...el.querySelectorAll('a[href]')].map(a => a.getAttribute('href')).filter(h => /^[a-z]+:/i.test(h));
     assert.deepEqual(external, [DOI]);
     const t = text(el);
-    assert.ok(t.includes('Jeanne Anderson, “Breaking the BTK Killer’s Cipher,” Cryptologia 37(3):204–209 (2013).'));
+    assert.ok(t.includes('Jeanne Anderson, Cryptologia 37(3):204–209 (2013).'), 'short citation: author, journal, volume, pages, year');
     for (const banned of [/tandfonline/i, /wikipedia/i, /\.pdf\b/i, /Douglas/, /Hansen/, /Kahn/, /Beattie,/, /<img/i])
       assert.doesNotMatch(el.innerHTML, banned, where + ' must not carry ' + banned);
     assert.equal(el.querySelectorAll('img, picture, video, object, iframe').length, 0, 'no images or reproductions');
   });
-  test(where + ': titled around the cipher; the slogan appears only in the cited title', () => {
-    const withoutCitation = text(el).replace('Breaking the BTK Killer’s Cipher', '');
-    assert.doesNotMatch(withoutCitation, /BTK|bind|tortur/i);
+  test(where + ': titled around the cipher; the slogan appears nowhere, not even in the citation', () => {
+    // Whole words only: "tabindex" contains "bind".
+    assert.doesNotMatch(el.innerHTML, /\bBTK\b/i);
+    assert.doesNotMatch(text(el), /\bbind\b|\btortur|\bkiller\b/i);
     assert.doesNotMatch(text(el.querySelector('h2')), /Rader|killer|murder/i);
   });
 }

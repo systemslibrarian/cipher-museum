@@ -255,21 +255,23 @@ Ciphertext:    G   B   S   O   A   P   P   →  GBSOAPP</pre>
             <p class="wc-hint">The first group has six letters; its checksum is 7.</p>
             <label class="wc-choice"><input type="checkbox" id="wichita-line-break"> <span>Line break after 10 letters (fractionate 10 + 4)</span></label>
           </fieldset>
-          <p id="wichita-controls-note" class="wc-hint">The missing P affects only the first group; the line break affects only the second.</p>
+          <p id="wichita-controls-note" class="wc-hint">The missing P affects only the first group; the line break affects only the second. Each mistake is a separate lock, so one message can open before the other.</p>
         </form>
         <div class="output-box wc-readout" id="wichita-readout" role="status" aria-live="polite" aria-atomic="true">
           <dl>
             <dt>Ciphertext 1</dt><dd><code id="wichita-ct1">GBSOAP</code></dd>
             <dt>Decrypts to</dt><dd><code id="wichita-pt1">H(I/J)AFSP</code></dd>
+            <dt>Message 1</dt><dd class="wc-status" id="wichita-status1" data-reads="false">✗ Still scrambled</dd>
             <dt>Ciphertext 2</dt><dd><code id="wichita-ct2">TNLTRDEITBSFAV</code></dd>
             <dt>Decrypts to</dt><dd><code id="wichita-pt2">RTOOLBTSRFAQEV</code></dd>
+            <dt>Message 2</dt><dd class="wc-status" id="wichita-status2" data-reads="false">✗ Still scrambled</dd>
           </dl>
           <p class="wc-verdict" id="wichita-verdict" data-solved="false">No readable plaintext yet. Both groups read only when every assumption matches what the writer actually did.</p>
         </div>
         <p class="wc-lesson">None of his errors added security, but together they hid the message for eight years, and from its own author.</p>
         <p class="wc-hint">This panel offers the recovered square as one of two choices. An analyst without the working notes would also have had to search for the key.</p>
         <p>Compare other cases where the wrong assumption, not the system, blocked a reading: <a href="../lab/decipherment-cases.html#wichita">How a Decipherment Becomes Evidence</a>.</p>
-        <p class="wc-source"><strong>Source:</strong> Jeanne Anderson, “Breaking the BTK Killer’s Cipher,” <cite>Cryptologia</cite> 37(3):204–209 (2013). <a href="https://doi.org/10.1080/01611194.2013.797047">https://doi.org/10.1080/01611194.2013.797047</a></p>
+        <p class="wc-source"><strong>Source:</strong> Jeanne Anderson, <cite>Cryptologia</cite> 37(3):204–209 (2013). <a href="https://doi.org/10.1080/01611194.2013.797047">https://doi.org/10.1080/01611194.2013.797047</a></p>
       </div>
     </section>
 

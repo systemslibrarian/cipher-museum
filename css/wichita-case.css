@@ -35,3 +35,5 @@
 #wichita-case-file ol li { font-size: inherit; margin-bottom: .5rem; }
 #wichita-case-file details { margin: .9rem 0; }
 #wichita-case-file summary { cursor: pointer; }
+#wichita-case-file .wc-status { font-family: var(--fb, inherit); font-size: 1rem; letter-spacing: normal; color: var(--tx2); }
+#wichita-case-file .wc-status[data-reads="true"] { color: var(--green); font-weight: 600; }
