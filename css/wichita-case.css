@@ -1,0 +1,37 @@
+/* Bifid exhibit — case file: the 2004 Wichita cipher. Scoped to #wichita-case-file. */
+#wichita-case-file .wc-cipher { font-family: var(--fm); font-size: 1.05rem; letter-spacing: .08em; color: var(--gold-lt); overflow-wrap: anywhere; }
+#wichita-case-file .wc-scroll { max-width: 100%; overflow-x: auto; margin-block: .75rem; }
+#wichita-case-file .wc-scroll:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+#wichita-case-file .wc-square { border-collapse: collapse; width: auto; }
+#wichita-case-file .wc-square caption { text-align: left; font-family: var(--fm); font-size: .85rem; color: var(--tx2); padding-block: .5rem; }
+#wichita-case-file .wc-square th, #wichita-case-file .wc-square td { min-width: 2.6rem; height: 2.1rem; padding: .2rem .45rem; text-align: center; border: 1px solid var(--s4); font-family: var(--fm); }
+#wichita-case-file .wc-square th { color: var(--tx3); font-weight: normal; font-size: .8rem; }
+#wichita-case-file .wc-shared { background: var(--s3); color: var(--gold-lt); }
+#wichita-case-file .wc-error { box-shadow: inset 0 0 0 2px var(--red); }
+#wichita-case-file pre { overflow-x: auto; }
+#wichita-case-file fieldset { border: 1px solid var(--s4); border-radius: var(--r); padding: .75rem 1rem; margin: 0 0 .9rem; min-width: 0; }
+#wichita-case-file legend { font-family: var(--fd); font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); padding-inline: .35rem; }
+#wichita-case-file .wc-choice { display: flex; align-items: flex-start; gap: .55rem; margin: .35rem 0; cursor: pointer; line-height: 1.5; }
+#wichita-case-file .wc-choice input { margin-top: .3rem; flex: none; width: 1.05rem; height: 1.05rem; accent-color: var(--gold); }
+#wichita-case-file .wc-choice input:focus-visible { outline: 2px solid var(--gold-lt); outline-offset: 3px; }
+#wichita-case-file .wc-hint { font-size: .85rem; color: var(--tx2); margin: .5rem 0 0; }
+#wichita-case-file .wc-choice + .wc-hint { margin: .15rem 0 .4rem 1.6rem; }
+#wichita-case-file .wc-readout code { font-size: .95rem; background: none; padding: 0; }
+#wichita-case-file .wc-readout { margin-top: .5rem; }
+#wichita-case-file .wc-readout dl { display: grid; grid-template-columns: max-content 1fr; gap: .3rem 1rem; margin: 0; }
+#wichita-case-file .wc-readout dt { color: var(--tx2); font-family: var(--fm); font-size: .8rem; letter-spacing: .04em; }
+#wichita-case-file .wc-readout dd { margin: 0; overflow-wrap: anywhere; }
+#wichita-case-file .wc-verdict { margin: .75rem 0 0; font-family: var(--fb, inherit); letter-spacing: normal; color: var(--tx); }
+#wichita-case-file .wc-verdict[data-solved="true"] { color: var(--gold); font-weight: 600; }
+#wichita-case-file .wc-lesson { border-left: 3px solid var(--gold-b); padding-left: .9rem; margin-top: 1rem; }
+#wichita-case-file .wc-source { font-size: .85rem; color: var(--tx2); overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  #wichita-case-file .wc-readout dl { grid-template-columns: 1fr; }
+  #wichita-case-file .wc-square th, #wichita-case-file .wc-square td { min-width: 2.2rem; padding: .15rem .3rem; }
+}
+#wichita-case-file h3 { font-size: 1rem; letter-spacing: .06em; color: var(--gold); margin: 1.6rem 0 .6rem; }
+#wichita-case-file .panel-body > p + p, #wichita-case-file .panel-body > p + h3 { margin-top: .75rem; }
+#wichita-case-file ol { font-size: 1rem; padding-left: 1.4rem; margin: .5rem 0; }
+#wichita-case-file ol li { font-size: inherit; margin-bottom: .5rem; }
+#wichita-case-file details { margin: .9rem 0; }
+#wichita-case-file summary { cursor: pointer; }

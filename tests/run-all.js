@@ -15,6 +15,7 @@ const suites = [
   'tests/test-writing-systems-route.js',
   'tests/test-working-not-secure.js',
   'tests/test-decipherment-summary.js',
+  'tests/test-wichita-case.js',
   'tests/test-case-verification.js',
   'tests/test-linear-b-review-packet.js',
   'tests/test-maya-case.js',

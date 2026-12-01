@@ -22,6 +22,7 @@
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="stylesheet" href="../css/museum.css">
+  <link rel="stylesheet" href="../css/wichita-case.css">
   
 </head>
 <body>
@@ -171,8 +172,106 @@ Cipher: HKNFO</pre>
 
     <div class="panel">
       <div class="panel-head"><span class="panel-icon" aria-hidden="true"><svg class="icon" width="17" height="17"><use href="../images/icons.svg#i-skull"/></svg></span><span class="panel-title">How It Was Broken</span></div>
-      <div class="panel-body"><div class="attack-panel"><div class="attack-name">Statistical Cryptanalysis + Hill Climbing</div><div class="attack-diff">Complexity: Moderate-Hard</div><p class="attack-desc">Bifid mixes coordinate information within a chosen period. Some variants use fixed-size groups; this demo uses its documented grouping rule. Computer attacks can search candidate squares using language scores, but success depends on period, text length, key conventions, and search effort. No fixed few-hundred-character guarantee applies universally.</p></div></div>
+      <div class="panel-body"><div class="attack-panel"><div class="attack-name">Statistical Cryptanalysis + Hill Climbing</div><div class="attack-diff">Complexity: Moderate-Hard</div><p class="attack-desc">Bifid mixes coordinate information within a chosen period. Some variants use fixed-size groups; this demo uses its documented grouping rule. Computer attacks can search candidate squares using language scores, but success depends on period, text length, key conventions, and search effort. No fixed few-hundred-character guarantee applies universally.</p></div><p>For a real case where the conventions, not the system, defeated the analysts, see the <a href="#wichita-case-file">case file on the 2004 Wichita cipher</a> below.</p></div>
     </div>
+
+    <section class="panel" id="wichita-case-file" aria-labelledby="wichita-case-title">
+      <div class="panel-head"><span class="panel-icon" aria-hidden="true"><svg class="icon" width="17" height="17"><use href="../images/icons.svg#i-scroll"/></svg></span><h2 class="panel-title" id="wichita-case-title">Case file: the 2004 Wichita cipher</h2></div>
+      <div class="panel-body">
+        <p>In March 2004 a letter to the <cite>Wichita Eagle</cite>, connected to the unsolved 1986 murder of Vicki Wegerle, carried this string:</p>
+        <p class="wc-cipher"><code>GBSOAP7-TNLTRDEITBSFAV14</code></p>
+        <p>The FBI’s Cryptanalysis and Racketeering Records Unit (CRRU) could not break it. CRRU had already identified bifid as the likely system, yet the message stayed unbroken until 2012, when CRRU received one sheet of the writer’s working notes.</p>
+        <p>The writer, Dennis Rader, could not read it either. After his 2005 arrest he tried and failed to decrypt his own message. He claimed it was a WWII “German Fraction code” learned in the Air Force, with key “PJ Piano” and plaintext “Let Beatty know for his book.” “PJ” was his term for a murder; “PJ Piano” referred to the Wegerle case.</p>
+
+        <h3>What the working notes showed</h3>
+        <p>The system was Delastelle’s bifid. The key was <strong>PIANO</strong>. The two plaintexts were <strong>PJ PIANO</strong> and <strong>LET BEATTIE KNOW</strong>, and the 7 and 14 were letter-count checksums.</p>
+        <div class="wc-scroll" tabindex="0" role="region" aria-label="Rader’s key square, scrollable">
+          <table class="wc-square">
+            <caption>Rader’s 5×5 square, keyword PIANO. Columns and rows are numbered 1–5.</caption>
+            <thead><tr><th scope="col"><span class="sr-only">Row</span></th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">1</th><td>P</td><td>I</td><td>A</td><td>N</td><td>O</td></tr>
+              <tr><th scope="row">2</th><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td></tr>
+              <tr><th scope="row">3</th><td>G</td><td>H</td><td class="wc-shared">J/K</td><td>L</td><td>M</td></tr>
+              <tr><th scope="row">4</th><td>Q</td><td>R</td><td>S</td><td>T</td><td>U</td></tr>
+              <tr><th scope="row">5</th><td>V</td><td>W</td><td class="wc-shared wc-error">X/Y</td><td class="wc-error">Y</td><td>Z</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>J and K share a cell, not the usual I and J. The square also contains an error: X and Y share a cell, <em>and</em> Y has a cell of its own (both outlined).</p>
+
+        <h3>Three deviations from textbook bifid</h3>
+        <ol>
+          <li><strong>Column before row.</strong> He wrote each coordinate as column/row instead of row/column.</li>
+          <li><strong>A dropped letter.</strong> The correct ciphertext of PJ PIANO is <code>GBSOAPP</code>; he wrote <code>GBSOAP</code>. Decrypting <code>GBSOAP</code> gives <code>VAGIAN</code>.</li>
+          <li><strong>A line break.</strong> He ran out of paper and split LET BEATTIE KNOW into lines of 10 and 4 letters, fractionating each line separately. That produced <code>TNLTRDEITBSFAV</code>, the text he sent. Without the split, whole-message bifid gives <code>TNLTRSFDEITBAV</code>. Decrypting what he sent as one block gives <code>ENTQNDLTWE(J/K)INW</code>. Anderson reads the break as paper running out, not a deliberate period: he was not consistent.</li>
+        </ol>
+
+        <h3>Enciphering PJ PIANO, column/row</h3>
+<pre>Letter:     P    J    P    I    A    N    O
+Col/row:   1/1  3/3  1/1  2/1  3/1  4/1  5/1
+
+Columns:   1 3 1 2 3 4 5
+Rows:      1 3 1 1 1 1 1
+Read in pairs: 1/3 1/2 3/4 5/1 3/1 1/1 1/1
+Ciphertext:    G   B   S   O   A   P   P   →  GBSOAPP</pre>
+
+        <details>
+          <summary>Test vectors: Rader’s square, column/row</summary>
+          <div class="wc-scroll" tabindex="0" role="region" aria-label="Test vectors, scrollable">
+            <table class="cipher-table" id="wichita-vectors">
+              <caption class="sr-only">Bifid results with Rader’s square and column/row coordinates, checked by the museum’s test suite</caption>
+              <thead><tr><th scope="col">Operation</th><th scope="col">Input</th><th scope="col">Output</th></tr></thead>
+              <tbody>
+                <tr><td>Encrypt</td><td><code>PJPIANO</code></td><td><code>GBSOAPP</code></td></tr>
+                <tr><td>Encrypt in lines of 10 + 4</td><td><code>LETBEATTIE</code> + <code>KNOW</code></td><td><code>TNLTRDEITBSFAV</code></td></tr>
+                <tr><td>Encrypt as one block</td><td><code>LETBEATTIEKNOW</code></td><td><code>TNLTRSFDEITBAV</code></td></tr>
+                <tr><td>Decrypt</td><td><code>GBSOAP</code></td><td><code>VAGIAN</code></td></tr>
+                <tr><td>Decrypt</td><td><code>GBSOAPP</code></td><td><code>P(J/K)PIANO</code></td></tr>
+                <tr><td>Decrypt as one block</td><td><code>TNLTRDEITBSFAV</code></td><td><code>ENTQNDLTWE(J/K)INW</code></td></tr>
+                <tr><td>Decrypt in lines of 10 + 4</td><td><code>TNLTRDEITB</code> + <code>SFAV</code></td><td><code>LETBEATTIE(J/K)NOW</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="wc-hint">A shared cell decrypts to both its letters, written (J/K).</p>
+        </details>
+
+        <h3>Analyst’s assumptions</h3>
+        <p>Play the 2004 cryptanalyst. The ciphertext below is the real one. Bifid is already your hypothesis; choose the conventions you assume, and the decryption updates as you change them.</p>
+        <form class="wc-controls" id="wichita-controls" aria-describedby="wichita-controls-note">
+          <fieldset>
+            <legend>Key square</legend>
+            <label class="wc-choice"><input type="radio" id="wichita-square-standard" name="wichita-square" value="standard" checked> <span>Textbook square: no keyword, I and J share a cell</span></label>
+            <label class="wc-choice"><input type="radio" id="wichita-square-rader" name="wichita-square" value="rader"> <span>Rader’s PIANO square: J and K share a cell, X/Y and Y</span></label>
+          </fieldset>
+          <fieldset>
+            <legend>Coordinate order</legend>
+            <label class="wc-choice"><input type="radio" id="wichita-order-rowcol" name="wichita-order" value="row/col" checked> <span>Row, then column (textbook)</span></label>
+            <label class="wc-choice"><input type="radio" id="wichita-order-colrow" name="wichita-order" value="col/row"> <span>Column, then row</span></label>
+          </fieldset>
+          <fieldset>
+            <legend>Transcription and layout</legend>
+            <label class="wc-choice"><input type="checkbox" id="wichita-restore-p"> <span>Restore the missing P (read <code>GBSOAPP</code>)</span></label>
+            <p class="wc-hint">The first group has six letters; its checksum is 7.</p>
+            <label class="wc-choice"><input type="checkbox" id="wichita-line-break"> <span>Line break after 10 letters (fractionate 10 + 4)</span></label>
+          </fieldset>
+          <p id="wichita-controls-note" class="wc-hint">The missing P affects only the first group; the line break affects only the second.</p>
+        </form>
+        <div class="output-box wc-readout" id="wichita-readout" role="status" aria-live="polite" aria-atomic="true">
+          <dl>
+            <dt>Ciphertext 1</dt><dd><code id="wichita-ct1">GBSOAP</code></dd>
+            <dt>Decrypts to</dt><dd><code id="wichita-pt1">H(I/J)AFSP</code></dd>
+            <dt>Ciphertext 2</dt><dd><code id="wichita-ct2">TNLTRDEITBSFAV</code></dd>
+            <dt>Decrypts to</dt><dd><code id="wichita-pt2">RTOOLBTSRFAQEV</code></dd>
+          </dl>
+          <p class="wc-verdict" id="wichita-verdict" data-solved="false">No readable plaintext yet. Both groups read only when every assumption matches what the writer actually did.</p>
+        </div>
+        <p class="wc-lesson">None of his errors added security, but together they hid the message for eight years, and from its own author.</p>
+        <p class="wc-hint">This panel offers the recovered square as one of two choices. An analyst without the working notes would also have had to search for the key.</p>
+        <p>Compare other cases where the wrong assumption, not the system, blocked a reading: <a href="../lab/decipherment-cases.html#wichita">How a Decipherment Becomes Evidence</a>.</p>
+        <p class="wc-source"><strong>Source:</strong> Jeanne Anderson, “Breaking the BTK Killer’s Cipher,” <cite>Cryptologia</cite> 37(3):204–209 (2013). <a href="https://doi.org/10.1080/01611194.2013.797047">https://doi.org/10.1080/01611194.2013.797047</a></p>
+      </div>
+    </section>
 
     <div class="panel">
       <div class="panel-head"><span class="panel-icon" aria-hidden="true"><svg class="icon" width="17" height="17"><use href="../images/icons.svg#i-lens"/></svg></span><span class="panel-title">What It Teaches Modern Cryptography</span></div>
@@ -249,5 +348,7 @@ Cipher: HKNFO</pre>
 <script src="../js/demo-loader.min.js"></script>
 <script src="../js/nav.js" defer></script>
 <script src="../js/lightbox.js"></script>
+<script src="../js/bifid-math.js"></script>
+<script src="../js/wichita-case.js"></script>
 </body>
 </html>

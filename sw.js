@@ -18,7 +18,7 @@
  */
 'use strict';
 
-const VERSION = 'cipher-museum-b19452aa';
+const VERSION = 'cipher-museum-ef0ee3fe';
 
 const CORE = [
   '/ciphers/ika.html',
@@ -72,6 +72,9 @@ const CORE = [
   '/js/detective/lang-model.js',
   '/lab/evidence-workbench.html',
   '/lab/decipherment-cases.html',
+  '/js/bifid-math.js',
+  '/js/wichita-case.js',
+  '/css/wichita-case.css',
   '/lab/modern-attack-evidence.html',
   '/ciphers/ua-8295.html',
   '/ciphers/sodark.html',
