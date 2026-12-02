@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Enigma Machine — The Cipher Museum</title>
-    <meta name="description" content="Enigma was a family of rotor machines. Rejewski reconstructed German Army Enigma in 1932; later Allied teams attacked changing systems, keys and procedures.">
+    <meta name="description" content="Enigma was a family of rotor machines. Rejewski reconstructed German Army Enigma in 1932; later Allied teams attacked changing systems, keys and procedures. Follow a four-frame example of the middle rotor’s double-step.">
   <meta property="og:title" content="Enigma Machine — The Cipher Museum">
-  <meta property="og:description" content="Enigma was a family of rotor machines. Rejewski reconstructed German Army Enigma in 1932; later Allied teams attacked changing systems, keys and procedures.">
+  <meta property="og:description" content="Enigma was a family of rotor machines. Rejewski reconstructed German Army Enigma in 1932; later Allied teams attacked changing systems, keys and procedures. Follow a four-frame example of the middle rotor’s double-step.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ciphermuseum.com/ciphers/enigma.html">
   <meta property="og:image" content="https://ciphermuseum.com/images/og/og-default.png">
@@ -15,7 +15,7 @@
   <meta property="og:image:alt" content="The Cipher Museum — an interactive history of encryption">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Enigma Machine — The Cipher Museum">
-  <meta name="twitter:description" content="Enigma was a family of rotor machines. Rejewski reconstructed German Army Enigma in 1932; later Allied teams attacked changing systems, keys and procedures.">
+  <meta name="twitter:description" content="Enigma was a family of rotor machines. Rejewski reconstructed German Army Enigma in 1932; later Allied teams attacked changing systems, keys and procedures. Follow a four-frame example of the middle rotor’s double-step.">
   <meta name="twitter:image" content="https://ciphermuseum.com/images/og/og-default.png">
   <meta name="theme-color" content="#0a0a0f">
   <link rel="canonical" href="https://ciphermuseum.com/ciphers/enigma.html">
@@ -306,6 +306,17 @@
 
 Total: ~158 quintillion settings
 But: same letter never encrypts to itself → cribs work</pre>
+      <h3>Watch the middle rotor step twice</h3>
+      <p>Set rotors I, II and III from left to right, with ring settings AAA. Each display shows the left, middle and right windows in that order.</p>
+      <figure style="margin:1rem 0;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(7rem,1fr));gap:.5rem;text-align:center;">
+          <div style="border:1px solid currentColor;padding:.5rem;">Start<br><code>ADU</code></div>
+          <div style="border:1px solid currentColor;padding:.5rem;">Press 1<br><code>ADV</code></div>
+          <div style="border:1px solid currentColor;padding:.5rem;">Press 2<br><code>AEW</code></div>
+          <div style="border:1px solid currentColor;padding:.5rem;">Press 3<br><code>BFX</code></div>
+        </div>
+        <figcaption>Before press 2, the right window shows V, so the middle rotor moves from D to E. Before press 3, the middle window shows E, so the middle and left rotors both move. The right rotor moves on every press. <a href="https://doi.org/10.1080/0161-119791885779">David H. Hamer on double-stepping</a> · <a href="https://enigmamuseum.com/rotwirg.htm">Rotor specifications</a>.</figcaption>
+      </figure>
       <figure class="figure">
         <svg viewBox="0 0 520 200" style="max-width:520px;width:100%;height:auto;" aria-label="Enigma signal path diagram">
           <!-- Signal path: Keyboard → Plugboard → Rotors → Reflector → back -->

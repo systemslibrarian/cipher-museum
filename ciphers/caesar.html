@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Caesar Cipher — The Cipher Museum</title>
-    <meta name="description" content="Caesar’s recorded shift of three, demonstrated on a modern alphabet. Exhaustive shift search is small; frequency analysis helps rank candidate plaintexts.">
+    <meta name="description" content="Caesar’s recorded shift of three, demonstrated on a modern alphabet. Exhaustive shift search is small; frequency analysis helps rank candidate plaintexts. Compare a one-letter shift in English and Turkish.">
   <meta property="og:title" content="Caesar Cipher — The Cipher Museum">
-  <meta property="og:description" content="Caesar’s recorded shift of three, demonstrated on a modern alphabet. Exhaustive shift search is small; frequency analysis helps rank candidate plaintexts.">
+  <meta property="og:description" content="Caesar’s recorded shift of three, demonstrated on a modern alphabet. Exhaustive shift search is small; frequency analysis helps rank candidate plaintexts. Compare a one-letter shift in English and Turkish.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ciphermuseum.com/ciphers/caesar.html">
   <meta property="og:image" content="https://ciphermuseum.com/images/og/og-default.png">
@@ -15,7 +15,7 @@
   <meta property="og:image:alt" content="The Cipher Museum — an interactive history of encryption">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Caesar Cipher — The Cipher Museum">
-  <meta name="twitter:description" content="Caesar’s recorded shift of three, demonstrated on a modern alphabet. Exhaustive shift search is small; frequency analysis helps rank candidate plaintexts.">
+  <meta name="twitter:description" content="Caesar’s recorded shift of three, demonstrated on a modern alphabet. Exhaustive shift search is small; frequency analysis helps rank candidate plaintexts. Compare a one-letter shift in English and Turkish.">
   <meta name="twitter:image" content="https://ciphermuseum.com/images/og/og-default.png">
   <meta name="theme-color" content="#0a0a0f">
   <link rel="canonical" href="https://ciphermuseum.com/ciphers/caesar.html">
@@ -176,6 +176,17 @@ Example (shift = 3):
   A → D    N → Q
   B → E    O → R
   Z → C    (wrap-around)</pre>
+
+        <h3>What comes after C?</h3>
+        <p>Start at C and shift forward one place. Which letter do you reach on each strip?</p>
+        <ul>
+          <li>English A–Z segment <code>A B C D E</code></li>
+          <li>Modern Turkish segment <code>A B C Ç D E</code></li>
+        </ul>
+        <details>
+          <summary>Check the shift</summary>
+          <p>C shifts to D in A–Z and to Ç in Turkish. Shift back one place from Ç on the Turkish strip and you return to C. This modern example uses the <a href="https://yazim.tdk.gov.tr/content/01-ses-harf-ve-alfabe.html">Turkish Language Association’s alphabet order</a>.</p>
+        </details>
 
         <p style="margin-top:1rem;"><strong>Encryption steps:</strong></p>
         <ol class="steps" style="margin-top:1rem;">

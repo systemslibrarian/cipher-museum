@@ -1215,12 +1215,12 @@
       "path": "ciphers/caesar.html",
       "title": "Caesar Cipher — The Cipher Museum",
       "words": 961,
-      "sha256": "a0e70e1636b4d20080d6278032307b10676b5a0c166fdb628c90842cfccddb63",
+      "sha256": "c2cd7d651cb9db629d36892c0479e7171d94a5b7ca3e618c130efb7597c45790",
       "status": "bounded review and local release validation complete",
       "sources": [
         "KAHN-1996"
       ],
-      "notes": "Final exhibit_final_read consistency reread covered the complete public prose, metadata, displayed examples, sidebars and related cards. Corrections and exact review limits are recorded in tmp/exhibit-final-handoff.md. Existing source checks apply only to their recorded passages; no every-fact certification.",
+      "notes": "Final exhibit_final_read consistency reread covered the complete public prose, metadata, displayed examples, sidebars and related cards. Corrections and exact review limits are recorded in tmp/exhibit-final-handoff.md. Existing source checks apply only to their recorded passages; no every-fact certification. 2 December 2026: Added a modern English and Turkish alphabet comparison, with C shifting to D or Ç and the reverse shift checked against the Turkish Language Association alphabet table.",
       "browser_smoke": "Eighth batch:68 desktop/mobile page checks across34pages without page errors or document overflow; LWE and ECDSA controls exercised. See browser-foundations-eighth.json.",
       "final_prose_review": {
         "reader": "exhibit_final_read",
@@ -1628,13 +1628,13 @@
       "path": "ciphers/copiale.html",
       "title": "Copiale Cipher — The Cipher Museum",
       "words": 516,
-      "sha256": "d7f991abe78e6f3dd7d35d0ee0e92cae4bfded28258e676af37c1a832e204069",
+      "sha256": "98710ac670348a68a8c5a346cd604f19ac3bbd3791649f96273286812a229384",
       "status": "bounded review and local release validation complete",
       "sources": [
         "COPIALE-2011",
         "COPIALE-2012"
       ],
-      "notes": "Private ownership and manuscript dating checked against visually read p.315; dated owner inscription is not creation date. Refined comparison statements. Final public-prose consistency reread completed by exhibit_final_read; source and runtime limits remain separate.",
+      "notes": "Private ownership and manuscript dating checked against visually read p.315; dated owner inscription is not creation date. Refined comparison statements. Final public-prose consistency reread completed by exhibit_final_read; source and runtime limits remain separate. 2 December 2026: Added the catchword exercise using the public-domain pages 16 and 17 scan and team transcription, plus ritual details from Csakli’s translation, pp. 4, 5 and 7, and a link to Stockholm University’s Borg project.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
       "final_prose_review": {
         "reader": "exhibit_final_read",
@@ -2205,7 +2205,7 @@
       "path": "ciphers/enigma.html",
       "title": "Enigma Machine — The Cipher Museum",
       "words": 3298,
-      "sha256": "78121cedf6f458557b5675c2fa66be4b5581f3f36596ced6e1337d2524cce7e0",
+      "sha256": "0056f8268a74857e15832e5e18527d4f8ee98ce65a1463751b86b54926291ebb",
       "status": "bounded review and local release validation complete",
       "sources": [
         "PYRY-GCHQ",
@@ -2216,7 +2216,7 @@
         "ERSKINE-NAVAL-2008",
         "BOERSMA-ENIGMA-D-2024"
       ],
-      "notes": "Final exhibit_final_read consistency reread covered the complete public prose, metadata, displayed examples, sidebars and related cards. Corrections and exact review limits are recorded in tmp/exhibit-final-handoff.md. Existing source checks apply only to their recorded passages; no every-fact certification. Developmental book revision, November 2026: corrected the photograph caption and alt text: the shipped asset is a teaching diagram. Book invitation follow-up (2026-11-02): sourced routes/context and working reader exercises; see docs/book-companion-invitations.md for scope and validation. 25 Nov 2026: Attributed the January 1938 two-week result to Mayer and dated the procedure change that prompted the later Polish tools.\n28 November 2026: Clarified Enigma I stepping and the browser rotor search. Added the use of G 292’s crank and a reconstruction using four dated Uhr intercepts. Sources: Kenyon and Weierud, pp. 391–392, 408 (CL22206); Heath, pp. 63–64, 68–79 (CL21914); Wilcox, pp. 27–28 (CM387). 28 November 2026: Linked the naval decrypt and Swiss Army examples to their separate sources, machines and teams. 28 November 2026: Updated the visitor-facing Kryha label to distinguish the Standard from the later pocket model.",
+      "notes": "Final exhibit_final_read consistency reread covered the complete public prose, metadata, displayed examples, sidebars and related cards. Corrections and exact review limits are recorded in tmp/exhibit-final-handoff.md. Existing source checks apply only to their recorded passages; no every-fact certification. Developmental book revision, November 2026: corrected the photograph caption and alt text: the shipped asset is a teaching diagram. Book invitation follow-up (2026-11-02): sourced routes/context and working reader exercises; see docs/book-companion-invitations.md for scope and validation. 25 Nov 2026: Attributed the January 1938 two-week result to Mayer and dated the procedure change that prompted the later Polish tools.\n28 November 2026: Clarified Enigma I stepping and the browser rotor search. Added the use of G 292’s crank and a reconstruction using four dated Uhr intercepts. Sources: Kenyon and Weierud, pp. 391–392, 408 (CL22206); Heath, pp. 63–64, 68–79 (CL21914); Wilcox, pp. 27–28 (CM387). 28 November 2026: Linked the naval decrypt and Swiss Army examples to their separate sources, machines and teams. 28 November 2026: Updated the visitor-facing Kryha label to distinguish the Standard from the later pocket model. 2 December 2026: Added a four-frame double-step example for rotors I, II and III at rings AAA, with Hamer and the rotor specifications cited.",
       "wording_updates_2026_11_23": {
         "scope": "Distinguished the 1918 patent application, 1923 commercial description and 1926 German naval introduction; late-July 1939 disclosure at Pyry is separate from later British replica delivery.",
         "limits": "Bounded wording and source update only; prior audit records describe earlier snapshots."
@@ -2662,14 +2662,14 @@
       "path": "ciphers/hagelin-c36.html",
       "title": "Hagelin C-36 / C-52 Lineage — The Cipher Museum",
       "words": 777,
-      "sha256": "0d85d2ddc133dc366037c1ba1cea67e376420e088d2468f29193dc65c5fac97f",
+      "sha256": "d59b430ceed9229b102e176ca6b5835a00ce0417bdd10bcdc97f0ed9d2c79f48",
       "status": "bounded review and local release validation complete",
       "sources": [
         "C36-CRYPTOMUSEUM",
         "WESSEL-2021",
         "GREENOUGH-1999"
       ],
-      "notes": "Final teaching_pages consistency reread covered the complete public prose, metadata, displayed examples, sidebars and related cards. Corrections and exact review limits are recorded in tmp/teaching-hm-finalread-handoff.md. Existing source checks apply only to their recorded passages; no every-fact certification.",
+      "notes": "Final teaching_pages consistency reread covered the complete public prose, metadata, displayed examples, sidebars and related cards. Corrections and exact review limits are recorded in tmp/teaching-hm-finalread-handoff.md. Existing source checks apply only to their recorded passages; no every-fact certification. 2 December 2026: Added the 1992 detention of Hans Bühler, citing The Washington Post and attributing resumed Iranian purchases to the reproduced CIA history, paragraph 8.",
       "browser_smoke": "Sixth batch: desktop1280/mobile390 loaded without script errors or overflow. Colossus and three manual-cipher controls exercised; source vectors checked independently in Node. External resources blocked.",
       "final_prose_review": {
         "reader": "teaching_pages",
