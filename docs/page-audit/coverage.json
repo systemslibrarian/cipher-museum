@@ -2916,7 +2916,7 @@
       "path": "ciphers/jn-25.html",
       "title": "JN-25 (Japanese Naval Code) - The Cipher Museum",
       "words": 839,
-      "sha256": "09beb7063ddd2b52139b520cdc508449ef7d972cb48dc82d8671182581fd62a2",
+      "sha256": "8d2ecf0ef815123f690e06b9662a7627fc324fa10a434ce82ba5cfcb8fc9767e",
       "status": "bounded review and local release validation complete",
       "sources": [
         "ROCHEFORT-WATER-2021",
@@ -2924,7 +2924,7 @@
         "CHRISTENSEN-JN25-2026",
         "ERSKINE-HOLDEN-1999"
       ],
-      "notes": "Removed claim additives must be fully stripped before any usefulstatistics; AF report contributedtoassessment, notsoledeploymentcause; codebookeditionsvaried. Final public-prose consistency reread completed by teaching_pages; source and runtime limits remain separate. Developmental book revision, November 2026: added Driscoll and Rochefort context with bibliographic sources. Book invitation follow-up (2026-11-02): sourced routes/context and working reader exercises; see docs/book-companion-invitations.md for scope and validation. 28 November 2026: Added the December 1944 decision on sharing intelligence with the British Pacific Fleet, checked against Robb-Webb, pp. 776–777. 28 November 2026: Distinguished the early British and U.S. attacks, the Singapore exchange, the work in Melbourne and HYPO’s later entry.",
+      "notes": "Removed claim additives must be fully stripped before any usefulstatistics; AF report contributedtoassessment, notsoledeploymentcause; codebookeditionsvaried. Final public-prose consistency reread completed by teaching_pages; source and runtime limits remain separate. Developmental book revision, November 2026: added Driscoll and Rochefort context with bibliographic sources. Book invitation follow-up (2026-11-02): sourced routes/context and working reader exercises; see docs/book-companion-invitations.md for scope and validation. 28 November 2026: Added the December 1944 decision on sharing intelligence with the British Pacific Fleet, checked against Robb-Webb, pp. 776–777. 28 November 2026: Distinguished the early British and U.S. attacks, the Singapore exchange, the work in Melbourne and HYPO’s later entry. 2 December 2026: Clarified that the demo uses the earlier no-carry addition method and that some 1945 variants used conversion squares. Source: Christensen, table 3 and notes 16 and 20.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
       "final_prose_review": {
         "reader": "teaching_pages",
@@ -3288,13 +3288,13 @@
       "path": "ciphers/lorenz.html",
       "title": "Lorenz Cipher — The Cipher Museum",
       "words": 1913,
-      "sha256": "c607ee16e438b0f6fef7007a518947e784ea2d58c4b6f35ec9eb4ca05c9f85ae",
+      "sha256": "676644c96671c1574d57fb27d44fbb912e19e6f9d3971ea5c243881b826b796e",
       "status": "bounded review and local release validation complete; revised in the 29 October 2026 research review",
       "sources": [
         "TNMOC-TUNNY",
         "TUNNY-1945"
       ],
-      "notes": "Final body/table/SVG/sidebar read reconciled Tiltman recovery, Tutte/team inference and later Colossus; wheel-state product is not an unconditional output period. Removed universal computing/LFSR lineage and unchanged WEP/GCM attack claims. 29 Oct 2026 research review R12: added a paragraph linking the 1941 depth to the 2005 Office RC4 keystream-reuse finding and the comparison cards. Historical account unchanged.\n26 November 2026: Added the 24 September 1942 Tunny report and the Admiralty and HMCS Pictou messages identified in the naval investigation. Source: Ralph Erskine, pp. 872–874, DOI 10.1080/02684527.2012.746414.",
+      "notes": "Final body/table/SVG/sidebar read reconciled Tiltman recovery, Tutte/team inference and later Colossus; wheel-state product is not an unconditional output period. Removed universal computing/LFSR lineage and unchanged WEP/GCM attack claims. 29 Oct 2026 research review R12: added a paragraph linking the 1941 depth to the 2005 Office RC4 keystream-reuse finding and the comparison cards. Historical account unchanged.\n26 November 2026: Added the 24 September 1942 Tunny report and the Admiralty and HMCS Pictou messages identified in the naval investigation. Source: Ralph Erskine, pp. 872–874, DOI 10.1080/02684527.2012.746414. 2 December 2026: Added a transmission error and restart example limited to the P5 plaintext-feedback setting. Source: Davies, p. 57.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
       "final_prose_review": {
         "reader": "teaching_pages",
@@ -5383,7 +5383,7 @@
       "path": "ciphers/venona.html",
       "title": "VENONA Project — The Cipher Museum",
       "words": 1631,
-      "sha256": "0b541350b4fee56d1d24bc916067a71349fee54c9f5631529e922cafcc24d75e",
+      "sha256": "957840b522fdf8b978462d6b881e1feb9f1ad8cdce1e85cdd81354dec29c453b",
       "status": "bounded review and local release validation complete",
       "sources": [
         "CAIRNCROSS-TNA",
@@ -5392,7 +5392,7 @@
         "5UCO-CRYPTOMUSEUM",
         "BENSON-PHILLIPS-RED-REVERSE"
       ],
-      "notes": "Final corpus_utilities consistency reread covered the complete public prose, metadata, displayed examples, sidebars and related cards. Corrections and exact review limits are recorded in tmp/final-s-z-handoff.md. Existing source checks apply only to their recorded passages; no every-fact certification. Developmental book revision, November 2026: added Phillips, Gardner and Weisband context with sources. Book invitation follow-up (2026-11-02): sourced routes/context and working reader exercises; see docs/book-companion-invitations.md for scope and validation. 28 November 2026: Specified the traffic, message lengths, order of digits and discovery date in the Red Reverse finding.",
+      "notes": "Final corpus_utilities consistency reread covered the complete public prose, metadata, displayed examples, sidebars and related cards. Corrections and exact review limits are recorded in tmp/final-s-z-handoff.md. Existing source checks apply only to their recorded passages; no every-fact certification. Developmental book revision, November 2026: added Phillips, Gardner and Weisband context with sources. Book invitation follow-up (2026-11-02): sourced routes/context and working reader exercises; see docs/book-companion-invitations.md for scope and validation. 28 November 2026: Specified the traffic, message lengths, order of digits and discovery date in the Red Reverse finding. 2 December 2026: Added a partial translation example near the demo citing the NSA’s 8 May 1946 VENONA release, p. 2, including the 31 unrecovered groups after the passage about British troops in Java.",
       "browser_smoke": "Sixth batch: desktop1280/mobile390 loaded without script errors or overflow. Colossus and three manual-cipher controls exercised; source vectors checked independently in Node. External resources blocked.",
       "final_prose_review": {
         "reader": "corpus_utilities",
@@ -5752,12 +5752,12 @@
       "path": "ciphers/yardley.html",
       "title": "Herbert Yardley — The Cipher Museum",
       "words": 738,
-      "sha256": "e46fa2d05d40f34637459c604907fa8d662777aeeaad164de20e09967d826e36",
+      "sha256": "6680c7e8de8e0bbd71009fe0704be69f59a29404bc01900287489f9e61db3343",
       "status": "bounded review and local release validation complete",
       "sources": [
         "NSA-YARDLEY"
       ],
-      "notes": "Final corpus_utilities consistency reread covered the complete public prose, metadata, displayed examples, sidebars and related cards. Corrections and exact review limits are recorded in tmp/final-s-z-handoff.md. Existing source checks apply only to their recorded passages; no every-fact certification.\n26 November 2026: Corrected the 1929 funding and Army transfer chronology and documented Friedman’s training use of the bureau files. Sources: Friedman, A Brief History of U.S. COMINT Activities, §§7–9, and NSA, Signal Intelligence Service.",
+      "notes": "Final corpus_utilities consistency reread covered the complete public prose, metadata, displayed examples, sidebars and related cards. Corrections and exact review limits are recorded in tmp/final-s-z-handoff.md. Existing source checks apply only to their recorded passages; no every-fact certification.\n26 November 2026: Corrected the 1929 funding and Army transfer chronology and documented Friedman’s training use of the bureau files. Sources: Friedman, A Brief History of U.S. COMINT Activities, §§7–9, and NSA, Signal Intelligence Service. 2 December 2026: Linked the NSA scan of the memoir with annotations by Friedman and others beside the existing caution.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
       "final_prose_review": {
         "reader": "corpus_utilities",
