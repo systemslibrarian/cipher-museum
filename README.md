@@ -10,7 +10,7 @@ The Cipher Museum is part digital exhibit, part cipher playground, and part code
 
 **[Live Museum →](https://ciphermuseum.com)**
 
-**[Independent audit reading pack — 228-page export](https://github.com/systemslibrarian/cipher-museum/releases/tag/audit-pack-latest)** — page text, examples, source notes, supporting scripts/data and an AI review prompt, as one document or smaller parts. It is generated output, not committed to the repository: the release is rebuilt from `main` whenever an exporter input changes, and each asset carries a SHA-256 sum. The source commit and the limits of the export are recorded in its own manifest. [How it is built](audit/README.md).
+**[Cipher Museum Audit Pack](https://github.com/systemslibrarian/cipher-museum/releases/tag/audit-pack-latest)** — a downloadable snapshot for independent human or AI review.
 
 [![DOI](https://zenodo.org/badge/1182903273.svg)](https://doi.org/10.5281/zenodo.23298940)
 [![Cipher Corpus dataset v0.6 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23297920.svg)](https://doi.org/10.5281/zenodo.23297920)
@@ -25,6 +25,14 @@ The root [`CITATION.cff`](CITATION.cff) describes Cipher Museum software. Corpus
 citation and rights information remains in [`public/corpus/README.md`](public/corpus/README.md).
 
 ---
+
+## Audit Pack for human and AI reviewers
+
+[Download the latest Audit Pack](https://github.com/systemslibrarian/cipher-museum/releases/tag/audit-pack-latest). Use it to review exhibit prose, examples, source notes, and supporting code and data together. The ZIP includes a ready-to-use review prompt and smaller parts for tools with upload or context limits. The release also offers a single Markdown document, a manifest, and SHA-256 checksums.
+
+[GitHub Actions](.github/workflows/audit-pack.yml) rebuilds the pack when a push to `main` touches a covered file, such as a public HTML page, shared JavaScript or data, the service worker, the audit ledger, or an export script. A root README-only edit does not trigger a rebuild. Pull-request runs test the export without publishing it. Maintainers can also run the workflow manually from `main`.
+
+The rolling release is updated after a successful build. Check the source commit in the release notes or `manifest.json` to see exactly which snapshot you have. The pack can appear before the matching GitHub Pages deployment. Its checks verify export coverage and file integrity. Historical claims still need to be checked against their sources. The [Cipher Corpus](https://ciphermuseum.com/cipher-corpus.html) is the separate, versioned dataset for cipher exercises and benchmarks.
 
 ## 📚 Forthcoming Book
 
@@ -511,7 +519,7 @@ node scripts/build-counts.js --check
 
 Corpus checks need the full v0.6 LFS data described above. CI also rebuilds v0.7 and v0.8 from the frozen archive, validates their contracts, and checks the published download checksums. See the [CI workflow](.github/workflows/ci.yml) for the exact sequence.
 
-After changing collection registrations, trust labels, or searchable content, run `npm run build:metadata` followed by `npm run build:js`, and inspect the generated diffs. Research changes should also preserve the [v1](data/research/v1/README.md) and [v2](data/research/v2/README.md) evaluation contracts, including their failures and replay limits. The audit reading pack rebuilds itself: pushing a change to an exporter input updates the [reading-pack release](https://github.com/systemslibrarian/cipher-museum/releases/tag/audit-pack-latest). To build it locally, see [the pointer README](audit/README.md).
+After changing collection registrations, trust labels, or searchable content, run `npm run build:metadata` followed by `npm run build:js`, and inspect the generated diffs. Research changes should also preserve the [v1](data/research/v1/README.md) and [v2](data/research/v2/README.md) evaluation contracts, including their failures and replay limits. For local Audit Pack builds, see [the exporter instructions](audit/README.md).
 
 `test-demo-pages.js` is an interaction check, not a correctness proof: it loads every `ciphers/*.html` page in JSDOM with the real scripts inlined, lets `js/demo-loader.js` build the demo UI, then **clicks the actual on-page Encrypt and Decrypt buttons** and verifies the ciphertext roundtrips back to the original plaintext in the simulated DOM. This does not test pixels or real assistive technology. Hand-built pages (Caesar, Playfair, Vigenère, Zodiac) get dedicated assertions against canonical KATs (Caesar shift-3 → `WKHTXLFNEURZQIRA`, Vigenère `LEMON` → `LXFOPVEFRNHR`, Playfair `MONARCHY` decode, Zodiac Z408 reveal).
 
