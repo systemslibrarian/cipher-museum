@@ -125,9 +125,12 @@ jobs:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
+      actions: read
       contents: read
       pages: write
       id-token: write
+    env:
+      PAGES_ARTIFACT_NAME: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
     concurrency:
       group: pages
       cancel-in-progress: true
@@ -156,10 +159,33 @@ jobs:
         uses: actions/configure-pages@v6
 
       - name: Upload Pages artifact
+        id: pages-artifact
         uses: actions/upload-pages-artifact@v5
         with:
+          name: ${{ env.PAGES_ARTIFACT_NAME }}
           path: .
+
+      - name: Wait for the Pages artifact to be listed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ steps.pages-artifact.outputs.artifact_id }}
+        run: |
+          for attempt in {1..12}; do
+            if gh api --method GET "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" \
+              -f name="$PAGES_ARTIFACT_NAME" \
+              --jq ".artifacts[] | select(.id == $ARTIFACT_ID and .expired == false) | .id" \
+              | grep -Fxq "$ARTIFACT_ID"; then
+              # Pages uses a separate artifact listing service.
+              sleep 15
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::Pages artifact $PAGES_ARTIFACT_NAME ($ARTIFACT_ID) was not listed in time."
+          exit 1
 
       - name: Deploy validated Pages artifact
         id: deployment
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: ${{ env.PAGES_ARTIFACT_NAME }}
