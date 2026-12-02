@@ -10,7 +10,7 @@ The Cipher Museum is part digital exhibit, part cipher playground, and part code
 
 **[Live Museum →](https://ciphermuseum.com)**
 
-**[Cipher Museum Audit Pack](https://github.com/systemslibrarian/cipher-museum/releases/tag/audit-pack-latest)** — a downloadable snapshot for independent human or AI review.
+**[Independent audit reading pack — 228-page export](https://github.com/systemslibrarian/cipher-museum/releases/tag/audit-pack-latest)** — a downloadable snapshot for independent human or AI review.
 
 [![DOI](https://zenodo.org/badge/1182903273.svg)](https://doi.org/10.5281/zenodo.23298940)
 [![Cipher Corpus dataset v0.6 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23297920.svg)](https://doi.org/10.5281/zenodo.23297920)
