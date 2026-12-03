@@ -160,9 +160,10 @@
     "year": 2011,
     "url": "https://aclanthology.org/W11-1202/",
     "passages_read": [
-      "§§1–5, PDF pages 1–5"
+      "§§1–5, PDF pages 1–5",
+      "§5 and Figure 6, printed pp. 6–8 / PDF pp. 5–7: ABSCHNITT example, consonant-repetition rule and recovered substitution table."
     ],
-    "scope": "Description, transcription and failed initial hypotheses; its 1866 date must be read alongside the later manuscript study."
+    "scope": "Description, transcription and failed initial hypotheses; its 1866 date must be read alongside the later manuscript study. The colon-shaped cipher sign repeats the preceding consonant, as verified in the decipherment discussion and Figure 6."
   },
   "COPIALE-2012": {
     "title": "The Secrets of the Copiale Cipher",
@@ -2634,5 +2635,22 @@
       "Preprint §4.5, Naibbe-based Latin cipher control, 50/50 split"
     ],
     "scope": "Reported results for within-word character transitions and distinct test words within one edit of a training word."
+  },
+  "WIECZOREK-RONGORONGO-2017": {
+    "title": "Putative duplication glyph in the rongorongo script",
+    "authors": [
+      "Rafal Wieczorek"
+    ],
+    "year": 2017,
+    "edition": "Cryptologia 41(1), pp. 55–72; published online 31 August 2016.",
+    "doi": "10.1080/01611194.2016.1196052",
+    "url": "https://doi.org/10.1080/01611194.2016.1196052",
+    "passages_read": [
+      "Full article text, printed pp. 55–72, from the saved CM1092 PDF.",
+      "Printed pp. 59–60, Figures 3–4: parallel passages supporting a possible repetition function; figures inspected.",
+      "Printed pp. 64–65, Figure 8: occurrences requiring other proposed functions; figure inspected.",
+      "Printed p. 66, footnote 6: the phonetic example is explicitly illustrative, not a decipherment proposal."
+    ],
+    "scope": "Supports a cautiously attributed proposed repetition function for the split-circles sign. The rule does not explain every occurrence and does not establish phonetic values or a translation. Statistical claims were read, not independently reproduced."
   }
 }

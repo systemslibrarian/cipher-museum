@@ -7179,13 +7179,15 @@
     {
       "path": "lab/decipherment-cases.html",
       "title": "How a Decipherment Becomes Evidence — The Cipher Museum",
-      "words": 3923,
-      "sha256": "312048bdad34cfceee72d0bfdfb548adc9b61f344f57690fdf5ed6889f47aaca",
-      "status": "4 November 2026 research-follow-up implementation; validation scoped in the linked receipt",
+      "words": 4061,
+      "sha256": "f164486b4687c1a39b6036b1b181716d7f4772c8e42a2bdf8eb81f0c62cb769b",
+      "status": "3 December 2026 optional teaching comparison; verification scoped in the dated record",
       "sources": [
-        "PIERROT-HISTOCRYPT-2023"
+        "PIERROT-HISTOCRYPT-2023",
+        "COPIALE-2011",
+        "WIECZOREK-RONGORONGO-2017"
       ],
-      "notes": "Root reread complete case narratives and displayed evidence, including the Z340 fragment. Invented teaching examples remain separate from source-backed manuscript evidence.\n3 November 2026: Added an original Latin-label structural analogy connected to Linear B. Kober is credited; sounds and meaning are not inferred from recurrence alone. Competing predictions are checked against withheld labeled fixture records. Robinson (2007), pp. 114–119; PASP research link. DOM and Chromium checks rejected the wrong prediction; existing Copiale/Mary/Z340 content retained.\n3 November 2026: at the owner's request, the books behind this work are cited by title, author, publisher and year only; chapter, section and page references were removed from the page, its script comments, records and README entry. Guarded by tests/test-title-citations.js. Research-paper citations are unchanged.",
+      "notes": "Root reread complete case narratives and displayed evidence, including the Z340 fragment. Invented teaching examples remain separate from source-backed manuscript evidence.\n3 November 2026: Added an original Latin-label structural analogy connected to Linear B. Kober is credited; sounds and meaning are not inferred from recurrence alone. Competing predictions are checked against withheld labeled fixture records. Robinson (2007), pp. 114–119; PASP research link. DOM and Chromium checks rejected the wrong prediction; existing Copiale/Mary/Z340 content retained.\n3 November 2026: at the owner's request, the books behind this work are cited by title, author, publisher and year only; chapter, section and page references were removed from the page, its script comments, records and README entry. Guarded by tests/test-title-citations.js. Research-paper citations are unchanged.\n3 December 2026: Added an optional Copiale/rongorongo comparison after checking the original papers. The repetition function proposed for rongorongo remains distinct from established sound values or translation; page summaries and the Linear B review-packet quotation are synchronized.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
       "final_prose_review": {
         "reader": "root",
@@ -7258,6 +7260,18 @@
         "date": "2026-12-01",
         "scope": "Citation shortened to author, journal, volume, pages, year and DOI, matching the bifid case file.",
         "validation": "tests/test-wichita-case.js."
+      },
+      "rongorongo_comparison_2026_12_03": {
+        "date": "2026-12-03",
+        "previous_status": "4 November 2026 research-follow-up implementation; validation scoped in the linked receipt",
+        "scope": "Added an optional comparison inside Copiale: the recovered consonant-repetition rule contrasted with Wieczorek’s proposed function for the rongorongo split-circles sign. Meta description, hero line, search summary and the quoted summary in the Linear B review packet synchronized.",
+        "sources": [
+          "COPIALE-2011",
+          "WIECZOREK-RONGORONGO-2017"
+        ],
+        "word_count_method": "Whitespace-delimited static body text with script/style contents excluded.",
+        "limits": "The rongorongo interpretation remains a proposal and does not establish phonetic values or a translation. Earlier browser, release and whole-page review records describe their earlier snapshots.",
+        "validation": "Passed local existing tests/test-decipherment-summary.js, tests/test-linear-b-review-packet.js and tests/test-sw-version.js; build-search-index.js --check and git diff --check; changed page hash and source IDs verified. Full suite, HTML lint, browser validation, audit export and deployment are checked by the existing GitHub workflows."
       }
     },
     {
