@@ -7190,8 +7190,8 @@
     {
       "path": "lab/decipherment-cases.html",
       "title": "How a Decipherment Becomes Evidence — The Cipher Museum",
-      "words": 4282,
-      "sha256": "563f00bd73ce447655d231349ed259054ee48e52748b1c4842934a4c822c3f48",
+      "words": 4545,
+      "sha256": "628efc54c17121a65a8a944728c1c6ce68c188027b5a0f06e00d3c71f516a665",
       "status": "3 December 2026 optional teaching comparison; verification scoped in the dated record",
       "sources": [
         "PIERROT-HISTOCRYPT-2023",
@@ -7200,7 +7200,7 @@
         "KUZUOGLU-2018",
         "SMITHLINE-2009"
       ],
-      "notes": "Root reread complete case narratives and displayed evidence, including the Z340 fragment. Invented teaching examples remain separate from source-backed manuscript evidence.\n3 November 2026: Added an original Latin-label structural analogy connected to Linear B. Kober is credited; sounds and meaning are not inferred from recurrence alone. Competing predictions are checked against withheld labeled fixture records. Robinson (2007), pp. 114–119; PASP research link. DOM and Chromium checks rejected the wrong prediction; existing Copiale/Mary/Z340 content retained.\n3 November 2026: at the owner's request, the books behind this work are cited by title, author, publisher and year only; chapter, section and page references were removed from the page, its script comments, records and README entry. Guarded by tests/test-title-citations.js. Research-paper citations are unchanged.\n3 December 2026: Added an optional Copiale/rongorongo comparison after checking the original papers. The repetition function proposed for rongorongo remains distinct from established sound values or translation; page summaries and the Linear B review-packet quotation are synchronized.\n4 December 2026: Added an optional 1918 Chinese telegram exercise. The condensing-table lookup stops at the numeric codes and identifies the character codebook required to read them.\n4 December 2026: Source-based additions reviewed against SMITHLINE-2009.",
+      "notes": "Root reread complete case narratives and displayed evidence, including the Z340 fragment. Invented teaching examples remain separate from source-backed manuscript evidence.\n3 November 2026: Added an original Latin-label structural analogy connected to Linear B. Kober is credited; sounds and meaning are not inferred from recurrence alone. Competing predictions are checked against withheld labeled fixture records. Robinson (2007), pp. 114–119; PASP research link. DOM and Chromium checks rejected the wrong prediction; existing Copiale/Mary/Z340 content retained.\n3 November 2026: at the owner's request, the books behind this work are cited by title, author, publisher and year only; chapter, section and page references were removed from the page, its script comments, records and README entry. Guarded by tests/test-title-citations.js. Research-paper citations are unchanged.\n3 December 2026: Added an optional Copiale/rongorongo comparison after checking the original papers. The repetition function proposed for rongorongo remains distinct from established sound values or translation; page summaries and the Linear B review-packet quotation are synchronized.\n4 December 2026: Added an optional 1918 Chinese telegram exercise. The condensing-table lookup stops at the numeric codes and identifies the character codebook required to read them.\n4 December 2026: Source-based additions reviewed against SMITHLINE-2009.\n4 December 2026: Added the existing Patterson example to the page summaries and search description.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
       "final_prose_review": {
         "reader": "root",

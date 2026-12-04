@@ -23,7 +23,12 @@ assert.equal(visits.length, 20);
 assert.deepEqual(visits.map(li => Number(li.dataset.bookChapter)), Array.from({ length: 20 }, (_, i) => i + 1));
 assert.deepEqual(visits.filter(li => li.querySelector('.slip-stop')).map(li => Number(li.dataset.bookChapter)), [1, 3, 14, 17]);
 for (const link of directory.querySelectorAll('#chapter-visits a')) {
-  const [file, fragment] = link.getAttribute('href').split('#');
+  const href = link.getAttribute('href');
+  if (URL.canParse(href)) {
+    assert.equal(new URL(href).protocol, 'https:', 'External chapter sources use HTTPS');
+    continue;
+  }
+  const [file, fragment] = href.split('#');
   const target = new JSDOM(read(file)).window.document;
   if (fragment) assert.ok(target.getElementById(fragment), `${file}#${fragment} exists`);
 }
