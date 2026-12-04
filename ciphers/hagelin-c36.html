@@ -76,6 +76,14 @@
       <div class="panel-body"><p>Boris Hagelin developed the C-series at AB Cryptoteknik in Sweden during the 1930s. The C-36 belongs to the early pin-and-lug family; the later C-38 became the US Army’s <a href="m209.html">M-209</a>. Around 1952 the C-52 and related CX-52 expanded the design in the era of Hagelin’s Swiss company, Crypto AG.</p><table class="cipher-table"><thead><tr><th scope="col">Machine</th><th scope="col">Place in the family</th></tr></thead><tbody><tr><td>C-36</td><td>Early portable pin-and-lug design; configurations and lug arrangements varied.</td></tr><tr><td>C-38 / M-209</td><td>Six pinwheels and a lug cage; the US military’s mass-produced tactical machine.</td></tr><tr><td>C-52 / CX-52</td><td>Postwar successors with selectable wheels and additional configuration options; some variants used irregular stepping.</td></tr></tbody></table></div>
     </div>
 
+    <section class="panel" aria-labelledby="after-the-break">
+      <div class="panel-body">
+        <h2 id="after-the-break">After the Break</h2>
+        <p>In 1941, Bletchley Park’s Research Section worked out how to read Italian naval traffic encrypted on a Hagelin C-38. Bill Tutte recalled that once the section had made the work routine, it handed the method over to the Italian Naval Section. The receiving team could then use it on newly intercepted messages as part of its daily work.</p>
+        <p>Source · <a href="https://doi.org/10.1007/s00283-024-10386-7">“W. T. Tutte—The Graph Theorist Whose Code-Busting Algorithms Powered the D-Day Invasion”</a>, <em>The Mathematical Intelligencer</em>, “Cracking the Codes.”</p>
+      </div>
+    </section>
+
     <div class="panel">
       <div class="panel-head"><span class="panel-icon" aria-hidden="true"><svg class="icon" width="17" height="17"><use href="../images/icons.svg#i-gear"/></svg></span><span class="panel-title">How It Works</span></div>
       <div class="panel-body"><p>Each wheel carries active and inactive pins. Their positions determine which guide arms engage the lugs attached to cage bars. As the operator turns the handle, displaced bars contribute to a numerical key value. A changing shift combines that value with the input letter.</p><p>For a simplified reciprocal letter-subtractor convention, absorb any alphabet offset into K, number A–Z as 0–25 and compute <code>C = (K − P) mod 26</code>. Applying the same K sequence to C recovers P. The physical alphabet arrangement and offset must also be specified for a particular machine. The difficult part is generating K, not the subtraction. A long wheel cycle alone does not guarantee that the resulting shifts lack exploitable structure.</p><p><a href="m209.html">Try the M-209 encrypt/decrypt demo</a> for the museum’s pin-and-lug interactive. It illustrates a related machine, rather than pretending to reproduce every C-36 or C-52 configuration.</p></div>

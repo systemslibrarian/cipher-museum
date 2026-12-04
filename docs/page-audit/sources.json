@@ -2664,5 +2664,13 @@
       "Printed pp. 522–523, the 1918 condensing-table example"
     ],
     "scope": "Supports the letter groups, four-digit codes and telegraph billing context in the optional exercise."
+  },
+  "TUTTE-HAGELIN-HANDOFF": {
+    "title": "W. T. Tutte—The Graph Theorist Whose Code-Busting Algorithms Powered the D-Day Invasion",
+    "doi": "10.1007/s00283-024-10386-7",
+    "passages_read": [
+      "Cracking the Codes"
+    ],
+    "scope": "Hagelin C-38 work and transfer from Bletchley Park’s Research Section to its Italian Naval Section, drawing on Bill Tutte’s recollections."
   }
 }

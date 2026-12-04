@@ -2661,15 +2661,16 @@
     {
       "path": "ciphers/hagelin-c36.html",
       "title": "Hagelin C-36 / C-52 Lineage — The Cipher Museum",
-      "words": 777,
-      "sha256": "d59b430ceed9229b102e176ca6b5835a00ce0417bdd10bcdc97f0ed9d2c79f48",
+      "words": 860,
+      "sha256": "dec9dc4145825042489646e35b6722ac715598136a838be9784ac8a54f1889e3",
       "status": "bounded review and local release validation complete",
       "sources": [
         "C36-CRYPTOMUSEUM",
         "WESSEL-2021",
-        "GREENOUGH-1999"
+        "GREENOUGH-1999",
+        "TUTTE-HAGELIN-HANDOFF"
       ],
-      "notes": "Final teaching_pages consistency reread covered the complete public prose, metadata, displayed examples, sidebars and related cards. Corrections and exact review limits are recorded in tmp/teaching-hm-finalread-handoff.md. Existing source checks apply only to their recorded passages; no every-fact certification. 2 December 2026: Added the 1992 detention of Hans Bühler, citing The Washington Post and attributing resumed Iranian purchases to the reproduced CIA history, paragraph 8.",
+      "notes": "Final teaching_pages consistency reread covered the complete public prose, metadata, displayed examples, sidebars and related cards. Corrections and exact review limits are recorded in tmp/teaching-hm-finalread-handoff.md. Existing source checks apply only to their recorded passages; no every-fact certification. 2 December 2026: Added the 1992 detention of Hans Bühler, citing The Washington Post and attributing resumed Iranian purchases to the reproduced CIA history, paragraph 8.\n4 December 2026: Added the wartime Hagelin C-38 handoff to the Italian Naval Section, using a published account of Tutte’s recollections.",
       "browser_smoke": "Sixth batch: desktop1280/mobile390 loaded without script errors or overflow. Colossus and three manual-cipher controls exercised; source vectors checked independently in Node. External resources blocked.",
       "final_prose_review": {
         "reader": "teaching_pages",
