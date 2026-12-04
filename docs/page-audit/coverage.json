@@ -1073,14 +1073,16 @@
       "path": "ciphers/bletchley-park.html",
       "title": "Bletchley Park — The Cipher Museum",
       "words": 573,
-      "sha256": "0a189171f0202479cb3354575d8c30053e7b808f7c1b8a47dea8c3fc53457425",
+      "sha256": "ecc9ef1434f6bc161d692e037f9e3b048c69a4c16ecc65e17ddcf904fde6a611",
       "status": "bounded content and interaction review; current deployment tracked by the implementation pull request",
       "sources": [
         "BP-EARLY-DAYS",
         "BP-COLLECTION",
-        "PYRY-GCHQ"
+        "PYRY-GCHQ",
+        "CURRIER-1996",
+        "SHERMAN-FIRST-AMERICANS"
       ],
-      "notes": "August1939arrival, combinedsite/outstationcount, Polishcontribution and Testery/Newmanry distinctions; removed unsupported directsecrecyorder and Knoxpostwarrecognition claim. Final public-prose consistency reread completed by exhibit_final_read; source and runtime limits remain separate.\n3 November 2026: Added the link to the explicitly fictional intercept-to-intelligence exercise. Existing historical wording retained.",
+      "notes": "August1939arrival, combinedsite/outstationcount, Polishcontribution and Testery/Newmanry distinctions; removed unsupported directsecrecyorder and Knoxpostwarrecognition claim. Final public-prose consistency reread completed by exhibit_final_read; source and runtime limits remain separate.\n3 November 2026: Added the link to the explicitly fictional intercept-to-intelligence exercise. Existing historical wording retained.\n4 December 2026: Source-based additions reviewed against CURRIER-1996, SHERMAN-FIRST-AMERICANS.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
       "final_prose_review": {
         "reader": "exhibit_final_read",
@@ -1549,14 +1551,15 @@
       "path": "ciphers/commercial-codebooks.html",
       "title": "Commercial Telegraph Codebooks (ABC, Bentley’s, Lieber’s · 1870s–1930s) — The Cipher Museum",
       "words": 893,
-      "sha256": "dc1ee88fae6d148789e3d701ae4b9bc24d3dac2a044bad64c07f5d07e56a92de",
+      "sha256": "5684bfdda39c9658be591a80955e51d06da06c487e1efca626400d7f7d48d2f1",
       "status": "codebook-order teaching addition reviewed; automated publication checks tracked separately",
       "sources": [
         "KAHN-1996",
         "RFC7541",
-        "NEWTON-1997"
+        "NEWTON-1997",
+        "MILLER-1882"
       ],
-      "notes": "Read tariff/codeword history in Kahn Ch22; distinguished variable historic forms from the20-consonant museum model. 200000 model combinations versus231525 with21 consonants. HPACK length-based leakage corrected. Final public-prose consistency reread completed by exhibit_final_read; source and runtime limits remain separate.",
+      "notes": "Read tariff/codeword history in Kahn Ch22; distinguished variable historic forms from the20-consonant museum model. 200000 model combinations versus231525 with21 consonants. HPACK length-based leakage corrected. Final public-prose consistency reread completed by exhibit_final_read; source and runtime limits remain separate.\n4 December 2026: Source-based additions reviewed against MILLER-1882.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
       "final_prose_review": {
         "reader": "exhibit_final_read",
@@ -3350,10 +3353,12 @@
       "path": "ciphers/m-94.html",
       "title": "M-94 / CSP-488 (US Army strip / disk cipher · 1922) — The Cipher Museum",
       "words": 612,
-      "sha256": "3d1d96dad4a19597c25a5625a25c1914b2077cefcc5777fe8f147d573ca22bc3",
+      "sha256": "9e208c585a60f053854053d7e0ac855be4452278c12122b8ab6ed18bb27914ac",
       "status": "bounded review and local release validation complete",
-      "sources": [],
-      "notes": "Final teaching_pages consistency reread covered the complete public prose, metadata, displayed examples, sidebars and related cards. Corrections and exact review limits are recorded in tmp/teaching-hm-finalread-handoff.md. Existing source checks apply only to their recorded passages; no every-fact certification.",
+      "sources": [
+        "ROHRBACH-1979"
+      ],
+      "notes": "Final teaching_pages consistency reread covered the complete public prose, metadata, displayed examples, sidebars and related cards. Corrections and exact review limits are recorded in tmp/teaching-hm-finalread-handoff.md. Existing source checks apply only to their recorded passages; no every-fact certification.\n4 December 2026: Source-based additions reviewed against ROHRBACH-1979.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
       "final_prose_review": {
         "reader": "teaching_pages",
@@ -3949,16 +3954,18 @@
       "path": "ciphers/one-time-pad.html",
       "title": "One-Time Pad — The Cipher Museum",
       "words": 2060,
-      "sha256": "6316c294184ca20fb48d495b89451f0d33d3bb9ceb785eed40c10e6da27ffd78",
+      "sha256": "38c5fc72feee17b747929389b1ff46b92cc0bce43cf3dafbc1b7dc447ae63efc",
       "status": "bounded review and local release validation complete",
       "sources": [
         "SHANNON-1949",
         "BENSON-VENONA",
         "RESEARCH-CL952",
         "RESEARCH-CL967",
-        "RESEARCH-CL968"
+        "RESEARCH-CL968",
+        "MILLER-1882",
+        "BELLOVIN-MILLER-2016"
       ],
-      "notes": "Fixedexamplekeys explicitlyillustrative; guaranteeversuspracticalbreak distinction; VENONAdecimalUSArmyorigin versusbinaryanalogy. Final public-prose consistency reread completed by research_cases; source and runtime limits remain separate. Book invitation follow-up (2026-11-02): sourced routes/context and working reader exercises; see docs/book-companion-invitations.md for scope and validation.",
+      "notes": "Fixedexamplekeys explicitlyillustrative; guaranteeversuspracticalbreak distinction; VENONAdecimalUSArmyorigin versusbinaryanalogy. Final public-prose consistency reread completed by research_cases; source and runtime limits remain separate. Book invitation follow-up (2026-11-02): sourced routes/context and working reader exercises; see docs/book-companion-invitations.md for scope and validation.\n4 December 2026: Source-based additions reviewed against MILLER-1882, BELLOVIN-MILLER-2016.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
       "final_prose_review": {
         "reader": "research_cases",
@@ -4000,14 +4007,14 @@
       "path": "ciphers/patterson-jefferson-cipher.html",
       "title": "Patterson's Cipher for Jefferson (1801, solved 2007) — The Cipher Museum",
       "words": 1972,
-      "sha256": "fa120aa6428f7e08d1d4e7dbcb963923ac26acd4f20c7faafe353ed2a835d8ea",
+      "sha256": "2bb181a17765c6160339e37a5d4c5cd9f01a4fec8481d815210400094a551f2a",
       "status": "bounded review and local release validation complete",
       "sources": [
-        "SMITHLINE-2009-METADATA",
         "WEBER-2013",
-        "TOMOKIYO-PATTERSON"
+        "TOMOKIYO-PATTERSON",
+        "SMITHLINE-2009"
       ],
-      "notes": "Final research_cases consistency reread covered the complete public prose, metadata, displayed examples, sidebars and related cards. Corrections and exact review limits are recorded in tmp/final-read-n-r-handoff.md. Existing source checks apply only to their recorded passages; no every-fact certification.",
+      "notes": "Final research_cases consistency reread covered the complete public prose, metadata, displayed examples, sidebars and related cards. Corrections and exact review limits are recorded in tmp/final-read-n-r-handoff.md. Existing source checks apply only to their recorded passages; no every-fact certification.\n4 December 2026: Source-based additions reviewed against SMITHLINE-2009.",
       "browser_smoke": "Eighth batch:68 desktop/mobile page checks across34pages without page errors or document overflow; LWE and ECDSA controls exercised. See browser-foundations-eighth.json.",
       "final_prose_review": {
         "reader": "research_cases",
@@ -4230,14 +4237,16 @@
       "path": "ciphers/purple.html",
       "title": "Purple (Type 97) — The Cipher Museum",
       "words": 1215,
-      "sha256": "3760e4b1d3062e848542930dae9a0b16a351353494d66ca01314144d85dbbe43",
+      "sha256": "d8e8893442eb6116b38aef092fda4adb7d9ec4d9f62b34e574f60a1e3846c640",
       "status": "bounded review and local release validation complete",
       "sources": [
         "ERSKINE-PURPLE-1997",
         "CHRISTENSEN-GROTJAN-2023",
-        "BURES-HOMOLOGS-2023"
+        "BURES-HOMOLOGS-2023",
+        "CURRIER-1996",
+        "SHERMAN-FIRST-AMERICANS"
       ],
-      "notes": "Final research_cases consistency reread covered the complete public prose, metadata, displayed examples, sidebars and related cards. Corrections and exact review limits are recorded in tmp/final-read-n-r-handoff.md. Existing source checks apply only to their recorded passages; no every-fact certification.\n3 November 2026: Grotjan's date. The page keeps 20 September 1940 (Mundy, Code Girls; Bauer, Decrypted Secrets; Bigelow, INSCOM Command Historian, 2023) and now says that Rowlett's memoir, already in its References, recalls the day as shortly before Labor Day. Checked against the text of Rowlett, Mundy and Bauer and the public DVIDS article. Three references added, by title. Guarded in tests/test-page-audit-claims.js.\n4 November 2026 follow-up: corrected the unverified Rowlett quotation on both public pages, retained the memoir date discrepancy, and added seven title-only reading routes. See docs/SOURCE_READING_FOLLOWUPS_2026-11-04.md for bounded source verification and regression coverage.\n4 November 2026 hosted narrow-view audit: made both horizontally scrolling table panels labeled keyboard-focusable regions; no accessibility rule was suppressed. 5 November 2026: the Keyspace fact now reads \"Nominal, under a simple model: …. Not an attack cost — see How It Was Broken.\"; the number and the plugboard model are unchanged. The fact had stated the count with no qualifier while the body says the effective keyspace was not simply halved; whether the plugboard-as-any-permutation model matches Rowlett/Budiansky is an open question, not asserted. Source register: pending. The page’s References list Rowlett, The Story of Magic (1998); NSA, The Friedman Legacy (2006); Budiansky, Battle of Wits (2000), ch. 5–6; Mundy, Code Girls (2017); Bauer, Decrypted Secrets (2007); Bigelow, INSCOM (2023). None has a register identity yet (BAUER-LINK-MOLLE-2016 is a different Bauer work), and none is created here. 5 November 2026 (later): the Keyspace fact now names the model its 26! term assumes - the external alphabet connections (plugboard) treated as any permutation of 26 letters. Whether the cited Rowlett (The Story of Magic) and Budiansky (Battle of Wits, ch. 5–6) accounts support that model could not be checked: no copy of either is available in the repository or on the reviewing machine, and the register records no passages from them. The number is unchanged; the model is stated, not asserted as historical. 28 November 2026: Added the Singapore shipment and the evidence for the unresolved fate of the replica. Clarified the use of the Berlin reports, the service name, the comparison of messages and Grotjan’s pattern.",
+      "notes": "Final research_cases consistency reread covered the complete public prose, metadata, displayed examples, sidebars and related cards. Corrections and exact review limits are recorded in tmp/final-read-n-r-handoff.md. Existing source checks apply only to their recorded passages; no every-fact certification.\n3 November 2026: Grotjan's date. The page keeps 20 September 1940 (Mundy, Code Girls; Bauer, Decrypted Secrets; Bigelow, INSCOM Command Historian, 2023) and now says that Rowlett's memoir, already in its References, recalls the day as shortly before Labor Day. Checked against the text of Rowlett, Mundy and Bauer and the public DVIDS article. Three references added, by title. Guarded in tests/test-page-audit-claims.js.\n4 November 2026 follow-up: corrected the unverified Rowlett quotation on both public pages, retained the memoir date discrepancy, and added seven title-only reading routes. See docs/SOURCE_READING_FOLLOWUPS_2026-11-04.md for bounded source verification and regression coverage.\n4 November 2026 hosted narrow-view audit: made both horizontally scrolling table panels labeled keyboard-focusable regions; no accessibility rule was suppressed. 5 November 2026: the Keyspace fact now reads \"Nominal, under a simple model: …. Not an attack cost — see How It Was Broken.\"; the number and the plugboard model are unchanged. The fact had stated the count with no qualifier while the body says the effective keyspace was not simply halved; whether the plugboard-as-any-permutation model matches Rowlett/Budiansky is an open question, not asserted. Source register: pending. The page’s References list Rowlett, The Story of Magic (1998); NSA, The Friedman Legacy (2006); Budiansky, Battle of Wits (2000), ch. 5–6; Mundy, Code Girls (2017); Bauer, Decrypted Secrets (2007); Bigelow, INSCOM (2023). None has a register identity yet (BAUER-LINK-MOLLE-2016 is a different Bauer work), and none is created here. 5 November 2026 (later): the Keyspace fact now names the model its 26! term assumes - the external alphabet connections (plugboard) treated as any permutation of 26 letters. Whether the cited Rowlett (The Story of Magic) and Budiansky (Battle of Wits, ch. 5–6) accounts support that model could not be checked: no copy of either is available in the repository or on the reviewing machine, and the register records no passages from them. The number is unchanged; the model is stated, not asserted as historical. 28 November 2026: Added the Singapore shipment and the evidence for the unresolved fate of the replica. Clarified the use of the Berlin reports, the service name, the comparison of messages and Grotjan’s pattern.\n4 December 2026: Source-based additions reviewed against CURRIER-1996, SHERMAN-FIRST-AMERICANS.",
       "wording_updates_2026_11_24": {
         "scope": "Replaced the claim that Purple was reconstructed from intercept traffic alone with the narrower claim that the SIS did not have access to the original machine. Friedman’s October 14, 1940 report, §6 (PDF p. 5), records that documents quoted in some messages helped reconstruct portions of their plaintext.",
         "evidence": "https://www.nsa.gov/portals/75/documents/news-features/declassified-documents/friedman-documents/reports-research/FOLDER_211/41760789079992.pdf#page=5",
@@ -7182,15 +7191,16 @@
       "path": "lab/decipherment-cases.html",
       "title": "How a Decipherment Becomes Evidence — The Cipher Museum",
       "words": 4282,
-      "sha256": "060580d181e124baa7b89c2b4b005d7f30a937fd8ba9f8c00659270a8dfc58e0",
+      "sha256": "563f00bd73ce447655d231349ed259054ee48e52748b1c4842934a4c822c3f48",
       "status": "3 December 2026 optional teaching comparison; verification scoped in the dated record",
       "sources": [
         "PIERROT-HISTOCRYPT-2023",
         "COPIALE-2011",
         "WIECZOREK-RONGORONGO-2017",
-        "KUZUOGLU-2018"
+        "KUZUOGLU-2018",
+        "SMITHLINE-2009"
       ],
-      "notes": "Root reread complete case narratives and displayed evidence, including the Z340 fragment. Invented teaching examples remain separate from source-backed manuscript evidence.\n3 November 2026: Added an original Latin-label structural analogy connected to Linear B. Kober is credited; sounds and meaning are not inferred from recurrence alone. Competing predictions are checked against withheld labeled fixture records. Robinson (2007), pp. 114–119; PASP research link. DOM and Chromium checks rejected the wrong prediction; existing Copiale/Mary/Z340 content retained.\n3 November 2026: at the owner's request, the books behind this work are cited by title, author, publisher and year only; chapter, section and page references were removed from the page, its script comments, records and README entry. Guarded by tests/test-title-citations.js. Research-paper citations are unchanged.\n3 December 2026: Added an optional Copiale/rongorongo comparison after checking the original papers. The repetition function proposed for rongorongo remains distinct from established sound values or translation; page summaries and the Linear B review-packet quotation are synchronized.\n4 December 2026: Added an optional 1918 Chinese telegram exercise. The condensing-table lookup stops at the numeric codes and identifies the character codebook required to read them.",
+      "notes": "Root reread complete case narratives and displayed evidence, including the Z340 fragment. Invented teaching examples remain separate from source-backed manuscript evidence.\n3 November 2026: Added an original Latin-label structural analogy connected to Linear B. Kober is credited; sounds and meaning are not inferred from recurrence alone. Competing predictions are checked against withheld labeled fixture records. Robinson (2007), pp. 114–119; PASP research link. DOM and Chromium checks rejected the wrong prediction; existing Copiale/Mary/Z340 content retained.\n3 November 2026: at the owner's request, the books behind this work are cited by title, author, publisher and year only; chapter, section and page references were removed from the page, its script comments, records and README entry. Guarded by tests/test-title-citations.js. Research-paper citations are unchanged.\n3 December 2026: Added an optional Copiale/rongorongo comparison after checking the original papers. The repetition function proposed for rongorongo remains distinct from established sound values or translation; page summaries and the Linear B review-packet quotation are synchronized.\n4 December 2026: Added an optional 1918 Chinese telegram exercise. The condensing-table lookup stops at the numeric codes and identifies the character codebook required to read them.\n4 December 2026: Source-based additions reviewed against SMITHLINE-2009.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
       "final_prose_review": {
         "reader": "root",

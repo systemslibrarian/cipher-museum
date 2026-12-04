@@ -2680,5 +2680,71 @@
       "Worked example of a Bombe stop and the checking machine"
     ],
     "scope": "Checking a stop and deriving additional plugboard pairs."
+  },
+  "CURRIER-1996": {
+    "title": "My “Purple” Trip to England in 1941",
+    "authors": [
+      "Prescott Currier"
+    ],
+    "year": 1996,
+    "passages_read": [
+      "pp. 194–198 (PDF pp. 3–7)"
+    ],
+    "scope": "Participant recollections of the delegation, the cargo, and access to the Bombe. The packing record is used for the inventory."
+  },
+  "SHERMAN-FIRST-AMERICANS": {
+    "title": "The First Americans",
+    "authors": [
+      "John F. Sherman"
+    ],
+    "year": 2016,
+    "passages_read": [
+      "pp. 20–21 and 30–31"
+    ],
+    "scope": "The packing memorandum and the Enigma wiring sketch."
+  },
+  "ROHRBACH-1979": {
+    "title": "Report on the Decipherment of the American Strip Cipher O-2 by the German Foreign Office",
+    "authors": [
+      "Hans Rohrbach"
+    ],
+    "year": 1979,
+    "passages_read": [
+      "pp. 17–19 and 24–26 (PDF pp. 3–5 and 10–12)"
+    ],
+    "scope": "Intercept alignment, 15-letter halves, and recovery of strips, keys and calendar."
+  },
+  "SMITHLINE-2009": {
+    "title": "A Cipher to Thomas Jefferson",
+    "authors": [
+      "Lawren M. Smithline"
+    ],
+    "year": 2009,
+    "passages_read": [
+      "pp. 145, 147–149 (PDF pp. 5, 7–9)"
+    ],
+    "scope": "Digraph scores, row alignment, recovered key, and Declaration plaintext."
+  },
+  "MILLER-1882": {
+    "title": "Telegraphic Code to Insure Privacy and Secrecy in the Transmission of Telegrams",
+    "authors": [
+      "Frank Miller"
+    ],
+    "year": 1882,
+    "passages_read": [
+      "pp. 2–4 (PDF pp. 8–10 in the NYPL scan)"
+    ],
+    "scope": "Distribution notice, single-use shifts and the printed worked example."
+  },
+  "BELLOVIN-MILLER-2016": {
+    "title": "Further Information on Miller’s 1882 One-Time Pad",
+    "authors": [
+      "Steven M. Bellovin"
+    ],
+    "year": 2016,
+    "passages_read": [
+      "§§3–4"
+    ],
+    "scope": "Evidence of circulation and possible use."
   }
 }
