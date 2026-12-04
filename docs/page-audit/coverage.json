@@ -5545,14 +5545,14 @@
     {
       "path": "ciphers/vigenere.html",
       "title": "Vigenère Cipher — The Cipher Museum",
-      "words": 886,
-      "sha256": "b46db8501f7bcb1303e96df9e2c7a496901df10cd88276e355008e24ec8a5b81",
+      "words": 1511,
+      "sha256": "4ec93b926cdece00a19f73938e2999d488de5f04b39fefe37139495951d241ff",
       "status": "2026-11-02 beginner lesson integration: bounded source and DOM review",
       "sources": [
         "HAC-1997",
         "KAHN-1996"
       ],
-      "notes": "HAC p.241 and Kahn Bellaso1553passages support distinctions between repeating Vigenère and earlier related tables. LEMON/COMPLETEVICTORY examples independently reproduced. Final metadata drops300-year myth; modern keystream reuse is a usage condition, not a no-repeat guarantee.",
+      "notes": "HAC p.241 and Kahn Bellaso1553passages support distinctions between repeating Vigenère and earlier related tables. LEMON/COMPLETEVICTORY examples independently reproduced. Final metadata drops300-year myth; modern keystream reuse is a usage condition, not a no-repeat guarantee.\n4 December 2026: Added 31 further-reading references from the supplied excerpt of Craig P. Bauer’s Secret History (2nd ed., 2021). Citations support discovery and interlibrary loan.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
       "final_prose_review": {
         "reader": "corpus_utilities",
