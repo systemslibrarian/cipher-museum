@@ -64,10 +64,17 @@ This section summarizes changes readers can see or use. The [commit history](htt
 - Added a sourced case file on the 2004 Wichita bifid and a comparison of a proposed rongorongo repetition marker with Copiale’s consonant-doubling sign. See [How a Decipherment Becomes Evidence](lab/decipherment-cases.html).
 - Added [sourced teaching examples](https://github.com/systemslibrarian/cipher-museum/commit/f9ad8d1) and [historical clarifications](https://github.com/systemslibrarian/cipher-museum/commit/e07b5ec). Documented the rolling Audit Pack and the changes that trigger a rebuild.
 
-### Historical research and corpus access — November 2026
+### Wartime intelligence and exhibit corrections — 23–28 November 2026
 
-- Expanded the historical evidence in exhibits on PURPLE, JN-25, VENONA, Lorenz, Kryha, and T52. The updates include the missing PURPLE replica, early JN-25 work, and Cecil Phillips’s Red Reverse finding. [November commit history](https://github.com/systemslibrarian/cipher-museum/commits/main/?since=2026-11-05&until=2026-11-30)
-- Linked the [corrected Cipher Corpus v0.8](cipher-corpus.html) to its Hugging Face mirror and expanded the [commercial codebook exhibit](ciphers/commercial-codebooks.html) with one-part and two-part ordering.
+- Traced early JN‑25 work, the missing PURPLE replica, and [what Nimitz agreed to share with the British Pacific Fleet](https://github.com/systemslibrarian/cipher-museum/commit/389784c). Clarified which evidence let analysts reconstruct PURPLE.
+- Added the [Tunny decrypt that confirmed the Allied convoy code compromise](https://github.com/systemslibrarian/cipher-museum/commit/eef8695), the [Wrens’ after-hours seminars](https://github.com/systemslibrarian/cipher-museum/commit/274adf8), and a clearer account of [VENONA’s Red Reverse traffic](https://github.com/systemslibrarian/cipher-museum/commit/32cae0b).
+- Corrected the Black Chamber closure account, the Mavis Batey and Typex dates, and the Kryha model history. Added the T52 cam comparison, Boklan’s 2016 reading of the Lee letter, and sourced examples for the Bavarian dot cipher, Playfair, nomenclators, and the Bombe.
+- Clarified the Beale, Enigma, Rosetta Stone, Porta, and Dorabella exhibits, and [compared Voynich word patterns with the Naibbe Latin control](https://github.com/systemslibrarian/cipher-museum/commit/fc8df62). Linked the [corrected Cipher Corpus v0.8](cipher-corpus.html) to its Hugging Face mirror.
+
+### Teaching clarifications and Audit Pack publishing — 5–16 November 2026
+
+- Explained [one-part and two-part codebook ordering](https://github.com/systemslibrarian/cipher-museum/commit/4c79976) and clarified [how nomenclator correspondents shared keys](https://github.com/systemslibrarian/cipher-museum/commit/05b8e0e). Tightened claims in the Hall IX, PURPLE, DIANA, Alberti, and ADFGVX exhibits.
+- Moved [Audit Pack generation into GitHub Actions](https://github.com/systemslibrarian/cipher-museum/commit/f3365a3) and updated [corpus validation to compare the uncompressed data](https://github.com/systemslibrarian/cipher-museum/commit/639d5fc).
 
 ### Book positioning and historical-profile recovery — 4 November 2026
 
