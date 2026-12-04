@@ -1380,8 +1380,8 @@
     {
       "path": "ciphers/chinese-telegraph.html",
       "title": "Chinese Telegraph Code (Standard Telegraph Codebook · 1881) — The Cipher Museum",
-      "words": 657,
-      "sha256": "0dd0812cd701507a075cc1d535b1202e64f569e1c8e6ddbc8b29a319e125da03",
+      "words": 666,
+      "sha256": "ba499f47a3309e5597d64e6426b9d81642fd684aef58c20c6a946887d6264e0c",
       "status": "bounded review and local release validation complete",
       "sources": [
         "CTC-JHU",
@@ -1547,8 +1547,8 @@
     {
       "path": "ciphers/commercial-codebooks.html",
       "title": "Commercial Telegraph Codebooks (ABC, Bentley’s, Lieber’s · 1870s–1930s) — The Cipher Museum",
-      "words": 884,
-      "sha256": "aa894167af7fd5cfcfd7f1a796196e8553fa5de0829e64d6045bec573371895e",
+      "words": 893,
+      "sha256": "dc1ee88fae6d148789e3d701ae4b9bc24d3dac2a044bad64c07f5d07e56a92de",
       "status": "codebook-order teaching addition reviewed; automated publication checks tracked separately",
       "sources": [
         "KAHN-1996",
@@ -7179,15 +7179,16 @@
     {
       "path": "lab/decipherment-cases.html",
       "title": "How a Decipherment Becomes Evidence — The Cipher Museum",
-      "words": 4061,
-      "sha256": "f164486b4687c1a39b6036b1b181716d7f4772c8e42a2bdf8eb81f0c62cb769b",
+      "words": 4282,
+      "sha256": "060580d181e124baa7b89c2b4b005d7f30a937fd8ba9f8c00659270a8dfc58e0",
       "status": "3 December 2026 optional teaching comparison; verification scoped in the dated record",
       "sources": [
         "PIERROT-HISTOCRYPT-2023",
         "COPIALE-2011",
-        "WIECZOREK-RONGORONGO-2017"
+        "WIECZOREK-RONGORONGO-2017",
+        "KUZUOGLU-2018"
       ],
-      "notes": "Root reread complete case narratives and displayed evidence, including the Z340 fragment. Invented teaching examples remain separate from source-backed manuscript evidence.\n3 November 2026: Added an original Latin-label structural analogy connected to Linear B. Kober is credited; sounds and meaning are not inferred from recurrence alone. Competing predictions are checked against withheld labeled fixture records. Robinson (2007), pp. 114–119; PASP research link. DOM and Chromium checks rejected the wrong prediction; existing Copiale/Mary/Z340 content retained.\n3 November 2026: at the owner's request, the books behind this work are cited by title, author, publisher and year only; chapter, section and page references were removed from the page, its script comments, records and README entry. Guarded by tests/test-title-citations.js. Research-paper citations are unchanged.\n3 December 2026: Added an optional Copiale/rongorongo comparison after checking the original papers. The repetition function proposed for rongorongo remains distinct from established sound values or translation; page summaries and the Linear B review-packet quotation are synchronized.",
+      "notes": "Root reread complete case narratives and displayed evidence, including the Z340 fragment. Invented teaching examples remain separate from source-backed manuscript evidence.\n3 November 2026: Added an original Latin-label structural analogy connected to Linear B. Kober is credited; sounds and meaning are not inferred from recurrence alone. Competing predictions are checked against withheld labeled fixture records. Robinson (2007), pp. 114–119; PASP research link. DOM and Chromium checks rejected the wrong prediction; existing Copiale/Mary/Z340 content retained.\n3 November 2026: at the owner's request, the books behind this work are cited by title, author, publisher and year only; chapter, section and page references were removed from the page, its script comments, records and README entry. Guarded by tests/test-title-citations.js. Research-paper citations are unchanged.\n3 December 2026: Added an optional Copiale/rongorongo comparison after checking the original papers. The repetition function proposed for rongorongo remains distinct from established sound values or translation; page summaries and the Linear B review-packet quotation are synchronized.\n4 December 2026: Added an optional 1918 Chinese telegram exercise. The condensing-table lookup stops at the numeric codes and identifies the character codebook required to read them.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
       "final_prose_review": {
         "reader": "root",

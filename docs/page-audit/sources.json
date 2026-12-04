@@ -2652,5 +2652,17 @@
       "Printed p. 66, footnote 6: the phonetic example is explicitly illustrative, not a decipherment proposal."
     ],
     "scope": "Supports a cautiously attributed proposed repetition function for the split-circles sign. The rule does not explain every occurrence and does not establish phonetic values or a translation. Statistical claims were read, not independently reproduced."
+  },
+  "KUZUOGLU-2018": {
+    "title": "Chinese cryptography: The Chinese Nationalist Party and intelligence management, 1927–1949",
+    "authors": [
+      "Ulug Kuzuoglu"
+    ],
+    "year": 2018,
+    "doi": "10.1080/01611194.2018.1449146",
+    "passages_read": [
+      "Printed pp. 522–523, the 1918 condensing-table example"
+    ],
+    "scope": "Supports the letter groups, four-digit codes and telegraph billing context in the optional exercise."
   }
 }
