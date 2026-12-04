@@ -52,6 +52,23 @@ The companion mystery can be started directly online or opened with the book's f
 
 ## 📰 Recent Changes
 
+This section summarizes changes readers can see or use. The [commit history](https://github.com/systemslibrarian/cipher-museum/commits/main/) also records smaller wording, citation, and maintenance edits.
+
+### Primary-source exhibit updates — 4 December 2026
+
+- Added the [1941 PURPLE exchange](ciphers/purple.html#exchange-1941), the [diplomatic O-2 strip-cipher break](ciphers/m-94.html#o-2), a [Patterson decipherment scoring exercise](ciphers/patterson-jefferson-cipher.html#score-an-alignment), and [Frank Miller’s 1882 banking-code example](ciphers/one-time-pad.html#miller-1882). The [latest Audit Pack](https://github.com/systemslibrarian/cipher-museum/releases/tag/audit-pack-latest) includes these updates.
+- Added a [1918 Chinese telegram exercise](lab/decipherment-cases.html#chinese-telegram) and grouped the [Vigenère references](ciphers/vigenere.html#vigenere-further-reading) by topic. Added sourced accounts of [checking Bombe stops](https://github.com/systemslibrarian/cipher-museum/commit/9fecaa4) and [Bletchley Park’s Hagelin handoff](https://github.com/systemslibrarian/cipher-museum/commit/b5c4be8).
+
+### Decipherment cases and historical exhibits — 1–3 December 2026
+
+- Added a sourced case file on the 2004 Wichita bifid and a comparison of a proposed rongorongo repetition marker with Copiale’s consonant-doubling sign. See [How a Decipherment Becomes Evidence](lab/decipherment-cases.html).
+- Added [sourced teaching examples](https://github.com/systemslibrarian/cipher-museum/commit/f9ad8d1) and [historical clarifications](https://github.com/systemslibrarian/cipher-museum/commit/e07b5ec). Documented the rolling Audit Pack and the changes that trigger a rebuild.
+
+### Historical research and corpus access — November 2026
+
+- Expanded the historical evidence in exhibits on PURPLE, JN-25, VENONA, Lorenz, Kryha, and T52. The updates include the missing PURPLE replica, early JN-25 work, and Cecil Phillips’s Red Reverse finding. [November commit history](https://github.com/systemslibrarian/cipher-museum/commits/main/?since=2026-11-05&until=2026-11-30)
+- Linked the [corrected Cipher Corpus v0.8](cipher-corpus.html) to its Hugging Face mirror and expanded the [commercial codebook exhibit](ciphers/commercial-codebooks.html) with one-part and two-part ordering.
+
 ### Book positioning and historical-profile recovery — 4 November 2026
 
 - Updated the [book preview](https://ciphermuseum.com/the-book.html) and homepage description to explain the sustained focus on evidence, uncertainty and decisions, while fairly acknowledging Kahn and Singh.
