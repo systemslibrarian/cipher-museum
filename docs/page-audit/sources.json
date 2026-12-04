@@ -2672,5 +2672,13 @@
       "Cracking the Codes"
     ],
     "scope": "Hagelin C-38 work and transfer from Bletchley Park’s Research Section to its Italian Naval Section, drawing on Bill Tutte’s recollections."
+  },
+  "SALE-BOMBE-CHECKING-MACHINE": {
+    "title": "The Turing bombe in Bletchley Park",
+    "url": "https://museum.cs.auckland.ac.nz/rutherfordjournal/article030108.html",
+    "passages_read": [
+      "Worked example of a Bombe stop and the checking machine"
+    ],
+    "scope": "Checking a stop and deriving additional plugboard pairs."
   }
 }

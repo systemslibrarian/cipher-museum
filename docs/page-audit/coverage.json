@@ -1111,15 +1111,16 @@
     {
       "path": "ciphers/bombe.html",
       "title": "Turing–Welchman Bombe — The Cipher Museum",
-      "words": 502,
-      "sha256": "0e66ef8b94970edd843daaf00a178d3168bb3db626e88135f61e1b1ad3367797",
+      "words": 519,
+      "sha256": "bfc3bf624f9a8f41553b1ce6217b626823b3e5969e2a59716c8f5c33e8834764",
       "status": "bounded content and interaction review; current deployment tracked by the implementation pull request",
       "sources": [
         "TNMOC-BOMBE",
         "WRIGHT-VICTORY-2017",
-        "ERSKINE-NAVAL-2008"
+        "ERSKINE-NAVAL-2008",
+        "SALE-BOMBE-CHECKING-MACHINE"
       ],
-      "notes": "TNMOC confirms March 1940 Victory and August 1940 Agnes. Existing distinction retained; machine is candidate filter, not an automatic complete decipherment. Final public-prose consistency reread completed by exhibit_final_read; source and runtime limits remain separate.\n3 November 2026: Added the link to the explicitly fictional intercept-to-intelligence exercise. Existing machine constraints and historical wording retained.\n28 November 2026: Added Murray’s firsthand description of reading a possible plugboard connection by touch, with the uncertainty about Ming’s identification. Sources: Murray, p. 45, and Marks, note 39 (10.1080/01611194.2016.1257525). 28 November 2026: Separated installation from operational availability and identified the capture, initial release and time to complete six days of decrypts.",
+      "notes": "TNMOC confirms March 1940 Victory and August 1940 Agnes. Existing distinction retained; machine is candidate filter, not an automatic complete decipherment. Final public-prose consistency reread completed by exhibit_final_read; source and runtime limits remain separate.\n3 November 2026: Added the link to the explicitly fictional intercept-to-intelligence exercise. Existing machine constraints and historical wording retained.\n28 November 2026: Added Murray’s firsthand description of reading a possible plugboard connection by touch, with the uncertainty about Ming’s identification. Sources: Murray, p. 45, and Marks, note 39 (10.1080/01611194.2016.1257525). 28 November 2026: Separated installation from operational availability and identified the capture, initial release and time to complete six days of decrypts.\n4 December 2026: Added the separate checking machine’s role in testing stops and deriving further plugboard connections.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
       "final_prose_review": {
         "reader": "exhibit_final_read",
