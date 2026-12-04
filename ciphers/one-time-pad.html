@@ -150,8 +150,24 @@
 
     <div class="panel">
       <div class="panel-head"><span class="panel-icon" aria-hidden="true"><svg class="icon" width="17" height="17"><use href="../images/icons.svg#i-scroll"/></svg></span><span class="panel-title">Historical Context</span></div>
-      <div class="panel-body"><p>Frank Miller described a one-time pad system in 1882. Gilbert Vernam developed a teleprinter system in 1917 and received its patent in 1919. But it was Claude Shannon who proved in 1949 that the OTP achieves <em>perfect secrecy</em> — ciphertext reveals absolutely nothing about the plaintext to an attacker with unlimited computing power.</p><p style="margin-top:1rem;">The VENONA opening came from duplicated pad pages at manufacture, not simply from signals officers deciding to reuse pages. Recovery was partial and laborious. Readings supplied espionage leads, including leads concerning Julius Rosenberg and Klaus Fuchs; identifying people required investigative corroboration. Compare <a href="venona.html">the VENONA exhibit</a> with Cecil Phillips’s “What Made VENONA Possible?” in the <a href="https://www.cia.gov/resources/csi/static/Venona-Soviet-Espionage-and-the-American-Response-1939-1957.pdf">CIA/NSA documentary collection</a> and <a href="https://www.fbi.gov/history/history-publications-reports/in-the-enemys-house-venona-and-the-maturation-of-american-counterintelligence">the FBI’s account of the investigations</a>.</p></div>
+      <div class="panel-body"><p>Frank Miller published an early single-use additive scheme in 1882. <a href="#miller-1882">See how his banking code worked</a>. Gilbert Vernam developed a teleprinter system in 1917 and received its patent in 1919. But it was Claude Shannon who proved in 1949 that the OTP achieves <em>perfect secrecy</em> — ciphertext reveals absolutely nothing about the plaintext to an attacker with unlimited computing power.</p><p style="margin-top:1rem;">The VENONA opening came from duplicated pad pages at manufacture, not simply from signals officers deciding to reuse pages. Recovery was partial and laborious. Readings supplied espionage leads, including leads concerning Julius Rosenberg and Klaus Fuchs; identifying people required investigative corroboration. Compare <a href="venona.html">the VENONA exhibit</a> with Cecil Phillips’s “What Made VENONA Possible?” in the <a href="https://www.cia.gov/resources/csi/static/Venona-Soviet-Espionage-and-the-American-Response-1939-1957.pdf">CIA/NSA documentary collection</a> and <a href="https://www.fbi.gov/history/history-publications-reports/in-the-enemys-house-venona-and-the-maturation-of-american-counterintelligence">the FBI’s account of the investigations</a>.</p></div>
     </div>
+
+    <section class="panel" aria-labelledby="miller-1882">
+      <div class="panel-head"><h2 class="panel-title" id="miller-1882">Miller’s 1882 banking code</h2></div>
+      <div class="panel-body">
+        <p>Miller told correspondents to exchange separate sending lists of irregular numbers and cancel each shift after use. The sender added the next shift to the codebook serial number and transmitted the codeword at the resulting number. The receiver subtracted the shift. The serial numbers wrapped at 14,000.</p>
+        <figure>
+          <table class="cipher-table">
+            <caption>One column from Miller’s printed example</caption>
+            <thead><tr><th scope="col">Operation</th><th scope="col">Serial number and lookup</th></tr></thead>
+            <tbody><tr><th scope="row">Send</th><td>4,942 + 281 = 5,223 → Glaired</td></tr><tr><th scope="row">Receive</th><td>Glaired → 5,223 − 281 = 4,942 → for</td></tr></tbody>
+          </table>
+        </figure>
+        <p>The directions require irregular numbers and single use. They give no method for producing the independent, uniformly random shifts required for perfect secrecy. Miller’s distribution notice reports that banks received copies. Later research suggests some use of the book, while the extent of use of the shifted procedure remains uncertain.</p>
+        <p class="source-note">Frank Miller, <a href="https://en.wikisource.org/wiki/Telegraphic_Code_to_Insure_Privacy_and_Secrecy_in_the_Transmission_of_Telegrams"><em>Telegraphic Code to Insure Privacy and Secrecy in the Transmission of Telegrams</em></a> (1882), pp. 2–4, especially the worked example on p. 4. See Steven M. Bellovin, <a href="https://mice.cs.columbia.edu/getTechreport.php?techreportID=1626">“Further Information on Miller’s 1882 One-Time Pad”</a>, §§3–4, for evidence of circulation and possible use.</p>
+      </div>
+    </section>
 
     <div class="panel">
       <div class="panel-head"><span class="panel-icon" aria-hidden="true"><svg class="icon" width="17" height="17"><use href="../images/icons.svg#i-gear"/></svg></span><span class="panel-title">How It Works</span></div>

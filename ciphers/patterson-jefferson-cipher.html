@@ -228,8 +228,13 @@
     <div class="panel">
       <div class="panel-head"><span class="panel-icon" aria-hidden="true"><svg class="icon" width="17" height="17"><use href="../images/icons.svg#i-lens"/></svg></span><span class="panel-title">How the 2007 Solution Worked</span></div>
       <div class="panel-body">
-        <p>Smithline’s 2007 decipherment used digraph statistics and dynamic programming to evaluate candidate row alignments. Craig Lambert’s 2009 interview with Smithline reports this approach and the use of Jefferson’s State of the Union addresses as a language sample.</p>
-        <p class="source-note">Evidence boundary: the publication details of Smithline’s <em>A Cipher to Thomas Jefferson</em> have been checked, but its complete text was unavailable for this review. The exact scoring table and row-by-row reconstruction are therefore not reproduced as independently verified results. Satoshi Tomokiyo’s published reconstruction supplies the seven-pair key shown here. The browser demonstration implements a teaching procedure; it does not reproduce the 2007 attack.</p>
+        <p>Smithline scored adjacent letter pairs, or digraphs, using Jefferson’s State of the Union addresses. A <code>q</code> in ciphertext row 22 had few nearby candidates for the <code>u</code> that might follow it. He used that clue to narrow the search, then used dynamic programming to score candidate alignments. The strongest partial result used seven-row sections and placed ciphertext row 1 above row 5 after removing three and two initial letters, respectively.</p>
+        <p>Adding rows recovered the key <code>13, 34, 57, 65, 22, 78, 49</code>. Applying it exposed the opening and preamble of the Declaration of Independence, a recognizable text even with transcription errors.</p>
+        <h3 id="score-an-alignment">Try scoring two alignments</h3>
+        <p>In this invented exercise, both candidates produce <code>QU</code>. Smithline assigned +1 to favorable pairs, −1 to unfavorable pairs, and −5 to pairs absent from his sample. Which candidate earns the higher score?</p>
+        <ul><li>Candidate A: <code>QU WI NT</code></li><li>Candidate B: <code>QU ET GQ</code></li></ul>
+        <details><summary>Show the scores</summary><p>A scores +3. B scores −5: <code>QU</code> earns +1, <code>ET</code> earns −1, and <code>GQ</code> earns −5. The extra pairs are what distinguish the two candidates.</p></details>
+        <p class="source-note"><a href="https://www.cs.miami.edu/home/odelia/teaching/csc317_fall18/syllabus/cipherJefferson-amsci2009-03S.pdf#page=7">Lawren M. Smithline, <em>A Cipher to Thomas Jefferson</em></a>, pp. 145, 147–149 (PDF pp. 5, 7–9), especially Figures 5, 6 and 8. The browser demonstration above illustrates Patterson’s cipher.</p>
       </div>
     </div>
 
@@ -243,7 +248,7 @@
             <tr><td>Long gaps between creation and documented decipherment</td><td>Elapsed historical time is not the amount of continuous cryptanalytic work</td></tr>
             <tr><td>"Perfect cipher" claims age badly</td><td>Public analysis can expose limitations; publication alone is not a security guarantee</td></tr>
             <tr><td>A good scoring function over local structure beats searching whole keys</td><td>Language scores also appear in <a href="../cryptanalysis.html#hill-climbing">hill climbing</a>, but hill climbing and dynamic programming are different algorithms</td></tr>
-            <tr><td>The patriotic-plaintext signal helped Smithline confirm the break</td><td>Modern: known-plaintext attacks; chosen-plaintext attacks; the cryptanalyst always wants any anchor in the plaintext space</td></tr>
+            <tr><td>The recovered Declaration wording corroborated the key</td><td>Applying a candidate key to more ciphertext tests whether a local scoring success extends to a coherent reading</td></tr>
           </tbody>
         </table>
       </div>
@@ -287,7 +292,7 @@
           <li style="font-size:.92rem;line-height:1.65;color:var(--tx2);"><a href="https://en.wikipedia.org/wiki/Robert_Patterson_(educator)" target="_blank" rel="noopener noreferrer" style="color:var(--gold);">Wikipedia — Robert Patterson (educator). ↗</a></li>
         </ul>
         <p style="font-size:.82rem;line-height:1.7;color:var(--tx3);margin-top:.9rem;">
-          Patterson’s December 1801 instructions and Jefferson’s reply are reproduced in Ralph E. Weber, <em>Masked Dispatches: Cryptograms and Cryptology in American History, 1775–1900</em>, third edition (2013), chapter 9, pp.55–61. The 2007 solution is reported in <a href="https://www.harvardmagazine.com/2009/07/jeffersons-conundrum">Craig Lambert, “Coded to Last,” Harvard Magazine (July–August 2009)</a>. These distinguish the surviving correspondence from later accounts of the decipherment. The source-access limit for Smithline’s full article is stated above.
+          Patterson’s December 1801 instructions and Jefferson’s reply are reproduced in Ralph E. Weber, <em>Masked Dispatches: Cryptograms and Cryptology in American History, 1775–1900</em>, third edition (2013), chapter 9, pp.55–61. The 2007 solution is reported in <a href="https://www.harvardmagazine.com/2009/07/jeffersons-conundrum">Craig Lambert, “Coded to Last,” Harvard Magazine (July–August 2009)</a>. These distinguish the surviving correspondence from later accounts of the decipherment.
         </p>
       </div>
     </div>

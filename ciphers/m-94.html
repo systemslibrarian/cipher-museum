@@ -92,6 +92,22 @@
       <div class="panel-body"><div class="attack-panel"><div class="attack-name">Multiple-anagram attack on the disk order</div><div class="attack-diff">Complexity: Tractable for short tactical traffic</div><p class="attack-desc">The cipher’s key is the daily disk-order permutation (25!) and the chosen offset row. Related intercepts, probable plaintext and the known disk alphabets can constrain candidate orders and offsets. Multiple-anagram analysis is one approach; similar message lengths alone do not guarantee recovery. The Friedman / Kullback team at the SIS demonstrated practical breaks well before WWII.</p></div><div class="attack-panel" style="margin-top:1rem;"><div class="attack-name">Captured disk sets</div><div class="attack-diff">Captured alphabets still leave a key-recovery problem</div><p class="attack-desc">A captured disk set exposes its alphabets. The analyst may still need the applicable disk order, row choices and message conventions. Capturing hardware is not the same as possessing every traffic key.</p></div></div>
     </div>
 
+    <section class="panel" aria-labelledby="o-2">
+      <div class="panel-head"><h2 class="panel-title" id="o-2">Related system: the diplomatic O-2 break</h2></div>
+      <div class="panel-body">
+        <p>German Foreign Office analysts studying U.S. diplomatic intercepts found that identical runs often stopped at position 15. Other runs began at position 16 even when the preceding 15 positions differed. The pattern pointed to two 15-letter halves. Recurring day keys gave the analysts more traffic to compare.</p>
+        <figure>
+          <table class="cipher-table">
+            <caption>Invented intercept comparisons showing the reported boundary</caption>
+            <thead><tr><th scope="col">Comparison</th><th scope="col">Positions 1–15</th><th scope="col">Positions 16–30</th></tr></thead>
+            <tbody><tr><th scope="row">Pair A</th><td>Matching run ends at 15</td><td>Run does not continue</td></tr><tr><th scope="row">Pair B</th><td>Letters differ in corresponding positions</td><td>Matching run begins at 16</td></tr></tbody>
+          </table>
+        </figure>
+        <p>Hollerith punched-card sorting helped group lines that used the same substitutions. Repeated endings and a likely opening in a related group helped expose the substitutions. Rohrbach reports recovery of 50 strips, 40 day keys, and the calendar assigning keys to dates for the traffic studied.</p>
+        <p class="source-note"><a href="https://doi.org/10.1080/0161-117991853756">Hans Rohrbach, <em>Report on the Decipherment of the American Strip Cipher O-2 by the German Foreign Office</em></a>, pp. 17–19 and 24–26 (PDF pp. 3–5 and 10–12 in the publisher copy with cover sheet).</p>
+      </div>
+    </section>
+
     <div class="panel">
       <div class="panel-head"><span class="panel-icon" aria-hidden="true"><svg class="icon" width="17" height="17"><use href="../images/icons.svg#i-lens"/></svg></span><span class="panel-title">What It Teaches Modern Cryptography</span></div>
       <div class="panel-body"><table class="cipher-table"><thead><tr><th>M-94 lesson</th><th>Modern echo</th></tr></thead><tbody><tr><td>The hardware key (disk wiring) is the standing key</td><td>Modern HSMs hold a master key with a long lifetime</td></tr><tr><td>The session key is just the disk order</td><td>Modern protocols define session-key derivation and separate per-message nonce requirements</td></tr><tr><td>Tactical vs strategic security tiers</td><td>Modern crypto-agility — different protections for different threat models</td></tr><tr><td>Independent development of similar disk mechanisms</td><td>Good cryptographic ideas often arrive decades before the engineering catches up</td></tr></tbody></table></div>
