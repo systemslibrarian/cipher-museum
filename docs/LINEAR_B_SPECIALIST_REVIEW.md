@@ -125,7 +125,7 @@ These restate the case and add no new claims. The page-level summary was synchro
 
 - **Where:** `lab/decipherment-cases.html`, meta description and hero line
 - **Live wording:**
-  > Compare Copiale, Mary Stuart, Charles V, Z340 and the 2004 Wichita bifid with the Egyptian, Linear B and Maya decipherments, plus a proposed rongorongo repetition marker: what structure, keys and independent checks can each establish.
+  > Compare Patterson, Copiale, Mary Stuart, Charles V, Z340 and the 2004 Wichita bifid with the Egyptian, Linear B and Maya decipherments, plus a proposed rongorongo repetition marker: what structure, keys and independent checks can each establish.
 
 - **Where:** `README.md`, Recent Changes, 3 November
 - **Live wording:**
