@@ -54,6 +54,12 @@ The companion mystery can be started directly online or opened with the book's f
 
 This section summarizes changes readers can see or use. The [commit history](https://github.com/systemslibrarian/cipher-museum/commits/main/) also records smaller wording, citation, and maintenance edits.
 
+### Guided practice and source comparisons — 13 December 2026
+
+- Added 40 original guided exercises with explanations across 30 pages. Try [crossing the end of the alphabet in Caesar](ciphers/caesar.html#practice), [deciding whether a Playfair sender wrote that X](ciphers/playfair.html#practice), or [testing the most frequent letter in your first codebreak](first-codebreak.html#practice). The exercise script and styles are precached, so practice on pages a class has already opened keeps working offline.
+- Rebuilt the [straddling checkerboard](ciphers/straddling-checkerboard.html) with three boards (the Wikipedia example, a key-phrase board and the museum’s AT ONE SIR board), a step-by-step trace of each lookup, and verified worked examples.
+- Added a [MAGIC Summary No. 609 comparison](lab/intercept-to-intelligence.html#magic-609) that asks who judged a translated Japanese circular accurate, a [codebook exercise where one wrong letter leaves two readings](ciphers/commercial-codebooks.html#one-letter-error), and a note on how [American Dragon tested cribs for Lorenz psi-wheel settings](ciphers/lorenz.html#american-dragon).
+
 ### Primary-source exhibit updates — 4 December 2026
 
 - Added the [1941 PURPLE exchange](ciphers/purple.html#exchange-1941), the [diplomatic O-2 strip-cipher break](ciphers/m-94.html#o-2), a [Patterson decipherment scoring exercise](ciphers/patterson-jefferson-cipher.html#score-an-alignment), and [Frank Miller’s 1882 banking-code example](ciphers/one-time-pad.html#miller-1882). The [latest Audit Pack](https://github.com/systemslibrarian/cipher-museum/releases/tag/audit-pack-latest) includes these updates.
