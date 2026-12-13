@@ -101,6 +101,18 @@
         <p style="margin-top:1rem;">The museum’s CVCVC pattern uses 20 consonants (excluding Y) and five vowels, allowing 20³ × 5² = 200,000 combinations. If all 21 consonants were allowed, the count would be 231,525. Neither count is the number of entries in a particular historical book. Error-detecting designs restrict the vocabulary so that likely transmission errors are less likely to produce another valid codeword.</p><p style="margin-top:1rem;">The demo above operates on a small fixed wordlist using exactly the CVCVC encoding scheme. Words not in the wordlist fall through to a per-letter codebook so the round-trip stays clean for arbitrary input.</p></div>
     </div>
 
+    <section class="panel" id="one-letter-error" aria-labelledby="error-title">
+      <div class="panel-body">
+        <h2 id="error-title">Would you ship the goods?</h2>
+        <p>In this invented codebook, <code>BAKOR</code> means SHIP TODAY and <code>BATOR</code> means HOLD SHIPMENT. The telegram says <code>BAPOR</code>, which has no entry. If one letter changed in transit, can you tell which order was sent?</p>
+        <details>
+          <summary>Check the third letter</summary>
+          <p>Replace P with K and you ship. Replace P with T and you hold. Both corrections cost one letter. You can detect the error, but without another clue you should report both readings or ask the sender to repeat the order.</p>
+          <p class="source-note">For a historical correction table that leaves several possibilities, see <a href="https://www.tandfonline.com/doi/full/10.1080/01611194.2025.2457084">Steven M. Bellovin, pp. 380–382, Figure 6</a>.</p>
+        </details>
+      </div>
+    </section>
+
     <div class="panel">
       <div class="panel-head"><span class="panel-icon" aria-hidden="true"><svg class="icon" width="17" height="17"><use href="../images/icons.svg#i-skull"/></svg></span><span class="panel-title">Where the Confidentiality Came From (and Where It Failed)</span></div>
       <div class="panel-body"><div class="attack-panel"><div class="attack-name">Public codebooks: no confidentiality at all</div><div class="attack-diff">Complexity: Lookup</div><p class="attack-desc">Anyone with a copy of ABC or Bentley’s could read public-codebook traffic. Their job was compression and error-checking, not secrecy.</p></div><div class="attack-panel" style="margin-top:1rem;"><div class="attack-name">Private codebooks: tractable for state actors</div><div class="attack-diff">Complexity: Within reach of professional cryptanalytic bureaus</div><p class="attack-desc">A fixed one-to-one phrase code preserves repeated groups and can expose relationships between messages. Known business context can help infer entries. The volume and type of traffic, use of alternatives and any super-encipherment affect how much can be recovered; no universal recovery time follows.</p></div><div class="attack-panel" style="margin-top:1rem;"><div class="attack-name">Codebook + super-encipherment</div><div class="attack-diff">Security depends on the added cipher and key handling</div><p class="attack-desc">An additional cipher can protect codegroups, but it must be analysed on its own terms. Additive reuse can expose relationships, as in some military code systems. That analogy does not show that every private commercial code used the same construction or had the same weakness.</p></div></div>

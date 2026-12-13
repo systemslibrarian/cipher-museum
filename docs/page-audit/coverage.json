@@ -1550,8 +1550,8 @@
     {
       "path": "ciphers/commercial-codebooks.html",
       "title": "Commercial Telegraph Codebooks (ABC, Bentley’s, Lieber’s · 1870s–1930s) — The Cipher Museum",
-      "words": 893,
-      "sha256": "5684bfdda39c9658be591a80955e51d06da06c487e1efca626400d7f7d48d2f1",
+      "words": 1014,
+      "sha256": "6916ecf8e5028d46d5d0b998f48a8cd028c88f581810e2295e8c51d7ac75b0cc",
       "status": "codebook-order teaching addition reviewed; automated publication checks tracked separately",
       "sources": [
         "KAHN-1996",
@@ -1584,7 +1584,8 @@
         "evidence": "Encyclopedia of Cryptology, entries One-Part Code and Two-Part Code, printed pp. 202–203 and 281–282.",
         "validation": "Checked sorted plaintext, increasing one-part groups, the shuffled reuse of the same group set, preserved demo controls and unique HTML IDs. Static body word count excludes script/style contents.",
         "limits": "Review covers this teaching addition and its surrounding explanation. Earlier prose, browser and release records describe their earlier snapshots; this entry does not extend those claims or assert deployment."
-      }
+      },
+      "teaching_addition_2026_12_13": "Invented BAPOR exercise distinguishes detection from unique correction. Bellovin, pp. 380–382, Figure 6, supports the ambiguity principle."
     },
     {
       "path": "ciphers/confederate-vigenere.html",
@@ -3292,8 +3293,8 @@
     {
       "path": "ciphers/lorenz.html",
       "title": "Lorenz Cipher — The Cipher Museum",
-      "words": 1913,
-      "sha256": "676644c96671c1574d57fb27d44fbb912e19e6f9d3971ea5c243881b826b796e",
+      "words": 2035,
+      "sha256": "7131e7c76dfcf52d08521d72c1179c015cbf4cb6fce750bf03c598770ca8fd86",
       "status": "bounded review and local release validation complete; revised in the 29 October 2026 research review",
       "sources": [
         "TNMOC-TUNNY",
@@ -3347,7 +3348,8 @@
         "scope": "Generated current collection total changed from 173 to 174. No substantive historical prose or example changed; previous reviews describe their recorded snapshots.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
-      }
+      },
+      "teaching_addition_2026_12_13": "Distinguish Colossus chi setting from American Dragon crib testing for psi and explain possible false matches. Reeds, pp. 22 and 28, and the National Cryptologic Museum feature."
     },
     {
       "path": "ciphers/m-94.html",
@@ -7350,8 +7352,8 @@
       "sources": [
         "DINNISSEN-ARAUJO-2022"
       ],
-      "sha256": "c821bf4d176a5cc1b83ac1ffbd17ee0156523529c7a5a2fb3713e47461b611a3",
-      "words": 769,
+      "sha256": "36705db9622025a9aea9a0dda0c1b4f3e8bd797dcca68ede2ac3645c1224cf77",
+      "words": 886,
       "notes": "\n3 November 2026: New original Army/Air Force workflow analogy, with a declared Caesar key rather than an Enigma reconstruction. Read all prose and computed states. I1 gaps stay unchanged; I2 checks a proposed reading, while metadata and the recorded instruction do not establish identities or an event. Welchman (1984), chapters 9–10, pp. 156–161; Budiansky (2002), pp. 211–215. DOM/unit checks and an intentionally false comparison mutation passed; Chromium interaction checked the accepted reading and rejected event inference.",
       "status": "4 November 2026 research-follow-up implementation; validation scoped in the linked receipt",
       "learning_case_review": {
@@ -7366,7 +7368,8 @@
         "scope": "Portuguese 1649 documentary timeline, separately identified versions, dates and translation discrepancy, and bounded archival-silence inference. Earlier fictional exercise retained.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
-      }
+      },
+      "teaching_addition_2026_12_13": "Compare D-3108 in Tab A (A-1) with MAGIC Summary No. 609, E.1 (10–12), to separate the sender’s account, translation notes and assessment."
     },
     {
       "path": "lab/kisses.html",
