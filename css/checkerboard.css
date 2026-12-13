@@ -1,0 +1,28 @@
+#checkerboard {font:1rem/1.5 system-ui,sans-serif;color:var(--tx2)}
+#checkerboard .cb-grid {display:grid;grid-template-columns:2fr 3fr;gap:1.6rem;padding:1.4rem;background:var(--s1);border:1px solid var(--gold-b);border-radius:var(--rl)}
+#checkerboard .cb-grid > * {min-width:0}
+#checkerboard h2 {font:1.3rem var(--fd);color:var(--gold-lt);margin:0 0 1rem}
+#checkerboard :is(button,input,textarea,select) {background:var(--s3);border:1px solid var(--s5);border-radius:5px;color:var(--tx);font:inherit;padding:.48rem .68rem;min-height:42px}
+#checkerboard :is(input,textarea,select) {display:block;width:100%;font:1rem/1.5 var(--fm);margin:.3rem 0 .5rem}
+#checkerboard textarea {resize:vertical}
+#checkerboard :is(label,summary) {display:block;margin-top:.8rem;color:var(--gold-lt)}
+#checkerboard summary {display:list-item}
+#checkerboard :is(button,summary) {cursor:pointer}
+#checkerboard button:hover {border-color:var(--gold)}
+#checkerboard :focus-visible {outline:2px solid var(--green);outline-offset:2px}
+#checkerboard button:disabled {opacity:.55;cursor:default}
+#checkerboard .cb-flex {display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin:.7rem 0}
+#checkerboard table {margin:.75rem 0;width:100%;table-layout:fixed;border-collapse:separate;border-spacing:2px;font:600 clamp(.9rem,2vw,1.25rem) var(--fm)}
+#checkerboard :is(th,td) {text-align:center;padding:.55rem 0;background:var(--s3);border-radius:3px}
+#checkerboard th {color:var(--gold);background:var(--gold-glow)}
+#checkerboard .gap {box-shadow:inset 0 0 0 1px var(--gold-deep);background:transparent}
+#checkerboard .path {background:var(--gold-deep);color:white}
+#checkerboard :is(.hit,[aria-pressed=true],[aria-current=step]) {background:var(--gold-lt);color:var(--black)}
+#checkerboard .digits {font:1.08rem/1.6 var(--fm);overflow-wrap:anywhere;color:var(--green);background:var(--black);padding:.65rem;border-radius:5px;white-space:pre-wrap}
+#checkerboard .trace {display:flex;gap:4px;overflow:auto;padding:4px 3px 9px}
+#checkerboard .trace button {font:1rem/1.5 var(--fm);min-width:42px;padding:.3rem}
+#checkerboard .trace b {display:block;border-bottom:1px solid var(--gold-b)}
+#checkerboard small {display:block;font-size:.9rem;color:var(--tx3)}
+#checkerboard [role=alert] {color:#ffb5a7}
+#checkerboard [hidden] {display:none}
+@media(max-width:880px){#checkerboard {padding:1rem .6rem 0}#checkerboard .cb-grid {grid-template-columns:1fr;padding:.8rem;gap:1rem}}

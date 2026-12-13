@@ -22,6 +22,7 @@
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="stylesheet" href="../css/museum.css">
+  <link rel="stylesheet" href="../css/checkerboard.css">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -67,7 +68,7 @@
     <div class="fact"><span class="fact-label">Origin</span><span class="fact-value">Russian / Soviet hand ciphers</span></div>
     <div class="fact"><span class="fact-label">First documented</span><span class="fact-value">Exact first use not established here</span></div>
     <div class="fact"><span class="fact-label">Famous use</span><span class="fact-value">Inside the VIC cipher (Reino Häyhänen, 1950s)</span></div>
-    <div class="fact"><span class="fact-label">Key Type</span><span class="fact-value">8 high-frequency letters in row 0</span></div>
+    <div class="fact"><span class="fact-label">Key Type</span><span class="fact-value">8 common letters and 2 gaps in the top row</span></div>
     <div class="fact"><span class="fact-label">Modern Lesson</span><span class="fact-value">Variable-length codes resist character-aligned attacks</span></div>
   </div>
 </div>
@@ -89,10 +90,9 @@
 
     <div class="panel">
       <div class="panel-head"><span class="panel-icon" aria-hidden="true"><svg class="icon" width="17" height="17"><use href="../images/icons.svg#i-gear"/></svg></span><span class="panel-title">How It Works</span></div>
-      <div class="panel-body"><p>Place 8 high-frequency letters along row 0 (the digits 0–9 minus two escape digits, here 2 and 7):<br><br><pre>     0 1 2 3 4 5 6 7 8 9
-  →  A T   O N E S   I R
-  2: B C D F G H J K L M     (prefix 2)
-  7: P Q U V W X Y Z         (prefix 7)</pre>Single-digit codes for top-row letters; two-digit codes for the rest. Decode by reading left to right, treating 2 and 7 as escape digits.</p></div>
+      <div class="panel-body"><p>Leave two gaps in the top row. Their column numbers become the labels for the lower rows. Both correspondents must agree on the same board and number convention.</p>
+      <p>On the <a href="https://en.wikipedia.org/wiki/Straddling_checkerboard#Mechanics">Wikipedia example board</a>, A takes just 3. When you read 6, wait for another digit. A following 5 gives W, while 2 gives the slash signal. In this demo, that signal tells you to copy the next digit literally, so 625 means the numeral 5. A full stop is 69.</p>
+      <p>Switch to the museum’s AT ONE SIR board and W becomes 74. Its two spare cells are unused. The key phrase option follows <a href="https://crypto.interactive-maths.com/straddling-checkerboard.html">Crypto Corner’s worked examples</a>. Try FOR THE KING with rows 1 and 7. The first space in the phrase earns its own cell, so the receiver can recover word breaks. These teaching boards illustrate the method without claiming to reproduce a specific VIC key sheet.</p></div>
     </div>
 
     <div class="panel">
@@ -129,7 +129,7 @@
             <tr><td>Origin</td><td>Russian / Soviet hand ciphers</td></tr>
             <tr><td>First documented</td><td>Exact first use not established here</td></tr>
             <tr><td>Famous use</td><td>Inside the VIC cipher (Reino Häyhänen, 1950s)</td></tr>
-            <tr><td>Key Type</td><td>8 high-frequency letters in row 0</td></tr>
+            <tr><td>Key Type</td><td>8 common letters and 2 gaps in the top row</td></tr>
             <tr><td>Modern Lesson</td><td>Variable-length codes resist character-aligned attacks</td></tr>
           </tbody>
         </table>
@@ -182,6 +182,7 @@
 <script src="../js/trust-labels.js"></script>
 <script src="../js/ciphers/all-engines.min.js"></script>
 <script src="../js/demo-loader.min.js"></script>
+<script src="../js/checkerboard.js"></script>
 <script src="../js/nav.js" defer></script>
 <script src="../js/lightbox.js"></script>
 </body>
