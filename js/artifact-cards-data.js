@@ -2161,7 +2161,7 @@
       "family": "Military and Field Ciphers",
       "region": "Global",
       "usedBy": "See the exhibit for historical participants and source evidence",
-      "keyType": "8 high-frequency letters in row 0",
+      "keyType": "8 common letters and 2 gaps in the top row",
       "keyIdea": "The straddling checkerboard uses one- and two-digit letter codes. It is a substitution component of VIC; this exhibit does not establish an exact first-use date.",
       "trust": {
         "key": "broken",
