@@ -56,6 +56,7 @@
       padding:.4rem .75rem; margin:.3rem 0; font-size:.75rem; color:var(--gold-lt);
     }
   </style>
+<link rel="stylesheet" href="../css/handwork.css">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -112,6 +113,19 @@
     <div class="fact"><span class="fact-label">Modern Lesson</span><span class="fact-value">Stream ciphers (ChaCha20)</span></div>
   </div>
 </div>
+
+<section class="handwork" aria-label="Guided practice" id="practice">
+  <details id="try-predict" open>
+    <summary>Predict the fourth letter</summary>
+    <p>Use the key INK over AAAA. The first A gives I, the next gives N, and the third gives K. Predict the fourth before looking at the table.</p>
+    <div data-practice="predict"></div>
+  </details>
+  <details id="try-period">
+    <summary>Which periods fit the gap?</summary>
+    <p>A repeated group begins at positions 3 and 15. The gap is 12. A period of 3 fits, but so do 4 and 6. What evidence would help you choose?</p>
+    <div data-practice="period"></div>
+  </details>
+</section>
 
 <div class="exhibit-layout">
   <div class="exhibit-main">
@@ -521,9 +535,9 @@ function runKasiski() {
 
   const sorted = Object.entries(gcds).sort((a,b) => b[1]-a[1]);
   const best = sorted[0]?.[0] || '?';
-  res.innerHTML = `Found <strong>${repeats.length}</strong> repeats. Most likely key length: <strong style="color:var(--gold)">${best}</strong>`;
+  res.innerHTML = `Found <strong>${repeats.length}</strong> repeats. Top spacing factor (a candidate only): <strong style="color:var(--gold)">${best}</strong>`;
   hits.innerHTML = repeats.slice(0,6).map(([seq,pos]) =>
-    `<div class="repeat-hit">"${seq}" @ positions ${pos.join(', ')} · spacing: ${pos.slice(1).map((p,i)=>p-pos[i]).join(', ')}</div>`
+    `<div class="repeat-hit">"${seq}" @ positions ${pos.map(i=>i+1).join(', ')} · spacing: ${pos.slice(1).map((p,i)=>p-pos[i]).join(', ')}</div>`
   ).join('');
 }
 </script>
@@ -531,5 +545,6 @@ function runKasiski() {
 <script src="../js/demo-loader.min.js"></script>
 <script src="../js/nav.js" defer></script>
 <script src="../js/lightbox.js"></script>
+<script src="../js/handwork.js" defer></script>
 </body>
 </html>

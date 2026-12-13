@@ -6,6 +6,8 @@ const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
 const suites = [
+  'tests/test-handwork.js',
+  'tests/test-checkerboard.js',
   'tests/test-catalogue-sync.js',
   'tests/test-dot-historical-additions.js',
   'tests/test-codebreaking-evidence.js',

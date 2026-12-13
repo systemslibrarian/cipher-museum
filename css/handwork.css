@@ -1,0 +1,34 @@
+.handwork {max-width:1280px;margin:1.4rem auto;padding:0 clamp(.75rem,3vw,2rem);color:var(--tx);font:1rem/1.55 system-ui,sans-serif}
+.handwork details {background:var(--s1);border:1px solid var(--gold-b);border-radius:var(--rl);padding:0 1.1rem;margin:.55rem 0;scroll-margin-top:6rem}
+.handwork details[open] {padding-bottom:1rem}
+.handwork summary {cursor:pointer;color:var(--gold-lt);font:600 1.15rem/1.45 var(--fd);padding:.9rem 0}
+.handwork p {max-width:75ch;margin:.3rem 0 .9rem;font:inherit;color:var(--tx2)}
+.handwork [data-practice] {border-top:1px solid var(--gold-b);padding-top:.7rem;overflow-wrap:anywhere}
+.hw-actions {display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.5rem 0}
+.handwork :is(input,select,button),#pf-inspect button {border-radius:5px;border:1px solid var(--gold-b);background:var(--s3);color:var(--tx);font:1rem/1.3 system-ui;padding:.55rem .75rem;max-width:100%;min-height:44px}
+.handwork label {display:flex;flex-direction:column;gap:.25rem;max-width:100%;color:var(--gold-lt);font-size:.92rem}
+.handwork button,#pf-inspect button {cursor:pointer}
+.handwork button:hover,#pf-inspect button:hover {border-color:var(--gold)}
+.handwork :focus-visible,#pf-inspect button:focus-visible {outline:3px solid var(--green);outline-offset:2px}
+.handwork button:disabled {opacity:.6;cursor:default}
+.handwork a {text-decoration:underline;color:var(--gold-lt);text-underline-offset:.22em}
+.handwork .hw-read {padding:.7rem;background:var(--black);border-left:3px solid var(--green);margin:.65rem 0;white-space:pre-wrap;overflow-wrap:anywhere;font:1rem/1.6 var(--fm);color:var(--tx)}
+.hw-cells {display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:3px;width:min(100%,var(--width));margin:.6rem 0}
+.hw-cells span {overflow-wrap:anywhere;text-align:center;white-space:pre-line;font:600 .97rem/1.45 var(--fm);padding:.34rem 0;border:1px solid transparent;background:var(--s3);border-radius:3px}
+.hw-cells span:empty {background:transparent}
+.handwork .hw-path {border-color:var(--gold);color:var(--gold-lt)}
+.handwork .hw-hit,.handwork button[aria-pressed=true] {background:var(--gold-lt);color:var(--black)}
+.handwork .hw-out {background:var(--green);color:var(--black)}
+.hw-panes {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;max-width:42rem}
+.handwork svg {width:2.3rem;height:2.3rem;display:block;margin:auto;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round}
+.handwork .hw-pose {width:4rem;height:5rem;margin:0;color:var(--gold-lt)}
+.hw-tray {display:flex;flex-wrap:wrap;gap:.3rem}
+.hw-tray button {padding:.25rem}
+.hw-code {white-space:pre-wrap;word-break:break-word;font:1rem/1.6 var(--fm);color:var(--green)}
+.handwork mark {background:var(--gold-lt);color:var(--black)}
+@media(max-width:520px){.handwork details{padding-inline:.7rem}.hw-panes{grid-template-columns:1fr}.hw-cells span{font-size:.85rem}}
+@media print{.handwork button,#pf-inspect{display:none}}
+.handwork .hw-cells {max-width:100%}
+.handwork .hw-code del {color:var(--tx3);text-decoration-thickness:2px}
+#pf-inspect {max-height:14rem;overflow:auto;padding:.3rem}
+#pf-msg-input,#pf-pair-input,#breakInput {scroll-margin-top:6rem}

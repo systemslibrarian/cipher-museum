@@ -51,6 +51,7 @@
     .difficulty-fill{height:100%;border-radius:3px;transition:width .6s}
     .difficulty-label{font-family:var(--fm);font-size:.7rem;letter-spacing:.1em;color:var(--tx2)}
   </style>
+<link rel="stylesheet" href="../css/handwork.css">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -117,6 +118,19 @@
     <span class="difficulty-label">50% · Moderate</span>
   </div>
 </div>
+
+<section class="handwork" aria-label="Guided practice" id="practice">
+  <details id="try-pairs" open>
+    <summary>Did the sender write that X?</summary>
+    <p>Write PAPER in pairs. PA and PE fit, but R has no partner. Add a marked X to complete RX. If the sender actually wrote PAPERX, could you tell the difference?</p>
+    <div data-practice="pairs"></div>
+  </details>
+  <details id="try-playfair">
+    <summary>Which letters need a partner?</summary>
+    <p>Split SHELL into SH, EL and L. The two L’s touch in the word but fall into different pairs. Now try LL at the start. Why does an extra letter appear between them?</p>
+    <div data-practice="playfair"></div>
+  </details>
+</section>
 
 <div class="exhibit-layout">
   <div class="exhibit-main">
@@ -220,7 +234,7 @@
     <div class="panel">
       <div class="panel-head"><span class="panel-icon" aria-hidden="true"><svg class="icon" width="17" height="17"><use href="../images/icons.svg#i-gear"/></svg></span><span class="panel-title">The Three Rules</span></div>
       <div class="panel-body">
-        <p>Split plaintext into digraphs. If a pair repeats a letter, insert X. If the message length is odd, pad the final letter with X.</p>
+        <p>Split plaintext into digraphs. If a pair repeats a letter, insert a filler and carry the second letter forward. Fill a lone last position too. Use X unless the letter needing a partner is X, in which case use Q.</p>
         <div class="pair-grid">
           <div class="pair-card"><strong>Rule 1 — Same Row</strong><br>Each letter shifts one position right, wrapping around.<br><span style="color:var(--gold);">AR → RM</span></div>
           <div class="pair-card"><strong>Rule 2 — Same Column</strong><br>Each letter shifts one position down, wrapping around.<br><span style="color:var(--blue);">MC → CE</span></div>
@@ -260,6 +274,7 @@
         <label class="pf-label" for="pf-msg-input" id="pf-msg-label">Plaintext</label>
         <input type="text" id="pf-msg-input" class="pf-input" value="HIDE THE GOLD IN THE TREE STUMP" autocomplete="off" spellcheck="false">
         <div class="pf-pairs" id="pf-msg-pairs"></div>
+        <p>Select a pair to inspect it in the square. Filler labels come from preparation and cannot be recovered reliably from ciphertext alone.</p><div id="pf-inspect" class="hw-actions"></div>
         <div class="pf-output" id="pf-msg-output"></div>
       </div>
     </div>
@@ -460,7 +475,7 @@
       return;
     }
     var a = raw[0], b = raw[1];
-    var result = encryptPair(currentSquare, a, b);
+    var result = (mode === 'encrypt' ? encryptPair : decryptPair)(currentSquare, a, b);
     document.getElementById('pf-pair-output').textContent = result.out;
     document.getElementById('pf-pair-rule').textContent = result.rule;
     var idxA = currentSquare.indexOf(a === 'J' ? 'I' : a);
@@ -475,9 +490,28 @@
     var pairsEl = document.getElementById('pf-msg-pairs');
     var outEl = document.getElementById('pf-msg-output');
     if (mode !== 'encrypt' && normalized.length % 2) {
-      pairsEl.textContent = ''; outEl.textContent = 'Ciphertext must have an even number of letters (complete pairs).'; return;
+      document.getElementById('pf-inspect').replaceChildren(); pairsEl.textContent = ''; outEl.textContent = 'Ciphertext must have an even number of letters (complete pairs).'; return;
     }
     pairsEl.textContent = 'Digraphs: ' + pairs.join(' ');
+    // Keep the prepared text available for copying and expose its provenance.
+    var choices = document.getElementById('pf-inspect');
+    choices.replaceChildren();
+    var offset = 0;
+    pairs.forEach(function (pair, i) {
+      var added = mode === 'encrypt' && normalized[offset + 1] !== pair[1];
+      offset += added ? 1 : 2;
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = pair + (added ? ' (added ' + pair[1] + ')' : '');
+      button.setAttribute('aria-label', 'Inspect pair ' + (i + 1) + ' ' + button.textContent);
+      button.addEventListener('click', function () {
+        var field = document.getElementById('pf-pair-input');
+        field.value = pair;
+        updatePair();
+        field.focus();
+      });
+      choices.append(button);
+    });
     var result = [];
     var fn = mode === 'encrypt' ? encryptPair : decryptPair;
     for (var i = 0; i < pairs.length; i++) {
@@ -499,6 +533,7 @@
       encBtn.style.opacity = '.5'; decBtn.style.opacity = '1';
       label.textContent = 'Ciphertext';
     }
+    updatePair();
     updateMessage();
   };
 
@@ -513,5 +548,6 @@
 <script src="../js/demo-loader.min.js"></script>
 <script src="../js/nav.js" defer></script>
 <script src="../js/lightbox.js"></script>
+<script src="../js/handwork.js" defer></script>
 </body>
 </html>

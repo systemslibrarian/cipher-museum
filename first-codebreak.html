@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="css/museum.css">
   <link rel="stylesheet" href="css/detective-workspaces.css">
   <link rel="stylesheet" href="css/first-codebreak.css">
+<link rel="stylesheet" href="css/handwork.css">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -29,6 +30,19 @@
 <label for="lesson-reflection">What changed your mind? Name two clues that support your reading.</label><textarea id="lesson-reflection" placeholder="I first guessed… Then I noticed…"></textarea>
 <p class="quiet">A readable result needs a consistent key and supporting evidence. The check here compares your result with the answer to this invented exercise. It cannot authenticate a document or prove who wrote it.</p><p>Continue with your own message in the <a href="cipher-detective.html#manual-substitution">manual substitution desk</a>, or try <a href="sealed-letter.html">the Curator’s Sealed Letter</a> to investigate what a recovered message can prove.</p></section>
 
+<section class="handwork" aria-label="Guided practice" id="practice">
+  <details id="try-frequency" open>
+    <summary>Test the most frequent letter</summary>
+    <p>The tallest bar tells you which symbol won the count. It cannot tell you what the writer meant. Try E, then find a word that makes your guess hard to defend.</p>
+    <div data-practice="frequency"></div>
+  </details>
+  <details id="try-reverse">
+    <summary>Which way did the words move?</summary>
+    <p>Reverse RED INK from end to end and you get KNI DER. Reverse each word in place and you get DER KNI. Which instruction moved the words?</p>
+    <div data-practice="reverse"></div>
+  </details>
+</section>
+
 <section class="det-handwork" id="vigenere-lesson"><h2>2. Follow a repeating key</h2><p>This longer library dispatch uses repeating-key Vigenère. Only A–Z letters count toward the key position. Spaces and punctuation have been removed. The original exercise was written with recurring phrases so you can examine key alignment.</p>
 <h3>Find repeated fragments</h3><output id="vig-cipher" class="cipher-strip"></output><div class="det-tools"><button type="button" id="vig-find">Find repeated trigrams</button></div><p id="vig-repeat-note" role="status"></p><div id="vig-repeats"></div>
 <h3>Try a period</h3><label for="vig-period">Candidate repeating-key period</label><select id="vig-period"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select><p id="vig-distance-note" role="status"></p>
@@ -44,4 +58,5 @@
 <section><h2>For a classroom or library group</h2><p>Work in pairs: one person proposes a guess and the other tries to find a contradiction. Swap roles after the third clue. Use the first notice for a short session; add the Vigenère exercise for a longer workshop.</p><p><a href="codebreak-worksheet.html">Printable activities, without answers</a> · <a href="codebreak-answers.html">Separate facilitator’s answers</a> · <a href="classical-guide.html">Classical topic guide</a></p><p>To exchange messages, each pair can use the <a href="lab/workbench.html">Workbench</a> to encrypt an original short notice. Give the other pair only the ciphertext and cipher family; retain a separate answer copy. These are puzzle ciphers, unsuitable for protecting private information.</p></section>
 <section><h2>Sources and scope</h2><p>Simon Singh’s <a href="https://simonsingh.net/The_Black_Chamber/chamberguide.html" target="_blank" rel="noopener">Black Chamber</a> inspired the guided teaching format. See its <a href="https://simonsingh.net/The_Black_Chamber/hintsandtips.html" target="_blank" rel="noopener">hints</a> and <a href="https://simonsingh.net/The_Black_Chamber/crackingprinciple.html" target="_blank" rel="noopener">repeating-key explanation</a>. These museum messages, lesson text and implementation are original.</p><p>Technical background: Al Sweigart, <em>Cracking Codes with Python</em> (2018), chapter 17, for word-pattern constraints; Menezes, van Oorschot and Vanstone, <em>Handbook of Applied Cryptography</em> (1997), §§7.3.2–7.3.3, for substitution and polyalphabetic systems. The English chi-square reference is a more coarsely rounded version of the museum Detective’s existing reference. <a href="further-reading.html">Continue reading</a>.</p></section>
 </main><footer></footer><script src="js/nav.js" defer></script><script src="js/detective/workspaces.js" defer></script><script src="js/first-codebreak.js" defer></script>
+<script src="js/handwork.js" defer></script>
 </body></html>

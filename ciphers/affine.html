@@ -22,6 +22,7 @@
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="stylesheet" href="../css/museum.css">
+<link rel="stylesheet" href="../css/handwork.css">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -72,6 +73,14 @@
 </div>
 
 <div class="demo-section" data-cipher="affine"></div>
+
+<section class="handwork" aria-label="Guided practice" id="practice">
+  <details id="try-affine" open>
+    <summary>When two letters collide</summary>
+    <p>Number the letters from A = 0. Try doubling. A gives 0 and N gives 26, which wraps to 0 too. If you receive A, which letter should you put back?</p>
+    <div data-practice="affine"></div>
+  </details>
+</section>
 
 <div class="exhibit-layout">
   <div class="exhibit-main">
@@ -153,5 +162,6 @@
 <script src="../js/demo-loader.min.js"></script>
 <script src="../js/nav.js" defer></script>
 <script src="../js/lightbox.js"></script>
+<script src="../js/handwork.js" defer></script>
 </body>
 </html>

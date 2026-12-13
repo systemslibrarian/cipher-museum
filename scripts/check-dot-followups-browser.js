@@ -382,6 +382,34 @@ async function recovery(page, viewport) {
         });
         await common(page, viewport, name, scope, errors);
       }
+      // Run the actual page scripts, including deferred loading and keyboard disclosure.
+      const practiceFiles = ['first-codebreak.html', ...fs.readdirSync(path.join(ROOT, 'ciphers'))
+        .filter(f => f.endsWith('.html')).map(f => 'ciphers/' + f)]
+        .filter(f => fs.readFileSync(path.join(ROOT, f), 'utf8').includes('data-practice='));
+      for (const file of practiceFiles) {
+        errors.length = 0;
+        await check(viewport, file + ' guided practice', async () => {
+          await page.goto(base + '/' + file, { waitUntil: 'load' });
+          const panels = page.locator('.handwork details');
+          for (const panel of await panels.all()) {
+            if (!await panel.evaluate(el => el.open)) await panel.locator('summary').press('Enter');
+            const work = panel.locator('[data-practice]');
+            assert.ok(await work.isVisible(), 'practice panel missing');
+            assert.ok(await work.evaluate(el => el.childElementCount > 0), 'practice failed to initialize');
+            assert.ok(await work.evaluate(el => el.scrollWidth <= el.clientWidth + 1), 'exercise overflow');
+          }
+          if (file === 'ciphers/rail-fence.html') {
+            await page.getByRole('button', {name:'Read zigzag', exact:true}).press('Enter');
+            await contains(page, '#try-rails', /ABCDEFG/);
+          }
+          if (file === 'ciphers/playfair.html') {
+            await page.getByRole('button', {name:'Inspect SHELL', exact:true}).press('Enter');
+            await page.locator('#pf-inspect button').last().press('Enter');
+            assert.equal(await page.locator('#pf-pair-input').inputValue(), 'LX');
+          }
+          assert.deepEqual(errors, []);
+        });
+      }
       await context.close();
     }
   } catch (err) {

@@ -25,6 +25,7 @@
   <link rel="stylesheet" href="../css/multiple-anagramming.css">
   
 <link rel="stylesheet" href="../css/ebook-experiments.css">
+<link rel="stylesheet" href="../css/handwork.css">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -80,6 +81,24 @@
 </div>
 
 <div class="demo-section" data-cipher="columnar"></div>
+
+<section class="handwork" aria-label="Guided practice" id="practice">
+  <details id="try-columns" open>
+    <summary>Where does the last row end?</summary>
+    <p>Put ten letters in rows of four. The last row gets two letters. Which two columns are longer? Decide before you move any of them.</p>
+    <div data-practice="columns"></div>
+  </details>
+  <details id="try-permute">
+    <summary>Shuffle a block of four</summary>
+    <p>Number four slips 1 through 4. Lift them in order 3, 1, 4, 2. BOOK becomes OBKO. How can you return each slip to its old position?</p>
+    <div data-practice="permute"></div>
+  </details>
+  <details id="try-strips">
+    <summary>Check the same guess twice</summary>
+    <p>A promising pair of columns makes one row read well. Move those same columns in every row. Does the next line support your choice?</p>
+    <div data-practice="strips"></div>
+  </details>
+</section>
 
 <div class="exhibit-layout">
   <div class="exhibit-main">
@@ -203,6 +222,8 @@ Read col 5(Z): WEEI</pre>
         <div class="ma-candidates" id="ma-candidates" aria-label="Reconstructed messages"></div>
         <div class="ma-controls">
           <button class="btn btn-primary" type="button" id="ma-check">Check arrangement</button>
+          <label>One clue for this order <input class="museum-input" id="ma-for" maxlength="160"></label>
+          <label>One clue against it <input class="museum-input" id="ma-against" maxlength="160"></label>
           <button class="btn btn-secondary" type="button" id="ma-reveal">Reveal shared order</button>
           <button class="btn btn-secondary" type="button" id="ma-reset">Reset strips</button>
         </div>
@@ -306,5 +327,6 @@ Read col 5(Z): WEEI</pre>
 <script src="../js/columnar-search-ui.js" defer></script>
 <script src="../js/nav.js" defer></script>
 <script src="../js/lightbox.js"></script>
+<script src="../js/handwork.js" defer></script>
 </body>
 </html>

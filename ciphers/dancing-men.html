@@ -22,6 +22,7 @@
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="stylesheet" href="../css/museum.css">
+<link rel="stylesheet" href="../css/handwork.css">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -94,12 +95,20 @@
         var freqLines = entries.slice(0, 6).map(function (k) { return '  ' + k + ' \u00d7 ' + freq[k]; });
         out.textContent = 'Cipher (each tag = one dancing figure):\n\n' + enc +
           '\n\nFrequency (top 6) \u2014 Holmes\u2019s attack starts here:\n' + freqLines.join('\n') +
-          '\n\n(In English, E should dominate. If your message is long enough, it does.)';
+          '\n\n(E is common in English. Another letter may lead in your message.)';
       };
       document.addEventListener('DOMContentLoaded', function () { window.encode(); });
     })();
   </script>
 </div>
+
+<section class="handwork" aria-label="Guided practice" id="practice">
+  <details id="try-poses" open>
+    <summary>Spot the word boundary</summary>
+    <p>Find a figure that occurs twice. Does the pose change, or does it carry something extra? Record those two observations separately before guessing a letter.</p>
+    <div data-practice="poses"></div>
+  </details>
+</section>
 
 <div class="exhibit-layout">
   <div class="exhibit-main">
@@ -184,5 +193,6 @@
 <script src="../js/demo-loader.min.js"></script>
 <script src="../js/nav.js" defer></script>
 <script src="../js/lightbox.js"></script>
+<script src="../js/handwork.js" defer></script>
 </body>
 </html>

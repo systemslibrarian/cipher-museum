@@ -31,6 +31,7 @@
 #letter-model>summary{padding:1.25rem 1.5rem}#letter-model .demo-section{padding:0 1.5rem 1.5rem}
 @media(max-width:600px){#word-route,#letter-model{width:calc(100% - 2rem)}}
 </style>  <link rel="stylesheet" href="../css/book-invitation-demos.css">
+<link rel="stylesheet" href="../css/handwork.css">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -102,6 +103,14 @@
 <noscript><p>This exercise needs JavaScript. The historical account below distinguishes routes, codewords and nulls.</p></noscript>
 </div></section>
 <details class="panel" id="letter-model"><summary>Explore a separate letter-transposition model</summary><p class="panel-body">This older widget rearranges letters, rather than the whole words used above. Its escape and padding rules are teaching conventions.</p><div class="demo-section" data-cipher="stager"></div></details>
+
+<section class="handwork" aria-label="Guided practice" id="practice">
+  <details id="try-spiral" open>
+    <summary>Walk a spiral, one letter at a time</summary>
+    <p>Write ABC, DEF and GHI as three rows. From the upper left, walk clockwise around the outside, then step inward. You should finish on E.</p>
+    <div data-practice="spiral"></div>
+  </details>
+</section>
 
 <div class="exhibit-layout">
   <div class="exhibit-main">
@@ -225,5 +234,6 @@ Step 4: Insert null words at column ends
 <script src="../js/nav.js" defer></script>
 <script src="../js/lightbox.js"></script>
 <script src="../js/book-invitation-demos.js" defer></script>
+<script src="../js/handwork.js" defer></script>
 </body>
 </html>

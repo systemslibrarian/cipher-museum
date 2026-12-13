@@ -22,6 +22,7 @@
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="stylesheet" href="../css/museum.css">
+<link rel="stylesheet" href="../css/handwork.css">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -73,6 +74,19 @@
 </div>
 
 <div class="demo-section" data-cipher="trithemius"></div>
+
+<section class="handwork" aria-label="Guided practice" id="practice">
+  <details id="try-progress" open>
+    <summary>Follow a moving alphabet</summary>
+    <p>Start at shift zero. Type A A A. You get A B C. The spaces stay where you put them and do not advance the row.</p>
+    <div data-practice="progress"></div>
+  </details>
+  <details id="try-alternate">
+    <summary>Separate the odd and even positions</summary>
+    <p>Give odd positions a shift of one and even positions a shift of three. Six A’s now read BDBDBD. Cover every second letter. What kind of cipher remains?</p>
+    <div data-practice="alternate"></div>
+  </details>
+</section>
 
 <div class="exhibit-layout">
   <div class="exhibit-main">
@@ -160,5 +174,6 @@ Cipher: S U G J E S U N Z J Z S U N</pre><p style="margin-top:1rem;">The optiona
 <script src="../js/demo-loader.min.js"></script>
 <script src="../js/nav.js" defer></script>
 <script src="../js/lightbox.js"></script>
+<script src="../js/handwork.js" defer></script>
 </body>
 </html>

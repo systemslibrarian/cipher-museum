@@ -63,6 +63,7 @@
     .break-rank-tag { font-family:var(--fm); font-size:.55rem; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); margin-bottom:.4rem; }
     .break-empty { font-family:var(--fb); font-style:italic; color:var(--tx3); font-size:.9rem; }
   </style>
+<link rel="stylesheet" href="../css/handwork.css">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -123,6 +124,14 @@
 </div>
 
 <!-- ═══ EXHIBIT BODY ══════════════════════════════════════ -->
+<section class="handwork" aria-label="Guided practice" id="practice">
+  <details id="try-caesar" open>
+    <summary>Cross the end of the alphabet</summary>
+    <p>Move Y forward three places. Z is one, A is two, B is three. Now send B back three places. Which way did you cross the end of the alphabet?</p>
+    <div data-practice="caesar"></div>
+  </details>
+</section>
+
 <div class="exhibit-layout">
 
   <!-- ── MAIN COLUMN ───────────────────────────────────── -->
@@ -582,5 +591,6 @@ runCipher();
 <script src="../js/demo-loader.min.js"></script>
 <script src="../js/nav.js" defer></script>
 <script src="../js/lightbox.js"></script>
+<script src="../js/handwork.js" defer></script>
 </body>
 </html>

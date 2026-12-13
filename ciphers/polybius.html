@@ -23,6 +23,7 @@
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="stylesheet" href="../css/museum.css">
 
+<link rel="stylesheet" href="../css/handwork.css">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -78,6 +79,24 @@
 </div>
 
 <div class="demo-section" data-cipher="polybius"></div>
+
+<section class="handwork" aria-label="Guided practice" id="practice">
+  <details id="try-numbers" open>
+    <summary>What survives when digits move?</summary>
+    <p>Write A as 01 and B as 02. ABBA gives 01 02 02 01. Rearrange the eight digits so the first four are zeros. Can you still read each pair as an alphabet number?</p>
+    <div data-practice="numbers"></div>
+  </details>
+  <details id="try-coordinates">
+    <summary>Read the square both ways</summary>
+    <p>In the museum square, row 2 and column 4 lead to I. J shares that cell. Swap the directions and you reach row 4, column 2. Which letter lives there?</p>
+    <div data-practice="coordinates"></div>
+  </details>
+  <details id="try-addition">
+    <summary>Move around the square</summary>
+    <p>Move each coordinate forward one place on a square numbered 1 to 5. The cell 55 becomes 11. If the same move applies every time, can the same letter ever land in two places?</p>
+    <div data-practice="addition"></div>
+  </details>
+</section>
 
 <div class="exhibit-layout">
   <div class="exhibit-main">
@@ -254,5 +273,6 @@ HELLO = 23 15 31 31 34</pre>
 <script src="../js/demo-loader.min.js"></script>
 <script src="../js/nav.js" defer></script>
 <script src="../js/lightbox.js"></script>
+<script src="../js/handwork.js" defer></script>
 </body>
 </html>

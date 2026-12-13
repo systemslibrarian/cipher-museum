@@ -24,6 +24,7 @@
   <link rel="stylesheet" href="../css/museum.css">
   <link rel="stylesheet" href="../css/pad-experiments.css">
 
+<link rel="stylesheet" href="../css/handwork.css">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -79,6 +80,14 @@
 </div>
 
 <div class="demo-section" data-cipher="otp"></div>
+
+<section class="handwork" aria-label="Guided practice" id="practice">
+  <details id="try-pad" open>
+    <summary>What makes a pad secret?</summary>
+    <p>A page of prose and a fresh random pad can have equal lengths. Which lets you predict something about the next letter? Length alone cannot answer the secrecy question.</p>
+    <div data-practice="pad"></div>
+  </details>
+</section>
 
 <section class="panel pad-experiment" id="otp-tampering-experiment" aria-labelledby="tamper-title">
   <div class="panel-body">
@@ -378,5 +387,6 @@ of the possible plaintexts.</pre></div>
 <script src="../js/demo-loader.min.js"></script>
 <script src="../js/nav.js" defer></script>
 <script src="../js/lightbox.js"></script>
+<script src="../js/handwork.js" defer></script>
 </body>
 </html>

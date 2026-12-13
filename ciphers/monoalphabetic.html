@@ -23,6 +23,7 @@
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="stylesheet" href="../css/museum.css">
 
+<link rel="stylesheet" href="../css/handwork.css">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -78,6 +79,24 @@
 </div>
 
 <div class="demo-section" data-cipher="monoalphabetic"></div>
+
+<section class="handwork" aria-label="Guided practice" id="practice">
+  <details id="try-pattern" open>
+    <summary>Find the two identical letters</summary>
+    <p>Circle both O’s in BOOK. Whatever alphabet you choose, those two letters will still match after encryption. Can you find another four-letter word that leaves the same pattern?</p>
+    <div data-practice="pattern"></div>
+  </details>
+  <details id="try-mixed">
+    <summary>Build a keyword alphabet</summary>
+    <p>Write BALLOON. Cross out letters you have seen before. BALON stays. Add the missing letters in order, starting C, D, E. Under A you now find B.</p>
+    <div data-practice="mixed"></div>
+  </details>
+  <details id="try-combine">
+    <summary>Does the order of operations matter?</summary>
+    <p>Shift ABCD forward one place, then reverse the result. Now reverse ABCD first and shift afterwards. Both routes give EDCB. Why did they agree?</p>
+    <div data-practice="combine"></div>
+  </details>
+</section>
 
 <div class="exhibit-layout">
   <div class="exhibit-main">
@@ -253,5 +272,6 @@ HELLO → ITSSG</pre>
 <script src="../js/demo-loader.min.js"></script>
 <script src="../js/nav.js" defer></script>
 <script src="../js/lightbox.js"></script>
+<script src="../js/handwork.js" defer></script>
 </body>
 </html>

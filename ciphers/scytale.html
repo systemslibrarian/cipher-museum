@@ -32,6 +32,7 @@
     .difficulty-pct { color:var(--tx3); }
     .difficulty-note { font-size:.88rem; color:var(--tx2); line-height:1.6; }
   </style>
+<link rel="stylesheet" href="../css/handwork.css">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -88,6 +89,14 @@
 </div>
 
 <div class="demo-section" data-cipher="scytale"></div>
+
+<section class="handwork" aria-label="Guided practice" id="practice">
+  <details id="try-scytale" open>
+    <summary>Unwrap the strip</summary>
+    <p>Write ABC over DEF. Read down each column and you get AD BE CF. The same six marks have two reading directions. Can you put them back using three rows instead?</p>
+    <div data-practice="scytale"></div>
+  </details>
+</section>
 
 <div class="exhibit-layout">
   <div class="exhibit-main">
@@ -273,5 +282,6 @@ the equivalent rectangle can also be reconstructed.</pre>
 <script src="../js/demo-loader.min.js"></script>
 <script src="../js/nav.js" defer></script>
 <script src="../js/lightbox.js"></script>
+<script src="../js/handwork.js" defer></script>
 </body>
 </html>

@@ -210,13 +210,13 @@
     {
       "path": "ciphers/adfgx.html",
       "title": "ADFGX Cipher — The Cipher Museum",
-      "words": 572,
-      "sha256": "6ebb595ca7eec942fa0a9e7965d8923086dc08d60d2e784201dbf38c206ce05b",
+      "words": 625,
+      "sha256": "659ca74d06404fe08fa95d8ebea7acc735d32ec0aeef41e785ca9fb1b6c158c1",
       "status": "bounded review and local release validation complete",
       "sources": [
         "KAHN-1996"
       ],
-      "notes": "Final exhibit_final_read consistency reread covered the complete public prose, metadata, displayed examples, sidebars and related cards. Corrections and exact review limits are recorded in tmp/exhibit-final-handoff.md. Existing source checks apply only to their recorded passages; no every-fact certification.",
+      "notes": "2026-12-13: Added original guided practice to make the procedure observable (Track a separated pair). Static body word count. See tests/test-handwork.js for interaction checks. Older review statements concern the prior revision. Final exhibit_final_read consistency reread covered the complete public prose, metadata, displayed examples, sidebars and related cards. Corrections and exact review limits are recorded in tmp/exhibit-final-handoff.md. Existing source checks apply only to their recorded passages; no every-fact certification.",
       "browser_smoke": "Seventh batch:1280/390page loads without script errors or document overflow; four classical vectors and puzzle controls exercised. See browser-puzzles-seventh.json.",
       "final_prose_review": {
         "reader": "exhibit_final_read",
@@ -337,13 +337,13 @@
     {
       "path": "ciphers/affine.html",
       "title": "Affine Cipher (E(x) = a·x + b mod 26) — The Cipher Museum",
-      "words": 527,
-      "sha256": "51bbc57270b7b4dc99b3b2dde4438b0daa5366c818c4ff99b56f7e7bc6438b63",
+      "words": 604,
+      "sha256": "1c670f88f6dd5d16a6393df04660e7c61002d7859810f9c8143946e28b953e53",
       "status": "bounded review and local release validation complete",
       "sources": [
         "HAC-1997"
       ],
-      "notes": "HAC p.239 Example7.49 supports the affine formula/inverse; independent enumeration gives12valid multipliers and312keys. Final reread retains qualified recovery conditions rather than fixed attack-time promises.",
+      "notes": "2026-12-13: Added original guided practice to make the procedure observable (When two letters collide). Static body word count. See tests/test-handwork.js for interaction checks. Older review statements concern the prior revision. HAC p.239 Example7.49 supports the affine formula/inverse; independent enumeration gives12valid multipliers and312keys. Final reread retains qualified recovery conditions rather than fixed attack-time promises.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
       "final_prose_review": {
         "reader": "exhibit_final_read",
@@ -397,13 +397,13 @@
     {
       "path": "ciphers/alberti-disk.html",
       "title": "Alberti Cipher Disk — The Cipher Museum",
-      "words": 571,
-      "sha256": "25d41b85fb1b2139ca3c8d8562b88b23e342e06d4360a815a37e4dba06150c06",
+      "words": 649,
+      "sha256": "07030733826368088ec8d6413116a34fa913275ce52bd20ec29d2f56b4bf4334",
       "status": "bounded review and local release validation complete",
       "sources": [
         "KAHN-1996"
       ],
-      "notes": "Final exhibit_final_read consistency reread covered the complete public prose, metadata, displayed examples, sidebars and related cards. Corrections and exact review limits are recorded in tmp/exhibit-final-handoff.md. Existing source checks apply only to their recorded passages; no every-fact certification. 5 November 2026: the status line was a duplicate of the Broken By fact (\"Index of Coincidence · Frequency analysis\") and qualified nothing; it now reads \"Teaching model: the widget uses a 26-letter alphabet. Alberti’s disk used 20 letters and the digits 1–4.\" (the widget runs the 26-letter alberti engine in js/ciphers/all-engines.js; the body already says the historical outer ring had 20 letters and the digits 1–4). The Broken By fact and its print-table copy gain \" — general methods for polyalphabetic substitution\". The registry note, README catalogue row, search index and artifact card carry the same text; no other prose changed.",
+      "notes": "2026-12-13: Added original guided practice to make the procedure observable (Catch the disk turning). Static body word count. See tests/test-handwork.js for interaction checks. Older review statements concern the prior revision. Final exhibit_final_read consistency reread covered the complete public prose, metadata, displayed examples, sidebars and related cards. Corrections and exact review limits are recorded in tmp/exhibit-final-handoff.md. Existing source checks apply only to their recorded passages; no every-fact certification. 5 November 2026: the status line was a duplicate of the Broken By fact (\"Index of Coincidence · Frequency analysis\") and qualified nothing; it now reads \"Teaching model: the widget uses a 26-letter alphabet. Alberti’s disk used 20 letters and the digits 1–4.\" (the widget runs the 26-letter alberti engine in js/ciphers/all-engines.js; the body already says the historical outer ring had 20 letters and the digits 1–4). The Broken By fact and its print-table copy gain \" — general methods for polyalphabetic substitution\". The registry note, README catalogue row, search index and artifact card carry the same text; no other prose changed.",
       "browser_smoke": "Seventh batch:1280/390page loads without script errors or document overflow; four classical vectors and puzzle controls exercised. See browser-puzzles-seventh.json.",
       "final_prose_review": {
         "reader": "exhibit_final_read",
@@ -594,13 +594,13 @@
     {
       "path": "ciphers/atbash.html",
       "title": "Atbash — The Cipher Museum",
-      "words": 489,
-      "sha256": "75767d93ce086726bb7e0ead632131d7488add0e6c80df7bd9b5852e6dd3c950",
+      "words": 542,
+      "sha256": "960ea813602e42fd378c2e3405656a566a3e2b58c824ee4e107a9c8934f4037b",
       "status": "bounded review and local release validation complete",
       "sources": [
         "KAHN-1996"
       ],
-      "notes": "Kahn supplied PDF113–114 supports Hebrew reversal and Jeremiah identifications; Latin example independently checked. Final metadata distinguishes the Hebrew alphabet from the modern A–Z model; related-card/direct-transmission overclaims removed.",
+      "notes": "2026-12-13: Added original guided practice to make the procedure observable (Fold the alphabet). Static body word count. See tests/test-handwork.js for interaction checks. Older review statements concern the prior revision. Kahn supplied PDF113–114 supports Hebrew reversal and Jeremiah identifications; Latin example independently checked. Final metadata distinguishes the Hebrew alphabet from the modern A–Z model; related-card/direct-transmission overclaims removed.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
       "final_prose_review": {
         "reader": "exhibit_final_read",
@@ -635,13 +635,13 @@
     {
       "path": "ciphers/autokey.html",
       "title": "Autokey — The Cipher Museum",
-      "words": 522,
-      "sha256": "c17de47b470c5e2f183e601138d6b6f9135bc6c3fcf8661338fb748ec12c99fa",
+      "words": 586,
+      "sha256": "7be314a864ffdb1884bd0905de9f6f2f6ba6c4e33debe0861f56c150e95172eb",
       "status": "bounded review and local release validation complete",
       "sources": [
         "KAHN-1996"
       ],
-      "notes": "Final exhibit_final_read consistency reread covered the complete public prose, metadata, displayed examples, sidebars and related cards. Corrections and exact review limits are recorded in tmp/exhibit-final-handoff.md. Existing source checks apply only to their recorded passages; no every-fact certification.",
+      "notes": "2026-12-13: Added original guided practice to make the procedure observable (Recover the next key letter). Static body word count. See tests/test-handwork.js for interaction checks. Older review statements concern the prior revision. Final exhibit_final_read consistency reread covered the complete public prose, metadata, displayed examples, sidebars and related cards. Corrections and exact review limits are recorded in tmp/exhibit-final-handoff.md. Existing source checks apply only to their recorded passages; no every-fact certification.",
       "browser_smoke": "Eighth batch:68 desktop/mobile page checks across34pages without page errors or document overflow; LWE and ECDSA controls exercised. See browser-foundations-eighth.json.",
       "final_prose_review": {
         "reader": "exhibit_final_read",
@@ -663,11 +663,11 @@
     {
       "path": "ciphers/babington.html",
       "title": "The Babington Plot Cipher (1586) — The Cipher Museum",
-      "words": 1338,
-      "sha256": "8f4a4b9d8dfaf14e950fb829c7f93642da503143099490a1fe49c12769316e46",
+      "words": 1374,
+      "sha256": "4fb608c52e31025ec4cd823d5c261900075c8d1c47bedb1bfcf0b18166226f98",
       "status": "bounded review and local release validation complete",
       "sources": [],
-      "notes": "Final exhibit_final_read consistency reread covered the complete public prose, metadata, displayed examples, sidebars and related cards. Corrections and exact review limits are recorded in tmp/exhibit-final-handoff.md. Existing source checks apply only to their recorded passages; no every-fact certification. Book invitation follow-up (2026-11-02): sourced routes/context and working reader exercises; see docs/book-companion-invitations.md for scope and validation. Follow-up to the November review: content-hash bundle URLs bypass an older cache-first service worker on the first online visit; the current worker revalidates JavaScript and retains an offline fallback. No historical prose changed. 2 Nov 2026 (PR #31): the two Babington script tags now carry content-hash query strings (?v=...), stamped by scripts/build-min.js from the bundle bytes. A returning reader holding the previous cache-first service worker fetches the corrected teaching model on the first online visit instead of replaying a stale engine. Delivery mechanism only; no historical, cryptographic or evidentiary claim changed. Source register: pending. The page cites Simon Singh, The Code Book, chapter 1, and Alan Bryson, “The Gallows Letter” (British Library). The only Singh Code Book entry in the register (SINGH-BOOK-POSITIONING) is the author’s description of the book, not the book, so no identity is assigned. 28 November 2026: Refreshed the shared demo bundle reference after correcting the Kryha demo label.",
+      "notes": "2026-12-13: Added original guided practice to make the procedure observable (One sign, three possible jobs). Static body word count. See tests/test-handwork.js for interaction checks. Older review statements concern the prior revision. Final exhibit_final_read consistency reread covered the complete public prose, metadata, displayed examples, sidebars and related cards. Corrections and exact review limits are recorded in tmp/exhibit-final-handoff.md. Existing source checks apply only to their recorded passages; no every-fact certification. Book invitation follow-up (2026-11-02): sourced routes/context and working reader exercises; see docs/book-companion-invitations.md for scope and validation. Follow-up to the November review: content-hash bundle URLs bypass an older cache-first service worker on the first online visit; the current worker revalidates JavaScript and retains an offline fallback. No historical prose changed. 2 Nov 2026 (PR #31): the two Babington script tags now carry content-hash query strings (?v=...), stamped by scripts/build-min.js from the bundle bytes. A returning reader holding the previous cache-first service worker fetches the corrected teaching model on the first online visit instead of replaying a stale engine. Delivery mechanism only; no historical, cryptographic or evidentiary claim changed. Source register: pending. The page cites Simon Singh, The Code Book, chapter 1, and Alan Bryson, “The Gallows Letter” (British Library). The only Singh Code Book entry in the register (SINGH-BOOK-POSITIONING) is the author’s description of the book, not the book, so no identity is assigned. 28 November 2026: Refreshed the shared demo bundle reference after correcting the Kryha demo label.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
       "final_prose_review": {
         "reader": "exhibit_final_read",
@@ -863,14 +863,14 @@
     {
       "path": "ciphers/beaufort.html",
       "title": "Beaufort Cipher — The Cipher Museum",
-      "words": 579,
-      "sha256": "faa8986656b16cd988acd32d2b35f62425f697ed3c7ed852870ab2718a9c7974",
+      "words": 638,
+      "sha256": "c9e268922e1bd838dc2db8df5bae9882190a294ecc45ccefa595af120b6420c9",
       "status": "bounded review and local release validation complete",
       "sources": [
         "HAC-1997",
         "KAHN-1996"
       ],
-      "notes": "HAC p.241 Example7.54 confirms K−P and involution; SECRET/HELLOW vector independently correct. Kahn PDF261–262 supports1857posthumous card, not naval adoption. Corrected algorithm-involution and guaranteed period/recovery language; removed blanket nonce/no-repeated-values assertion. Final public-prose consistency reread completed by exhibit_final_read; source and runtime limits remain separate.",
+      "notes": "2026-12-13: Added original guided practice to make the procedure observable (Subtract twice). Static body word count. See tests/test-handwork.js for interaction checks. Older review statements concern the prior revision. HAC p.241 Example7.54 confirms K−P and involution; SECRET/HELLOW vector independently correct. Kahn PDF261–262 supports1857posthumous card, not naval adoption. Corrected algorithm-involution and guaranteed period/recovery language; removed blanket nonce/no-repeated-values assertion. Final public-prose consistency reread completed by exhibit_final_read; source and runtime limits remain separate.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
       "final_prose_review": {
         "reader": "exhibit_final_read",
@@ -1217,13 +1217,13 @@
     {
       "path": "ciphers/caesar.html",
       "title": "Caesar Cipher — The Cipher Museum",
-      "words": 961,
-      "sha256": "c2cd7d651cb9db629d36892c0479e7171d94a5b7ca3e618c130efb7597c45790",
+      "words": 1088,
+      "sha256": "098430ac6abb15dfa0f98e299d470d6c4b9ef54e3377a505e02f318833227783",
       "status": "bounded review and local release validation complete",
       "sources": [
         "KAHN-1996"
       ],
-      "notes": "Final exhibit_final_read consistency reread covered the complete public prose, metadata, displayed examples, sidebars and related cards. Corrections and exact review limits are recorded in tmp/exhibit-final-handoff.md. Existing source checks apply only to their recorded passages; no every-fact certification. 2 December 2026: Added a modern English and Turkish alphabet comparison, with C shifting to D or Ç and the reverse shift checked against the Turkish Language Association alphabet table.",
+      "notes": "2026-12-13: Added original guided practice to make the procedure observable (Cross the end of the alphabet). Static body word count. See tests/test-handwork.js for interaction checks. Older review statements concern the prior revision. Final exhibit_final_read consistency reread covered the complete public prose, metadata, displayed examples, sidebars and related cards. Corrections and exact review limits are recorded in tmp/exhibit-final-handoff.md. Existing source checks apply only to their recorded passages; no every-fact certification. 2 December 2026: Added a modern English and Turkish alphabet comparison, with C shifting to D or Ç and the reverse shift checked against the Turkish Language Association alphabet table.",
       "browser_smoke": "Eighth batch:68 desktop/mobile page checks across34pages without page errors or document overflow; LWE and ECDSA controls exercised. See browser-foundations-eighth.json.",
       "final_prose_review": {
         "reader": "exhibit_final_read",
@@ -1496,15 +1496,15 @@
     {
       "path": "ciphers/columnar.html",
       "title": "Columnar Transposition — The Cipher Museum",
-      "words": 1174,
-      "sha256": "aaeec4cfbc61585930358d6562f14b0482cf4c1cf9b1fa85c541ee1a3dd68873",
+      "words": 1324,
+      "sha256": "d1110a1a21d0af820223183ad112508346dc759f2d76a200c037b2176aba6a0d",
       "status": "ebook follow-up implementation and local validation complete",
       "sources": [
         "GAINES-1956",
         "HOLDEN-2017",
         "LASRY-2018"
       ],
-      "notes": "Removed unsupported single19thcenturyorigin and universaldeployment claims; ShiftRows comparison replacesMixColumns label. Final public-prose consistency reread completed by exhibit_final_read; source and runtime limits remain separate.",
+      "notes": "2026-12-13: Added original guided practice to make the procedure observable (Where does the last row end?, Shuffle a block of four, Check the same guess twice). Static body word count. See tests/test-handwork.js for interaction checks. Older review statements concern the prior revision. Removed unsupported single19thcenturyorigin and universaldeployment claims; ShiftRows comparison replacesMixColumns label. Final public-prose consistency reread completed by exhibit_final_read; source and runtime limits remain separate.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
       "final_prose_review": {
         "reader": "exhibit_final_read",
@@ -1756,11 +1756,11 @@
     {
       "path": "ciphers/dancing-men.html",
       "title": "Conan Doyle's Dancing Men — The Cipher Museum",
-      "words": 532,
-      "sha256": "c93a03dce365fdc5156b03840e042e3332e55f6236e34a5c0ee628c8d724588b",
+      "words": 471,
+      "sha256": "a46fc28f8d41f0e78446da471161558321c08c7185bfe2a17cd7d8e3fcd0a124",
       "status": "bounded review and local release validation complete",
       "sources": [],
-      "notes": "Final exhibit_final_read consistency reread covered the complete public prose, metadata, displayed examples, sidebars and related cards. Corrections and exact review limits are recorded in tmp/exhibit-final-handoff.md. Existing source checks apply only to their recorded passages; no every-fact certification.",
+      "notes": "2026-12-13: Added original guided practice to make the procedure observable (Spot the word boundary). Static body word count. See tests/test-handwork.js for interaction checks. Older review statements concern the prior revision. Final exhibit_final_read consistency reread covered the complete public prose, metadata, displayed examples, sidebars and related cards. Corrections and exact review limits are recorded in tmp/exhibit-final-handoff.md. Existing source checks apply only to their recorded passages; no every-fact certification.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
       "final_prose_review": {
         "reader": "exhibit_final_read",
@@ -2045,13 +2045,13 @@
     {
       "path": "ciphers/double-transposition.html",
       "title": "Double Transposition — The Cipher Museum",
-      "words": 552,
-      "sha256": "b8645bf61640ff0ff71891815c9bcf3666d3b53fbb4af0a28fe1438b6cd3b438",
+      "words": 632,
+      "sha256": "ff4c3a14e5112e27f996e651406e7eed46af49c5ee312e63f68235af728f257c",
       "status": "bounded review and local release validation complete",
       "sources": [
         "KAHN-1996"
       ],
-      "notes": "Separated historicaluse frominvention; key-paircount versus distinctpermutations, instance-dependent searchlimits. Final public-prose consistency reread completed by exhibit_final_read; source and runtime limits remain separate. 5 November 2026: source register reconciled; the page’s Kahn citation is the register’s KAHN-1996.",
+      "notes": "2026-12-13: Added original guided practice to make the procedure observable (Undo the last pass first). Static body word count. See tests/test-handwork.js for interaction checks. Older review statements concern the prior revision. Separated historicaluse frominvention; key-paircount versus distinctpermutations, instance-dependent searchlimits. Final public-prose consistency reread completed by exhibit_final_read; source and runtime limits remain separate. 5 November 2026: source register reconciled; the page’s Kahn citation is the register’s KAHN-1996.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
       "final_prose_review": {
         "reader": "exhibit_final_read",
@@ -2323,13 +2323,13 @@
     {
       "path": "ciphers/four-square.html",
       "title": "Four-Square Cipher — The Cipher Museum",
-      "words": 545,
-      "sha256": "32ff4a9e1fb402dd78ef35f46fa08d10bd13f058c836658363063032a753e30f",
+      "words": 607,
+      "sha256": "235082b7b338a23941e21b63dfe3b566784631a7baf99526b6d8e8a15c9b9a2b",
       "status": "bounded review and local release validation complete",
       "sources": [
         "KAHN-1996"
       ],
-      "notes": "Final exhibit_final_read consistency reread covered the complete public prose, metadata, displayed examples, sidebars and related cards. Corrections and exact review limits are recorded in tmp/exhibit-final-handoff.md. Existing source checks apply only to their recorded passages; no every-fact certification.",
+      "notes": "2026-12-13: Added original guided practice to make the procedure observable (Follow the four corners). Static body word count. See tests/test-handwork.js for interaction checks. Older review statements concern the prior revision. Final exhibit_final_read consistency reread covered the complete public prose, metadata, displayed examples, sidebars and related cards. Corrections and exact review limits are recorded in tmp/exhibit-final-handoff.md. Existing source checks apply only to their recorded passages; no every-fact certification.",
       "browser_smoke": "Eighth batch:68 desktop/mobile page checks across34pages without page errors or document overflow; LWE and ECDSA controls exercised. See browser-foundations-eighth.json.",
       "final_prose_review": {
         "reader": "exhibit_final_read",
@@ -2713,15 +2713,15 @@
     {
       "path": "ciphers/hill.html",
       "title": "Hill Cipher — The Cipher Museum",
-      "words": 765,
-      "sha256": "870117a77cf51341a16ff225ab8e87bad67028840de965ac24961f2f80b527f1",
+      "words": 828,
+      "sha256": "97deef10c3e8a051d2373c1c62bf85c301ac2b36c06ed327ac69711558602f52",
       "status": "bounded review and local release validation complete",
       "sources": [
         "HAC-1997",
         "HOLDEN-2017",
         "KAHN-1996"
       ],
-      "notes": "RemovedunsourceddirectAESinfluence/priorityanddeployment; algebraicattackconditions retained; nonlinearityclaim narrowed. Final public-prose consistency reread completed by teaching_pages; source and runtime limits remain separate.",
+      "notes": "2026-12-13: Added original guided practice to make the procedure observable (Unpack a matrix product). Static body word count. See tests/test-handwork.js for interaction checks. Older review statements concern the prior revision. RemovedunsourceddirectAESinfluence/priorityanddeployment; algebraicattackconditions retained; nonlinearityclaim narrowed. Final public-prose consistency reread completed by teaching_pages; source and runtime limits remain separate.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
       "final_prose_review": {
         "reader": "teaching_pages",
@@ -2784,14 +2784,14 @@
     {
       "path": "ciphers/homophonic.html",
       "title": "Homophonic Substitution — The Cipher Museum",
-      "words": 889,
-      "sha256": "a4dab0fdb5c06804832deaa1c5418320ddbdcab2ed7b9adcb177654c035b28af",
+      "words": 954,
+      "sha256": "90562765a71d77991f65541a27a61c97f1e49538e430d7dd65b6185bb5c89b38",
       "status": "2026-11-02 beginner lesson integration: bounded source and DOM review",
       "sources": [
         "HAC-1997",
         "KAHN-1996"
       ],
-      "notes": "HAC proportional/random homophone model and Kahn Mantua1401 checked; example E/T/Z allocations are not uniform. Final metadata removes conflation of Mary1586 and GreatCipher1893 with one simple letter scheme. 29 Oct 2026 research review R10: added a panel on how many codes one fixed key actually holds, with the log2(130) bound and why a pooled corpus statistic measures something else.",
+      "notes": "2026-12-13: Added original guided practice to make the procedure observable (One letter with many disguises). Static body word count. See tests/test-handwork.js for interaction checks. Older review statements concern the prior revision. HAC proportional/random homophone model and Kahn Mantua1401 checked; example E/T/Z allocations are not uniform. Final metadata removes conflation of Mary1586 and GreatCipher1893 with one simple letter scheme. 29 Oct 2026 research review R10: added a panel on how many codes one fixed key actually holds, with the log2(130) bound and why a pooled corpus statistic measures something else.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
       "final_prose_review": {
         "reader": "teaching_pages",
@@ -3579,13 +3579,13 @@
     {
       "path": "ciphers/monoalphabetic.html",
       "title": "Monoalphabetic Substitution — The Cipher Museum",
-      "words": 562,
-      "sha256": "aeb42ac3b0720be979b7a6d5a128dab3c6264106ca2caed4b207df0778af61c6",
+      "words": 682,
+      "sha256": "c1dc3447b751836c7afdd4c2c247977df865bf0284df3ad295f325682ea0f86d",
       "status": "bounded review and local release validation complete",
       "sources": [
         "HAC-1997"
       ],
-      "notes": "HAC pp.239–240 supports permutation and retained frequency distributions. Final metadata/body/SVG/sidebar read qualifies short-message ambiguity and ninth-century al-Kindi attribution, and distinguishes fixed S-box relabelling from full AES rounds/modes.",
+      "notes": "2026-12-13: Added original guided practice to make the procedure observable (Find the two identical letters, Build a keyword alphabet, Does the order of operations matter?). Static body word count. See tests/test-handwork.js for interaction checks. Older review statements concern the prior revision. HAC pp.239–240 supports permutation and retained frequency distributions. Final metadata/body/SVG/sidebar read qualifies short-message ambiguity and ninth-century al-Kindi attribution, and distinguishes fixed S-box relabelling from full AES rounds/modes.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
       "final_prose_review": {
         "reader": "teaching_pages",
@@ -3620,13 +3620,13 @@
     {
       "path": "ciphers/morse.html",
       "title": "Morse Code (Telegraphy's universal alphabet · 1840s) — The Cipher Museum",
-      "words": 649,
-      "sha256": "29a96d9c17cc0a830b3647838f5655bd8b6520fe7deb78ed96538e49a7a0d8e8",
+      "words": 675,
+      "sha256": "6a09f773ebef62122da2cad4a40a513cc95ce762cacd27042d98c76a570b9714",
       "status": "bounded review and local release validation complete",
       "sources": [
         "MORSE-HOUSE"
       ],
-      "notes": "1844eventlabelcorrected; fractionalMorsetriples and Navajospokencodereferences corrected. Final public-prose consistency reread completed by teaching_pages; source and runtime limits remain separate.",
+      "notes": "2026-12-13: Added original guided practice to make the procedure observable (Listen to the gap). Static body word count. See tests/test-handwork.js for interaction checks. Older review statements concern the prior revision. 1844eventlabelcorrected; fractionalMorsetriples and Navajospokencodereferences corrected. Final public-prose consistency reread completed by teaching_pages; source and runtime limits remain separate.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
       "final_prose_review": {
         "reader": "teaching_pages",
@@ -3648,11 +3648,11 @@
     {
       "path": "ciphers/myszkowski.html",
       "title": "Myszkowski Transposition — The Cipher Museum",
-      "words": 715,
-      "sha256": "4458dfce834361339a71aa4137e13cbef2b46a8e638ca445cfa75c20df0933ac",
+      "words": 801,
+      "sha256": "f435fd4236d9c2709232bd186ac49dd7b564d9e6526069f9d9baf3a8eeb947b5",
       "status": "bounded review and local release validation complete",
       "sources": [],
-      "notes": "TOMATO ranks, occupied grid and displayed output checked for consistency; no-padding and normalized-input rules explicit. ACA rule and1902bibliographic links retained as references; this final pass did not retrieve a new full historical source.",
+      "notes": "2026-12-13: Added original guided practice to make the procedure observable (When two columns share a rank). Static body word count. See tests/test-handwork.js for interaction checks. Older review statements concern the prior revision. TOMATO ranks, occupied grid and displayed output checked for consistency; no-padding and normalized-input rules explicit. ACA rule and1902bibliographic links retained as references; this final pass did not retrieve a new full historical source.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
       "final_prose_review": {
         "reader": "teaching_pages",
@@ -3955,8 +3955,8 @@
     {
       "path": "ciphers/one-time-pad.html",
       "title": "One-Time Pad — The Cipher Museum",
-      "words": 2060,
-      "sha256": "38c5fc72feee17b747929389b1ff46b92cc0bce43cf3dafbc1b7dc447ae63efc",
+      "words": 2346,
+      "sha256": "b92e6a860717141e59f1893f715c684f46ab4d3494f635d1182c68eabaa5e175",
       "status": "bounded review and local release validation complete",
       "sources": [
         "SHANNON-1949",
@@ -3967,7 +3967,7 @@
         "MILLER-1882",
         "BELLOVIN-MILLER-2016"
       ],
-      "notes": "Fixedexamplekeys explicitlyillustrative; guaranteeversuspracticalbreak distinction; VENONAdecimalUSArmyorigin versusbinaryanalogy. Final public-prose consistency reread completed by research_cases; source and runtime limits remain separate. Book invitation follow-up (2026-11-02): sourced routes/context and working reader exercises; see docs/book-companion-invitations.md for scope and validation.\n4 December 2026: Source-based additions reviewed against MILLER-1882, BELLOVIN-MILLER-2016.",
+      "notes": "2026-12-13: Added original guided practice to make the procedure observable (What makes a pad secret?). Static body word count. See tests/test-handwork.js for interaction checks. Older review statements concern the prior revision. Fixedexamplekeys explicitlyillustrative; guaranteeversuspracticalbreak distinction; VENONAdecimalUSArmyorigin versusbinaryanalogy. Final public-prose consistency reread completed by research_cases; source and runtime limits remain separate. Book invitation follow-up (2026-11-02): sourced routes/context and working reader exercises; see docs/book-companion-invitations.md for scope and validation.\n4 December 2026: Source-based additions reviewed against MILLER-1882, BELLOVIN-MILLER-2016.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
       "final_prose_review": {
         "reader": "research_cases",
@@ -4073,13 +4073,13 @@
     {
       "path": "ciphers/pigpen.html",
       "title": "Pigpen Cipher — The Cipher Museum",
-      "words": 720,
-      "sha256": "10e6a029ae075180e8e684875c04443856e52ae65d16323a5ead0707ce46141d",
+      "words": 797,
+      "sha256": "3e905fee26e58557d7eef1716eead8786b0c6c456f5ece2cf665d80e40293cfb",
       "status": "bounded review and local release validation complete",
       "sources": [
         "KAHN-1996"
       ],
-      "notes": "Leeson1794source checked; Washingtonpersonaluse removed; drawnS–Zvariant disclosed; publiclookupversussecretsubstitution. Final public-prose consistency reread completed by research_cases; source and runtime limits remain separate.",
+      "notes": "2026-12-13: Added original guided practice to make the procedure observable (Read the walls and dots). Static body word count. See tests/test-handwork.js for interaction checks. Older review statements concern the prior revision. Leeson1794source checked; Washingtonpersonaluse removed; drawnS–Zvariant disclosed; publiclookupversussecretsubstitution. Final public-prose consistency reread completed by research_cases; source and runtime limits remain separate.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
       "final_prose_review": {
         "reader": "research_cases",
@@ -4114,13 +4114,13 @@
     {
       "path": "ciphers/playfair.html",
       "title": "Playfair Cipher — The Cipher Museum",
-      "words": 936,
-      "sha256": "97d14e61d548c9af3e12fdd6fa0c2561d1031b27e9549ae5c905cfbc48fb1582",
+      "words": 1049,
+      "sha256": "ecfe679991f93119fc46516322076b6a97e45ac184b28f5f02e17a14fce18476",
       "status": "bounded review and local release validation complete",
       "sources": [
         "KAHN-1996"
       ],
-      "notes": "Single-letterstatistics not universallyerased; knownpaircaninvolveuptofourdistinctletters, cribsremainhypotheses. Final public-prose consistency reread completed by research_cases; source and runtime limits remain separate.\n28 November 2026: Added the Republican guerrilla instructions for same-row and same-column pairs and illustrated the difference with the museum’s MONARCHY square. Source: Soler Fuensanta and Guasch Portas, pp. 206–207 (10.1080/01611194.2015.1028687).",
+      "notes": "2026-12-13: Added original guided practice to make the procedure observable (Did the sender write that X?, Which letters need a partner?). Static body word count. See tests/test-handwork.js for interaction checks. Older review statements concern the prior revision. Single-letterstatistics not universallyerased; knownpaircaninvolveuptofourdistinctletters, cribsremainhypotheses. Final public-prose consistency reread completed by research_cases; source and runtime limits remain separate.\n28 November 2026: Added the Republican guerrilla instructions for same-row and same-column pairs and illustrated the difference with the museum’s MONARCHY square. Source: Soler Fuensanta and Guasch Portas, pp. 206–207 (10.1080/01611194.2015.1028687).",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
       "final_prose_review": {
         "reader": "research_cases",
@@ -4155,13 +4155,13 @@
     {
       "path": "ciphers/polybius.html",
       "title": "Polybius Square — The Cipher Museum",
-      "words": 522,
-      "sha256": "6488248cdf192e0d40e49c021cf625b93ba8ad0a26638440acc1a88a2f6bfb89",
+      "words": 655,
+      "sha256": "5039c3d206ed873a43f2653598670069aad745140fae84361b82664376a0739a",
       "status": "bounded review and local release validation complete",
       "sources": [
         "POLYBIUS-10"
       ],
-      "notes": "Public-gridlookup distinguished from secret-grid frequencyanalysis infactsandbody; ancientGreeksource reread. Final public-prose consistency reread completed by research_cases; source and runtime limits remain separate.",
+      "notes": "2026-12-13: Added original guided practice to make the procedure observable (What survives when digits move?, Read the square both ways, Move around the square). Static body word count. See tests/test-handwork.js for interaction checks. Older review statements concern the prior revision. Public-gridlookup distinguished from secret-grid frequencyanalysis infactsandbody; ancientGreeksource reread. Final public-prose consistency reread completed by research_cases; source and runtime limits remain separate.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
       "final_prose_review": {
         "reader": "research_cases",
@@ -4294,11 +4294,11 @@
     {
       "path": "ciphers/rail-fence.html",
       "title": "Rail Fence Cipher — The Cipher Museum",
-      "words": 414,
-      "sha256": "6cbc4b93a87e72067905dc885e3cb29ba80ce039bebf01c3f4a4faf340f44012",
+      "words": 470,
+      "sha256": "2f60f4fd34047d3db847183f3875bd4732feaf8a606d4a5b752020b33d48df74",
       "status": "bounded review and local release validation complete",
       "sources": [],
-      "notes": "Unsupported1800sdate andguaranteedsecondsrecovery removed; modelboundedrailcount explained. Final public-prose consistency reread completed by research_cases; source and runtime limits remain separate.",
+      "notes": "2026-12-13: Added original guided practice to make the procedure observable (Rebuild the empty fence). Static body word count. See tests/test-handwork.js for interaction checks. Older review statements concern the prior revision. Unsupported1800sdate andguaranteedsecondsrecovery removed; modelboundedrailcount explained. Final public-prose consistency reread completed by research_cases; source and runtime limits remain separate.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
       "final_prose_review": {
         "reader": "research_cases",
@@ -4574,11 +4574,11 @@
     {
       "path": "ciphers/running-key.html",
       "title": "Running Key Cipher — The Cipher Museum",
-      "words": 633,
-      "sha256": "85ff4f3621121cf272bdf7ea32ae725332480d786dd1653387e98acf58c82203",
+      "words": 693,
+      "sha256": "08091b6144d5083b0ea76f0013f98ed43c01c41ed052d112a833e2034700396d",
       "status": "bounded review and local release validation complete",
       "sources": [],
-      "notes": "Unsupported1850sdate removed; modernkeystreamreuseisusagecondition notgeneratedguarantee. Final public-prose consistency reread completed by research_cases; source and runtime limits remain separate.",
+      "notes": "2026-12-13: Added original guided practice to make the procedure observable (When does the passage run out?). Static body word count. See tests/test-handwork.js for interaction checks. Older review statements concern the prior revision. Unsupported1850sdate removed; modernkeystreamreuseisusagecondition notgeneratedguarantee. Final public-prose consistency reread completed by research_cases; source and runtime limits remain separate.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
       "final_prose_review": {
         "reader": "research_cases",
@@ -4641,13 +4641,13 @@
     {
       "path": "ciphers/scytale.html",
       "title": "Scytale — The Cipher Museum",
-      "words": 816,
-      "sha256": "387cd52cb02e360877789233e00667d0e6ba6f2a471b0fbc0099b319335c1119",
+      "words": 871,
+      "sha256": "9499f2225f2b64dd0022b49b0df3be77e4ddc73a79ac62d9092ca1f0f0189598",
       "status": "bounded review and local release validation complete",
       "sources": [
         "KAHN-1996"
       ],
-      "notes": "Final corpus_utilities consistency reread covered the complete public prose, metadata, displayed examples, sidebars and related cards. Corrections and exact review limits are recorded in tmp/final-s-z-handoff.md. Existing source checks apply only to their recorded passages; no every-fact certification.",
+      "notes": "2026-12-13: Added original guided practice to make the procedure observable (Unwrap the strip). Static body word count. See tests/test-handwork.js for interaction checks. Older review statements concern the prior revision. Final corpus_utilities consistency reread covered the complete public prose, metadata, displayed examples, sidebars and related cards. Corrections and exact review limits are recorded in tmp/final-s-z-handoff.md. Existing source checks apply only to their recorded passages; no every-fact certification.",
       "browser_smoke": "Eighth batch:68 desktop/mobile page checks across34pages without page errors or document overflow; LWE and ECDSA controls exercised. See browser-foundations-eighth.json.",
       "final_prose_review": {
         "reader": "corpus_utilities",
@@ -4991,13 +4991,13 @@
     {
       "path": "ciphers/stager.html",
       "title": "Stager Cipher — The Cipher Museum",
-      "words": 844,
-      "sha256": "8b0a85f7ffe14e12f5722000caad6c6f0971d270d387a2835ff04519d3a62a74",
+      "words": 908,
+      "sha256": "0dd41ddbace4482511daaf2e151bdb4f5f7f32f4fb3ee8ff01a1e9b7e6ba6ba8",
       "status": "bounded review and local release validation complete",
       "sources": [
         "KAHN-1996"
       ],
-      "notes": "Whole-word historical routes versus individual-letter browser route explicit. Removed every-message/never-broken absolutes, false1862diagram provenance and PKI lineage. KahnCipherNo.4page counts and1863Lincolnexample read. Final public-prose consistency reread completed by corpus_utilities; source and runtime limits remain separate. Developmental book revision, November 2026: added a reversible whole-word teaching route with vocabulary and nulls; removed the split-word drawing; retained the separately labelled letter model. Book invitation follow-up (2026-11-02): sourced routes/context and working reader exercises; see docs/book-companion-invitations.md for scope and validation.",
+      "notes": "2026-12-13: Added original guided practice to make the procedure observable (Walk a spiral, one letter at a time). Static body word count. See tests/test-handwork.js for interaction checks. Older review statements concern the prior revision. Whole-word historical routes versus individual-letter browser route explicit. Removed every-message/never-broken absolutes, false1862diagram provenance and PKI lineage. KahnCipherNo.4page counts and1863Lincolnexample read. Final public-prose consistency reread completed by corpus_utilities; source and runtime limits remain separate. Developmental book revision, November 2026: added a reversible whole-word teaching route with vocabulary and nulls; removed the split-word drawing; retained the separately labelled letter model. Book invitation follow-up (2026-11-02): sourced routes/context and working reader exercises; see docs/book-companion-invitations.md for scope and validation.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
       "final_prose_review": {
         "reader": "corpus_utilities",
@@ -5192,13 +5192,13 @@
     {
       "path": "ciphers/trithemius.html",
       "title": "Trithemius Progressive Cipher (Polygraphia · 1518) — The Cipher Museum",
-      "words": 538,
-      "sha256": "2a935aa568a55224c1aaa52322e9c8e386445088f0ae49b3b9064cac2805c7fa",
+      "words": 662,
+      "sha256": "5202e9a116e1552f39905615d05fc6c52557e13b9c808badfc403e2e5707f389",
       "status": "bounded review and local release validation complete",
       "sources": [
         "KAHN-1996"
       ],
-      "notes": "Kahn PDF175,179–183 supports1462–1516,1518posthumousprinting and BookV table; corrected erroneous opening-tables location. Independently computed STEGANOGRAPHIA progressive vector. Revised guaranteed recovery language. Final public-prose consistency reread completed by corpus_utilities; source and runtime limits remain separate.",
+      "notes": "2026-12-13: Added original guided practice to make the procedure observable (Follow a moving alphabet, Separate the odd and even positions). Static body word count. See tests/test-handwork.js for interaction checks. Older review statements concern the prior revision. Kahn PDF175,179–183 supports1462–1516,1518posthumousprinting and BookV table; corrected erroneous opening-tables location. Independently computed STEGANOGRAPHIA progressive vector. Revised guaranteed recovery language. Final public-prose consistency reread completed by corpus_utilities; source and runtime limits remain separate.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
       "final_prose_review": {
         "reader": "corpus_utilities",
@@ -5261,11 +5261,11 @@
     {
       "path": "ciphers/two-square.html",
       "title": "Two-Square Cipher — The Cipher Museum",
-      "words": 563,
-      "sha256": "0b96481d47b8cda3e7873584580056d44ae6801e9a0a33f524dde5c884e37ad9",
+      "words": 624,
+      "sha256": "9f0f930d69069781714ee61f55da964a18b6c1ab59be14220d50fad9f996d880",
       "status": "bounded review and local release validation complete",
       "sources": [],
-      "notes": "ACAprocedure retained; Delastelle1902attribution not established by citedspecification, nowexplicitlyunknown. Final public-prose consistency reread completed by corpus_utilities; source and runtime limits remain separate.",
+      "notes": "2026-12-13: Added original guided practice to make the procedure observable (Which corner comes first?). Static body word count. See tests/test-handwork.js for interaction checks. Older review statements concern the prior revision. ACAprocedure retained; Delastelle1902attribution not established by citedspecification, nowexplicitlyunknown. Final public-prose consistency reread completed by corpus_utilities; source and runtime limits remain separate.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
       "final_prose_review": {
         "reader": "corpus_utilities",
@@ -5486,13 +5486,13 @@
     {
       "path": "ciphers/vic.html",
       "title": "VIC Cipher — The Cipher Museum",
-      "words": 661,
-      "sha256": "a13bcf9632e293eb828fe55b7dd39b444686884a97410f6da94855fa5d0437bf",
+      "words": 720,
+      "sha256": "a40ac238c7e55ebd39147627c45784977ea3bbfcf31d5d16f7a966dcb06e9846",
       "status": "bounded review and local release validation complete",
       "sources": [
         "FBI-HOLLOW-NICKEL"
       ],
-      "notes": "FBI1957case recovery distinguished fromallNSAattackclaims; actualbrowsercheckerboard/addition/twoordinarytranspositions distinguished fromhistoricaldisruptedtransposition. Final public-prose consistency reread completed by corpus_utilities; source and runtime limits remain separate.",
+      "notes": "2026-12-13: Added original guided practice to make the procedure observable (What the teaching model leaves out). Static body word count. See tests/test-handwork.js for interaction checks. Older review statements concern the prior revision. FBI1957case recovery distinguished fromallNSAattackclaims; actualbrowsercheckerboard/addition/twoordinarytranspositions distinguished fromhistoricaldisruptedtransposition. Final public-prose consistency reread completed by corpus_utilities; source and runtime limits remain separate.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
       "final_prose_review": {
         "reader": "corpus_utilities",
@@ -5556,14 +5556,14 @@
     {
       "path": "ciphers/vigenere.html",
       "title": "Vigenère Cipher — The Cipher Museum",
-      "words": 1511,
-      "sha256": "4ec93b926cdece00a19f73938e2999d488de5f04b39fefe37139495951d241ff",
+      "words": 1610,
+      "sha256": "68b528148c4d3623a98876f1d5107e534e68bd3948614a028cad6cd6f0c06e5c",
       "status": "2026-11-02 beginner lesson integration: bounded source and DOM review",
       "sources": [
         "HAC-1997",
         "KAHN-1996"
       ],
-      "notes": "HAC p.241 and Kahn Bellaso1553passages support distinctions between repeating Vigenère and earlier related tables. LEMON/COMPLETEVICTORY examples independently reproduced. Final metadata drops300-year myth; modern keystream reuse is a usage condition, not a no-repeat guarantee.\n4 December 2026: Added 31 further-reading references from the supplied excerpt of Craig P. Bauer’s Secret History (2nd ed., 2021). Citations support discovery and interlibrary loan.",
+      "notes": "2026-12-13: Added original guided practice to make the procedure observable (Predict the fourth letter, Which periods fit the gap?). Static body word count. See tests/test-handwork.js for interaction checks. Older review statements concern the prior revision. HAC p.241 and Kahn Bellaso1553passages support distinctions between repeating Vigenère and earlier related tables. LEMON/COMPLETEVICTORY examples independently reproduced. Final metadata drops300-year myth; modern keystream reuse is a usage condition, not a no-repeat guarantee.\n4 December 2026: Added 31 further-reading references from the supplied excerpt of Craig P. Bauer’s Secret History (2nd ed., 2021). Citations support discovery and interlibrary loan.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
       "final_prose_review": {
         "reader": "corpus_utilities",
@@ -6096,14 +6096,15 @@
       "path": "first-codebreak.html",
       "sources": [],
       "title": "Your First Codebreak — The Cipher Museum",
-      "words": 972,
-      "sha256": "9c8d85563b57dd3218ae0a68a628771c46b85f97260d80be0ebd3774c044a214",
+      "words": 1034,
+      "sha256": "1bffd6adb676f141311a4955ac1f0695b4fa066c7952ba3db163e81dd1828ab0",
       "status": "2026-11-02 beginner lesson integration: bounded source and DOM review",
       "revision_2026_11_02": {
         "notes": "Original substitution lesson with contextual clues and shared partial-key engine; full Vigenère attack; five explicitly small modern-language samples; whole-token homophone comparison. DOM tests verify wrong-guess rejection, undo/locks, recovery and answer invalidation. Browser review recorded separately.",
         "scope": "Original pedagogical examples and existing exhibit links; not new historical authentication or language-model calibration.",
         "verification": "Full npm test passed; 220-page HTML lint and release validation passed. Focused arithmetic/DOM/print-separation checks and desktop/narrow browser checks are scoped in docs/first-codebreak-review.md."
-      }
+      },
+      "notes": "2026-12-13: Added original guided practice to make the procedure observable (Test the most frequent letter, Which way did the words move?). Static body word count. See tests/test-handwork.js for interaction checks. Older review statements concern the prior revision. "
     },
     {
       "path": "further-reading.html",
