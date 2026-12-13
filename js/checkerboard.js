@@ -2,6 +2,7 @@
 document.addEventListener('DOMContentLoaded', () => {
   const root = document.querySelector('.demo-section[data-cipher="straddlingCheckerboard"]');
   if (!root) return;
+  const embed = root.querySelector('.demo-embed');
   root.id = 'checkerboard';
   root.innerHTML = `
     <div class="cb-grid">
@@ -56,6 +57,10 @@ document.addEventListener('DOMContentLoaded', () => {
         <small>Group spaces help with copying. They can split a code. In the opening example, the first group ends halfway through C.</small>
       </div>
     </div>`;
+  if (embed) {
+    embed.querySelector('summary').textContent = 'Embed the original letter-only demo';
+    root.append(embed);
+  }
   const get = id => root.querySelector('#cb-' + id);
   const msg = root.querySelector('textarea');
   const output = root.querySelector('#demo-output-straddlingCheckerboard');

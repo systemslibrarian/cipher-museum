@@ -5067,11 +5067,11 @@
     {
       "path": "ciphers/straddling-checkerboard.html",
       "title": "Straddling Checkerboard — The Cipher Museum",
-      "words": 522,
-      "sha256": "eae998e240d253d180f7b2895830bc67614802063db3071898c6d03bc7e21533",
+      "words": 618,
+      "sha256": "de5a9f81022cf77760dcd97d1fce48677907edc4fa98ae26c38b82020df5bdfe",
       "status": "bounded review and local release validation complete",
       "sources": [],
-      "notes": "Firstlate1800sclaim anddirectlineagediagram corrected; variableprefixanalogy notidenticalUTF8. Final public-prose consistency reread completed by corpus_utilities; source and runtime limits remain separate.",
+      "notes": "2026-12-13: Added selectable boards and traced lookups to explain prefix choices. Checked Wikipedia and Crypto Corner example outputs and number handling with tests/test-checkerboard.js. Word count uses static body text. Browser review fields below refer to the earlier version. Firstlate1800sclaim anddirectlineagediagram corrected; variableprefixanalogy notidenticalUTF8. Final public-prose consistency reread completed by corpus_utilities; source and runtime limits remain separate.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
       "final_prose_review": {
         "reader": "corpus_utilities",
