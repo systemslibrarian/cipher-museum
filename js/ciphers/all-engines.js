@@ -1164,7 +1164,7 @@ cipherMuseumGlobal.CipherEngines = (() => {
         map[alpha[i]] = actual;
         rev[actual] = alpha[i];
       }
-      return { map, rev };
+      return { map, rev, alpha };
     }
 
     function chainDigits(key, length) {
@@ -1250,6 +1250,33 @@ cipherMuseumGlobal.CipherEngines = (() => {
         const stream = chainDigits(key, added.length);
         const checkerboard = added.split('').map((digit, index) => mod(Number(digit) - stream[index], 10)).join('');
         return decodeCheckerboard(checkerboard, key);
+      },
+      // Read-only views for the guided exercises. They reuse the functions
+      // above, so a trace can never disagree with encode().
+      checkerboard: key => {
+        const { map, rev, alpha } = makeCheckerboard(key);
+        return { alphabet: alpha, map: { ...map }, rev: { ...rev } };
+      },
+      stages: (text, key) => {
+        const { map } = makeCheckerboard(key);
+        const letters = clean(text).replace(/J/g, 'I');
+        const groups = letters.split('').map(ch => map[ch] || '');
+        const checkerboard = groups.join('');
+        const chain = chainDigits(key, Math.max(22, checkerboard.length));
+        const stream = chain.slice(0, checkerboard.length);
+        const added = checkerboard.split('').map((digit, index) => (Number(digit) + stream[index]) % 10).join('');
+        const [firstKey, secondKey] = transpositionKeys(key);
+        const first = transpose(added, firstKey);
+        const output = transpose(first, secondKey);
+        return {
+          keyword: clean(key || 'SNOWFALL') || 'SNOWFALL',
+          letters, groups, checkerboard, chain, stream, added,
+          passes: [
+            { key: firstKey, order: digitOrder(firstKey), input: added, output: first },
+            { key: secondKey, order: digitOrder(secondKey), input: first, output }
+          ],
+          output
+        };
       }
     };
   })();
@@ -1412,6 +1439,16 @@ cipherMuseumGlobal.CipherEngines = (() => {
           out += tok;
         }
         return out;
+      },
+      // Read-only listing of the generated practice codebook, in number
+      // order, for the guided exercises. Same table as decode().
+      book: key => {
+        const { dec } = buildTable(key);
+        return Object.keys(dec).map(Number).sort((a, b) => a - b).map(number => {
+          const tok = dec[number];
+          const kind = tok === NULL ? 'null' : tok === TRAP ? 'erase' : tok.length > 1 ? 'syllable' : 'letter';
+          return { number: String(number).padStart(3, '0'), kind, reading: kind === 'null' || kind === 'erase' ? '' : tok };
+        });
       }
     };
   })();

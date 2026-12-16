@@ -118,6 +118,68 @@ for (const file of files) {
           for(let i=0;i<3;i++) press('Next →');
           match(/HELP → HIAT/);
           break;
+        case 'codebook': {
+          // Every running reading comes from greatCipher.decode, so the trace
+          // must end on the plaintext the engine recovers from the same numbers.
+          match(/Decode all twelve numbers/);
+          for(let i=0;i<3;i++) press('Next →');
+          match(/Reading  THEQ\b/);
+          press('Next →');
+          match(/141 → erase the previous letter\nReading  THE$/m);
+          for(let i=0;i<8;i++) press('Next →');
+          match(/Reading  THEKINGWAITS\nThe Q was a slip/);
+          assert(all('button').find(b=>b.textContent==='Next →').disabled);
+          const numbers=all('.hw-cells')[1].textContent.match(/\d{3}/g).join(' ');
+          assert.equal(w.CipherEngines.greatCipher.decode(numbers,'LOUIS'),'THEKINGWAITS');
+          break;
+        }
+        case 'repeats':
+          match(/Run 158 152 107 appears at positions 3 and 21\./);
+          change(all('input')[1],'EN E M');
+          match(/· E EN E M ·/);
+          press('Check against the codebook');
+          match(/3 of 3 match/);
+          change(all('input')[1],'EN E N');
+          press('Check against the codebook');
+          match(/2 of 3 match/);
+          match(/107  yours N · codebook M/);
+          change(all('input')[1],'E N E M');
+          match(/gave 4 readings/);
+          change(all('input')[0],'101 101 101 102');
+          match(/No run of two or more numbers repeats/);
+          break;
+        case 'straddle':
+          match(/5 · 83 · 82 · 1 · 91\n→ AGENT/);
+          assert.equal(all('.hw-hit').map(s=>s.textContent).sort().join(''),'AEGNT');
+          change(all('input')[0],'AGENT');
+          match(/A 5 · G 83 · E 82 · N 1 · T 91\n→ 58382191/);
+          change(all('input')[0],'5839');
+          match(/The final 9 needs a second digit/);
+          change(all('input')[0],'597');
+          match(/97 is not on this board/);
+          break;
+        case 'vic': {
+          const expected=w.CipherEngines.vic.encode('AGENT REPORT','SNOWFALL');
+          assert.equal(expected,'1684148420723182491');
+          match(/Letter A G  E  N T  R  E  P\nDigits 5 83 82 1 91 90 82 88/);
+          press('Next →');
+          match(/First ten  9 4 5 3 6 1 2 2 9 4\n/);
+          match(/d11 = d1 \+ d2 = 9 \+ 4 → 3/);
+          press('Next →');
+          match(/Sum    4 2 8 1 8 2 1 3 8 4 1 1/);
+          match(/5 \+ 9 gives 4, not 14\./);
+          press('Next →');
+          match(/Order  1 4 3 5 2[\s\S]*Read   4212 849 8360 2114 1874\n→ 4212849836021141874/);
+          match(/The key 39897 comes from chain digits 11–15/);
+          press('Next →');
+          match(new RegExp('Order  3 5 1 4 6 2 7[\\s\\S]*→ '+expected+'Second columnar pass'));
+          assert(all('button').find(b=>b.textContent==='Next →').disabled);
+          press('← Back'); press('← Back');
+          change(all('input')[0],'SOS');
+          match(/Board  0 2 0\nStream 9 4 5\nSum    9 6 5Add without carrying\. After/);
+          assert.doesNotMatch(p.querySelector('.hw-explain').textContent,/gives/);
+          break;
+        }
       }
       for (const s of all('select')) {
         if (s.options.length>1) change(s,s.options[1].value);
@@ -136,4 +198,4 @@ for (const file of files) {
 }
 console.log('Guided exercises checked:',checked.size);
 if(errors.length) throw Error(errors.join('\n'));
-assert.equal(checked.size,40);
+assert.equal(checked.size,43);

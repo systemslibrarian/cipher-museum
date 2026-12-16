@@ -249,6 +249,115 @@
       cells(p,3,['14','58','37']);
       reveal(p,'Read the three signs','A ROSE. The null contributes nothing and 37 supplies an entire name. Check the codebook before counting letters.');
     },
+    codebook(p) {
+      const seed = id('demo-key-greatCipher');
+      const page = el(p,'div'), strip = el(p,'div');
+      const r = row(p);
+      const back = button(r,'← Back',() => show(at-1));
+      const count = el(r,'strong');
+      const next = button(r,'Next →',() => show(at+1));
+      const display = read(p);
+      const plan = ['TH','E','Q','erase','K','IN','G','null','W','A','IT','S'];
+      const meaning = e => ({syllable:'syllable '+e.reading, letter:'letter '+e.reading,
+        null:'null · skip it', erase:'erase the previous letter'})[e.kind];
+      let at = 0, signs = [];
+      function show(index) {
+        at = index;
+        back.disabled = !at;
+        next.disabled = at===signs.length;
+        count.textContent = at ? at+' of '+signs.length : 'Start';
+        strip.replaceChildren();
+        cells(strip,6,signs.map(e => e.number),i => i===at-1 ? 'hw-hit' : i<at-1 ? 'hw-path' : '');
+        if (!at) {
+          display.textContent = 'Decode all twelve numbers with the codebook page, then press Next to check each one.';
+          return;
+        }
+        const e = signs[at-1];
+        const reading = engine.greatCipher.decode(signs.slice(0,at).map(s => s.number).join(' '),seed.value);
+        display.textContent = e.number+' → '+meaning(e)+'\nReading  '+(reading || '—')+
+          (at===signs.length ? '\nThe Q was a slip, cancelled by the erase sign. Word spaces were never sent.' : '');
+      }
+      live([seed],() => {
+        const book = engine.greatCipher.book(seed.value);
+        signs = plan.map(t => book.find(e => e.kind===t || e.reading===t));
+        const entries = [...new Set(signs)].sort((a,b) => a.number.localeCompare(b.number));
+        page.replaceChildren();
+        note(page,'Codebook page · only the entries this dispatch needs. Gold borders mark the special signs.');
+        cells(page,6,entries.map(e => e.number+'\n'+(e.reading || e.kind)),
+          i => entries[i].reading ? '' : 'hw-path');
+        show(0);
+      });
+    },
+    repeats(p) {
+      const seed = id('demo-key-greatCipher');
+      const sample = () => engine.greatCipher.encode('THE ENEMY HOLDS THE RIVER AND THE ENEMY WAITS',seed.value);
+      let last = sample(), run = [], parts = [];
+      const text = field(row(p),'Code numbers',last,600);
+      button(row(p),'Use latest demo output',() => {
+        document.querySelector('[data-cipher="greatCipher"] .mode-btn[data-mode="enc"]')?.click();
+        id('demo-run-greatCipher').click();
+        set(text,id('demo-output-greatCipher').textContent);
+      });
+      seed.addEventListener('input',() => { if (text.value===last) set(text,last = sample()); });
+      const guess = field(row(p),'Your reading of the run · one per number','',40);
+      const box = el(p,'div');
+      const check = row(p), verdict = read(p);
+      verdict.hidden = true;
+      const listing = list => list.length>1 ? list.slice(0,-1).join(', ')+' and '+list.at(-1) : list.join('');
+      button(check,'Check against the codebook',() => {
+        verdict.hidden = false;
+        if (!run.length || parts.length!==run.length) {
+          verdict.textContent = 'First give one reading for each number in the repeated run.';
+          return;
+        }
+        const book = new Map(engine.greatCipher.book(seed.value).map(e => [e.number,e]));
+        const numbers = [...new Set(run)];
+        const lines = numbers.map(n => {
+          const e = book.get(n), mine = parts[run.indexOf(n)];
+          const truth = !e ? '?' : e.kind==='null' ? '-' : e.kind==='erase' ? 'erase' : e.reading;
+          return n+'  yours '+mine+' · codebook '+truth+(truth===mine ? '  ✓' : '');
+        });
+        verdict.textContent = lines.filter(s => s.endsWith('✓')).length+' of '+numbers.length+' match.\n'+lines.join('\n')+
+          '\nBazeries had no answer key. A reading earned its place by fitting the rest of the correspondence.';
+      });
+      live([text,guess],() => {
+        box.replaceChildren();
+        verdict.hidden = true;
+        run = [];
+        const nums = (text.value.match(/\d{3}/g) || []).slice(0,200);
+        if (nums.length<4) return note(box,'Enter at least four three-digit code numbers.');
+        for (let n = Math.min(8,nums.length>>1); n>=2 && !run.length; n--)
+          for (let i = 0; i+2*n<=nums.length && !run.length; i++)
+            for (let j = i+n; j+n<=nums.length; j++)
+              if (nums.slice(i,i+n).join()===nums.slice(j,j+n).join()) { run = nums.slice(i,i+n); break; }
+        const starts = [];
+        for (let i = 0; run.length && i+run.length<=nums.length; i++)
+          if (nums.slice(i,i+run.length).join()===run.join()) { starts.push(i); i += run.length-1; }
+        const strip = el(box,'div','','hw-code');
+        nums.forEach((n,i) => {
+          el(strip,starts.some(s => i>=s && i<s+run.length) ? 'mark' : 'span',n);
+          strip.append(' ');
+        });
+        const tally = new Map();
+        nums.forEach(n => tally.set(n,(tally.get(n) || 0)+1));
+        const top = [...tally].filter(([,c]) => c>1).sort((a,b) => b[1]-a[1] || a[0].localeCompare(b[0])).slice(0,3);
+        note(box,nums.length+' numbers · '+tally.size+' different · '+(top.length ? 'most frequent '+top.map(([n,c]) => n+' × '+c).join(', ') : 'no number occurs twice')+'.');
+        if (!run.length) return note(box,'No run of two or more numbers repeats here. A null inside one copy of a word can break a repeat.');
+        note(box,'Run '+run.join(' ')+' appears at positions '+listing(starts.map(s => s+1))+'.');
+        parts = guess.value.toUpperCase().split(/\s+/).filter(Boolean);
+        if (!parts.length) return note(box,'Type one reading per number in the run, separated by spaces. Messages encoded here use one letter, a two-letter syllable or a null (type -) per number.');
+        if (parts.length!==run.length) return note(box,'The run has '+run.length+' numbers, but you gave '+parts.length+' readings.');
+        if (parts.some(s => !/^(?:-|[A-Z]{1,2})$/.test(s))) return note(box,'Use one or two letters per number, or - for a null.');
+        const assign = new Map();
+        for (const [i,n] of run.entries()) {
+          if (assign.has(n) && assign.get(n)!==parts[i]) return note(box,n+' appears twice in the run, so it needs the same reading both times.');
+          assign.set(n,parts[i]);
+        }
+        read(box).textContent = 'Partial reading · a dot marks a number still unread\n'+
+          nums.map(n => assign.has(n) ? (assign.get(n)==='-' ? '∅' : assign.get(n)) : '·').join(' ');
+        note(box,nums.filter(n => assign.has(n)).length+' of '+nums.length+' numbers now have a reading. Look at what stands beside them elsewhere and guess the next number.');
+      });
+    },
     poses(p) {
       const r = row(p);
       for (const flag of [false,true]) svg(r,flag?'Figure holding a flag':'Same figure without a flag',
@@ -448,10 +557,117 @@
       steps(p,['Start  '+t,'Pass 1 · INK → '+first,'Pass 2 · PAGE → '+second,
         'Undo PAGE → '+recovered+'\nCompare this with pass 1.','Undo INK → '+engine.columnar.decode(recovered,'INK')]);
     },
+    straddle(p) {
+      const key = id('demo-key-vic');
+      const board = el(p,'div');
+      reveal(p,'Show the split','AGENT. Read 5 as A, 83 as G, 82 as E, 1 as N and 91 as T. Only 8 and 9 begin a pair. They have no letter in the top row, so the reader always takes one more digit. Every other digit is a whole letter, so the stream needs no separators.');
+      const input = field(row(p),'Letters or digits','58382191',80);
+      const box = el(p,'div');
+      live([key,input],() => {
+        const { alphabet, map, rev } = engine.vic.checkerboard(key.value);
+        const grid = ['',...'0123456789','',...alphabet.slice(0,8),'','','8',...alphabet.slice(8,18),
+          '9',...alphabet.slice(18),'','',''];
+        const used = new Set();
+        box.replaceChildren();
+        const digits = input.value.replace(/\s+/g,'');
+        if (/^\d+$/.test(digits)) {
+          const parts = [];
+          let problem = '';
+          for (let i = 0; i<digits.length;) {
+            const pair = digits.slice(i,i+2);
+            if (rev[digits[i]]) parts.push(digits[i++]);
+            else if (pair.length<2) { problem = 'The final '+pair+' needs a second digit.'; break; }
+            else if (!rev[pair]) { problem = pair+' is not on this board.'; break; }
+            else { parts.push(pair); i += 2; }
+          }
+          parts.forEach(g => used.add(rev[g]));
+          read(box).textContent = (parts.join(' · ') || '—')+'\n→ '+(parts.map(g => rev[g]).join('') || '—')+
+            (problem ? '\n'+problem : '');
+          note(box,'Gold cells are the letters read. A digit with a letter in the top row is complete on its own.');
+        } else {
+          const t = clean(input.value).replace(/J/g,'I');
+          if (t) {
+            const groups = [...t].map(c => map[c]);
+            [...t].forEach(c => used.add(c));
+            read(box).textContent = [...t].map((c,i) => c+' '+groups[i]).join(' · ')+'\n→ '+groups.join('')+
+              (/j/i.test(clean(input.value)) ? '\nJ shares a cell with I.' : '');
+            note(box,'Type the digits back in to split them again.');
+          } else note(box,'Enter letters A–Z or digits 0–9.');
+        }
+        board.replaceChildren();
+        cells(board,11,grid,i => !grid[i] ? '' : i<11 || !(i%11) ? 'hw-path' : used.has(grid[i]) ? 'hw-hit' : '');
+      });
+    },
     vic(p) {
-      note(p,'Museum model · a keyword sets the board and supplies a digit stream for addition without carrying. Two ordinary columnar passes follow.');
+      const key = id('demo-key-vic');
+      const text = field(row(p),'Message · up to 40 letters','AGENT REPORT',60);
+      const r = row(p);
+      const back = button(r,'← Back',() => show(at-1));
+      const count = el(r,'strong');
+      const next = button(r,'Next →',() => show(at+1));
+      const display = read(p), explain = el(p,'p','','hw-explain');
+      button(row(p),'Run this message in the demo',() => {
+        document.querySelector('[data-cipher="vic"] .mode-btn[data-mode="enc"]')?.click();
+        set(id('demo-msg-vic'),text.value);
+        id('demo-run-vic').click();
+      });
       reveal(p,'Compare the historical procedure','Historical VIC derived keys using chain addition and other operations. After checkerboard conversion, ordinary and disrupted transpositions changed the order of the digits. The model replaces the disrupted route with a second ordinary pass and simplifies the key schedule. Key derivation and an extra layer of message addition are different operations.');
       link(p,'Isolate the checkerboard step','straddling-checkerboard.html');
+      let at = 0, stages = [];
+      const spaced = s => [...s].join(' ');
+      function aligned(labels, rows, size) {
+        const out = [];
+        for (let start = 0; start<rows[0].length; start += size) {
+          const cols = range(Math.min(size,rows[0].length-start)).map(i => start+i);
+          const widths = cols.map(c => Math.max(...rows.map(r => r[c].length)));
+          rows.forEach((r,k) => out.push(labels[k].padEnd(7)+cols.map((c,i) => r[c].padEnd(widths[i])).join(' ').trimEnd()));
+        }
+        return out.join('\n');
+      }
+      function pass(t, number) {
+        const width = t.key.length, rank = [];
+        t.order.forEach((c,i) => { rank[c] = i+1; });
+        const rows = [];
+        for (let i = 0; i<t.input.length; i += width) rows.push('       '+spaced(t.input.slice(i,i+width)));
+        const columns = t.order.map(c => [...t.input].filter((_,i) => i%width===c).join(''));
+        return {
+          trace: ['Key    '+spaced(t.key),'Order  '+rank.join(' '),...rows,'Read   '+columns.join(' '),'→ '+t.output].join('\n'),
+          explain: (number===1 ? 'First' : 'Second')+' columnar pass. The key '+t.key+' comes from chain digits '+
+            (number===1 ? '11–15' : '16–22')+'. Write in rows, then read down the columns in order. Equal key digits go left to right.'
+        };
+      }
+      function show(index) {
+        at = Math.max(0,Math.min(index,stages.length-1));
+        back.disabled = !at;
+        next.disabled = at===stages.length-1;
+        count.textContent = (at+1)+' of '+stages.length;
+        display.textContent = stages[at].trace;
+        explain.textContent = stages[at].explain;
+      }
+      live([key,text],() => {
+        const s = engine.vic.stages(clean(text.value).slice(0,40),key.value);
+        if (!s.letters) {
+          stages = [{trace:'—',explain:'Enter letters A–Z.'}];
+          return show(0);
+        }
+        const n = s.checkerboard.length, chain = s.chain;
+        const carry = range(n).find(i => +s.checkerboard[i]+s.stream[i]>=10);
+        const last = pass(s.passes[1],2);
+        stages = [
+          {trace: aligned(['Letter','Digits'],[[...s.letters],s.groups],8)+'\n'+n+' digits  '+s.checkerboard,
+            explain: 'Checkerboard. A letter in the top row takes one digit. Every other letter takes two, starting with 8 or 9.'},
+          {trace: 'Keyword '+s.keyword+'\nFirst ten  '+chain.slice(0,10).join(' ')+'\n'+
+            range(3).map(i => 'd'+(11+i)+' = d'+(1+i)+' + d'+(2+i)+' = '+chain[i]+' + '+chain[i+1]+' → '+chain[10+i]).join('\n')+
+            '\nStream\n'+range(Math.ceil(n/12)).map(i => s.stream.slice(i*12,i*12+12).join(' ')).join('\n'),
+            explain: 'Digit stream. Keep the last digit of each keyword letter’s alphabet position (A=1 … I=9, J=0, K=1 …), repeating the keyword to fill ten digits. Each new digit adds the digits ten and nine places back and keeps the last digit. In this model the same chain also supplies both transposition keys.'},
+          {trace: aligned(['Board','Stream','Sum'],[[...s.checkerboard],s.stream.map(String),[...s.added]],12),
+            explain: 'Add without carrying. '+(carry===undefined ? '' : s.checkerboard[carry]+' + '+s.stream[carry]+' gives '+s.added[carry]+', not '+
+              (+s.checkerboard[carry]+s.stream[carry])+'. ')+'After this step, 8 and 9 no longer mark pairs. Without the stream, a reader cannot tell where letters begin.'},
+          pass(s.passes[0],1),
+          {trace: last.trace, explain: last.explain+' The passes move digits but change none. Press Run this message in the demo to compare.'}
+        ];
+        show(at);
+      });
     },
     disk(p) {
       const setting = id('demo-key-alberti');

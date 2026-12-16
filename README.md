@@ -54,6 +54,11 @@ The companion mystery can be started directly online or opened with the book's f
 
 This section summarizes changes readers can see or use. The [commit history](https://github.com/systemslibrarian/cipher-museum/commits/main/) also records smaller wording, citation, and maintenance edits.
 
+### Great Cipher and VIC practice — 16 December 2026
+
+- Added three guided exercises and rebuilt a fourth, bringing the total to 43 across 31 pages. On the [Great Cipher](ciphers/great-cipher.html#practice), read an invented dispatch with a page of the practice codebook, including a null and an erase sign, then start from a repeated run of numbers and test a reading against the rest of the message. On [VIC](ciphers/vic.html#practice), split straddling-checkerboard digits that carry no separators, then follow one message through the stream addition and both columnar passes. Each trace reads the exhibit's own engine, so it always matches the demo output. They join the two [Vigenère exercises](ciphers/vigenere.html#practice).
+- Corrected the Great Cipher demo notes. Its teaching codebook gives each syllable and letter a single number, and its syllables are two letters long.
+
 ### Guided practice and source comparisons — 13 December 2026
 
 - Added 40 original guided exercises with explanations across 30 pages. Try [crossing the end of the alphabet in Caesar](ciphers/caesar.html#practice), [deciding whether a Playfair sender wrote that X](ciphers/playfair.html#practice), or [testing the most frequent letter in your first codebreak](first-codebreak.html#practice). The exercise script and styles are precached, so practice on pages a class has already opened keeps working offline.

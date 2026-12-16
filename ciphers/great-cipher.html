@@ -22,6 +22,7 @@
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="stylesheet" href="../css/museum.css">
+<link rel="stylesheet" href="../css/handwork.css">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -79,6 +80,19 @@
 </div>
 
 <div class="demo-section" data-cipher="greatCipher"></div>
+
+<section class="handwork" aria-label="Guided practice" id="practice">
+  <details id="try-codebook" open>
+    <summary>Read a dispatch with the codebook</summary>
+    <p>This invented dispatch uses the demo’s practice codebook. A number can stand for a two-letter syllable, a single letter, nothing at all, or an instruction to erase the previous letter. Decode all twelve numbers before you step through them.</p>
+    <div data-practice="codebook"></div>
+  </details>
+  <details id="try-repeats">
+    <summary>Start from a repeated run</summary>
+    <p>Without the codebook, a solver can begin with repeats. The sample dispatch mentions the enemy twice, so a run of numbers comes back. Guess a reading for that run and see where its numbers turn up elsewhere. Bazeries tested syllable readings, including groups for <em>les ennemis</em>, and extended the partial readings that held.</p>
+    <div data-practice="repeats"></div>
+  </details>
+</section>
 
 <div class="exhibit-layout">
   <div class="exhibit-main">
@@ -151,7 +165,7 @@
           <figcaption class="figure-caption">Illustrative code numbers, not a historical key: syllables, nulls and an erasure instruction. This diagram’s erase-one-letter rule is a teaching convention.</figcaption>
         </figure>
 
-        <p style="margin-top:1rem;">In the museum’s model, the encoder works through the message picking the longest matching codeword from the generated book — <code>RE</code>, <code>EN</code>, <code>TRE</code>, etc. — falling back to single letters only when no syllable matched. Occasionally the clerk would sprinkle in null codes as decoys. To decrypt, you needed the codebook in front of you. Without it, the message was just a long list of three-digit numbers.</p>
+        <p style="margin-top:1rem;">In the museum’s model, the encoder works through the message picking the longest matching codeword from the generated book — two-letter syllables such as <code>RE</code>, <code>EN</code> and <code>TH</code> — falling back to single letters only when no syllable matched. Occasionally the clerk would sprinkle in null codes as decoys. To decrypt, you needed the codebook in front of you. Without it, the message was just a long list of three-digit numbers.</p>
       </div>
     </div>
 
@@ -226,7 +240,7 @@
       <div class="panel-head"><span class="panel-icon" aria-hidden="true"><svg class="icon" width="17" height="17"><use href="../images/icons.svg#i-puzzle"/></svg></span><span class="panel-title">About this Demo</span></div>
       <div class="panel-body">
         <p>Bazeries reconstructed 587 equivalents; this widget does not reproduce that historical key. This demo uses a teaching-scale codebook — 50 common digrams + 26 letters + 6 nulls + 1 "delete previous" trap (83 codewords) — deterministically generated from the Codebook Seed.</p>
-        <p style="margin-top:.75rem;">Try encoding the same message under two different Codebook Seeds: notice how the output changes because common syllables have multiple codes and nulls are sprinkled in at seed-determined positions. Decoding always recovers the original (provided the seed matches).</p>
+        <p style="margin-top:.75rem;">Try encoding the same message under two different Codebook Seeds: the seed decides which number stands for each syllable and letter, and where the nulls fall. In this teaching book each syllable and letter has a single number, unlike the homophones Kahn describes. Decoding recovers the original when the seed matches.</p>
       </div>
     </div>
 
@@ -274,5 +288,6 @@
 <script src="../js/demo-loader.min.js"></script>
 <script src="../js/nav.js" defer></script>
 <script src="../js/lightbox.js"></script>
+<script src="../js/handwork.js" defer></script>
 </body>
 </html>

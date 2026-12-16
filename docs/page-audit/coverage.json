@@ -664,10 +664,10 @@
       "path": "ciphers/babington.html",
       "title": "The Babington Plot Cipher (1586) — The Cipher Museum",
       "words": 1374,
-      "sha256": "4fb608c52e31025ec4cd823d5c261900075c8d1c47bedb1bfcf0b18166226f98",
+      "sha256": "05bbb62c9a42c6af99ffc654c4fb0124f4209fe44bba11ca3008007ff9c1d4d1",
       "status": "bounded review and local release validation complete",
       "sources": [],
-      "notes": "2026-12-13: Added original guided practice to make the procedure observable (One sign, three possible jobs). Static body word count. See tests/test-handwork.js for interaction checks. Older review statements concern the prior revision. Final exhibit_final_read consistency reread covered the complete public prose, metadata, displayed examples, sidebars and related cards. Corrections and exact review limits are recorded in tmp/exhibit-final-handoff.md. Existing source checks apply only to their recorded passages; no every-fact certification. Book invitation follow-up (2026-11-02): sourced routes/context and working reader exercises; see docs/book-companion-invitations.md for scope and validation. Follow-up to the November review: content-hash bundle URLs bypass an older cache-first service worker on the first online visit; the current worker revalidates JavaScript and retains an offline fallback. No historical prose changed. 2 Nov 2026 (PR #31): the two Babington script tags now carry content-hash query strings (?v=...), stamped by scripts/build-min.js from the bundle bytes. A returning reader holding the previous cache-first service worker fetches the corrected teaching model on the first online visit instead of replaying a stale engine. Delivery mechanism only; no historical, cryptographic or evidentiary claim changed. Source register: pending. The page cites Simon Singh, The Code Book, chapter 1, and Alan Bryson, “The Gallows Letter” (British Library). The only Singh Code Book entry in the register (SINGH-BOOK-POSITIONING) is the author’s description of the book, not the book, so no identity is assigned. 28 November 2026: Refreshed the shared demo bundle reference after correcting the Kryha demo label.",
+      "notes": "2026-12-13: Added original guided practice to make the procedure observable (One sign, three possible jobs). Static body word count. See tests/test-handwork.js for interaction checks. Older review statements concern the prior revision. Final exhibit_final_read consistency reread covered the complete public prose, metadata, displayed examples, sidebars and related cards. Corrections and exact review limits are recorded in tmp/exhibit-final-handoff.md. Existing source checks apply only to their recorded passages; no every-fact certification. Book invitation follow-up (2026-11-02): sourced routes/context and working reader exercises; see docs/book-companion-invitations.md for scope and validation. Follow-up to the November review: content-hash bundle URLs bypass an older cache-first service worker on the first online visit; the current worker revalidates JavaScript and retains an offline fallback. No historical prose changed. 2 Nov 2026 (PR #31): the two Babington script tags now carry content-hash query strings (?v=...), stamped by scripts/build-min.js from the bundle bytes. A returning reader holding the previous cache-first service worker fetches the corrected teaching model on the first online visit instead of replaying a stale engine. Delivery mechanism only; no historical, cryptographic or evidentiary claim changed. Source register: pending. The page cites Simon Singh, The Code Book, chapter 1, and Alan Bryson, “The Gallows Letter” (British Library). The only Singh Code Book entry in the register (SINGH-BOOK-POSITIONING) is the author’s description of the book, not the book, so no identity is assigned. 28 November 2026: Refreshed the shared demo bundle reference after correcting the Kryha demo label. 16 December 2026: Refreshed the shared demo bundle reference after adding read-only VIC and Great Cipher views for guided practice. No Babington prose or behaviour changed.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
       "final_prose_review": {
         "reader": "exhibit_final_read",
@@ -2563,13 +2563,13 @@
     {
       "path": "ciphers/great-cipher.html",
       "title": "The Great Cipher (Grand Chiffre des Rossignols) — The Cipher Museum",
-      "words": 1092,
-      "sha256": "535962b33a3d1950ac3a3391568f664fa4650e97959e534834b6c6e79f246799",
+      "words": 1212,
+      "sha256": "c8df7d1385f1e2d9ded0cfc32280c975aa8a3757552d721ecedcee1ee2c826e6",
       "status": "bounded review and local release validation complete",
       "sources": [
         "KAHN-1996"
       ],
-      "notes": "Final reread directly checked Kahn supplied lines6825–6860 and35255–35385: Bonaventure and son Antoine-Bonaventure,587 equivalents, historical erasure sign and disputed Bulonde/mask interpretation. Invented model parsing distinguished from historical procedure; unsupported quoted order replaced by bounded paraphrase.",
+      "notes": "2026-12-16: Added original guided practice (Read a dispatch with the codebook; Start from a repeated run). Both exercises read the teaching engine's read-only book() listing and decode(), so traces cannot disagree with the demo. Corrected two demo descriptions that contradicted the engine: the teaching codebook gives each syllable and letter a single number (no homophones), and its syllables are two letters long (TRE removed from the model example). The practice prompt's Bazeries sentence restates the existing How It Was Broken panel; no new historical claim. See tests/test-handwork.js for interaction checks. Older review statements concern the prior revision. Final reread directly checked Kahn supplied lines6825–6860 and35255–35385: Bonaventure and son Antoine-Bonaventure,587 equivalents, historical erasure sign and disputed Bulonde/mask interpretation. Invented model parsing distinguished from historical procedure; unsupported quoted order replaced by bounded paraphrase.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
       "final_prose_review": {
         "reader": "exhibit_final_read",
@@ -5486,13 +5486,13 @@
     {
       "path": "ciphers/vic.html",
       "title": "VIC Cipher — The Cipher Museum",
-      "words": 720,
-      "sha256": "a40ac238c7e55ebd39147627c45784977ea3bbfcf31d5d16f7a966dcb06e9846",
+      "words": 766,
+      "sha256": "185c7a23072417a8fc6a6e452d69ea3bfe665a1daf4b91d000356ddff4ea7615",
       "status": "bounded review and local release validation complete",
       "sources": [
         "FBI-HOLLOW-NICKEL"
       ],
-      "notes": "2026-12-13: Added original guided practice to make the procedure observable (What the teaching model leaves out). Static body word count. See tests/test-handwork.js for interaction checks. Older review statements concern the prior revision. FBI1957case recovery distinguished fromallNSAattackclaims; actualbrowsercheckerboard/addition/twoordinarytranspositions distinguished fromhistoricaldisruptedtransposition. Final public-prose consistency reread completed by corpus_utilities; source and runtime limits remain separate.",
+      "notes": "2026-12-16: Guided practice expanded to two exercises: Split the digits without separators (new) and Follow one message through the model (rebuilt as a five-stage trace read from the engine's stages() view, which reuses encode()'s own functions). The historical-comparison reveal text is unchanged; no historical prose changed. See tests/test-handwork.js for interaction checks. Older review statements concern the prior revision. 2026-12-13: Added original guided practice to make the procedure observable (What the teaching model leaves out). Static body word count. See tests/test-handwork.js for interaction checks. Older review statements concern the prior revision. FBI1957case recovery distinguished fromallNSAattackclaims; actualbrowsercheckerboard/addition/twoordinarytranspositions distinguished fromhistoricaldisruptedtransposition. Final public-prose consistency reread completed by corpus_utilities; source and runtime limits remain separate.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
       "final_prose_review": {
         "reader": "corpus_utilities",

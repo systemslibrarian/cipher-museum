@@ -81,9 +81,14 @@
 <div class="demo-section" data-cipher="vic"></div>
 
 <section class="handwork" aria-label="Guided practice" id="practice">
-  <details id="try-vic" open>
-    <summary>What the teaching model leaves out</summary>
-    <p>The checkerboard tells us how letters became digits. It cannot tell us the order in which the digits travelled. Which steps of the full system are missing here?</p>
+  <details id="try-straddle" open>
+    <summary>Split the digits without separators</summary>
+    <p>With the demo’s starting keyword SNOWFALL, the top row of the board holds S N O W F A L B on the digits 0 to 7. Read 58382191 before you split it below. Which digits warn you that a second digit is coming?</p>
+    <div data-practice="straddle"></div>
+  </details>
+  <details id="try-vic">
+    <summary>Follow one message through the model</summary>
+    <p>After the checkerboard, the museum’s model adds a digit stream without carrying and then makes two columnar passes. Predict the step after which someone without the key can no longer split the digits into letters. Then step through and check. The historical comparison below lists what the model leaves out.</p>
     <div data-practice="vic"></div>
   </details>
 </section>
