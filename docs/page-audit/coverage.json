@@ -1113,8 +1113,8 @@
     {
       "path": "ciphers/bombe.html",
       "title": "Turing–Welchman Bombe — The Cipher Museum",
-      "words": 519,
-      "sha256": "bfc3bf624f9a8f41553b1ce6217b626823b3e5969e2a59716c8f5c33e8834764",
+      "words": 591,
+      "sha256": "b67cba1be6cdb9c7486c8a382d2b8ad85ab5b71dceae767053810176659c1014",
       "status": "bounded content and interaction review; current deployment tracked by the implementation pull request",
       "sources": [
         "TNMOC-BOMBE",
@@ -1122,7 +1122,7 @@
         "ERSKINE-NAVAL-2008",
         "SALE-BOMBE-CHECKING-MACHINE"
       ],
-      "notes": "TNMOC confirms March 1940 Victory and August 1940 Agnes. Existing distinction retained; machine is candidate filter, not an automatic complete decipherment. Final public-prose consistency reread completed by exhibit_final_read; source and runtime limits remain separate.\n3 November 2026: Added the link to the explicitly fictional intercept-to-intelligence exercise. Existing machine constraints and historical wording retained.\n28 November 2026: Added Murray’s firsthand description of reading a possible plugboard connection by touch, with the uncertainty about Ming’s identification. Sources: Murray, p. 45, and Marks, note 39 (10.1080/01611194.2016.1257525). 28 November 2026: Separated installation from operational availability and identified the capture, initial release and time to complete six days of decrypts.\n4 December 2026: Added the separate checking machine’s role in testing stops and deriving further plugboard connections.",
+      "notes": "TNMOC confirms March 1940 Victory and August 1940 Agnes. Existing distinction retained; machine is candidate filter, not an automatic complete decipherment. Final public-prose consistency reread completed by exhibit_final_read; source and runtime limits remain separate.\n3 November 2026: Added the link to the explicitly fictional intercept-to-intelligence exercise. Existing machine constraints and historical wording retained.\n28 November 2026: Added Murray’s firsthand description of reading a possible plugboard connection by touch, with the uncertainty about Ming’s identification. Sources: Murray, p. 45, and Marks, note 39 (10.1080/01611194.2016.1257525). 28 November 2026: Separated installation from operational availability and identified the capture, initial release and time to complete six days of decrypts.\n4 December 2026: Added the separate checking machine’s role in testing stops and deriving further plugboard connections.\n17 December 2026: Added a bounded machine-time sidebar on Hut 6 and Hut 8 and allocation in 1942; Christopher Smith, Mechanising the Information War, PDF pp. 27–30. Earlier full-page and release evidence applies to its prior snapshot.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
       "final_prose_review": {
         "reader": "exhibit_final_read",
@@ -1756,11 +1756,11 @@
     {
       "path": "ciphers/dancing-men.html",
       "title": "Conan Doyle's Dancing Men — The Cipher Museum",
-      "words": 471,
-      "sha256": "a46fc28f8d41f0e78446da471161558321c08c7185bfe2a17cd7d8e3fcd0a124",
+      "words": 469,
+      "sha256": "a24712637e88ffd6374a22b386fac46d1d09105a9957f93a7d654c5880fc1fc2",
       "status": "bounded review and local release validation complete",
       "sources": [],
-      "notes": "2026-12-13: Added original guided practice to make the procedure observable (Spot the word boundary). Static body word count. See tests/test-handwork.js for interaction checks. Older review statements concern the prior revision. Final exhibit_final_read consistency reread covered the complete public prose, metadata, displayed examples, sidebars and related cards. Corrections and exact review limits are recorded in tmp/exhibit-final-handoff.md. Existing source checks apply only to their recorded passages; no every-fact certification.",
+      "notes": "2026-12-13: Added original guided practice to make the procedure observable (Spot the word boundary). Static body word count. See tests/test-handwork.js for interaction checks. Older review statements concern the prior revision. Final exhibit_final_read consistency reread covered the complete public prose, metadata, displayed examples, sidebars and related cards. Corrections and exact review limits are recorded in tmp/exhibit-final-handoff.md. Existing source checks apply only to their recorded passages; no every-fact certification.\n17 December 2026: Corrected the historical explanation to distinguish Holmes’s first 15-symbol sample, tentative flag rule and later NEVER inference from the interactive; original Strand, pp. 614–615. Earlier full-page and release evidence applies to its prior snapshot.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
       "final_prose_review": {
         "reader": "exhibit_final_read",
@@ -2921,8 +2921,8 @@
     {
       "path": "ciphers/jn-25.html",
       "title": "JN-25 (Japanese Naval Code) - The Cipher Museum",
-      "words": 839,
-      "sha256": "8d2ecf0ef815123f690e06b9662a7627fc324fa10a434ce82ba5cfcb8fc9767e",
+      "words": 1008,
+      "sha256": "f3ae5a92cbae14615229b6185fc8e01af5a45d240d530c01d79db1ddf41f66b2",
       "status": "bounded review and local release validation complete",
       "sources": [
         "ROCHEFORT-WATER-2021",
@@ -2930,7 +2930,7 @@
         "CHRISTENSEN-JN25-2026",
         "ERSKINE-HOLDEN-1999"
       ],
-      "notes": "Removed claim additives must be fully stripped before any usefulstatistics; AF report contributedtoassessment, notsoledeploymentcause; codebookeditionsvaried. Final public-prose consistency reread completed by teaching_pages; source and runtime limits remain separate. Developmental book revision, November 2026: added Driscoll and Rochefort context with bibliographic sources. Book invitation follow-up (2026-11-02): sourced routes/context and working reader exercises; see docs/book-companion-invitations.md for scope and validation. 28 November 2026: Added the December 1944 decision on sharing intelligence with the British Pacific Fleet, checked against Robb-Webb, pp. 776–777. 28 November 2026: Distinguished the early British and U.S. attacks, the Singapore exchange, the work in Melbourne and HYPO’s later entry. 2 December 2026: Clarified that the demo uses the earlier no-carry addition method and that some 1945 variants used conversion squares. Source: Christensen, table 3 and notes 16 and 20.",
+      "notes": "Removed claim additives must be fully stripped before any usefulstatistics; AF report contributedtoassessment, notsoledeploymentcause; codebookeditionsvaried. Final public-prose consistency reread completed by teaching_pages; source and runtime limits remain separate. Developmental book revision, November 2026: added Driscoll and Rochefort context with bibliographic sources. Book invitation follow-up (2026-11-02): sourced routes/context and working reader exercises; see docs/book-companion-invitations.md for scope and validation. 28 November 2026: Added the December 1944 decision on sharing intelligence with the British Pacific Fleet, checked against Robb-Webb, pp. 776–777. 28 November 2026: Distinguished the early British and U.S. attacks, the Singapore exchange, the work in Melbourne and HYPO’s later entry. 2 December 2026: Clarified that the demo uses the earlier no-carry addition method and that some 1945 variants used conversion squares. Source: Christensen, table 3 and notes 16 and 20.\n17 December 2026: Added a read-and-reveal exercise separating intercept, translation and undocumented command-receipt date; Jacobsen, p. 203, section B. No simulator change. Earlier full-page and release evidence applies to its prior snapshot.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
       "final_prose_review": {
         "reader": "teaching_pages",
@@ -3890,14 +3890,14 @@
     {
       "path": "ciphers/nomenclator.html",
       "title": "Nomenclator — The Cipher Museum",
-      "words": 1417,
-      "sha256": "0d1ee33f350cef37b60fc2aa2bf06d5dadd901d59c16ed51f8569501ebbd237f",
+      "words": 1527,
+      "sha256": "5bca29457b6e3a03db49fae740c30e4bbe0f149175f571a994fe083edb16e44b",
       "status": "bounded review and local release validation complete",
       "sources": [
         "KAHN-1996",
         "LEIGHTON-1977"
       ],
-      "notes": "1379Lavinde versus1401Mantua distinction; invented entries labelled; no automatic complete-codebook recovery or direct compression-security equivalence. Final public-prose consistency reread completed by research_cases; source and runtime limits remain separate. 25 Nov 2026: Added a schematic of letter and word positions in the 1583 Bavarian dot cipher, with the word Kayser as Leighton’s example.\n28 November 2026: Added an invented group-spacing exercise for Medici’s 1624 cipher and distinguished the French and Madrid dispatches. Source: Bonavoglia, pp. 340–341, figs. 8–9 (10.1080/01611194.2021.1901797), and the Madrid facsimile.\n28 November 2026: Added the Prague dispatch of 5 December 1580 and distinguished its surviving deciphering grid from Bonavoglia’s reconstructed reading. Source: Bonavoglia, pp. 41–46, figs. 1–4 (CL22204).",
+      "notes": "1379Lavinde versus1401Mantua distinction; invented entries labelled; no automatic complete-codebook recovery or direct compression-security equivalence. Final public-prose consistency reread completed by research_cases; source and runtime limits remain separate. 25 Nov 2026: Added a schematic of letter and word positions in the 1583 Bavarian dot cipher, with the word Kayser as Leighton’s example.\n28 November 2026: Added an invented group-spacing exercise for Medici’s 1624 cipher and distinguished the French and Madrid dispatches. Source: Bonavoglia, pp. 340–341, figs. 8–9 (10.1080/01611194.2021.1901797), and the Madrid facsimile.\n28 November 2026: Added the Prague dispatch of 5 December 1580 and distinguished its surviving deciphering grid from Bonavoglia’s reconstructed reading. Source: Bonavoglia, pp. 41–46, figs. 1–4 (CL22204).\n17 December 2026: Added the 1893 Cifra X case, distinguishing designated shared codes from matching copies; Alvarez, p. 115 n. 35. Checked the article scan, not the letters it cites. Earlier full-page and release evidence applies to its prior snapshot.",
       "wording_updates_2026_11_23": {
         "scope": "Recorded the already-merged Jacobite key-sharing callout and source availability note from PR #60. Rocher §4.3 documents reuse and distribution, not demonstrated compromise; no new exhibit changes here.",
         "limits": "Bounded wording and source update only; prior audit records describe earlier snapshots."
@@ -6005,8 +6005,8 @@
     {
       "path": "cryptanalysis.html",
       "title": "Cryptanalysis Techniques — The Cipher Museum",
-      "words": 2437,
-      "sha256": "8ada248953346666106950426f77467085f88ce71d8669f8ea4c45a03c478e7b",
+      "words": 2462,
+      "sha256": "18d07468b6f4b41ea0fe90da440b49c693f70f6858b3b95ec1bbb7852938a99a",
       "status": "4 November 2026 research-follow-up implementation; validation scoped in the linked receipt",
       "sources": [
         "HOLDEN-2017",
@@ -6017,7 +6017,7 @@
         "LASRY-2018",
         "ERSKINE-PURPLE-1997"
       ],
-      "notes": "Complete static/SVG/dynamic explanation review. Frequency and IC overclaims removed; Kasiski final-substring and annealing current-state acceptance bugs corrected; candidate HTML escaped. Playground 137/137, IC 0/1 and short-input checks, Kasiski endpoint, additive known answer and independent seeded annealing trace passed. 28 November 2026: Corrected the name of the U.S. Army Signal Intelligence Service in the Purple account.",
+      "notes": "Complete static/SVG/dynamic explanation review. Frequency and IC overclaims removed; Kasiski final-substring and annealing current-state acceptance bugs corrected; candidate HTML escaped. Playground 137/137, IC 0/1 and short-input checks, Kasiski endpoint, additive known answer and independent seeded annealing trace passed. 28 November 2026: Corrected the name of the U.S. Army Signal Intelligence Service in the Purple account.\n17 December 2026: Retitled the Al-Kindi entry as an account of a method, and summarized his rules for corroborating frequency guesses; 1987 Damascus Arabic edition, pp. 216–218. No interactive change. Earlier full-page and release evidence applies to its prior snapshot.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
       "final_prose_review": {
         "reader": "teaching_pages",
