@@ -7981,8 +7981,8 @@
     {
       "path": "halls/culture.html",
       "title": "Hall XIII: Cipher Culture — The Cipher Museum",
-      "words": 429,
-      "sha256": "9d334b0f6b6d4a090eb22acee0a5a9f1c90ffa6a2aaa45a0bb651561fc5884bc",
+      "words": 428,
+      "sha256": "1877b208f2d99d53269140fd65d64545517224a377206ddc2fcb3735828101fe",
       "status": "bounded review and local release validation complete",
       "sources": [],
       "notes": "Navigation/tour final reread reconciled dates, card summaries, count categories, teaching-model limits and mathematical assumptions with corrected exhibits. Five tours/51stops,12flow routes, quizzes and normal/blocked/malformed storage checked in targeted tests.",
@@ -8002,7 +8002,15 @@
         "evidence": "docs/page-audit/browser-final.json",
         "scope": "HTTP200, no uncaught script error or document overflow; external requests blocked; this is not factual certification."
       },
-      "release_validation": "Local checks and GitHub CI passed; complete artifact deployed.26representative live files checked separately in live-verification.json."
+      "release_validation": "Local checks and GitHub CI passed; complete artifact deployed.26representative live files checked separately in live-verification.json.",
+      "current_revision": {
+        "date": "2026-12-26",
+        "change_type": "layout-repair",
+        "notes": "The eight exhibit cards used class names (exhibit-grid, exhibit-card) that museum.css never defined, so they rendered as one run-on block of text. Converted them to the cipher-gallery / cipher-card markup the other halls use, with registry exhibit numbers in place of hall ordinals. Card names, descriptions and dates are unchanged. scripts/build-trust-labels.js then added each exhibit's generated trust label to the new cards, as on the other halls.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "validation": "Local Chrome at 1280px and 390px; structural, accessibility, local-link and count tests.",
+        "previous_sha256": "9d334b0f6b6d4a090eb22acee0a5a9f1c90ffa6a2aaa45a0bb651561fc5884bc"
+      }
     },
     {
       "path": "halls/machines.html",
@@ -8293,11 +8301,11 @@
     {
       "path": "halls/unsolved.html",
       "title": "Hall XII: Unsolved Ciphers — The Cipher Museum",
-      "words": 547,
-      "sha256": "d53497cc2abe16d31ca0872cdef59913a7abded8929458ffde942eb5e7be6eda",
+      "words": 562,
+      "sha256": "e695303c6041754ee50221f12970162acdac918ac8da5425e6f758606b8a32df",
       "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [],
-      "notes": "Navigation/tour final reread reconciled dates, card summaries, count categories, teaching-model limits and mathematical assumptions with corrected exhibits. Five tours/51stops,12flow routes, quizzes and normal/blocked/malformed storage checked in targeted tests.",
+      "notes": "Navigation/tour final reread reconciled dates, card summaries, count categories, teaching-model limits and mathematical assumptions with corrected exhibits. Five tours/51stops,12flow routes, quizzes and normal/blocked/malformed storage checked in targeted tests. Earlier revision note: Added the Naibbe 175 companion panel, framed as a modern construction to try rather than identification of the manuscript.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
       "final_prose_review": {
         "reader": "navigation_tours",
@@ -8317,14 +8325,11 @@
       "release_validation": "Local checks and GitHub CI passed; complete artifact deployed.26representative live files checked separately in live-verification.json.",
       "current_revision": {
         "date": "2026-12-26",
-        "previous_sha256": "d0ac2958d0e2bbaae9efd9670f5ae356638576993c9b5c9c01dd7c963aa27ea2",
-        "previous_status": "bounded review and local release validation complete",
-        "comparison_baseline": "6a716b5",
-        "change_type": "hall-navigation",
-        "notes": "Added the Naibbe 175 companion panel, framed as a modern construction to try rather than identification of the manuscript.",
-        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "change_type": "layout-repair",
+        "notes": "The ten exhibit cards used class names (exhibit-grid, exhibit-card) that museum.css never defined, so they rendered as one run-on block of text. Converted them to the cipher-gallery / cipher-card markup the other halls use, with registry exhibit numbers in place of hall ordinals. Split the 80-word note on how an unsolved case becomes solved into a four-item list. Card names, descriptions and dates are unchanged. scripts/build-trust-labels.js then added each exhibit's generated trust label to the new cards, as on the other halls.",
         "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
-        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
+        "validation": "Local Chrome at 1280px and 390px; structural, accessibility, local-link and count tests.",
+        "previous_sha256": "d53497cc2abe16d31ca0872cdef59913a7abded8929458ffde942eb5e7be6eda"
       }
     },
     {

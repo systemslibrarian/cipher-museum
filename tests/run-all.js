@@ -80,6 +80,7 @@ const suites = [
   'tests/test-floradora-workbench.js',
   'tests/test-workbench-examples.js',
   'tests/test-structural.js',
+  'tests/test-hall-styles.js',
   'tests/test-local-links.js',
   'tests/test-nav-reciprocity.js',
   'tests/test-nav-active.js',
