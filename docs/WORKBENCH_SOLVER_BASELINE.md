@@ -1,0 +1,77 @@
+# Ciphertext-only baseline for the v0.9 ciphers
+
+`solvers/workbench.js` attacks twelve of the fifteen ciphers added in
+[corpus v0.9](../public/corpus/v0.9/README.md). It is given the cipher type and
+the ciphertext. It never sees a key, a plaintext or a note.
+
+## Results
+
+All 30 `blind` records of each type, run once after the method was fixed:
+
+| `cipher_type` | Solved exactly | Letters right | Fragments recovered |
+|---|---:|---:|---:|
+| `pollux` | 30/30 | 100.0% | 100.0% |
+| `morbit` | 30/30 | 100.0% | 100.0% |
+| `quagmire_i` | 26/30 | 99.6% | 97.1% |
+| `quagmire_ii` | 29/30 | 97.2% | 96.7% |
+| `quagmire_iii` | 25/30 | 84.5% | 83.3% |
+| `quagmire_iv` | 2/30 | 22.7% | 10.6% |
+| `gromark` | 30/30 | 100.0% | 100.0% |
+| `ragbaby` | 30/30 | 100.0% | 100.0% |
+| `hebern` | 30/30 | 100.0% | 100.0% |
+| `swagman` | 6/30 | 39.8% | 82.1% |
+| `cadenus` | 27/30 | 90.8% | 99.2% |
+| `naibbe` | 30/30 | 100.0% | 100.0% |
+
+- **Solved exactly**: every letter equals `expected_recovery`.
+- **Letters right**: share of positions with the correct letter.
+- **Fragments recovered**: share of the true text's 8-letter runs that appear
+  anywhere in the answer. A high figure beside a low letter score means a
+  transposition was read correctly but its rows or starting point came out in
+  the wrong order.
+
+Full results are in
+[`workbench-v0.9.json`](../data/solver-evaluation/workbench-v0.9.json),
+including every failure.
+
+## Methods
+
+| Cipher | Method |
+|---|---|
+| Pollux, Morbit | Tries every key and drops each one as soon as it cannot be Morse. |
+| Quagmire I–IV | Estimates the period, then searches keyword-style alphabets. Each column's shift is set by letter frequency. |
+| Gromark | Rebuilds the running key from the public primer, then searches the mixed alphabet. |
+| Ragbaby | Every shift is known from word and letter positions, so only the 24-letter alphabet is searched. |
+| Hebern | Searches the 13 wire pairs. |
+| Swagman | Searches the key-square columns, then tries every order of the recovered rows. |
+| Cadenus | Tries every column order and every rotation the keyword rule allows. |
+| Naibbe | Looks words up in its published tables. This is not a statistical attack. |
+
+Scoring uses the museum's own English letter model, built from exhibit text
+before these records existed. No corpus record is in it.
+
+## What these figures do not show
+
+- The messages are short synthetic English built from a limited set of sentence
+  frames. Rates on independent prose, or on real traffic, would differ.
+- The cipher type is given. Identifying the cipher is a separate problem.
+- Both splits are published. "Blind" means not used while developing the
+  solver, not secret. The message lengths were rebalanced across the splits
+  after a first blind run; the solver was not changed between the two runs.
+- Quagmire IV has two unknown alphabets, and most messages of this length defeat
+  this step budget. A better search should beat it.
+- Rockex, Siemens T43 and Floradora are not attacked. Their records use one-time
+  keys, so ciphertext alone cannot identify the message.
+
+## Run it
+
+```sh
+npm run check:workbench-solver                 # replay two results per type
+npm run check:workbench-solver -- --full       # replay all 360, several minutes
+npm run eval:workbench-solver                  # measure again and rewrite the report
+
+node scripts/benchmark-runner.js --corpus public/corpus/v0.9/additions.jsonl \
+  --solvers solvers --types gromark,ragbaby --out /tmp/benchmark
+```
+
+Searches use fixed seeds and step budgets, so results repeat exactly.

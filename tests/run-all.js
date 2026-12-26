@@ -46,6 +46,8 @@ const suites = [
   'tests/test-corpus-supplement-replay.js',
   'tests/test-corpus-eval-v08.js',
   'tests/test-corpus-browser-v08.js',
+  'tests/test-corpus-v09.js',
+  'tests/test-workbench-solver.js',
   'tests/test-book-source-links.js',
   'tests/test-release-identifiers.js',
   'tests/test-search.js',

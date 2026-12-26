@@ -54,6 +54,17 @@
       "local_archive": "public/corpus/v0.8/",
       "status": "complete compressed download served by website; no Zenodo deposit or DOI issued",
       "blocked_on": "For a citable archival release, verify public/corpus/v0.8/SHA256SUMS.txt, tag the committed source and create a Zenodo deposit under dataset_concept_doi before recording its issued DOI."
+    },
+    {
+      "version": "0.9",
+      "doi": null,
+      "records": 101813,
+      "cipher_type_labels": 100,
+      "tag": null,
+      "source_commit": null,
+      "local_archive": "public/corpus/v0.9/",
+      "status": "complete compressed download served by website; no Zenodo deposit or DOI issued",
+      "blocked_on": "For a citable archival release, verify public/corpus/v0.9/SHA256SUMS.txt, tag the committed source and create a Zenodo deposit under dataset_concept_doi before recording its issued DOI."
     }
   ]
 }

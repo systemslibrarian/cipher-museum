@@ -3,11 +3,15 @@
 **v0.6 · 2026-10-11 · 100,326 records · 85 cipher types.**
 
 This file documents the published v0.6 archive. The museum's current
-[v0.8 download](v0.8/all.jsonl.gz) has 100,313 canonical records across
+[v0.9 download](v0.9/all.jsonl.gz) has 101,813 records across 100 types: every
+v0.8 record plus 1,500 exercises for 15 further ciphers. See its
+[scope and verification notes](v0.9/README.md).
+
+The earlier [v0.8 download](v0.8/all.jsonl.gz) has 100,313 canonical records across
 85 types, with 41 historically themed entries and 7 languages. Its
 [release notes](../../docs/releases/corpus-v0.8.md) describe corrections and
 verification. The [on-page browser](../../cipher-corpus.html#corpus-browser)
-uses the [v0.8 sample](v0.8/browser-sample.json) and states each record's
+uses the [v0.9 sample](v0.9/browser-sample.json) and states each record's
 pair-verification and provenance status.
 
 Corrected v0.8 exports are available separately: the

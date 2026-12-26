@@ -3,9 +3,9 @@
 (async function() {
   let records = [];
   if (typeof fetch === 'function') {
-    // Load a balanced v0.8 sample; the published v0.6 sample remains an archive.
+    // Load a balanced v0.9 sample; earlier samples remain in their own folders.
     try {
-      const res = await fetch('public/corpus/v0.8/browser-sample.json');
+      const res = await fetch('public/corpus/v0.9/browser-sample.json');
       if (!res.ok) throw new Error('Corpus HTTP ' + res.status);
       records = await res.json();
       if (!Array.isArray(records)) throw new Error('Invalid corpus response');
@@ -77,13 +77,22 @@
       : '';
   }
 
+  // Ciphers outside the shared Workbench are worked on their own exhibit page.
+  function exhibitLink(rec) {
+    const page = rec.verification_method === 'module_replay' &&
+      /^https:\/\/ciphermuseum\.com\/(ciphers\/[a-z0-9-]+\.html)$/.exec(rec.related_exhibit_url || '');
+    return page ? '<div class="corpus-exhibit" style="margin-top:0.7em"><a href="' + esc(page[1]) + '">Work this cipher on its exhibit page</a></div>' : '';
+  }
+
   function recordStatus(rec) {
     const pair = {
       verified_pair: rec.verification_method === 'engine_replay'
         ? 'Plaintext/ciphertext pair reproduces with a museum engine.'
         : (rec.verification_method === 'documented_computation'
           ? 'Plaintext/ciphertext pair checked by documented computation.'
-          : 'Pair is marked verified; check its stated verification method.'),
+          : (rec.verification_method === 'module_replay'
+            ? 'Plaintext/ciphertext pair reproduces with its exhibit workbench.'
+            : 'Pair is marked verified; check its stated verification method.')),
       unverified_pair: 'Plaintext/ciphertext pair has not been independently verified; do not use as a known-answer test.',
       not_a_pair: 'Plaintext and ciphertext cover different extents; do not use as a known-answer pair.'
     }[rec.pair_status] || 'Pair verification status unknown.';
@@ -94,8 +103,11 @@
       authentic_excerpt: 'Historical excerpt; see the record source for its scope.',
       authentic_artifact: 'Historical artifact; see the record source for its scope.'
     }[rec.authenticity] || 'Provenance not independently verified.';
+    const scope = rec.evaluation_scope === 'supplied_key_only'
+      ? ' One-time key: this message can be read only with its supplied key, so it is not a ciphertext-only challenge.'
+      : '';
     return '<div class="corpus-status">' +
-      '<b>v0.8 record:</b> ' + esc(provenance) + ' ' + esc(pair) + '</div>';
+      '<b>v' + esc(rec.corpus_version) + ' record:</b> ' + esc(provenance) + ' ' + esc(pair) + esc(scope) + '</div>';
   }
 
   // Safely escape HTML to prevent XSS from record data
@@ -193,7 +205,7 @@
       </div>
       <div class="ciphertext-block corpus-ciphertext">${esc(rec.ciphertext)}</div>
       ${recordStatus(rec)}
-      <div class="corpus-visuals" style="margin:0.7em 0 0.7em 0;">
+      <div class="corpus-visuals" style="margin:0.7em 0 0.7em 0;${/[A-Za-z]/.test(rec.ciphertext) ? '' : 'display:none;'}">
         <div><b>Letter Frequency</b></div>
         <canvas width="220" height="60" class="freq-canvas"></canvas>
         <div style="margin-top:0.5em;"><b>Bigram Heatmap</b></div>
@@ -215,10 +227,11 @@
         <div style="font-size:0.93em;color:var(--fg-muted,#bfa76a)">
           <b>Plaintext:</b> <span class="known-plaintext">${esc(rec.plaintext)}</span><br>
           <b>Key:</b> <code>${esc(JSON.stringify(rec.key))}</code><br>
-          <b>Attacks:</b> ${esc((rec.expected_attacks || []).join(', '))}
+          <b>Attacks:</b> ${esc((rec.expected_attacks || []).join(', ') || 'none from the ciphertext alone')}
           ${rec.scoring_notes ? '<br><b>Scoring:</b> ' + esc(rec.scoring_notes) : ''}
         </div>
       </div>
+      ${exhibitLink(rec)}
       ${sourceLink(rec)}
       <div class="corpus-details" style="display:none;margin-top:0.7em;font-size:0.93em;color:var(--fg-muted,#bfa76a);"></div>
     `;

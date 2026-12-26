@@ -64,11 +64,11 @@
     {
       "path": "cipher-corpus.html",
       "title": "Cipher Corpus — Known-Ciphertext Benchmark Library | Cipher Museum",
-      "words": 1109,
-      "sha256": "17e44f1b36664406bae743a66b9bda74731756d4d734e330b930eb0facb61715",
+      "words": 1293,
+      "sha256": "36867bc01339c60d67649d1b1d74ff3473966ccf1b972d1e58f239a63134c6cf",
       "status": "bounded review and local release validation complete; revised in the 29 October 2026 research review",
       "sources": [],
-      "notes": "Complete shipped datasets and manifests checked: v0.6 100326 records/85 types/9 languages/54 historical-labelled; v0.8 100313/85/7/41; 88 engines; 104 browser records match v0.8. Counts do not authenticate historical provenance or measure solver accuracy. 29 Oct 2026 research review R10/R14: added pooled-versus-within-key entropy note (log2(130) bound stated as mathematical inference) and a pointer to the four-task benchmark separation and matched-input recipe. Corpus records, counts and citation unchanged. 1 Nov 2026 follow-up: the matched-input recipe pointer now says the recipe is a specification nobody has run, so no results from it exist. 25 Nov 2026: added the Hugging Face dataset link beside the corrected v0.8 JSONL download so visitors can browse the same release online. Checked the public dataset destination.",
+      "notes": "Complete shipped datasets and manifests checked: v0.6 100326 records/85 types/9 languages/54 historical-labelled; v0.8 100313/85/7/41; 88 engines; 104 browser records match v0.8. Counts do not authenticate historical provenance or measure solver accuracy. 29 Oct 2026 research review R10/R14: added pooled-versus-within-key entropy note (log2(130) bound stated as mathematical inference) and a pointer to the four-task benchmark separation and matched-input recipe. Corpus records, counts and citation unchanged. 1 Nov 2026 follow-up: the matched-input recipe pointer now says the recipe is a specification nobody has run, so no results from it exist. 25 Nov 2026: added the Hugging Face dataset link beside the corrected v0.8 JSONL download so visitors can browse the same release online. Checked the public dataset destination. 26 Dec 2026 (earlier revision): Added a small download/documentation note for 15 supplied-answer workbench reference examples covering 10 exhibit pages. Inputs, full keys/settings, expected ciphertext and recovered text are included for functional conformance. Existing corpus editions, counts, schemas and downloads are unchanged.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
       "final_prose_review": {
         "reader": "corpus_utilities",
@@ -90,11 +90,11 @@
       "research_review_followup_2026_11_01": "revised",
       "current_revision": {
         "date": "2026-12-26",
-        "change_type": "reference-coverage-note",
-        "notes": "Added a small download/documentation note for 15 supplied-answer workbench reference examples covering 10 exhibit pages. Inputs, full keys/settings, expected ciphertext and recovered text are included for functional conformance. Existing corpus editions, counts, schemas and downloads are unchanged.",
+        "change_type": "corpus-v0.9-release",
+        "notes": "Presents corpus v0.9 as the current download: 101,813 records, 100 cipher types, 1,500 additions for the 15 procedures on exhibits 175-184. v0.8 and v0.6 downloads stay available and labeled. Browser sample moved to v0.9 (134 records). Cards now name one-time-key records as supplied-key only, hide letter charts for ciphertext without letters, and link added ciphers to their exhibit page. Counts checked against the shipped v0.9 files. Additions are synthetic; no historical provenance is claimed.",
         "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
-        "validation": "HTMLHint and link-target/JSON-count checks. Earlier browser review remains evidence for the prior page snapshot; this change reuses existing download components without script or style edits.",
-        "previous_sha256": "a72a676bdd5e2743eea1b67ad4c4b563714501ec2a6285c174a8dd189e1a3661"
+        "validation": "Independent re-encipherment of all 1,500 additions, corpus contract validation, HTMLHint, local-link check, DOM card tests, and local Chrome at 1280px and 390px with no script error or document overflow.",
+        "previous_sha256": "17e44f1b36664406bae743a66b9bda74731756d4d734e330b930eb0facb61715"
       }
     },
     {
@@ -9148,8 +9148,8 @@
     {
       "path": "teaching.html",
       "title": "Teaching Resources — The Cipher Museum",
-      "words": 729,
-      "sha256": "f3ba7309b58d8cbc461548c0feeefaa852f769e20f4f52f2bf1d508a3943cca8",
+      "words": 738,
+      "sha256": "3ec835689a453712e9cfd568f44d101afff4815cb833502bb9fa7e5b8f60b7e3",
       "status": "4 November 2026 research-follow-up implementation; validation scoped in the linked receipt",
       "sources": [
         "LASRY-2018"
@@ -9213,6 +9213,14 @@
         "scope": "Updated current Reading the Evidence invitation from four to six activities and described the new comparisons.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "change_type": "resource-link-update",
+        "notes": "Resources list now links the v0.9 schema and verification notes, and keeps the v0.8 correction notes. No teaching text changed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "validation": "HTMLHint and local-link check.",
+        "previous_sha256": "f3ba7309b58d8cbc461548c0feeefaa852f769e20f4f52f2bf1d508a3943cca8"
       }
     },
     {

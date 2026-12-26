@@ -124,6 +124,16 @@ jobs:
       - name: Validate corpus v0.8 against its own contract
         run: npm run validate:corpus:v08
 
+      - name: Build corpus v0.9 from v0.8 and compare it with the committed files
+        run: npm run build:corpus:v09 -- --check
+
+      - name: Verify the complete v0.9 download and generated files
+        working-directory: public/corpus/v0.9
+        run: sha256sum -c SHA256SUMS.txt
+
+      - name: Validate corpus v0.9 against its own contract
+        run: npm run validate:corpus:v09
+
       - name: Verify corrected v0.8 supporting downloads
         run: node scripts/build-corpus-v08-supplements.js --check
 
@@ -165,6 +175,10 @@ jobs:
           test -s all.jsonl.gz
           sha256sum --ignore-missing -c SHA256SUMS.txt
           sha256sum -c supplements-SHA256SUMS.txt
+
+      - name: Verify v0.9 download bytes
+        working-directory: public/corpus/v0.9
+        run: sha256sum -c SHA256SUMS.txt
 
       - name: Setup Pages
         uses: actions/configure-pages@v6

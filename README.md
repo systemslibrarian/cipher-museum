@@ -54,6 +54,11 @@ The companion mystery can be started directly online or opened with the book's f
 
 This section summarizes changes readers can see or use, and its links open the live museum. The [commit history](https://github.com/systemslibrarian/cipher-museum/commits/main/) also records smaller wording, citation, and maintenance edits, and the [docs folder](https://github.com/systemslibrarian/cipher-museum/tree/main/docs) keeps the implementation and verification notes.
 
+### Cipher Corpus v0.9 — 26 December 2026
+
+- Expanded the [Cipher Corpus](https://ciphermuseum.com/cipher-corpus.html#current-corpus) to 101,813 records across 100 cipher types. The 1,500 new exercises give 100 each to the 15 procedures on the new workbench pages, from [Pollux and Morbit](https://ciphermuseum.com/ciphers/pollux-morbit.html) to [Naibbe](https://ciphermuseum.com/ciphers/naibbe.html). Every v0.8 record is kept, and the on-page browser now shows examples of each new cipher.
+- Each new record says whether its ciphertext can fairly be attacked. Rockex, Siemens T43 and Floradora records use one-time keys and are marked for supplied-key practice only. The other twelve ciphers have a measured ciphertext-only solving baseline.
+
 ### Naibbe and historical workbenches — 26 December 2026
 
 - Added [Naibbe](https://ciphermuseum.com/ciphers/naibbe.html), a playable Voynich companion with the published substitution tables, dice and card stages, independent decoding, and descriptive text statistics. It distinguishes a modern construction from a decipherment.
@@ -176,13 +181,14 @@ For a sortable, filterable selection of exhibits (era, type, security, hall, sol
 
 ### 📊 Additional Tools
 
-- **[Cipher Corpus](https://ciphermuseum.com/cipher-corpus.html)** — A library of synthetic challenges and historically themed exercises for classical cryptanalysis. The current v0.8 download has 100,313 records across 85 cipher types; the published v0.6 archive has 100,326. Includes:
+- **[Cipher Corpus](https://ciphermuseum.com/cipher-corpus.html)** — A library of synthetic challenges and historically themed exercises for classical cryptanalysis. The current v0.9 download has 101,813 records across 100 cipher types; the published v0.6 archive has 100,326. Includes:
+    - **Current v0.9 download**: every v0.8 record plus 1,500 new exercises for the 15 procedures on exhibits 175–184, as compressed JSONL. [Download it here](https://ciphermuseum.com/cipher-corpus.html#current-corpus). v0.9 has no Zenodo DOI.
     - **Corrected v0.8 download**: the complete canonical dataset as compressed JSONL, with corrected Two-square pairs, five unsupported citations identified as errata, and v0.7's historical-pair and metadata corrections. [Download and read the change notes](https://ciphermuseum.com/cipher-corpus.html#corrected-corpus). The separately published v0.6 archive keeps its own DOI; v0.8 has no Zenodo DOI.
     - **Challenge Mode** for learners: hides solutions for ciphertext-only practice.
     - **Known Corpus Mode** for teaching, benchmarking, and tool-building: shows all metadata, keys, and plaintexts.
-    - **Versioned exports**: the on-page browser, historical supplement and three-shot evaluation export use corrected v0.8 records. The older JSON, CSV, difficulty, multilingual and noisy exports remain labeled v0.6; its canonical set covers 9 languages, while v0.8 covers 7.
-    - **Quality rules**: Each v0.8 browser card states pair verification and provenance status. Its canonical set contains **41 records labeled historical**. The corrected 87-record historical supplement overlaps 42 canonical IDs (41 historical and one reclassified synthetic Enigma exercise) and contains 45 additional entries that remain unverified and excluded from benchmarks. A documented citation and replay audit distinguishes contextual sources from authentic historical pairs. The original 100-record v0.6 supplement remains available as a labeled archive.
-    - **Cryptanalysis tools**: `scripts/hill-climbing-solver.js` and `scripts/sa-solver.js` for automated monoalphabetic cipher breaking (quadgram scoring; [small-budget evaluation](docs/SOLVER_EVALUATION.md) reports the tested outcomes and limits).
+    - **Versioned exports**: the on-page browser and three-shot evaluation export use v0.9 records; the historical supplement uses corrected v0.8 records. The older JSON, CSV, difficulty, multilingual and noisy exports remain labeled v0.6; its canonical set covers 9 languages, while v0.8 and v0.9 cover 7.
+    - **Quality rules**: Each browser card states pair verification and provenance status. The canonical set contains **41 records labeled historical**. The corrected 87-record historical supplement overlaps 42 canonical IDs (41 historical and one reclassified synthetic Enigma exercise) and contains 45 additional entries that remain unverified and excluded from benchmarks. A documented citation and replay audit distinguishes contextual sources from authentic historical pairs. The original 100-record v0.6 supplement remains available as a labeled archive.
+    - **Cryptanalysis tools**: `scripts/hill-climbing-solver.js` and `scripts/sa-solver.js` for automated monoalphabetic cipher breaking (quadgram scoring; [small-budget evaluation](docs/SOLVER_EVALUATION.md) reports the tested outcomes and limits), and `solvers/workbench.js` for twelve of the ciphers added in v0.9 ([measured baseline](docs/WORKBENCH_SOLVER_BASELINE.md)).
     - **Integration**: Linked from main nav, mobile nav, and footer. Direct integration with Cipher Detective and Workbench.
     - **Accessibility**: Includes skip links, labeled controls and keyboard-navigation checks; this is not a complete WCAG conformance certification.
     - **For educators, learners, and tool builders**: Practice, teach, or benchmark cryptanalysis tools with reproducible, documented examples. Builds on foundational benchmark work by [CipherBank (Li et al., 2025)](https://arxiv.org/pdf/2504.19093).
@@ -420,6 +426,12 @@ archived JSONL and its supporting files from
 [Cipher Corpus v0.6 on Zenodo](https://doi.org/10.5281/zenodo.23297920), or use
 Git LFS when cloning this repository.
 
+The [current v0.9 download](https://ciphermuseum.com/public/corpus/v0.9/all.jsonl.gz)
+contains every v0.8 record plus 1,500 new exercises. Its
+[scope and verification notes](public/corpus/v0.9/README.md) and
+[release notes](docs/releases/corpus-v0.9.md) explain the additions. It has no
+Zenodo DOI.
+
 The [corrected v0.8 full-corpus download](https://ciphermuseum.com/public/corpus/v0.8/all.jsonl.gz)
 is a separate compressed JSONL file served by the website. Its
 [checksum manifest](public/corpus/v0.8/SHA256SUMS.txt),
@@ -568,11 +580,12 @@ npm run test:protocols
 npm run test:naibbe
 npm run test:historical-workbenches
 npm run test:workbench-examples
+npm run check:workbench-solver
 npm run test:links
 node scripts/build-counts.js --check
 ```
 
-Corpus checks need the full v0.6 LFS data described above. CI also rebuilds v0.7 and v0.8 from the frozen archive, validates their contracts, and checks the published download checksums. See the [CI workflow](.github/workflows/ci.yml) for the exact sequence.
+Corpus checks need the full v0.6 LFS data described above. CI also rebuilds v0.7, v0.8 and v0.9 from the frozen archive, validates their contracts, and checks the published download checksums. See the [CI workflow](.github/workflows/ci.yml) for the exact sequence.
 
 With Playwright and Chromium installed, `npm run test:naibbe-visitor` exercises
 the short guided example, restoration of visitor settings, and the desktop/mobile

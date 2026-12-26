@@ -225,7 +225,7 @@ check('the recorder refuses every way of getting it wrong', () => {
     [['0.7', '10.5281/zenodo.1234567'], /placeholder/i, 'a placeholder DOI'],
     [['0.7', 'https://doi.org/10.5281/zenodo.123456'], /is not a DOI/i, 'a URL instead of a DOI'],
     [['0.7', 'zenodo.123456'], /is not a DOI/i, 'a bare record id'],
-    [['0.9', '10.5281/zenodo.99887766'], /not pending/i, 'an unknown version'],
+    [['9.9', '10.5281/zenodo.99887766'], /not pending/i, 'an unknown version'],
     [['0.6', '10.5281/zenodo.99887766'], /not pending/i, 'an already-published version']
   ];
   for (const [argv, pattern, label] of cases) {

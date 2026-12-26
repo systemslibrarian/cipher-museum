@@ -25,4 +25,12 @@ module.exports.solve = function(record) {
 };
 ```
 
-Place solvers in this directory. See `hillclimb.js` and `anneal.js` for reference implementations.
+Place solvers in this directory. `workbench.js` is a working solver for
+twelve of the ciphers added in corpus v0.9; see its
+[measured baseline](../docs/WORKBENCH_SOLVER_BASELINE.md). `hillclimb.js` and
+`anneal.js` are interface placeholders that return the ciphertext unchanged, so
+their scores show the floor and not the strength of those methods.
+
+Solvers should read only `cipher_type` and `ciphertext`. The runner passes the
+whole record, including the answer, so a solver that reads other fields is not
+measuring cryptanalysis.

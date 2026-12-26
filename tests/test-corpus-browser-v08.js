@@ -43,9 +43,15 @@ async function main() {
     'on-page Two-square must use the corrected rectangle rule');
 
   const page = read('cipher-corpus.html');
-  assert.match(page, /100,313 records/);
-  assert.match(page, /v0\.8 · 41 historical records/);
-  assert.match(page, /v0\.8 · 7 languages/);
+  // The page now presents v0.9, which carries every v0.8 record forward.
+  assert.match(page, /101,813 records/);
+  assert.match(page, /100 corpus cipher types/);
+  assert.match(page, /v0\.9 · 41 historical records/);
+  assert.match(page, /v0\.9 · 7 languages/);
+  assert.match(page, /href="public\/corpus\/v0\.8\/all\.jsonl\.gz"/, 'v0.8 stays downloadable');
+  const current = JSON.parse(read('public/corpus/v0.9/browser-sample.json'));
+  const keyOnly = current.find(record => record.id === 'v09-rockex-001');
+  const opened = current.find(record => record.id === 'v09-gromark-001');
   assert.match(page, /published v0\.6 archive has 100,326 records/);
 
   const dom = new JSDOM(page, {
@@ -61,13 +67,13 @@ async function main() {
     let request;
     window.fetch = async url => {
       request = url;
-      return { ok: true, json: async () => [newSquare, historical, citation] };
+      return { ok: true, json: async () => [newSquare, historical, citation, keyOnly, opened] };
     };
     window.eval(read('js/cipher-corpus.js'));
     await new Promise(resolve => setTimeout(resolve, 20));
-    assert.equal(request, 'public/corpus/v0.8/browser-sample.json');
+    assert.equal(request, 'public/corpus/v0.9/browser-sample.json');
     const cards = [...window.document.querySelectorAll('.corpus-card')];
-    assert.equal(cards.length, 3);
+    assert.equal(cards.length, 5);
     assert.equal(cards[0].querySelector('.corpus-ciphertext').textContent, newSquare.ciphertext);
     assert.match(cards[1].querySelector('.corpus-status').textContent,
       /Historical source attribution has not been independently verified/);
@@ -75,6 +81,14 @@ async function main() {
       /do not use as a known-answer test/);
     assert.match(cards[2].querySelector('.corpus-source').textContent,
       /teaching reconstruction, not a verified Suetonius ciphertext/);
+    assert.match(cards[3].querySelector('.corpus-status').textContent, /v0\.9 record:.*exhibit workbench.*only with its supplied key/);
+    assert.match(cards[4].querySelector('.corpus-status').textContent, /v0\.9 record:.*exhibit workbench/);
+    assert.match(cards[3].querySelector('.corpus-known').textContent, /Attacks:\s*none from the ciphertext alone/);
+    assert.equal(cards[3].querySelector('.corpus-visuals').style.display, 'none', 'no letter charts for binary ciphertext');
+    assert.notEqual(cards[4].querySelector('.corpus-visuals').style.display, 'none');
+    assert.equal(cards[4].querySelector('.corpus-exhibit a').getAttribute('href'), 'ciphers/gromark.html');
+    assert.equal(cards[0].querySelector('.corpus-exhibit'), null, 'shared-engine records keep the Workbench route');
+    assert.doesNotMatch(cards[4].querySelector('.corpus-status').textContent, /supplied key/);
   } finally {
     dom.window.close();
   }

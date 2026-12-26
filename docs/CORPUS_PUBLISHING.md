@@ -75,6 +75,15 @@ Serving a downloadable file on GitHub Pages is not a Zenodo deposit; no v0.8
 DOI has been issued. The v0.6 citation on the page applies only to v0.6, not
 the newer download.
 
+## Corpus v0.9 (current website download; no DOI)
+
+v0.9 appends 1,500 exercises for 15 procedures to the unchanged v0.8 records.
+The [release notes](releases/corpus-v0.9.md) and
+[verification notes](../public/corpus/v0.9/README.md) describe it. No v0.9 DOI
+has been issued, and the v0.6 citation does not cover it. The Hugging Face
+mirror still holds v0.8; `scripts/huggingface/` is pinned to that release and
+needs its own reviewed update before it can publish v0.9.
+
 ## Future release checklist
 
 1. Run `npm run validate:corpus`, the version-specific corpus regression test,

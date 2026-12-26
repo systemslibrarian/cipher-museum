@@ -1,0 +1,71 @@
+{
+  "corpus_version": "0.9",
+  "records": 101813,
+  "cipher_types": 100,
+  "languages": 7,
+  "by_source_type": {
+    "synthetic": 101772,
+    "historical": 41
+  },
+  "by_split": {
+    "blind": 30644,
+    "public": 71169
+  },
+  "by_authenticity": {
+    "synthetic": 101772,
+    "reconstruction": 7,
+    "catalogued_unreviewed": 31,
+    "authentic_excerpt": 2,
+    "authentic_artifact": 1
+  },
+  "by_pair_status": {
+    "verified_pair": 101301,
+    "unverified_pair": 510,
+    "not_a_pair": 2
+  },
+  "by_verification_method": {
+    "engine_replay": 99800,
+    "none": 512,
+    "documented_computation": 1,
+    "module_replay": 1500
+  },
+  "by_source_batch": {
+    "0.2": 19869,
+    "0.5": 9488,
+    "2.0": 70656,
+    "0.6": 300,
+    "0.9": 1500
+  },
+  "benchmark_eligible": 101301,
+  "additions_by_evaluation_scope": {
+    "ciphertext_attack": 1200,
+    "supplied_key_only": 300
+  },
+  "normalized_text_length": {
+    "definition": "See scripts/corpus-text-metrics.js",
+    "min": 6,
+    "max": 531,
+    "mean": 60.451
+  },
+  "raw_jsonl_sha256": "9552c3545df18e10bed17980a7047a0f27c57aa3804dfc0676a87fecce7848c1",
+  "additions_to_v08": {
+    "records": 1500,
+    "per_type": {
+      "pollux": 100,
+      "morbit": 100,
+      "quagmire_i": 100,
+      "quagmire_ii": 100,
+      "quagmire_iii": 100,
+      "quagmire_iv": 100,
+      "gromark": 100,
+      "swagman": 100,
+      "cadenus": 100,
+      "ragbaby": 100,
+      "hebern": 100,
+      "rockex": 100,
+      "siemens_t43": 100,
+      "floradora": 100,
+      "naibbe": 100
+    }
+  }
+}

@@ -10,6 +10,8 @@ the transmitted framing of its Gromark example.
 This is a small implementation reference for the museum's dedicated workbench
 modules. It is separate from the archived v0.8 cipher corpus and its engine
 manifest. It does not register new shared engines or change that archive.
+For benchmarking, [corpus v0.9](../public/corpus/v0.9/README.md) has 100 longer
+exercises for each of these 15 procedures.
 The examples establish the stated functional results; they do not establish a
 complete machine reconstruction or statistical properties of generated text.
 

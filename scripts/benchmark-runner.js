@@ -7,17 +7,19 @@ const path = require('path');
 const corpusPath = process.argv.includes('--corpus') ? process.argv[process.argv.indexOf('--corpus') + 1] : null;
 const solversDir = process.argv.includes('--solvers') ? process.argv[process.argv.indexOf('--solvers') + 1] : null;
 const outDir = process.argv.includes('--out') ? process.argv[process.argv.indexOf('--out') + 1] : null;
+const types = process.argv.includes('--types') ? new Set(process.argv[process.argv.indexOf('--types') + 1].split(',')) : null;
 const split = process.argv.includes('--split') ? process.argv[process.argv.indexOf('--split') + 1] : 'public';
 
 if (!corpusPath || !solversDir || !outDir || !['public', 'blind', 'all'].includes(split)) {
-  console.error('Usage: node benchmark-runner.js --corpus <file> --solvers <dir> --out <dir> [--split public|blind|all]');
+  console.error('Usage: node benchmark-runner.js --corpus <file> --solvers <dir> --out <dir> [--split public|blind|all] [--types type1,type2]');
   process.exit(1);
 }
 
 const allRecords = fs.readFileSync(corpusPath, 'utf8').split('\n').filter(Boolean).map(JSON.parse);
 // Records predating the split field are treated as public for compatibility.
 // "blind" is a downloadable evaluation label, not confidential held-out data.
-const splitRecords = allRecords.filter(record => split === 'all' || (record.split || 'public') === split);
+const splitRecords = allRecords.filter(record => (split === 'all' || (record.split || 'public') === split)
+  && (!types || types.has(record.cipher_type)));
 
 // Corpus v0.7 states, per record, whether plaintext and ciphertext are a
 // verified pair. Scoring a solver against a record that is not a known-answer
@@ -26,10 +28,18 @@ const splitRecords = allRecords.filter(record => split === 'all' || (record.spli
 // field are filtered on it; v0.6 and earlier have no such field and are scored
 // whole, as before.
 const declaresEligibility = allRecords.some(record => record.benchmark_eligible !== undefined);
-const records = declaresEligibility
+const eligibleRecords = declaresEligibility
   ? splitRecords.filter(record => record.benchmark_eligible === true)
   : splitRecords;
-const skippedIneligible = splitRecords.length - records.length;
+const skippedIneligible = splitRecords.length - eligibleRecords.length;
+// v0.9 marks records whose fresh random key is as long as the message. Solvers
+// here work from ciphertext, which cannot identify such a plaintext, so a
+// failure would say nothing about the solver.
+const records = eligibleRecords.filter(record => record.evaluation_scope !== 'supplied_key_only');
+const skippedKeyOnly = eligibleRecords.length - records.length;
+if (skippedKeyOnly > 0) {
+  console.log(`Skipping ${skippedKeyOnly} record(s) that can only be decrypted with their supplied key.`);
+}
 if (skippedIneligible > 0) {
   console.log(`Skipping ${skippedIneligible} record(s) that are not verified known-answer pairs.`);
 }
@@ -72,7 +82,8 @@ for (const solver of solvers) {
   for (const record of records) {
     const res = solver.solve(record);
     // The corpus uses `plaintext`; tolerate `cipher_name`/`id` for the label.
-    const expected = record.plaintext;
+    // Padded or letter-folding procedures state what a correct solve gives back.
+    const expected = record.expected_recovery ?? record.plaintext;
     const char_accuracy = charAccuracy(res && res.plaintext, expected);
     const correct = expected != null && char_accuracy !== null
       ? normalize(res && res.plaintext) === normalize(expected)
@@ -159,7 +170,9 @@ const receipt = {
     out: outDir,
     split,
     benchmark_eligible_only: declaresEligibility,
-    records_skipped_not_verified_pairs: skippedIneligible
+    records_skipped_not_verified_pairs: skippedIneligible,
+    records_skipped_supplied_key_only: skippedKeyOnly,
+    types: types ? [...types] : 'all'
   },
   results_file: jsonPath,
   summary: summaryRows

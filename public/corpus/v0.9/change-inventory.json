@@ -1,0 +1,160 @@
+{
+  "corpus_version": "0.9",
+  "derived_from": {
+    "file": "public/corpus/v0.8/all.jsonl",
+    "corpus_version": "0.8",
+    "records": 100313,
+    "raw_jsonl_sha256": "61abacfdba5dbd646ef56f28c5097178fcad99a0eb64b7aaf5defb5d8db1a685"
+  },
+  "summary": {
+    "records_in": 100313,
+    "records_added": 1500,
+    "records_removed": 0,
+    "records_out": 101813
+  },
+  "carried_forward": {
+    "records": 100313,
+    "fields_changed": [
+      "dataset_version",
+      "corpus_version"
+    ],
+    "note": "Every other field and the record order are identical to v0.8."
+  },
+  "added": [
+    {
+      "cipher_type": "pollux",
+      "records": 100,
+      "public": 70,
+      "blind": 30,
+      "evaluation_scope": "ciphertext_attack",
+      "exhibit": "ciphers/pollux-morbit.html",
+      "procedure_reference": "https://www.cryptogram.org/downloads/aca.info/ciphers/Pollux.pdf"
+    },
+    {
+      "cipher_type": "morbit",
+      "records": 100,
+      "public": 70,
+      "blind": 30,
+      "evaluation_scope": "ciphertext_attack",
+      "exhibit": "ciphers/pollux-morbit.html",
+      "procedure_reference": "https://www.cryptogram.org/downloads/aca.info/ciphers/Morbit.pdf"
+    },
+    {
+      "cipher_type": "quagmire_i",
+      "records": 100,
+      "public": 70,
+      "blind": 30,
+      "evaluation_scope": "ciphertext_attack",
+      "exhibit": "ciphers/quagmire.html",
+      "procedure_reference": "https://www.cryptogram.org/downloads/aca.info/ciphers/QuagmireI.pdf"
+    },
+    {
+      "cipher_type": "quagmire_ii",
+      "records": 100,
+      "public": 70,
+      "blind": 30,
+      "evaluation_scope": "ciphertext_attack",
+      "exhibit": "ciphers/quagmire.html",
+      "procedure_reference": "https://www.cryptogram.org/downloads/aca.info/ciphers/QuagmireII.pdf"
+    },
+    {
+      "cipher_type": "quagmire_iii",
+      "records": 100,
+      "public": 70,
+      "blind": 30,
+      "evaluation_scope": "ciphertext_attack",
+      "exhibit": "ciphers/quagmire.html",
+      "procedure_reference": "https://www.cryptogram.org/downloads/aca.info/ciphers/QuagmireIII.pdf"
+    },
+    {
+      "cipher_type": "quagmire_iv",
+      "records": 100,
+      "public": 70,
+      "blind": 30,
+      "evaluation_scope": "ciphertext_attack",
+      "exhibit": "ciphers/quagmire.html",
+      "procedure_reference": "https://www.cryptogram.org/downloads/aca.info/ciphers/QuagmireIV.pdf"
+    },
+    {
+      "cipher_type": "gromark",
+      "records": 100,
+      "public": 70,
+      "blind": 30,
+      "evaluation_scope": "ciphertext_attack",
+      "exhibit": "ciphers/gromark.html",
+      "procedure_reference": "https://www.cryptogram.org/downloads/aca.info/ciphers/Gromark.pdf"
+    },
+    {
+      "cipher_type": "swagman",
+      "records": 100,
+      "public": 70,
+      "blind": 30,
+      "evaluation_scope": "ciphertext_attack",
+      "exhibit": "ciphers/swagman.html",
+      "procedure_reference": "https://www.cryptogram.org/downloads/aca.info/ciphers/Swagman.pdf"
+    },
+    {
+      "cipher_type": "cadenus",
+      "records": 100,
+      "public": 70,
+      "blind": 30,
+      "evaluation_scope": "ciphertext_attack",
+      "exhibit": "ciphers/cadenus.html",
+      "procedure_reference": "https://www.cryptogram.org/downloads/aca.info/ciphers/Cadenus.pdf"
+    },
+    {
+      "cipher_type": "ragbaby",
+      "records": 100,
+      "public": 70,
+      "blind": 30,
+      "evaluation_scope": "ciphertext_attack",
+      "exhibit": "ciphers/ragbaby.html",
+      "procedure_reference": "https://www.cryptogram.org/downloads/aca.info/ciphers/Ragbaby.pdf"
+    },
+    {
+      "cipher_type": "hebern",
+      "records": 100,
+      "public": 70,
+      "blind": 30,
+      "evaluation_scope": "ciphertext_attack",
+      "exhibit": "ciphers/hebern.html",
+      "procedure_reference": "https://www.nsa.gov/portals/75/documents/news-features/declassified-documents/friedman-documents/patent-equipment/FOLDER_116/41762849080198.pdf"
+    },
+    {
+      "cipher_type": "rockex",
+      "records": 100,
+      "public": 70,
+      "blind": 30,
+      "evaluation_scope": "supplied_key_only",
+      "exhibit": "ciphers/rockex-t43.html",
+      "procedure_reference": "https://www.nsa.gov/portals/75/documents/news-features/declassified-documents/friedman-documents/panel-committee-board/FOLDER_331/41730189076943.pdf"
+    },
+    {
+      "cipher_type": "siemens_t43",
+      "records": 100,
+      "public": 70,
+      "blind": 30,
+      "evaluation_scope": "supplied_key_only",
+      "exhibit": "ciphers/rockex-t43.html",
+      "procedure_reference": "https://www.cryptomuseum.com/crypto/siemens/t43/files/T43_Gluender_Pionier.pdf"
+    },
+    {
+      "cipher_type": "floradora",
+      "records": 100,
+      "public": 70,
+      "blind": 30,
+      "evaluation_scope": "supplied_key_only",
+      "exhibit": "ciphers/floradora.html",
+      "procedure_reference": "https://hdl.handle.net/10062/122068"
+    },
+    {
+      "cipher_type": "naibbe",
+      "records": 100,
+      "public": 70,
+      "blind": 30,
+      "evaluation_scope": "ciphertext_attack",
+      "exhibit": "ciphers/naibbe.html",
+      "procedure_reference": "https://github.com/greshko/naibbe-cipher/blob/5145f526b52741a6dca14201147f687e62c7162e/references/naibbe_tables.csv"
+    }
+  ]
+}

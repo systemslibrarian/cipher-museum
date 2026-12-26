@@ -18,6 +18,9 @@ public/corpus/v0.7/all.jsonl
 # v0.8 website download and is checked against the generated plain JSONL.
 public/corpus/v0.8/all.jsonl
 
+# Rebuilt locally from v0.8. The committed gzip is the complete v0.9 download.
+public/corpus/v0.9/all.jsonl
+
 # Staged Zenodo upload packages: large generated payloads, rebuilt on demand
 # with `node scripts/build-corpus-deposit.js <version>`.
 dist/

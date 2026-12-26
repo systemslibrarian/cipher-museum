@@ -247,17 +247,17 @@
       <div class="breadcrumb"><a href="index.html">Entrance</a><span>›</span>Cipher Corpus</div>
       <span class="page-eyebrow">Known-Ciphertext Benchmark Library</span>
       <h1 class="page-title">Cipher Corpus</h1>
-      <p class="page-tagline">The corrected v0.8 corpus has 100,313 records for learning, testing, and benchmarking classical cryptanalysis.</p>
-      <p class="page-desc">Each record includes cipher type, key, plaintext, difficulty, language, and expected attacks. The on-page browser samples v0.8: use Challenge Mode to attempt a solve, or switch to Known Answers to study the metadata. Each card states its pair verification and provenance status; a verified computation does not authenticate a historical source.</p>
+      <p class="page-tagline">The v0.9 corpus has 101,813 records across 100 cipher types for learning, testing, and benchmarking classical cryptanalysis.</p>
+      <p class="page-desc">Each record includes cipher type, key, plaintext, difficulty, language, and expected attacks. The on-page browser samples v0.9: use Challenge Mode to attempt a solve, or switch to Known Answers to study the metadata. Each card states its pair verification and provenance status; a verified computation does not authenticate a historical source.</p>
       <p class="page-desc">The separately published v0.6 archive has 100,326 records. Of these, 99,800 replayed with museum engines and 526 noisy or historical-variant records had documented exceptions. <a href="public/corpus/README.md">Dataset scope and conventions</a>.</p>
       <p class="page-desc"><strong>Published archive:</strong> <a href="https://doi.org/10.5281/zenodo.23297920" target="_blank" rel="noopener">Zenodo v0.6 · DOI 10.5281/zenodo.23297920</a>. The archive preserves canonical JSONL plus 11 supporting files; the website also provides derived JSON, CSV, subsets, and browser samples.</p>
       <div class="badge-group">
-        <span class="pill">85 corpus cipher types · <span data-count="engines">88</span> registered museum engines</span>
-        <span class="pill">v0.8 · 7 languages</span>
-        <span class="pill">v0.8 · 41 historical records</span>
+        <span class="pill">100 corpus cipher types · <span data-count="engines">88</span> registered museum engines</span>
+        <span class="pill">v0.9 · 7 languages</span>
+        <span class="pill">v0.9 · 41 historical records</span>
         <span class="pill">Beginner → Expert tiers</span>
         <span class="pill">Noisy &amp; multilingual variants</span>
-        <span class="pill">v0.8 · JSONL</span>
+        <span class="pill">v0.9 · JSONL</span>
         <span class="pill">v0.6 archive · JSON / CSV</span>
         <span class="pill">Versioned LLM 3-shot eval export</span>
       </div>
@@ -266,9 +266,9 @@
     <!-- ── Corpus Browser ───────────────────────── -->
     <section class="section" id="corpus-browser">
       <div class="section-head">
-        <span class="section-eyebrow">Corrected v0.8 sample</span>
+        <span class="section-eyebrow">Current v0.9 sample</span>
         <h2 class="section-title">Browse the Corpus</h2>
-        <p class="section-sub">104 examples drawn from the v0.8 download. A reproducing pair is not proof that its historical attribution is authentic; check the status on each card.</p>
+        <p class="section-sub">134 examples drawn from the v0.9 download, including two from each newly added cipher. A reproducing pair is not proof that its historical attribution is authentic; check the status on each card.</p>
       </div>
       <div class="corpus-controls">
         <div class="corpus-filters">
@@ -296,12 +296,23 @@
       <div class="section-head">
         <span class="section-eyebrow">Open Dataset</span>
         <h2 class="section-title">Download Corpus</h2>
-        <p class="section-sub">Choose the corrected full dataset or the published v0.6 archive and its derived formats. Synthetic records are CC0; review historical records' per-record provenance and rights before reuse.</p>
+        <p class="section-sub">Choose the current full dataset, the earlier v0.8 edition, or the published v0.6 archive and its derived formats. Synthetic records are CC0; review historical records' per-record provenance and rights before reuse.</p>
       </div>
-      <div class="corrected-download" id="corrected-corpus">
-        <h3>Corrected full corpus · v0.8</h3>
-        <p>Download all 100,313 canonical records as compressed JSONL. This build applies the American Cryptogram Association Two-square rectangle rule to the 1,072 affected examples, flags five unsupported source citations, and retains the v0.7 historical-pair and metadata corrections. Those citation fixes do not authenticate a historical pair. The old files and their checksums remain unchanged.</p>
-        <a class="btn btn-primary" href="public/corpus/v0.8/all.jsonl.gz" download>Download v0.8 JSONL (.gz)</a>
+      <div class="corrected-download" id="current-corpus">
+        <h3>Current full corpus · v0.9</h3>
+        <p>Download all 101,813 records as compressed JSONL. v0.9 keeps every v0.8 record and adds <strong>1,500 new exercises, 100 for each of 15 ciphers</strong>: <a href="ciphers/pollux-morbit.html">Pollux and Morbit</a>, <a href="ciphers/quagmire.html">Quagmire I–IV</a>, <a href="ciphers/gromark.html">Gromark</a>, <a href="ciphers/swagman.html">Swagman</a>, <a href="ciphers/cadenus.html">Cadenus</a>, <a href="ciphers/ragbaby.html">Ragbaby</a>, <a href="ciphers/hebern.html">Hebern</a>, <a href="ciphers/rockex-t43.html">Rockex and Siemens T43</a>, <a href="ciphers/floradora.html">Floradora</a>, and <a href="ciphers/naibbe.html">Naibbe</a>.</p>
+        <a class="btn btn-primary" href="public/corpus/v0.9/all.jsonl.gz" download>Download v0.9 JSONL (.gz)</a>
+        <a class="btn btn-secondary" href="public/corpus/v0.9/additions.jsonl" download>New ciphers only (1,500)</a>
+        <a class="btn btn-secondary" href="public/corpus/v0.9/llm-3shot-eval.jsonl" download>3-shot evaluation (345)</a>
+        <a class="btn btn-secondary" href="public/corpus/v0.9/cipher-corpus.schema.json">v0.9 schema</a>
+        <a class="btn btn-secondary" href="public/corpus/v0.9/SHA256SUMS.txt">v0.9 checksums</a>
+        <p>The new messages are original teaching text, not historical traffic. Every pair reproduces with its exhibit workbench and with a second, separately written implementation. Rockex, T43 and Floradora records use a fresh key as long as the message, so they are marked for supplied-key decryption only. The other twelve have a <a href="https://github.com/systemslibrarian/cipher-museum/blob/main/docs/WORKBENCH_SOLVER_BASELINE.md" target="_blank" rel="noopener noreferrer">measured ciphertext-only baseline (GitHub)</a>.</p>
+        <p>Read the <a href="public/corpus/v0.9/README.md">v0.9 scope and verification notes</a> before benchmarking. v0.9 has no Zenodo DOI; the citation below identifies the published v0.6 archive only.</p>
+      </div>
+      <div class="corrected-download download-version-heading" id="corrected-corpus">
+        <h3>Earlier corrected corpus · v0.8</h3>
+        <p>The 100,313 records that v0.9 carries forward. Use this file to repeat a result measured on v0.8. This build applies the American Cryptogram Association Two-square rectangle rule to the 1,072 affected examples, flags five unsupported source citations, and retains the v0.7 historical-pair and metadata corrections. Those citation fixes do not authenticate a historical pair. The old files and their checksums remain unchanged.</p>
+        <a class="btn btn-secondary" href="public/corpus/v0.8/all.jsonl.gz" download>Download v0.8 JSONL (.gz)</a>
         <a class="btn btn-secondary" href="https://huggingface.co/datasets/systemslibrarian/cipher-museum-corpus" target="_blank" rel="noopener">Browse v0.8 on Hugging Face</a>
         <a class="btn btn-secondary" href="public/corpus/v0.8/SHA256SUMS.txt">Checksums</a>
         <a class="btn btn-secondary" href="public/corpus/v0.8/cipher-corpus.schema.json">v0.8 schema</a>
@@ -393,7 +404,7 @@ with open("all.jsonl", "r", encoding="utf-8") as f:
       </div>
       <p>CipherBank (Li et al., 2025) is a research benchmark studying LLM performance on cryptographic decryption tasks. Its reported results depend on model, prompt, algorithm and metric; they are not a measured accuracy result for this museum’s corpus or solvers.</p>
       <p style="margin-top:1rem;"><strong>Four claims that are not the same claim.</strong> An AI cipher result may be measuring metadata recognition (the filename gave it away), cipher-family classification (the ciphertext has a statistical signature, and the message stays unread), fixed-codebook recognition (a code pool the system was already trained on), or genuine plaintext and key recovery. Only the last is decipherment, and it is the one least often measured. The gap is quantifiable: the ACTS benchmark strips metadata in tiers and reports combined accuracy falling from 71.7% with metadata to 30.8% blind. Before benchmarking anything against this corpus, read the <a href="lab/modern-attack-evidence.html#ai-results">matched-input evaluation recipe and benchmark checklist</a> — the recipe is a specification nobody has run, so no results from it exist — including the label-shuffled and length-only floors, and the rule that a deterministic stand-in for a model establishes nothing about a live one.</p>
-      <p style="margin-top:1rem;">The corrected v0.8 corpus contains 100,313 records across 85 cipher types, including 41 historically themed entries and 7 languages. The published v0.6 archive has 100,326 records, 54 historically themed entries, and 9 languages. Its legacy <code>verified</code> field is not a claim that each historical pair is an authenticated source transcription; see the <a href="docs/CORPUS-V06-ERRATA.md">v0.6 errata</a>. CipherBank (Li et al., 2025) has 2,358 cases across 9 types; the collections use different records and evaluation methods. <a href="https://arxiv.org/pdf/2504.19093" target="_blank" rel="noopener">CipherBank paper →</a></p>
+      <p style="margin-top:1rem;">The v0.9 corpus contains 101,813 records across 100 cipher types, including 41 historically themed entries and 7 languages. It extends the corrected v0.8 corpus of 100,313 records across 85 types. The published v0.6 archive has 100,326 records, 54 historically themed entries, and 9 languages. Its legacy <code>verified</code> field is not a claim that each historical pair is an authenticated source transcription; see the <a href="docs/CORPUS-V06-ERRATA.md">v0.6 errata</a>. CipherBank (Li et al., 2025) has 2,358 cases across 9 types; the collections use different records and evaluation methods. <a href="https://arxiv.org/pdf/2504.19093" target="_blank" rel="noopener">CipherBank paper →</a></p>
       <div style="margin-top:2rem;">
         <span class="section-eyebrow" style="display:block;margin-bottom:.75rem;">Cite Cipher Corpus</span>
 <pre>@dataset{clark_2026_23297920,

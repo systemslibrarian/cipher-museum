@@ -5,7 +5,7 @@
  * validate-corpus.js — validate a Cipher Corpus file against a dataset contract.
  *
  * Usage:
- *   node scripts/validate-corpus.js <corpus.jsonl> [--contract 0.6|0.7|0.8] [--schema <file>]
+ *   node scripts/validate-corpus.js <corpus.jsonl> [--contract 0.6|0.7|0.8|0.9] [--schema <file>]
  *
  * The contract is a property of the dataset being validated, not of individual
  * records. This matters for duplicate tags: 484 records in the published v0.6
@@ -24,6 +24,10 @@
  * text_length >= normalized_text_length; the classification fields present and
  * internally consistent; and corpus_version matching the contract. Contract
  * 0.8 retains these requirements with its separately versioned schema.
+ *
+ * Contract 0.9 adds: module_replay as a verification method, used by exactly
+ * the source_batch 0.9 records; and, for those records, an evaluation scope,
+ * expected recovery and padding count that agree with the stored plaintext.
  */
 
 const fs = require('fs');
@@ -65,6 +69,13 @@ const CONTRACTS = {
     allowDuplicateTags: false,
     enforceLengthContract: true,
     requireClassification: true
+  },
+  '0.9': {
+    schema: path.join(ROOT, 'public/corpus/v0.9/cipher-corpus.schema.json'),
+    allowDuplicateTags: false,
+    enforceLengthContract: true,
+    requireClassification: true,
+    moduleReplayBatch: '0.9'
   }
 };
 
@@ -112,7 +123,8 @@ function semanticErrors(record, contract, seenIds) {
     if (record.verified !== record.benchmark_eligible) {
       errors.push('verified must equal benchmark_eligible in this contract');
     }
-    const verifiedMethods = ['engine_replay', 'documented_computation'];
+    const verifiedMethods = ['engine_replay', 'documented_computation',
+      ...(contract.moduleReplayBatch ? ['module_replay'] : [])];
     if (record.pair_status === 'verified_pair' && !verifiedMethods.includes(record.verification_method)) {
       errors.push('a verified_pair must record how it was verified');
     }
@@ -127,20 +139,38 @@ function semanticErrors(record, contract, seenIds) {
     }
   }
 
+  if (contract.moduleReplayBatch) {
+    const added = record.source_batch === contract.moduleReplayBatch;
+    if (added !== (record.verification_method === 'module_replay')) {
+      errors.push(`module_replay must be used by exactly the source_batch ${contract.moduleReplayBatch} records`);
+    }
+    if (added) {
+      if (typeof record.expected_recovery !== 'string' || !record.expected_recovery.trim()) {
+        errors.push('expected_recovery must be a non-empty string');
+      }
+      if (record.evaluation_scope === 'supplied_key_only' && record.expected_attacks.length) {
+        errors.push('supplied_key_only records must not list ciphertext attacks');
+      }
+      if (record.evaluation_scope === 'ciphertext_attack' && !record.expected_attacks.length) {
+        errors.push('ciphertext_attack records must list at least one expected attack');
+      }
+    }
+  }
+
   return errors;
 }
 
 function main() {
   const args = parseArgs(process.argv.slice(2));
   if (!args.corpus) {
-    console.error('Usage: node validate-corpus.js <corpus.jsonl> [--contract 0.6|0.7|0.8] [--schema <file>]');
+    console.error('Usage: node validate-corpus.js <corpus.jsonl> [--contract 0.6|0.7|0.8|0.9] [--schema <file>]');
     process.exit(1);
   }
 
   let contractName = args.contract;
   if (!contractName) {
     // Infer from the file's own records so a caller cannot silently validate a
-    // v0.7/v0.8 dataset against the laxer legacy contract. A version marker
+    // v0.7, v0.8 or v0.9 dataset against the laxer legacy contract. A version marker
     // we do not recognize is an error, never a fallback to the old contract.
     const firstLine = fs.readFileSync(args.corpus, 'utf8').split('\n').find(line => line.trim());
     const first = firstLine ? JSON.parse(firstLine) : {};
@@ -148,7 +178,7 @@ function main() {
   }
   const contract = CONTRACTS[contractName];
   if (!contract) {
-    console.error(`Unknown contract ${contractName}; expected 0.6, 0.7 or 0.8`);
+    console.error(`Unknown contract ${contractName}; expected 0.6, 0.7, 0.8 or 0.9`);
     process.exit(1);
   }
 

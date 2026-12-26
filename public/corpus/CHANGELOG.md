@@ -1,5 +1,13 @@
 # Cipher Corpus Changelog
 
+## v0.9 (2026-12-26, website download, no DOI issued)
+- Adds **1,500 synthetic records, 100 for each of 15 procedures** on exhibits 175–184: Pollux, Morbit, Quagmire I–IV, Gromark, Swagman, Cadenus, Ragbaby, early Hebern rotor, Rockex, Siemens T43, Floradora and Naibbe. Total: **101,813 records, 100 cipher types**.
+- Append-only. All 100,313 v0.8 records keep their order and content; only `dataset_version` and `corpus_version` change.
+- New fields on the additions: `evaluation_scope` separates records a keyless solver can fairly be scored on from one-time-key records; `expected_recovery` gives the exact text a correct decryption returns; `padding_count` records added padding; `procedure_reference` links the published method.
+- New `verification_method` value `module_replay`: the pair reproduces with its exhibit module, which is outside the shared engine registry. The test suite also re-enciphers all 1,500 with separately written rules.
+- The three-shot export grows from 300 to 345 prompt records. The earlier 300 are unchanged. One-time-key types carry a supplied-key prompt only.
+- `solvers/workbench.js` gives the first measured ciphertext-only baselines for the twelve additions open to attack.
+
 ## v0.8 supporting-download review (2026-10-22)
 
 - Corrected misdirected source links and overstated historical wording in supplemental-only teaching records; five unsupported historical attributions are now labeled modern reconstructions. All 45 remain unverified and benchmark-ineligible. A citation inventory distinguishes 13 checked context passages, 27 inaccessible full texts, four unchecked citations and one unsubstantiated historical claim. Linked works' rights are now marked unassessed, with legacy license labels preserved for audit.

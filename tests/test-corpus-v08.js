@@ -177,7 +177,7 @@ async function main() {
     const seed = JSON.parse(prefix.toString('utf8').split('\n')[0]);
     fs.writeFileSync(one, JSON.stringify(seed) + '\n');
     run('scripts/validate-corpus.js', one);
-    const wrong = { ...seed, corpus_version: '0.9' };
+    const wrong = { ...seed, corpus_version: '9.9' };
     fs.writeFileSync(one, JSON.stringify(wrong) + '\n');
     const rejected = spawnSync(process.execPath, ['scripts/validate-corpus.js', one],
       { cwd: root, encoding: 'utf8' });
