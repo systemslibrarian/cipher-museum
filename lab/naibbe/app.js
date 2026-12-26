@@ -271,7 +271,7 @@
     set('guide-pause-btn',playing?'Pause the example':'Continue the example');
     if(guideContext) {
       const fullSample=guideContext.sample!=='short'&&guideContext.plaintext===SAMPLES[guideContext.sample];
-      set('guide-return-btn',fullSample?'Try the full text':'Return to your text');
+      set('guide-return-btn',fullSample?'Try a longer passage':'Return to your text');
     }
     let status=guideContext?'The guided run has stopped. Your earlier text and settings are still available with the return button.':'Start with seven letters, then explore the full workbench at your own pace.';
     if(guideActive) {

@@ -552,7 +552,7 @@
           <div class="guide-actions" aria-label="Guided example controls">
             <button id="guide-btn" class="primary" type="button" aria-controls="guide-progress">Show me one complete example</button>
             <button id="guide-pause-btn" type="button" aria-controls="guide-progress" hidden>Pause the example</button>
-            <button id="guide-return-btn" class="secondary" type="button" hidden>Try the full text</button>
+            <button id="guide-return-btn" class="secondary" type="button" hidden>Try a longer passage</button>
           </div>
           <p id="guide-status" class="guide-status" role="status" aria-live="polite" aria-atomic="true">Start with seven letters, then explore the full workbench at your own pace.</p>
           <div id="guide-progress" class="guide-progress" role="region" aria-labelledby="guide-phase" aria-describedby="guide-story" hidden>

@@ -4247,7 +4247,7 @@
       "path": "ciphers/naibbe.html",
       "title": "Naibbe Cipher — The Cipher Museum",
       "words": 2299,
-      "sha256": "35a4f85f0046a03ec24812a4a0ea42bb0d672e9a9f895fa5641356aa27eb8ecb",
+      "sha256": "c424b42be36062fae17acc66044e8ac26eb27277507163231ce73a9cadeaf975",
       "status": "Bounded visitor-presentation revision; automated browser behavior is a release gate.",
       "sources": [
         "KINNISON-VOYNICH-2026"
@@ -4275,7 +4275,7 @@
         "date": "2026-12-26",
         "exhibit_id": 175,
         "change_type": "visitor-presentation",
-        "notes": "The Glyphs button now works without a font: each EVA word is drawn with original, simplified strokes based on the EVA chart in Greshko CL13141, Figure 1, labelled on the page as a teaching aid and not the manuscript's handwriting. A loaded EVA font still takes precedence, and the stored text stays EVA ASCII. Playing cards and dice use ivory faces with black and red suits so they stand out from the dark page. The first-visit guide box keeps one height while the example plays. No font or raw Voynich corpus is bundled.",
+        "notes": "The Glyphs button now works without a font: each EVA word is drawn with original, simplified strokes based on the EVA chart in Greshko CL13141, Figure 1, labelled on the page as a teaching aid and not the manuscript's handwriting. A loaded EVA font still takes precedence, and the stored text stays EVA ASCII. Playing cards and dice use ivory faces with black and red suits so they stand out from the dark page. The first-visit guide box keeps one height while the example plays. No font or raw Voynich corpus is bundled. Renamed the guide's return button from 'Try the full text' to 'Try a longer passage', following an outside review; the label now matches the page's existing hints.",
         "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
         "functional_validation": "Cipher core, published mappings and reference aggregates are unchanged. New unit test tests/naibbe/glyphs-test.cjs covers every unit the tables can produce. The CI visitor browser check now asserts that Glyphs draws every word and EVA restores it, and that the guide box keeps one height; both assertions were seen to fail with their fixes removed.",
         "limitations": "Earlier browser receipts apply to their recorded source snapshot. This entry does not claim a comprehensive accessibility, historical, or security audit.",
