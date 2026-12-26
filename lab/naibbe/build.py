@@ -15,10 +15,11 @@ core = (ROOT / 'core.js').read_text()
 core = core.replace('/*__NAIBBE_ROWS__*/ []', json.dumps(rows, ensure_ascii=False, separators=(',', ':')))
 core = core.replace('/*__NAIBBE_BASELINE__*/ null', json.dumps(baseline, ensure_ascii=False, separators=(',', ':')))
 app = (ROOT / 'app.js').read_text()
+glyphs = (ROOT / 'glyphs.js').read_text()
 shell = (ROOT / 'template.html.in').read_text()
 assert shell.count('<!--ENGINE_SCRIPT-->') == 1
 notice = (ROOT / 'NOTICE.txt').read_text().strip()
-scripts = f'<script id="naibbe-core">\n/*\n{notice}\n*/\n{core}\n</script>\n<script id="naibbe-app">\n{app}\n</script>'
+scripts = f'<script id="naibbe-core">\n/*\n{notice}\n*/\n{core}\n</script>\n<script id="naibbe-glyphs">\n{glyphs}\n</script>\n<script id="naibbe-app">\n{app}\n</script>'
 page = shell.replace('<!--ENGINE_SCRIPT-->', scripts)
 csp = '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; font-src data: blob:; img-src data: blob:; connect-src \'none\'; base-uri \'none\'; form-action \'none\'">'
 page = page.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n  ' + csp)
@@ -40,7 +41,7 @@ extra = '''<details class="details-body"><summary>Exact data provenance and impl
 <p>The embedded tables contain all 414 entries from Greshko’s <code>references/naibbe_tables.csv</code>, repository commit <code>5145f526b52741a6dca14201147f687e62c7162e</code>. This engine follows the stricter unambiguous bigram selection in <code>naibbe_v2.py</code>: redraw words that overlap a unigram or have more than one prefix/suffix route. It stops if no valid draw can be found. Ciphertext spaces are retained.</p>
 <p>The Voynich comparison embeds aggregate counts derived from the Gaskell–Bowern EVA Basic dataset mirrored in that repository. Lowercase whitespace tokens are retained only if the entire token consists of a–z. This retains 33,499 tokens and excludes 3,762 uncertain tokens or separators. Lengths count EVA characters; pairs never cross word boundaries. The raw transcription is not redistributed. This reference is not Kinnison’s separately selected Takahashi-layer corpus. <a href="https://github.com/greshko/naibbe-cipher/blob/5145f526b52741a6dca14201147f687e62c7162e/figure_utils/gaskell_bowern_2022/README.md" target="_blank" rel="noopener noreferrer">Dataset documentation ↗</a></p>
 <p>Kinnison’s figures are reported from author preprint v1.01, pp. 16 and 22. Its manuscript split is recto to verso, while its cipher control uses ordered halves. The author’s public <code>positional_bpc</code> routine uses separate initial, medial and final character distributions with smoothing; these fixed positional costs must not be substituted for this exhibit’s empirical adjacent-character entropy. <a href="https://github.com/OrcusLabs/voynich/blob/main/vw_suite.py" target="_blank" rel="noopener noreferrer">Author’s measurement code ↗</a></p>
-<p>The display-only glyph adapter uses common EVA Hand connection capitals. Stored output remains lowercase ASCII. See <a href="https://www.voynich.nu/hist/gabriel/eva2_reference.pdf" target="_blank" rel="noopener noreferrer">Landini’s EVA font reference ↗</a>. The three sample passages are newly written teaching examples.</p>
+<p>The Glyphs view draws each word with original, simplified strokes based on the EVA chart in Greshko’s Figure 1; they are a teaching aid, not a facsimile of the manuscript’s handwriting. When a visitor loads an EVA font instead, a display-only adapter applies common EVA Hand connection capitals. Stored output remains lowercase ASCII. See <a href="https://www.voynich.nu/hist/gabriel/eva2_reference.pdf" target="_blank" rel="noopener noreferrer">Landini’s EVA font reference ↗</a>. The three sample passages are newly written teaching examples.</p>
 <p>Greshko’s source and substitution datasets are © 2025 Michael A. Greshko, used under the repository’s modified MIT terms, including its publication citation requirement. The complete notice is embedded in this document’s source. Everything on the workbench runs locally; source links open only when selected.</p></details>'''
 page = page.replace('      </div></section>\n    </main>', '      </div>' + extra + '</section>\n    </main>')
 assert extra in page

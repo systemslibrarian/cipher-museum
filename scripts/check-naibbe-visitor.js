@@ -24,8 +24,8 @@ const UNSAFE_FLAGS = new Set([
   '--disable-site-isolation-trials',
 ]);
 const names = [
-  'Orientation, dark museum palette, and native advanced disclosure',
-  'Automatic guide completes within 30 seconds and recovers independently',
+  'Orientation, dark museum palette, native advanced disclosure, and drawn glyph view',
+  'Automatic guide completes within 30 seconds at a steady height and recovers independently',
   'Clipboard denial, pause/resume, restart, and exact visitor restoration',
   '390px visitor layout, working guide controls, and readable takeaway',
 ];
@@ -220,7 +220,23 @@ async function orientation(page) {
   assert.equal(await page.locator('#metric-h2').innerText(), metric);
   await screenshot(page, 'desktop-statistics.png', '#statistics');
   assert.equal(await decode(page, 'otedy'), 'I');
-  return { appearance: initialAppearance, fixedExampleRecovery: 'I', nativeDisclosure: 'pointer and keyboard' };
+  // The Glyphs button must change what is drawn, without a font, and EVA must restore the text.
+  const words = page.locator('#cipher-output .cipher-token');
+  const evaText = await words.allInnerTexts();
+  await page.locator('#view-glyph').click();
+  const drawn = await page.evaluate(() => [...document.querySelectorAll('#cipher-output .cipher-token')].map(token => ({
+    paths: token.querySelectorAll('svg.glyph-word path').length, text: token.textContent.trim(),
+    label: token.querySelector('svg.glyph-word')?.getAttribute('aria-label') })));
+  assert.equal(drawn.length, evaText.length);
+  assert(drawn.every((word, i) => word.paths > 0 && word.text === '' && word.label === `EVA ${evaText[i]}`),
+    'Glyph view must draw every word without showing its EVA letters');
+  assert.match(await page.locator('#font-status').innerText(), /simplified drawings/);
+  await screenshot(page, 'desktop-glyphs.png', '#cipher-output');
+  await page.locator('#view-eva').click();
+  assert.deepEqual(await words.allInnerTexts(), evaText, 'EVA view must restore the same words');
+  assert.equal(await page.locator('#cipher-output svg').count(), 0);
+  return { appearance: initialAppearance, fixedExampleRecovery: 'I', nativeDisclosure: 'pointer and keyboard',
+    glyphWordsDrawn: drawn.length };
 }
 
 async function timedGuide(page) {
@@ -228,10 +244,12 @@ async function timedGuide(page) {
   assert(await page.locator('#guide-progress').isHidden());
   const started = performance.now();
   await page.locator('#guide-btn').click();
-  const phases = new Set(), stories = new Set(), recoveryLengths = new Set();
+  const phases = new Set(), stories = new Set(), recoveryLengths = new Set(), heights = new Set();
   let final;
   while (performance.now() - started < 30000) {
     const current = await guide(page), s = current.state;
+    // The box must not grow or shrink while the example plays.
+    heights.add(Math.round(await page.locator('#quick-start').evaluate(box => box.getBoundingClientRect().height)));
     assert.equal(s.normalized, 'INHORTO'); assert(s.guideRestoreAvailable);
     assert(current.phase.trim() && current.story.trim());
     assert.equal(current.output.trim().replace(/\s+/g, ' '), s.ciphertext);
@@ -247,6 +265,7 @@ async function timedGuide(page) {
   assert(final.state.records >= 4 && final.state.records <= 7);
   assert.equal(final.recovery.trim(), 'INHORTO');
   assert.equal(await page.locator('#guide-progress').getAttribute('data-state'), 'complete');
+  assert.equal(heights.size, 1, `The guide box changed height while playing: ${[...heights].join(', ')} px`);
   await screenshot(page, 'desktop-guide-complete.png', '#quick-start');
   const ciphertext = final.state.ciphertext;
   await page.locator('#guide-return-btn').click();
@@ -256,7 +275,7 @@ async function timedGuide(page) {
   assert.equal(await decode(page, ciphertext), 'INHORTO');
   assert((await page.locator('#decode-status').innerText()).includes('using only the active tables'));
   return { secondsToRecovery: Number(seconds.toFixed(3)), cipherWords: final.state.records,
-    phases: [...phases], independentRecoveryAfterClearingHistory: 'INHORTO' };
+    phases: [...phases], guideBoxHeight: [...heights][0], independentRecoveryAfterClearingHistory: 'INHORTO' };
 }
 
 async function guideState(page) {

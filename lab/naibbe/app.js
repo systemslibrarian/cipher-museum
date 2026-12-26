@@ -21,6 +21,13 @@
 
   function set(id,value) {$(id).textContent=String(value);}
   function element(tag,cls,text) {const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;}
+  // Glyph view uses a loaded EVA font when there is one, and otherwise the
+  // exhibit's own drawings. Either way the stored text stays EVA ASCII.
+  const drawGlyphs=()=>glyphMode&&!fontReady&&!!globalThis.NaibbeGlyphs;
+  function evaWord(tag,cls,word) {
+    if(!drawGlyphs())return element(tag,cls,glyphMode&&fontReady?C.glyphPresentation(word):word);
+    const n=element(tag,cls);n.append(globalThis.NaibbeGlyphs.render(word));return n;
+  }
   function svgNode(tag,attrs={},text) {const n=document.createElementNS(NS,tag);for(const [k,v]of Object.entries(attrs)) n.setAttribute(k,String(v));if(text!==undefined)n.textContent=text;return n;}
   function num(n,digits=3) {return n===null||n===undefined||!Number.isFinite(n)?'—':n.toFixed(digits);}
   function pct(n,digits=1) {return n===null||n===undefined?'—':`${(100*n).toFixed(digits)}%`;}
@@ -166,7 +173,7 @@
     const zone=$('card-zone');zone.replaceChildren();
     if(!record?.cards?.length) {const p=element('div','card-placeholder');p.append(element('span','','✦'),element('small','','Awaiting a draw'));zone.append(p);return;}
     record.cards.forEach((card,i)=>{
-      const a=element('article','playing-card');a.setAttribute('aria-label',`${card.label}; table ${C.LABELS[card.table]}; ${record.cards.length===1?'unigram':i===0?'prefix':'suffix'}`);
+      const a=element('article','playing-card');a.dataset.color=['Diamonds','Hearts','Cups','Coins'].includes(card.suit)?'red':'black';a.setAttribute('aria-label',`${card.label}; table ${C.LABELS[card.table]}; ${record.cards.length===1?'unigram':i===0?'prefix':'suffix'}`);
       a.title=`Pack ${card.round}, card ${card.position}. ${card.label} → table ${C.LABELS[card.table]}`;
       a.append(element('span','card-rank',`${card.face} ${card.symbol}`),element('span','card-suit',card.suit),element('strong','card-table',C.LABELS[card.table]),element('small','card-slot',record.cards.length===1?'unigram':i===0?'prefix':'suffix'));
       zone.append(a);
@@ -187,9 +194,9 @@
     set('chunk-display',record.plain);renderCards(record);
     const sub=$('substitution-display');sub.replaceChildren();
     if(record.word) {
-      record.parts.forEach((part,i)=>{if(i) sub.append(element('span','sub-plus','+'));sub.append(element('span','sub-part',glyphMode&&fontReady?C.glyphPresentation(part):part));});
-      if(record.parts.length>1) sub.append(element('span','sub-equals','→'),element('strong','sub-result',glyphMode&&fontReady?C.glyphPresentation(record.word):record.word));
-      sub.classList.toggle('glyph-view',glyphMode&&fontReady);
+      record.parts.forEach((part,i)=>{if(i) sub.append(element('span','sub-plus','+'));sub.append(evaWord('span','sub-part',part));});
+      if(record.parts.length>1) sub.append(element('span','sub-equals','→'),evaWord('strong','sub-result',record.word));
+      sub.classList.toggle('glyph-view',glyphMode&&fontReady);sub.classList.toggle('glyph-drawn',drawGlyphs());
       set('rule-note',record.retries?`${record.retries} ambiguous draw${record.retries===1?' was':'s were'} discarded before this reversible spelling. All consumed cards remain in the draw record.`:record.plain.length===1?`${record.plain} uses the unigram entry in table ${C.LABELS[record.cards[0].table]}.`:`${record.plain[0]} supplies a prefix; ${record.plain[1]} supplies a suffix. Spaces separate complete ciphertext words.`);
     } else {set('substitution-display','Draw the cards to choose a spelling.');set('rule-note',record.plain.length===1?'This chunk needs one card and one unigram entry.':'This chunk needs two successive cards: prefix first, suffix second.');}
   }
@@ -216,7 +223,7 @@
     const start=Math.max(0,records.length-500);
     if(start) frag.append(element('span','small-copy',`Showing the latest 500 of ${records.length} words. Copy or export for the full transcript. `));
     records.slice(start).forEach((r,i)=>{
-      const idx=start+i,token=element('button','cipher-token',glyphMode&&fontReady?C.glyphPresentation(r.word):r.word);
+      const idx=start+i,token=evaWord('button','cipher-token',r.word);
       token.type='button';token.dataset.index=String(idx);
       token.title=`Word ${idx+1}; ${r.word} → ${r.plain}. Select to inspect its roll and cards.`;
       token.setAttribute('aria-label',`Word ${idx+1}, ${r.word}; inspect encoding of ${r.plain}`);
@@ -224,7 +231,7 @@
       else if(idx===records.length-1) token.classList.add('current');
       frag.append(token,document.createTextNode(' '));
     });
-    box.replaceChildren(frag);box.classList.toggle('glyph-view',glyphMode&&fontReady);
+    box.replaceChildren(frag);box.classList.toggle('glyph-view',glyphMode&&fontReady);box.classList.toggle('glyph-drawn',drawGlyphs());
     if(wasAtBottom) box.scrollTop=box.scrollHeight;
     set('token-count',`${records.length.toLocaleString()} word${records.length===1?'':'s'}`);
     $('copy-btn').disabled=!records.length;$('download-btn').disabled=!records.length;$('verify-btn').disabled=!records.length;
@@ -453,7 +460,7 @@
     el.dataset.error='false';
   }
 
-  function showFontStatus(note) {set('font-status',note|| (fontReady?'EVA glyph font ready · ASCII remains the stored text.':'EVA ASCII fallback · load a local EVA font under Curator controls.'));
+  function showFontStatus(note) {set('font-status',note|| (fontReady?'EVA glyph font ready · ASCII remains the stored text.':glyphMode?'Glyphs: simplified drawings made for this exhibit, not the manuscript’s handwriting · the stored text stays EVA.':'EVA transcription · switch to Glyphs to see the letter shapes.'));
     $('view-eva').setAttribute('aria-pressed',String(!glyphMode));$('view-glyph').setAttribute('aria-pressed',String(glyphMode));
     $('view-eva').classList.toggle('active',!glyphMode);$('view-glyph').classList.toggle('active',glyphMode);
   }

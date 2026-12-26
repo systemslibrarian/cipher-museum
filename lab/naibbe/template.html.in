@@ -23,6 +23,9 @@
       --tx: #F3EEDF; --tx2: #E7E0D2; --tx3: #D5CDDF;
       --red: #CE6D6D; --green: #5AC8A0; --blue: #5A90C8;
       --green-b: rgba(90,200,160,.35);
+      /* Playing cards and dice: ivory faces with real suit colors stand out from the dark page. */
+      --card-face: #F3EAD6; --card-ink: #1C1712; --card-red: #9E2328; --card-muted: #5B5146;
+      --card-back: #7A1D23; --card-back-dk: #5A1418;
       --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
       --serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
       --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -92,13 +95,14 @@
     .hero-orbit { position: absolute; width: 248px; height: 248px; border: 1px solid var(--gold-b); border-radius: 50%; opacity: .65; }
     .hero-orbit::before { content: ''; position: absolute; inset: 18px; border: 1px dashed var(--gold-b); border-radius: 50%; }
     .hero-orbit::after { content: 'FORTUNA · ORDO · LITTERAE'; position: absolute; bottom: -24px; left: 15px; right: 15px; text-align: center; color: var(--gold-dim); font: 9px var(--mono); letter-spacing: .15em; }
-    .art-card { position: absolute; width: 122px; height: 181px; border: 1px solid var(--gold-b); border-radius: 8px; background: var(--s2); box-shadow: 0 10px 22px rgba(0,0,0,.5); padding: 11px; display: flex; flex-direction: column; justify-content: space-between; }
-    .art-card.back { transform: translate(-37px,-1px) rotate(-18deg); background: repeating-linear-gradient(45deg, var(--s3) 0, var(--s3) 3px, var(--s1) 3px, var(--s1) 9px); border: 6px solid var(--s2); outline: 1px solid var(--gold-b); }
-    .art-card.front { transform: translate(22px,0) rotate(11deg); color: var(--gold); }
+    .art-card { position: absolute; width: 122px; height: 181px; border: 1px solid var(--gold); border-radius: 8px; background: var(--card-face); box-shadow: 0 10px 22px rgba(0,0,0,.5); padding: 11px; display: flex; flex-direction: column; justify-content: space-between; }
+    .art-card.back { transform: translate(-37px,-1px) rotate(-18deg); background: repeating-linear-gradient(45deg, var(--card-back) 0, var(--card-back) 3px, var(--card-back-dk) 3px, var(--card-back-dk) 9px); border: 6px solid var(--card-face); outline: 1px solid var(--gold); }
+    .art-card.front { transform: translate(22px,0) rotate(11deg); color: var(--card-ink); }
+    .art-corner { color: var(--card-red); }
     .art-corner { font: 15px/1.1 var(--serif); }
     .art-corner:last-child { align-self: flex-end; transform: rotate(180deg); }
     .art-alpha { font: italic 61px var(--serif); text-align: center; line-height: 1; }
-    .art-die { position: absolute; left: calc(50% - 95px); bottom: 14px; width: 52px; height: 52px; border-radius: 9px; background: var(--black); border: 1px solid var(--gold-b); box-shadow: 3px 5px 0 var(--s4), 0 12px 20px rgba(0,0,0,.5); display: grid; place-items: center; transform: rotate(-10deg); font: 40px/1 var(--serif); color: var(--tx); }
+    .art-die { position: absolute; left: calc(50% - 95px); bottom: 14px; width: 52px; height: 52px; border-radius: 9px; background: var(--black); border: 1px solid var(--gold-b); box-shadow: 3px 5px 0 var(--s4), 0 12px 20px rgba(0,0,0,.5); display: grid; place-items: center; transform: rotate(-10deg); font: 40px/1 var(--serif); color: var(--card-ink); background: var(--card-face); border-color: var(--gold); }
     .quick-start { display: grid; grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); gap: 28px; padding: 25px 28px; margin-bottom: 30px; border: 1px solid var(--gold-b); border-top: 3px solid var(--gold); border-radius: 8px; background: var(--s2); box-shadow: var(--shadow); }
     .guide-intro, .guide-console { min-width: 0; }
     .guide-intro .eyebrow { margin-bottom: 9px; color: var(--gold); }
@@ -111,13 +115,14 @@
     .guide-progress { padding-top: 17px; margin-top: 17px; border-top: 1px solid var(--gold-b); scroll-margin-block: 20px; }
     .guide-progress h3 { font-size: 23px; margin-bottom: 8px; color: var(--gold); }
     .guide-progress[data-state=complete] h3 { color: var(--green); }
-    .guide-story { font-size: 14px; line-height: 1.65; margin-bottom: 13px; }
+    /* Each step's text differs in length. Reserving room for the longest keeps the box still while the example plays. */
+    .guide-story { font-size: 14px; line-height: 1.65; margin-bottom: 13px; min-height: calc(2 * 1.65em); }
     .guide-readouts { display: grid; grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); gap: 12px; margin: 0; }
     .guide-readouts > div { min-width: 0; padding: 11px 13px; border: 1px solid var(--gold-b); border-radius: 5px; background: var(--s1); }
     .guide-readouts > div:last-child { border-color: var(--green-b); background: var(--s2); }
     .guide-readouts dt { margin-bottom: 5px; font-size: 11px; font-weight: 650; }
     .guide-readouts dd { margin: 0; }
-    .guide-readouts pre { min-height: 24px; font-size: 15px; line-height: 1.65; color: var(--gold); }
+    .guide-readouts pre { min-height: calc(2 * 1.65em); font-size: 15px; line-height: 1.65; color: var(--gold); }
     .guide-readouts > div:last-child pre { color: var(--green); }
     .guide-readouts pre:empty::before { color: var(--tx3); font: italic 13px var(--serif); }
     #guide-output:empty::before { content: 'The first word will appear here.'; }
@@ -167,20 +172,21 @@
     .bench-stages .small-copy { font-size: 11px; color: var(--tx3); }
     .dice-stage { padding-right: 20px; border-right: 1px solid var(--gold-b); }
     .dice-pair { display: flex; gap: 12px; padding: 16px 0 14px; }
-    .die { width: 64px; height: 64px; display: grid; place-items: center; border: 1px solid var(--gold-b); background: var(--s3); border-radius: 11px; box-shadow: 0 4px 0 var(--s4), 0 7px 10px rgba(0,0,0,.5); color: var(--tx); font: 40px var(--serif); }
+    .die { width: 64px; height: 64px; display: grid; place-items: center; border: 1px solid var(--gold); background: var(--card-face); border-radius: 11px; box-shadow: 0 4px 0 var(--s4), 0 7px 10px rgba(0,0,0,.5); color: var(--card-ink); font: 40px var(--serif); }
     .die svg { display: block; width: 50px; height: 50px; }
     .die svg circle { fill: currentColor; }
     .dice-annotation { font: 11px/1.6 var(--mono); min-height: 36px; color: var(--tx3); }
     .chunk-token { display: inline-flex; justify-content: center; align-items: center; min-width: 60px; min-height: 47px; padding: 4px 13px; background: var(--gold-glow); border: 1px solid var(--gold-b); border-radius: 4px; color: var(--gold); font: 24px var(--mono); letter-spacing: .1em; margin-top: 13px; }
     .dice-rule { margin: 14px 0 0; font-size: 11px; color: var(--tx3); line-height: 1.6; }
     .card-zone { display: flex; gap: 14px; padding: 14px 0 10px; min-height: 172px; align-items: center; }
-    .playing-card { width: 101px; min-height: 143px; border: 1px solid var(--gold-b); border-radius: 7px; box-shadow: 0 4px 0 var(--s4), 0 8px 18px rgba(0,0,0,.5); background: var(--s3); color: var(--gold); padding: 10px; position: relative; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
+    .playing-card { width: 101px; min-height: 143px; border: 1px solid var(--gold); border-radius: 7px; box-shadow: 0 4px 0 var(--s4), 0 8px 18px rgba(0,0,0,.5); background: var(--card-face); color: var(--card-ink); padding: 10px; position: relative; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
     .playing-card:nth-child(even) { transform: rotate(3deg); }
     .playing-card:nth-child(odd) { transform: rotate(-3deg); }
-    .card-rank { font: 13px var(--mono); align-self: flex-start; color: var(--tx); }
-    .card-suit { max-width: 100%; overflow-wrap: anywhere; font: 17px/1.2 var(--serif); color: var(--gold-dim); }
-    .card-table { font: 27px/1.1 var(--serif); color: var(--gold); }
-    .playing-card small { font: 9px/1.4 var(--mono); color: var(--tx3); }
+    .card-rank { font: 13px var(--mono); align-self: flex-start; color: var(--card-ink); }
+    .playing-card[data-color=red] .card-rank, .playing-card[data-color=red] .card-suit { color: var(--card-red); }
+    .card-suit { max-width: 100%; overflow-wrap: anywhere; font: 17px/1.2 var(--serif); color: var(--card-ink); }
+    .card-table { font: 27px/1.1 var(--serif); color: var(--card-ink); }
+    .playing-card small { font: 9px/1.4 var(--mono); color: var(--card-muted); }
     .card-placeholder { display: flex; flex-direction: column; justify-content: center; gap: 7px; text-align: center; width: 101px; height: 143px; border: 1px dashed var(--gold-b); border-radius: 7px; color: var(--tx3); background: var(--s1); font: 27px var(--serif); }
     .card-placeholder span { font: 9px var(--mono); text-transform: uppercase; letter-spacing: .08em; }
     .deck-remaining { font: 10px/1.6 var(--mono); color: var(--tx3); }
@@ -210,6 +216,11 @@
     button.cipher-token:hover:not(:disabled) { background: var(--s4); }
     .cipher-token.current, .cipher-token.selected { background: var(--s3); color: var(--gold); }
     .glyph-view { font-family: 'Imported EVA', 'EVA Hand 1', 'EVA Hand 1 Regular', monospace; font-size: 29px; letter-spacing: .04em; }
+    .glyph-word { display: inline-block; height: 1.9em; vertical-align: middle; overflow: visible; }
+    .glyph-word path { fill: none; stroke: currentColor; stroke-width: 4.6; stroke-linecap: round; stroke-linejoin: round; }
+    .glyph-word text { font: 50px var(--mono); fill: currentColor; }
+    .glyph-drawn .cipher-token { padding-inline: 3px; }
+    .sub-part .glyph-word, .sub-result .glyph-word { height: 2.3em; }
     .cipher-output:empty::before { content: 'Your ciphertext will appear here.'; font: italic 17px var(--serif); color: var(--tx3); }
     .output-footnotes { display: flex; justify-content: space-between; gap: 10px; margin: 10px 0 19px; color: var(--tx3); font-size: 10px; }
     .check-label { display: flex; align-items: center; gap: 9px; margin: 0; cursor: pointer; font-size: 12px; font-weight: 600; }
@@ -409,7 +420,7 @@
       .guide-actions .primary { flex-basis: 100%; }
       .guide-readouts { grid-template-columns: 1fr; gap: 8px; }
       .guide-readouts > div { padding: 9px 11px; }
-      .guide-story { font-size: 13px; }
+      .guide-story { font-size: 13px; min-height: calc(3 * 1.65em); }
       .intro-strip { margin-bottom: 28px; }
       .intro-strip p { font-size: 11px; }
       .section-heading { display: block; margin-bottom: 20px; }
@@ -590,9 +601,9 @@
         </div>
         <section class="output-panel" aria-labelledby="ciphertext-title">
           <div class="output-heading"><h3 id="ciphertext-title">The written result <span id="token-count" class="eyebrow">0 WORDS</span></h3><div class="output-tools"><div class="segmented" role="group" aria-label="Ciphertext presentation"><button id="view-eva" type="button" aria-pressed="true">EVA text</button><button id="view-glyph" type="button" aria-pressed="false">Glyphs</button></div><button id="copy-btn" type="button" class="small">Copy</button><button id="download-btn" type="button" class="small">Save run</button></div></div>
-          <p class="eva-explanation" id="eva-explanation"><strong>EVA means European Voynich Alphabet.</strong> It uses Latin characters (ASCII) as transcription labels for Voynich glyphs. The letters you see here are labels, not the original glyph shapes. An EVA font changes the display of the same underlying text.</p>
+          <p class="eva-explanation" id="eva-explanation"><strong>EVA means European Voynich Alphabet.</strong> It uses Latin characters (ASCII) as transcription labels for Voynich glyphs. The letters you see here are labels, not the original glyph shapes. Switch to Glyphs to see each word drawn in the manuscript’s letter forms; the underlying text does not change.</p>
           <div id="cipher-output" class="cipher-output" tabindex="0" aria-label="Generated EVA ciphertext" aria-describedby="eva-explanation"></div>
-          <div class="output-footnotes"><span>Spaces separate encoded chunks, not the words of the source text.</span><span id="font-status">EVA transcription · optional local glyph font</span></div>
+          <div class="output-footnotes"><span>Spaces separate encoded chunks, not the words of the source text.</span><span id="font-status">EVA transcription · switch to Glyphs to see the letter shapes.</span></div>
           <div class="verification"><div class="verification-top"><label class="check-label" for="roundtrip-toggle"><input type="checkbox" id="roundtrip-toggle" checked> Show the round-trip proof</label><span class="verify-status" id="roundtrip-status" aria-live="polite">Waiting for ciphertext</span><button id="verify-btn" type="button" class="small">Verify independently</button></div><div class="roundtrip-content" id="roundtrip-panel"><pre id="decrypted" aria-label="Recovered normalized plaintext">The recovered letters will appear here.</pre><p>The check recovers the normalized stream. Original spacing, punctuation, accents, and case were removed before encryption.</p></div></div>
           <aside class="pattern-takeaway" aria-label="A lesson from the experiment"><p><strong>Random choices can produce orderly, language-like patterns. Patterns alone do not prove meaning.</strong></p><p>Here, the message comes from your plaintext; the dice and cards choose how it is written.</p></aside>
         </section>
@@ -661,7 +672,7 @@
         <details><summary>Curator tools · substitution tables, reference text, and EVA fonts</summary><div class="details-body"><p>Everything here is processed locally. Choose files from your computer to replace the six mappings, measure a reference transcription, or display a licensed EVA font. The page makes no background requests.</p><div class="advanced-grid">
           <div class="advanced-block"><h4>The six substitution tables</h4><p>Import the repository’s <code>code,glyphs</code> CSV or the exhibit’s JSON schema. Keys follow <code>unigram_alpha_a</code>, <code>prefix_beta1_b</code>, and <code>suffix_gamma2_c</code>. Import validation protects the independent round-trip check.</p><label for="table-file">Load table data</label><input id="table-file" type="file" accept=".csv,.json,text/csv,application/json"><div class="button-row"><button id="restore-tables-btn" class="small" type="button">Restore published tables</button><button id="export-tables-btn" class="small" type="button">Export table JSON</button></div><p id="table-status" class="status-copy" role="status">Published substitution mappings are embedded in the exhibit.</p></div>
           <div class="advanced-block"><h4>A measured reference corpus</h4><p>The embedded baseline contains 33,499 clean EVA tokens from the Gaskell–Bowern corpus copy in Greshko’s repository. Tokens with uncertainty or separator markers are excluded. Replace it with your own cleaned, whitespace-separated EVA transcription; the same counting rules apply to both texts.</p><label for="baseline-name">Reference label and provenance</label><input id="baseline-name" type="text" maxlength="120" placeholder="For example: Takahashi EVA · cleaned export"><label for="baseline-file">Load reference text</label><input id="baseline-file" type="file" accept=".txt,text/plain"><div class="button-row"><button id="clear-baseline-btn" class="small" type="button">Restore published reference</button></div><p id="baseline-status" class="status-copy" role="status">Voynich EVA reference · 33,499 clean tokens · 7,201 word types.</p></div>
-          <div class="advanced-block"><h4>Render the EVA glyphs</h4><p>ASCII transcription always remains available. For connected handwritten glyphs, load an EVA-compatible font you have permission to use, or select an installed font such as EVA Hand 1.</p><label for="font-file">Font file from this computer</label><input id="font-file" type="file" accept=".ttf,.otf,.woff,.woff2"><label for="font-name">Or an installed EVA font</label><input id="font-name" type="text" value="EVA Hand 1" maxlength="100"><div class="button-row"><button id="font-load-btn" class="small" type="button">Use installed font</button></div><p class="status-copy">If a compatible font is unavailable, the display falls back to legible EVA text. No font is downloaded.</p></div>
+          <div class="advanced-block"><h4>Render the EVA glyphs</h4><p>The Glyphs view draws each word with the exhibit’s own simplified letter shapes. For the connected handwriting of a full EVA font, load one you have permission to use, or select an installed font such as EVA Hand 1. ASCII transcription always remains available.</p><label for="font-file">Font file from this computer</label><input id="font-file" type="file" accept=".ttf,.otf,.woff,.woff2"><label for="font-name">Or an installed EVA font</label><input id="font-name" type="text" value="EVA Hand 1" maxlength="100"><div class="button-row"><button id="font-load-btn" class="small" type="button">Use installed font</button></div><p class="status-copy">Without a loaded font, Glyphs uses the built-in drawings. No font is downloaded.</p></div>
           <div class="advanced-block"><h4>Read ciphertext independently</h4><p>This reader uses only the loaded substitution tables and the EVA words you paste. It does not need the dice, card order, or encryption history.</p><label for="decode-input">Space-separated EVA ciphertext</label><textarea id="decode-input" spellcheck="false" maxlength="250000" placeholder="Paste EVA ciphertext here…"></textarea><div class="button-row"><button id="decode-btn" class="small" type="button">Decode these words</button></div><p id="decode-status" class="status-copy" role="status">Ready for a separate ciphertext.</p><pre id="decode-result" aria-label="Independent decryption output"></pre></div>
         </div></div></details>
       </section>

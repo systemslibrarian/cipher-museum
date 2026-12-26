@@ -69,6 +69,7 @@ const suites = [
   'tests/test-demo-pages.js',
   'tests/test-playground.js',
   'tests/naibbe/core-test.cjs',
+  'tests/naibbe/glyphs-test.cjs',
   'tests/test-aca-ciphers.js',
   'tests/test-aca-workbenches.js',
   'tests/test-structured-ciphers.js',
