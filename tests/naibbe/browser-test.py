@@ -1,6 +1,6 @@
 """Independent browser functional checks for the self-contained exhibit.
 
-Run: python tests/browser-test.py
+Run: python tests/naibbe/browser-test.py
 Requires Playwright and its installed Chromium. Optionally set NAIBBE_CHROMIUM
 to an existing executable, or supply browser-runtime/browser.json locally.
 Uses real DOM controls and local File imports. No network or screenshots.
@@ -11,6 +11,7 @@ import hashlib
 import io
 import json
 import os
+import re
 import time
 import traceback
 from pathlib import Path
@@ -65,8 +66,190 @@ def curator(p):
     p.locator('.integration details').evaluate('(el) => el.open = true')
 
 
+def advanced(p):
+    disclosure=p.locator('#advanced-statistics')
+    assert disclosure.evaluate("el => el.tagName === 'DETAILS'")
+    if not disclosure.evaluate('el => el.open'):
+        p.locator('#advanced-statistics > summary').click()
+    assert disclosure.evaluate('el => el.open')
+    assert p.locator('#metric-h2').is_visible()
+
+
 def import_file(p, target, name, content, mime):
     p.locator(target).set_input_files({'name':name,'mimeType':mime,'buffer':content})
+
+
+def visitor_controls(p):
+    return p.evaluate("""() => ({
+      plaintext:document.getElementById('plaintext').value,
+      sample:document.getElementById('sample-select').value,
+      speed:document.getElementById('speed').value,
+      speedLabel:document.getElementById('speed-label').textContent,
+      deck:document.getElementById('deck-select').value,
+      roundTrip:document.getElementById('roundtrip-toggle').checked
+    })""")
+
+
+def guide_snapshot(p):
+    return p.evaluate("""() => ({
+      state:NaibbeExhibit.getState(),
+      phase:document.getElementById('guide-phase').textContent,
+      story:document.getElementById('guide-story').textContent,
+      output:document.getElementById('guide-output').textContent,
+      recovery:document.getElementById('guide-recovery').textContent
+    })""")
+
+
+def test_guided_round_trip(p):
+    saved=visitor_controls(p)
+    assert p.locator('#guide-progress').is_hidden()
+    started=time.monotonic()
+    p.locator('#guide-btn').click()
+    assert p.locator('#guide-progress').is_visible()
+    assert p.locator('#guide-pause-btn').is_enabled()
+    phases=set();stories=set();recovery_lengths=set()
+    while time.monotonic()-started<30:
+        snapshot=guide_snapshot(p);s=snapshot['state']
+        assert s['normalized']=='INHORTO' and s['guideRestoreAvailable']
+        assert snapshot['phase'].strip() and snapshot['story'].strip()
+        # The compact tour must display the running engine's actual results.
+        assert ' '.join(snapshot['output'].split())==s['ciphertext']
+        assert snapshot['recovery'].strip()==s['recovered']
+        phases.add(s['phase']);stories.add(snapshot['story'])
+        recovery_lengths.add(len(snapshot['recovery'].strip()))
+        if s['complete']:
+            break
+        p.wait_for_timeout(50)
+    else:
+        raise AssertionError('The normal-paced IN HORTO walkthrough exceeded 30 seconds')
+    elapsed=time.monotonic()-started
+    assert elapsed<=30, f'Guided walkthrough took {elapsed:.2f} seconds'
+    assert {'roll','draw','write','done'}<=phases
+    assert len(stories)>=3 and any(0<n<7 for n in recovery_lengths)
+    assert 4<=s['records']<=7 and s['recovered']=='INHORTO'
+    assert p.locator('#guide-progress').is_visible()
+    cipher=s['ciphertext']
+
+    # Returning removes encryption history before the separate reader is used.
+    p.locator('#guide-return-btn').click()
+    assert visitor_controls(p)==saved
+    assert not state(p)['guideActive'] and not state(p)['guideRestoreAvailable']
+    assert state(p)['records']==0 and not state(p)['ciphertext']
+    curator(p)
+    p.locator('#decode-input').fill(cipher);p.locator('#decode-btn').click()
+    assert p.locator('#decode-result').inner_text()=='INHORTO'
+    assert 'using only the active tables' in p.locator('#decode-status').inner_text()
+    return {'secondsToRecovery':round(elapsed,3),'letters':7,'cipherWords':s['records'],
+            'observedEnginePhases':sorted(phases),'independentRecovery':'INHORTO'}
+
+
+def test_guided_pause_and_restore(p):
+    p.locator('#sample-select').select_option('astronomy')
+    p.locator('#plaintext').fill('  Július in hórto,\n luna et salvia.  ')
+    p.locator('#speed').evaluate("el => {el.value='1150';el.dispatchEvent(new Event('input',{bubbles:true}));}")
+    p.locator('#deck-select').select_option('78')
+    p.locator('#roundtrip-toggle').uncheck()
+    saved=visitor_controls(p);normalized=state(p)['normalized']
+    p.locator('#guide-btn').click()
+    wait_for(p, 'NaibbeExhibit.getState().records >= 1')
+    before_copy=state(p)['records']
+    p.evaluate("""() => {
+      const original=Object.getOwnPropertyDescriptor(navigator,'clipboard');
+      globalThis.__naibbeClipboardTest={calls:0,restore:() => {
+        if(original)Object.defineProperty(navigator,'clipboard',original);
+        else delete navigator.clipboard;
+      }};
+      Object.defineProperty(navigator,'clipboard',{configurable:true,value:{
+        writeText:async () => {
+          globalThis.__naibbeClipboardTest.calls++;
+          throw new DOMException('Clipboard denied by this local test','NotAllowedError');
+        }
+      }});
+    }""")
+    try:
+        p.locator('#copy-btn').click()
+        wait_for(p,"document.getElementById('state-message').textContent.includes('Clipboard permission was unavailable')")
+        assert p.evaluate('__naibbeClipboardTest.calls')==1
+        # A generic UI error used to contaminate the next guide render. Wait
+        # for another word before checking that playback and its story agree.
+        wait_for(p,'n => NaibbeExhibit.getState().records > n',arg=before_copy)
+        assert state(p)['playing'] and state(p)['guideActive']
+        assert p.locator('#guide-progress').get_attribute('data-state')=='playing'
+        assert p.locator('#guide-status').get_attribute('data-error')!='true'
+        assert 'stopped' not in p.locator('#guide-status').inner_text().lower()
+    finally:
+        p.evaluate('() => {__naibbeClipboardTest.restore();delete globalThis.__naibbeClipboardTest;}')
+    p.locator('#guide-pause-btn').click()
+    paused=guide_snapshot(p)
+    assert paused['state']['guideRestoreAvailable'] and not paused['state']['complete']
+    assert not paused['state']['playing']
+    assert re.search('resume|continue',p.locator('#guide-pause-btn').inner_text(),re.I)
+    # Longer than two normal guide ticks: a lingering callback must not write.
+    p.wait_for_timeout(2000)
+    assert guide_snapshot(p)==paused
+    p.locator('#guide-pause-btn').click()
+    assert re.search('pause',p.locator('#guide-pause-btn').inner_text(),re.I)
+    wait_for(p,'n => NaibbeExhibit.getState().records > n',arg=paused['state']['records'])
+    assert not state(p)['complete']
+    # Restarting the example must not replace the saved visitor snapshot.
+    p.locator('#guide-btn').click()
+    assert state(p)['records']==0 and state(p)['guideRestoreAvailable']
+    p.locator('#guide-return-btn').click()
+    assert visitor_controls(p)==saved
+    assert p.locator('#guide-progress').is_hidden()
+    returned=state(p)
+    assert returned['phase']=='normalize' and returned['records']==0
+    assert returned['normalized']==normalized and not returned['ciphertext']
+    assert not returned['guideActive'] and not returned['guideRestoreAvailable']
+    assert not returned['playing'] and not returned['finishing']
+    assert p.locator('#roundtrip-panel').is_hidden()
+    p.wait_for_timeout(2000)
+    assert state(p)==returned and visitor_controls(p)==saved
+    # The visitor can immediately continue with the restored long workbench.
+    p.locator('#finish-btn').click()
+    wait_for(p,'NaibbeExhibit.getState().complete && !NaibbeExhibit.getState().finishing')
+    assert state(p)['recovered']==normalized
+    return {'clipboardDenial':'nonfatal; playback advanced','savedVisitorControlsRestored':True}
+
+
+def test_beginner_explanations_and_statistics(p):
+    eva=p.locator('#eva-explanation').inner_text()
+    assert 'European Voynich Alphabet' in eva
+    assert 'ASCII' in eva and 'transcription' in eva.lower() and 'glyph' in eva.lower()
+    dice=p.locator('#dice-explanation').inner_text().lower()
+    assert 'right die' in dice and 'snake eyes' in dice and 'both' in dice
+    assert re.search(r'\b1\b',dice) and '17/36' in dice and '19/36' in dice
+    example=p.locator('#worked-example').inner_text()
+    assert re.search(r'\b52\b',example)
+    assert re.search(r'\bleft(?:\s+die)?\s*:?\s*3\b',example,re.I)
+    assert re.search(r'\bright(?:\s+die)?\s*:?\s*4\b',example,re.I)
+    compact=''.join(example.split())
+    assert 'J♣' in compact and ('β₃' in compact or 'β3' in compact)
+    assert 'I→otedy' in compact and 'otedy→I' in compact
+
+    disclosure=p.locator('#advanced-statistics')
+    assert disclosure.evaluate("el => el.tagName === 'DETAILS' && !el.open")
+    assert p.locator('#metric-h2').is_hidden() and p.locator('#h2-chart').is_hidden()
+    s=finish(p)
+    assert not disclosure.evaluate('el => el.open')
+    advanced(p)
+    assert p.locator('#metric-h2').inner_text().strip() not in ('','—','…')
+    assert int(p.locator('#metric-words').inner_text().replace(',',''))==s['records']
+    for chart in ['#h2-chart','#length-chart','#zipf-chart']:
+        assert p.locator(chart).is_visible()
+    assert '33,499' in p.locator('#comparison-note').inner_text()
+    metric=p.locator('#metric-h2').inner_text()
+    # Native details remains operable by keyboard and preserves the result.
+    summary=p.locator('#advanced-statistics > summary')
+    summary.focus();summary.press('Enter')
+    assert not disclosure.evaluate('el => el.open')
+    assert p.locator('#metric-h2').is_hidden()
+    summary.press('Enter')
+    assert disclosure.evaluate('el => el.open')
+    assert p.locator('#metric-h2').inner_text()==metric
+    curator(p)
+    p.locator('#decode-input').fill('otedy');p.locator('#decode-btn').click()
+    assert p.locator('#decode-result').inner_text()=='I'
 
 
 def test_stages(p):
@@ -115,6 +298,7 @@ def test_play_pause(p):
 
 
 def test_finish_both_decks(p):
+    advanced(p)
     results=[]
     for deck in ['52','78']:
         s=finish(p,('Jūlius kálēndæ W æ œ. U V. Herba viridis in horto crescit. '*18)+'M',deck)
@@ -186,6 +370,7 @@ def test_table_imports(p):
 
 
 def test_baseline_import(p):
+    advanced(p)
     curator(p)
     p.locator('#baseline-name').fill('Singleton fixture')
     import_file(p,'#baseline-file','singletons.txt',b'a b c a','text/plain')
@@ -312,6 +497,9 @@ def deferred_table_import_during_finish(p, valid):
 
 
 TESTS=[
+ ('Guided IN HORTO walkthrough completes automatically within 30 seconds and decodes independently',test_guided_round_trip),
+ ('Guided playback pauses, resumes, and restores exact visitor inputs without background advancement',test_guided_pause_and_restore),
+ ('Beginner EVA/dice/example explanations and native advanced statistics disclosure',test_beginner_explanations_and_statistics),
  ('Prepare, roll, draw, write, partial proof, and proof toggle',test_stages),
  ('Play, pause, and resume without background advancement',test_play_pause),
  ('Finish and full round trip on both decks; live metrics resolve',test_finish_both_decks),
@@ -348,8 +536,10 @@ with sync_playwright() as pw:
             print('PASS:', name, flush=True)
             RESULTS.append({'name':name,'status':'pass','seconds':round(time.monotonic()-t,3),**({'details':details} if details else {})})
         except Exception:
+            error=traceback.format_exc()
             print('FAIL:', name, flush=True)
-            RESULTS.append({'name':name,'status':'fail','seconds':round(time.monotonic()-t,3),'error':traceback.format_exc()})
+            print(error, flush=True)
+            RESULTS.append({'name':name,'status':'fail','seconds':round(time.monotonic()-t,3),'error':error})
         finally:
             context.close()
     browser.close()
@@ -361,5 +551,5 @@ result={'generatedAt':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),'browser
 (ROOT/'tests/naibbe/browser-test-results.json').write_text(json.dumps(result,indent=2)+'\n')
 print(f"{result['passed']}/{result['groups']} browser groups passed in {result['seconds']} seconds; build unchanged: {result['buildUnchangedDuringTests']}")
 for test in RESULTS:
-    if test['status']=='fail':print(test['name'],test.get('error',test.get('details')))
+    if test['status']=='fail' and 'error' not in test:print(test['name'],test.get('details'))
 raise SystemExit(1 if result['failed'] else 0)

@@ -66,6 +66,17 @@ jobs:
       - name: Verify the service-worker cache upgrade in Chromium
         run: node scripts/check-cache-upgrade.js --engines=chromium
 
+      - name: Verify the Naibbe visitor walkthrough in Chromium
+        run: node scripts/check-naibbe-visitor.js
+
+      - name: Keep Naibbe visitor report and screenshots
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: museum-naibbe-visitor
+          path: tmp/naibbe-visitor/
+          if-no-files-found: error
+
       - name: Keep browser report and screenshots
         if: always()
         uses: actions/upload-artifact@v7.0.2

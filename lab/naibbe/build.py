@@ -23,13 +23,13 @@ page = shell.replace('<!--ENGINE_SCRIPT-->', scripts)
 csp = '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; font-src data: blob:; img-src data: blob:; connect-src \'none\'; base-uri \'none\'; form-action \'none\'">'
 page = page.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n  ' + csp)
 page = page.replace('</style>', '''
-    .card-slot { font-size: 10px; font-family: var(--mono); color: var(--muted); }
+    .card-slot { font-size: 10px; font-family: var(--mono); color: var(--tx3); }
     .sub-part, .sub-result { overflow-wrap: anywhere; }
-    .sub-plus, .sub-equals { color: var(--muted); font: 15px var(--mono); }
-    [data-error="true"] { color: #8f2435; }
-    #state-message[data-error="true"] { color: #ffd7c7; }
+    .sub-plus, .sub-equals { color: var(--tx3); font: 15px var(--mono); }
+    [data-error="true"] { color: var(--red); }
+    #state-message[data-error="true"] { color: var(--red); }
     #chart-tooltip { overflow-wrap: anywhere; }
-    .chart-panel svg [tabindex]:focus { outline: 2px solid var(--wine); outline-offset: 3px; }
+    .chart-panel svg [tabindex]:focus { outline: 2px solid var(--gold-lt); outline-offset: 3px; }
     #decrypted, #decode-result, #normalized { white-space: pre-wrap; overflow-wrap: anywhere; }
     .die.just-rolled { animation: settle .26s ease-out; }
     @keyframes settle { 0% {transform:rotate(-13deg) translateY(-6px)} 60% {transform:rotate(6deg)} 100% {transform:none} }
@@ -48,10 +48,11 @@ assert '/*__NAIBBE_ROWS__*/' not in page and '/*__NAIBBE_BASELINE__*/' not in pa
 # The museum wrapper is still a single, offline-capable document.
 registry = json.loads((REPO / 'data/exhibit-trust.json').read_text())['exhibits']
 total = len(registry)
-page = page.replace('<title>Naibbe Cipher · CL13141 · The Cipher Museum</title>', '<title>Naibbe Cipher — The Cipher Museum</title>\n  <link rel="canonical" href="https://ciphermuseum.com/ciphers/naibbe.html">\n  <meta property="og:title" content="Naibbe Cipher — The Cipher Museum">\n  <meta property="og:description" content="Roll dice, draw cards, and follow a reversible modern cipher inspired by medieval tools. A Voynich companion, not a decipherment.">\n  <meta property="og:type" content="website">\n  <meta property="og:url" content="https://ciphermuseum.com/ciphers/naibbe.html">\n  <meta property="og:image" content="https://ciphermuseum.com/images/og/og-default.png">\n  <meta name="twitter:card" content="summary_large_image">\n  <meta name="theme-color" content="#f5f0e6">')
+page = page.replace('<title>Naibbe Cipher · CL13141 · The Cipher Museum</title>', '<title>Naibbe Cipher — The Cipher Museum</title>\n  <link rel="canonical" href="https://ciphermuseum.com/ciphers/naibbe.html">\n  <meta property="og:title" content="Naibbe Cipher — The Cipher Museum">\n  <meta property="og:description" content="Roll dice, draw cards, and follow a reversible modern cipher inspired by medieval tools. A Voynich companion, not a decipherment.">\n  <meta property="og:type" content="website">\n  <meta property="og:url" content="https://ciphermuseum.com/ciphers/naibbe.html">\n  <meta property="og:image" content="https://ciphermuseum.com/images/og/og-default.png">\n  <meta name="twitter:card" content="summary_large_image">\n  <meta name="theme-color" content="#060608">')
 page = page.replace('href="https://ciphermuseum.com/"', 'href="../index.html"')
 page = page.replace('href="https://ciphermuseum.com/ciphers/voynich.html"', 'href="voynich.html"')
 page = page.replace('<a class="skip" href="#workbench">Skip to the workbench', '<a class="skip" href="#main-content">Skip to main content')
+page = page.replace('<a class="skip" href="#quick-start">Skip to the quick start', '<a class="skip" href="#main-content">Skip to main content')
 page = page.replace('2025–2026</p>', '<span class="badge era-digital">2025–2026 · modern construction</span></p>')
 page = page.replace('<main>', '<main id="main-content" tabindex="-1">')
 page = page.replace('<section class="hero"', '<section class="hero page-hero"')
@@ -59,7 +60,7 @@ page = page.replace('class="hero-title">A cipher,', 'class="hero-title page-titl
 page = page.replace('class="hero-copy"', 'class="hero-copy page-tagline"')
 page = page.replace('<p class="eyebrow wine">CL13141', f'<p class="eyebrow wine"><span class="page-num">Exhibit 175 of {total}</span><br>Research catalog CL13141')
 page = page.replace('<section class="hero page-hero"', '<div class="breadcrumb"><a href="../museum-map.html">Explore the Museum</a> · <a href="../halls/unsolved.html">Hall XII: Unsolved Ciphers</a> · A working hypothesis</div>\n      <section class="hero page-hero"')
-page = page.replace('</style>', '.breadcrumb { font: 12px var(--sans); margin: 0 0 24px; color: var(--muted); }\n    .breadcrumb a { color: var(--wine); }\n  </style>')
+page = page.replace('</style>', '.breadcrumb { font: 12px var(--sans); margin: 0 0 24px; color: var(--tx3); }\n    .breadcrumb a { color: var(--gold); }\n  </style>')
 
 (REPO / 'ciphers/naibbe.html').write_text(page, encoding='utf-8')
 (OUT / 'tables.json').write_text(json.dumps({'schema':'naibbe-tables-v1','label':'Greshko published tables','source':{'repository':'https://github.com/greshko/naibbe-cipher','revision':'5145f526b52741a6dca14201147f687e62c7162e','file':'references/naibbe_tables.csv','doi':'10.1080/01611194.2025.2566408'},'rows':rows},ensure_ascii=False,indent=2)+'\n')

@@ -3,8 +3,10 @@
   'use strict';
   const C=globalThis.NaibbeCore, $=id=>document.getElementById(id);
   const NS='http://www.w3.org/2000/svg';
-  const COLORS={cipher:'#7c353e',plain:'#ae7743',reference:'#406b63',grid:'#ded4c3',ink:'#55474b'};
+  // Match the museum.css palette copied into the standalone template.
+  const COLORS={cipher:'#D4B765',plain:'#5A90C8',reference:'#5AC8A0',grid:'rgba(201,168,76,.22)',ink:'#D5CDDF'};
   const SAMPLES={
+    short:'IN HORTO',
     herbal:'In horto crescit salvia. Folia eius mane colliguntur, dum ros super terram manet. Radices in umbra siccantur, deinde in vase fictili servantur. Scriba nomina herbarum et formas foliorum in libro notat. Aqua clara per canalem fluit; apes circa flores volant. Singulis diebus hortulanus terram inspicit et novas plantas diligenter describit.',
     astronomy:'Post occasum solis stellae in caelo apparent. Luna per noctem super montes lucet, et umbra turris paulatim movetur. Observator astra numerat et tempora in tabula scribit. In circulo zodiaci signa sua loca habent. Dies et noctes secundum anni cursum mutantur. Ad orientem lux redit, dum ultimae stellae ante auroram evanescunt.',
     italian:'Nel giardino del monastero crescono la salvia e il rosmarino. Al mattino il custode raccoglie le foglie e osserva i fiori. Le radici riposano in un vaso di terra, vicino alla finestra. Lo scrivano disegna ogni pianta e ne conserva il nome nel suo libro. Quando viene la sera, chiude il quaderno e guarda la luna sopra il cortile.'
@@ -12,6 +14,10 @@
   let book,engine=null,lastRecord=null,selectedIndex=null,playing=false,finishing=false,timer=null,epoch=0;
   let glyphMode=false,fontReady=false,baseline=null,baselineVersion=0,metricsVersion='',lastMetricData=null;
   let neighborTimer=null,lastNeighborTokens=-1,inspectMessage='';
+  // A temporary visitor guide uses the same engine and controls as a full run.
+  // Preserve the visitor's exact input/settings until they choose to return.
+  let guideActive=false,guideContext=null,guideError='';
+  const GUIDE_PACE=900;
 
   function set(id,value) {$(id).textContent=String(value);}
   function element(tag,cls,text) {const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;}
@@ -248,6 +254,58 @@
     } catch(e) {readFail('roundtrip-status',e);if(announce) message(e.message,true);}
   }
 
+  function renderGuide() {
+    $('guide-progress').hidden=!guideActive;
+    $('guide-pause-btn').hidden=!guideActive||!!engine?.complete;
+    $('guide-pause-btn').disabled=finishing;
+    $('guide-return-btn').hidden=!guideContext;
+    $('guide-btn').disabled=finishing;
+    set('guide-btn',guideActive?'Restart the short example':'Show me one complete example');
+    set('guide-pause-btn',playing?'Pause the example':'Continue the example');
+    if(guideContext) {
+      const fullSample=guideContext.sample!=='short'&&guideContext.plaintext===SAMPLES[guideContext.sample];
+      set('guide-return-btn',fullSample?'Try the full text':'Return to your text');
+    }
+    let status=guideContext?'The guided run has stopped. Your earlier text and settings are still available with the return button.':'Start with seven letters, then explore the full workbench at your own pace.';
+    if(guideActive) {
+      const record=engine?.pending||lastRecord;
+      let decoded='';
+      try {if(engine?.ciphertext)decoded=book.decode(engine.ciphertext).text;}
+      catch(e) {stop();guideError=e.message||String(e);}
+      set('guide-output',engine?.ciphertext||'');
+      set('guide-recovery',decoded);
+      const verified=!!engine?.complete&&decoded===engine.text;
+      let phase='1 · Prepare the text';
+      let story='IN HORTO means “in the garden.” Remove its space to get INHORTO: seven letters ready for the dice.';
+      if(engine?.phase==='draw'&&record) {
+        phase='2 · Roll the dice';
+        story=`Left die ${record.dice[0]}, right die ${record.dice[1]}: take ${record.plain}${record.forcedSingle?' (the final letter)':''}. ${record.plain.length===1?'This chunk is one letter.':'This chunk is a pair of letters.'}`;
+      } else if(engine?.phase==='write'&&record) {
+        phase='3 · Draw the cards';
+        const draws=record.cards.map(c=>`${c.face}${c.symbol} → ${C.LABELS[c.table]}`).join('; ');
+        story=`${draws}. The selected ${record.plain.length===1?'entry spells':'prefix and suffix spell'} ${record.plain} as ${record.word}.`;
+      } else if(lastRecord) {
+        phase='4 · Write and read back';
+        story=`Write ${lastRecord.word} for ${lastRecord.plain}. The reader below uses the ciphertext and tables to recover the letters written so far.`;
+      }
+      if(engine?.complete) {
+        phase='4 · Read it back';
+        story=verified?`All seven letters are back: ${decoded}. Your ${engine.records.length} ciphertext words used real dice and card draws; another run can spell them differently.`:'The recovered text does not match. Inspect the full workbench before continuing.';
+      }
+      set('guide-phase',phase);set('guide-story',story);
+      const outcome=guideError?'error':engine?.complete?(verified?'complete':'error'):playing?'playing':'paused';
+      $('guide-progress').dataset.state=outcome;
+      status=guideError?`The example stopped: ${guideError}`:verified?'Example complete: INHORTO was independently recovered. Replay it, or continue with your earlier text.':engine?.complete?'Recovery did not match; see the workbench.':playing?'The short example is playing. Watch one roll, draw and word at a time.':'Example paused. Continue whenever you are ready.';
+    } else {
+      set('guide-output','');set('guide-recovery','');
+      $('guide-progress').dataset.state='idle';
+    }
+    // Keep the live announcement quiet between steps; the visual story changes
+    // each time while only start/pause/completion changes announce themselves.
+    if($('guide-status').textContent!==status)set('guide-status',status);
+    $('guide-status').dataset.error=String(guideActive&&$('guide-progress').dataset.state==='error');
+  }
+
   function renderPhase() {
     const current=engine?.phase||'normalize';
     const stage=current==='normalize'?1:current==='roll'?2:current==='draw'?2:current==='write'?3:4;
@@ -269,6 +327,7 @@
     const inspected=selectedIndex!==null?engine?.records[selectedIndex]:null;
     const finalCard=inspected?.cards.at(-1);
     set('deck-remaining',finalCard?`At word ${selectedIndex+1}: ${engine.deck.size-finalCard.position} / ${engine.deck.size} cards remained · pack ${finalCard.round}`:engine?`${engine.deck.remaining} / ${engine.deck.size} cards remain · pack ${engine.deck.round}`:`${$('deck-select').value} cards · freshly shuffled when prepared`);
+    renderGuide();
   }
 
   function render(forceStats=false) {
@@ -277,7 +336,8 @@
   }
 
   function stop() {playing=false;finishing=false;clearTimeout(timer);timer=null;}
-  function reset(note='Ready. Prepare the text, then roll, draw, and write.') {
+  function reset(note='Ready. Prepare the text, then roll, draw, and write.',keepGuide=false) {
+    if(!keepGuide){guideActive=false;guideError='';}
     stop();epoch++;engine=null;lastRecord=null;selectedIndex=null;inspectMessage='';metricsVersion='';
     clearTimeout(neighborTimer);lastNeighborTokens=-1;
     const normalized=C.normalize($('plaintext').value);
@@ -306,26 +366,56 @@
     if(phase==='write') {lastRecord=record;message(engine.complete?`Complete. ${engine.records.length} words preserve all ${engine.text.length} normalized letters. Select any ciphertext word to inspect it.`:`Wrote ${record.word}. Roll again for the next chunk.`);}
   }
 
+  function failRun(error) {
+    stop();const detail=error.message||String(error);
+    if(guideActive)guideError=detail;
+    message(detail,true);
+  }
+
   function guarded(action) {
-    try {action();} catch(e) {stop();message(e.message||String(e),true);}render();
+    try {action();} catch(e) {failRun(e);}render();
   }
 
   function play() {
     if(playing) {stop();renderPhase();message('Paused. Continue at your own pace.');return;}
-    if(!engine) {try{prepare();}catch(e){message(e.message,true);render();return;}}
-    playing=true;const runEpoch=epoch;render();
+    if(!engine) {try{prepare();}catch(e){failRun(e);render();return;}}
+    guideError='';playing=true;const runEpoch=epoch;render();
     function tick() {
       if(!playing||runEpoch!==epoch) return;
-      try{advance();}catch(e){stop();message(e.message,true);}
+      try{advance();}catch(e){failRun(e);}
       if(engine?.complete) stop();render();
       if(playing) timer=setTimeout(tick,Number($('speed').value));
     }
     timer=setTimeout(tick,Number($('speed').value));
   }
 
+  function startGuide() {
+    if(!guideContext)guideContext={plaintext:$('plaintext').value,sample:$('sample-select').value,
+      speed:$('speed').value,deck:$('deck-select').value,roundtrip:$('roundtrip-toggle').checked};
+    guideActive=true;guideError='';
+    $('plaintext').value=SAMPLES.short;$('sample-select').value='short';
+    $('speed').value=String(GUIDE_PACE);set('speed-label',`${GUIDE_PACE} ms`);
+    $('roundtrip-toggle').checked=true;$('roundtrip-panel').hidden=false;
+    reset('A seven-letter example is ready. Your earlier text and settings are saved for your return.',true);
+    prepare();play();
+    $('guide-progress').scrollIntoView({block:'nearest',behavior:'auto'});
+  }
+
+  function returnFromGuide() {
+    if(!guideContext)return;
+    const previous=guideContext;guideContext=null;guideActive=false;guideError='';
+    $('plaintext').value=previous.plaintext;$('sample-select').value=previous.sample;
+    $('speed').value=previous.speed;set('speed-label',`${previous.speed} ms`);
+    $('deck-select').value=previous.deck;
+    $('roundtrip-toggle').checked=previous.roundtrip;$('roundtrip-panel').hidden=!previous.roundtrip;
+    reset('Your earlier text and settings are restored. Prepare a fresh run, or use Finish text to see the whole passage.');
+    $('plaintext').focus({preventScroll:true});
+    $('workbench').scrollIntoView({block:'start',behavior:'auto'});
+  }
+
   async function finish() {
     stop();
-    try{if(!engine) prepare();}catch(e){message(e.message,true);render();return;}
+    try{if(!engine) prepare();}catch(e){failRun(e);render();return;}
     finishing=true;selectedIndex=null;const runEpoch=epoch;renderPhase();
     message('Completing the remaining text; the dice and cards are still recorded.');
     try {
@@ -335,7 +425,7 @@
         if(runEpoch!==epoch||!finishing) return;
       }
       finishing=false;message(`Complete. ${engine.records.length.toLocaleString()} words recover all ${engine.text.length.toLocaleString()} normalized letters. ${engine.retries} ambiguous draws were redrawn.`);render(true);
-    } catch(e) {stop();message(e.message,true);render();}
+    } catch(e) {failRun(e);render();}
   }
 
   function download(name,text,type='application/json') {
@@ -377,6 +467,9 @@
   }
 
   function bind() {
+    $('guide-btn').addEventListener('click',()=>guarded(startGuide));
+    $('guide-pause-btn').addEventListener('click',play);
+    $('guide-return-btn').addEventListener('click',returnFromGuide);
     $('plaintext').addEventListener('input',()=>reset('Text changed. The previous run was cleared; prepare this version to begin.'));
     $('sample-select').addEventListener('change',()=>{$('plaintext').value=SAMPLES[$('sample-select').value];reset('Sample loaded. These are original period-inspired examples.');});
     $('deck-select').addEventListener('change',()=>reset('Deck changed. A new run will use the selected card mapping.'));
@@ -457,7 +550,8 @@
     globalThis.NaibbeExhibit=Object.freeze({
       getState:()=>({phase:engine?.phase||'normalize',normalized:engine?.text||C.normalize($('plaintext').value).stream,
         ciphertext:engine?.ciphertext||'',recovered:engine?.recovered||'',records:engine?.records.length||0,
-        complete:engine?.complete||false,playing,finishing,deckSize:Number($('deck-select').value),tableLabel:book.label}),
+        complete:engine?.complete||false,playing,finishing,deckSize:Number($('deck-select').value),tableLabel:book.label,
+        guideActive,guideRestoreAvailable:!!guideContext}),
       getMetrics:()=>lastMetricData?{cipher:C.summarizeStats(lastMetricData.stats),plaintext:C.summarizeStats(lastMetricData.plain)}:null
     });
   } catch(e) {message(`Exhibit could not initialize: ${e.message}`,true);console.error(e);}

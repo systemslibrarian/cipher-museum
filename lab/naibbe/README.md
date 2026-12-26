@@ -8,6 +8,33 @@ From the repository root: `python3 lab/naibbe/build.py`, then `npm run build:met
 
 `core.js` owns normalization, dice/card mechanics, the reversible codebook, and descriptive measurements. `app.js` owns the visitor controls. `template.html.in` is the single-file page template. `build.py` embeds the local CSV and aggregate reference data and adds the Museum identity/navigation. The build reads the canonical collection registry for the current exhibit count.
 
+## Visitor path
+
+The quick-start button runs **IN HORTO** through the existing engine at a 900 ms
+pace. Its compact readout follows preparation, dice, card selection, writing,
+and independent recovery, so a first-time visitor can follow a complete example
+without scrolling through the full workbench. An uninterrupted seven-letter run
+needs at most 21 timed engine actions. Pause and restart remain available.
+
+The guide temporarily saves the exact visitor plaintext, sample selection, deck,
+pace, and recovery-panel choice. Returning restores those values and starts a
+fresh workbench run; it does not restore an earlier ciphertext trace. The guide
+uses the active tables and real random draws, so its ciphertext can vary.
+
+A static published-table example shows **I → otedy → I** using left die 3,
+right die 4, and J♣ selecting β₃ in the 52-card deck. EVA and the second die's
+role are explained near the workbench. Simple word counts and the length plot
+remain visible; a native **Advanced comparison with the manuscript** disclosure
+holds the detailed metrics and opens only when the visitor chooses it.
+
+The page, controls, cards, dice, and charts use the Museum's standard black and
+gold palette, copied from `css/museum.css` into the standalone template. A short
+takeaway beside the output explains that random choices can create patterned
+writing, while the visitor's supplied plaintext provides the message.
+
+These controls change the presentation, not the cipher mechanics, mappings,
+normalization, independent decoder, or statistical definitions.
+
 ## Data and scope
 
 All 414 official mappings come from Michael Greshko’s `references/naibbe_tables.csv`, commit `5145f526b52741a6dca14201147f687e62c7162e` of https://github.com/greshko/naibbe-cipher. The implementation follows the stricter v2 unambiguous-word selection and stops rather than emit an ambiguous fallback. See `NOTICE.txt` for the modified MIT terms and required publication citation: DOI 10.1080/01611194.2025.2566408.

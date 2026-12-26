@@ -64,8 +64,8 @@
     {
       "path": "cipher-corpus.html",
       "title": "Cipher Corpus — Known-Ciphertext Benchmark Library | Cipher Museum",
-      "words": 1547,
-      "sha256": "a72a676bdd5e2743eea1b67ad4c4b563714501ec2a6285c174a8dd189e1a3661",
+      "words": 1109,
+      "sha256": "17e44f1b36664406bae743a66b9bda74731756d4d734e330b930eb0facb61715",
       "status": "bounded review and local release validation complete; revised in the 29 October 2026 research review",
       "sources": [],
       "notes": "Complete shipped datasets and manifests checked: v0.6 100326 records/85 types/9 languages/54 historical-labelled; v0.8 100313/85/7/41; 88 engines; 104 browser records match v0.8. Counts do not authenticate historical provenance or measure solver accuracy. 29 Oct 2026 research review R10/R14: added pooled-versus-within-key entropy note (log2(130) bound stated as mathematical inference) and a pointer to the four-task benchmark separation and matched-input recipe. Corpus records, counts and citation unchanged. 1 Nov 2026 follow-up: the matched-input recipe pointer now says the recipe is a specification nobody has run, so no results from it exist. 25 Nov 2026: added the Hugging Face dataset link beside the corrected v0.8 JSONL download so visitors can browse the same release online. Checked the public dataset destination.",
@@ -87,7 +87,15 @@
       },
       "release_validation": "Local checks and GitHub CI passed; complete artifact deployed.26representative live files checked separately in live-verification.json.",
       "research_review_2026_10_29": "revised",
-      "research_review_followup_2026_11_01": "revised"
+      "research_review_followup_2026_11_01": "revised",
+      "current_revision": {
+        "date": "2026-12-26",
+        "change_type": "reference-coverage-note",
+        "notes": "Added a small download/documentation note for 15 supplied-answer workbench reference examples covering 10 exhibit pages. Inputs, full keys/settings, expected ciphertext and recovered text are included for functional conformance. Existing corpus editions, counts, schemas and downloads are unchanged.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "validation": "HTMLHint and link-target/JSON-count checks. Earlier browser review remains evidence for the prior page snapshot; this change reuses existing download components without script or style edits.",
+        "previous_sha256": "a72a676bdd5e2743eea1b67ad4c4b563714501ec2a6285c174a8dd189e1a3661"
+      }
     },
     {
       "path": "cipher-detective.html",
@@ -4238,9 +4246,9 @@
     {
       "path": "ciphers/naibbe.html",
       "title": "Naibbe Cipher — The Cipher Museum",
-      "words": 1638,
-      "sha256": "ab12de81f8852ddbaadd435b034f4ada8bb2a52efeadef8eae4be947386ab81a",
-      "status": "Bounded workbench review and local functional checks complete; release tracked separately.",
+      "words": 2238,
+      "sha256": "af6996e585eeff42658e4b48e24eb055271c5c904779748f2dcce1ab23737ebd",
+      "status": "Bounded visitor-presentation revision; automated browser behavior is a release gate.",
       "sources": [
         "KINNISON-VOYNICH-2026"
       ],
@@ -4253,6 +4261,26 @@
         "handoff": "docs/EXHIBIT_WORKBENCH_SOURCES.md"
       },
       "final_browser_review": {
+        "status": "required-ci-gate",
+        "widths": [
+          1360,
+          390
+        ],
+        "evidence": "scripts/check-naibbe-visitor.js; .github/workflows/ci.yml",
+        "receipt": "museum-naibbe-visitor Actions artifact: report.json and screenshots",
+        "scope": "The browser job must verify the real short guide, incremental ciphertext/recovery, pause/restart and exact restoration, nonfatal clipboard denial, default-closed advanced disclosure, desktop/mobile layout and museum dark colors before Pages deployment. Local Chromium navigation was resource-blocked; no local pass is claimed for this revision."
+      },
+      "release_validation": "Static HTML, syntax and generated metadata checked locally. This revision requires the existing integration gates and the new Naibbe visitor browser check before deployment; use the source commit Actions run for actual results.",
+      "current_revision": {
+        "date": "2026-12-26",
+        "exhibit_id": 175,
+        "change_type": "visitor-presentation",
+        "notes": "Added the seven-letter IN HORTO guide with pause/restart and exact input/settings restoration; static I→otedy→I example; early EVA and second-die explanation; progressive statistics disclosure. Applied the shared museum black/gold palette to inline CSS, chart colors and builder-injected styles/theme metadata. Added the visitor-requested takeaway: random choices can create orderly patterns, while supplied plaintext provides the message.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "functional_validation": "Cipher core, published mappings and reference aggregates are unchanged. The focused visitor browser check is required by CI, and the supplied-key workbench examples have a separate validator.",
+        "limitations": "Earlier browser receipts apply to their recorded source snapshot. This entry does not claim a comprehensive accessibility, historical, or security audit."
+      },
+      "previous_revision_browser_review": {
         "status": "passed",
         "widths": [
           1360,
@@ -4260,17 +4288,8 @@
         ],
         "evidence": "tests/test-exhibit-expansion-browser.py",
         "local_receipt": "tmp/exhibit-expansion-browser/results.json (local run artifact)",
-        "scope": "Chromium 158 loaded all ten new pages at desktop and mobile widths and exercised their encode/decode flows, including four Quagmire variants and both tape modes. The final run after the Naibbe suit-font fix recorded no uncaught errors, failed responses, external requests or document-width overflow. Local functional/layout checks only, not comprehensive accessibility, security or historical certification."
-      },
-      "release_validation": "Local functional and layout checks completed. Final integration CI and publication are tracked separately; this entry does not assert a deployed release.",
-      "current_revision": {
-        "date": "2026-12-26",
-        "exhibit_id": 175,
-        "change_type": "new-exhibit",
-        "notes": "New public workbench registered with its exact current HTML hash and static word count.",
-        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
-        "functional_validation": "Naibbe core checks passed 61,268 assertions in 18 groups. Its dedicated 14-scenario browser suite passed before the final typography-only suit adjustment; the ten-page browser suite passed again after that adjustment.",
-        "limitations": "Shared-suite assertion counts are suite totals, not separate per-page totals. Source and browser reviews have the bounded scope stated above."
+        "scope": "Chromium 158 loaded all ten new pages at desktop and mobile widths and exercised their encode/decode flows, including four Quagmire variants and both tape modes. The final run after the Naibbe suit-font fix recorded no uncaught errors, failed responses, external requests or document-width overflow. Local functional/layout checks only, not comprehensive accessibility, security or historical certification.",
+        "source_sha256": "ab12de81f8852ddbaadd435b034f4ada8bb2a52efeadef8eae4be947386ab81a"
       }
     },
     {

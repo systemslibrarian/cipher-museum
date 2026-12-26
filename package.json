@@ -42,6 +42,8 @@
     "check:browsers": "node scripts/check-browsers.js",
     "build:naibbe": "python3 lab/naibbe/build.py",
     "test:naibbe": "node tests/naibbe/core-test.cjs",
+    "test:workbench-examples": "node tests/test-workbench-examples.js",
+    "test:naibbe-visitor": "node scripts/check-naibbe-visitor.js",
     "test:historical-workbenches": "node tests/test-aca-ciphers.js && node tests/test-aca-workbenches.js && node tests/test-structured-ciphers.js && node tests/test-structured-dom.js && node tests/test-machine-ciphers.js && node tests/test-machine-workbenches.js && node tests/test-floradora-cipher.js && node tests/test-floradora-workbench.js"
   },
   "repository": {

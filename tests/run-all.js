@@ -75,6 +75,7 @@ const suites = [
   'tests/test-machine-workbenches.js',
   'tests/test-floradora-cipher.js',
   'tests/test-floradora-workbench.js',
+  'tests/test-workbench-examples.js',
   'tests/test-structural.js',
   'tests/test-local-links.js',
   'tests/test-nav-reciprocity.js',

@@ -57,7 +57,9 @@ This section summarizes changes readers can see or use, and its links open the l
 ### Naibbe and historical workbenches — 26 December 2026
 
 - Added [Naibbe](https://ciphermuseum.com/ciphers/naibbe.html), a playable Voynich companion with the published substitution tables, dice and card stages, independent decoding, and descriptive text statistics. It distinguishes a modern construction from a decipherment.
+- Naibbe’s first-visit path now follows seven letters automatically, preserves the visitor’s earlier text and settings, and introduces a fixed reversible example before the statistics. Detailed comparisons open on request. Its page and charts use the Museum’s standard black-and-gold palette, with a takeaway explaining why patterns alone do not prove meaning.
 - Added nine exhibit pages: Pollux & Morbit; Quagmire I–IV; Gromark; Swagman; Cadenus; Ragbaby; Hebern; Rockex & Siemens T43; and Floradora. Worked examples and visible traces identify the exact procedures each model implements, including invented Hebern wiring and Floradora’s published four-entry teaching excerpt.
+- Added [workbench reference examples](data/workbench-examples-v1.json) for all 15 procedures on these ten pages. Each includes the input, complete key or fixed choices, expected ciphertext, and recovered text; [the companion guide](docs/WORKBENCH_EXAMPLES.md) records normalization, padding, sources, and model limits.
 
 ### Great Cipher and VIC practice — 16 December 2026
 
@@ -565,11 +567,16 @@ npm run test:foundations
 npm run test:protocols
 npm run test:naibbe
 npm run test:historical-workbenches
+npm run test:workbench-examples
 npm run test:links
 node scripts/build-counts.js --check
 ```
 
 Corpus checks need the full v0.6 LFS data described above. CI also rebuilds v0.7 and v0.8 from the frozen archive, validates their contracts, and checks the published download checksums. See the [CI workflow](.github/workflows/ci.yml) for the exact sequence.
+
+With Playwright and Chromium installed, `npm run test:naibbe-visitor` exercises
+the short guided example, restoration of visitor settings, and the desktop/mobile
+layout. The browser CI job runs this check and saves its report and screenshots.
 
 After changing collection registrations, trust labels, or searchable content, run `npm run build:metadata` followed by `npm run build:js`, and inspect the generated diffs. Research changes should also preserve the [v1](data/research/v1/README.md) and [v2](data/research/v2/README.md) evaluation contracts, including their failures and replay limits. For local Audit Pack builds, see [the exporter instructions](audit/README.md).
 

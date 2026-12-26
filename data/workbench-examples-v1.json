@@ -1,0 +1,269 @@
+{
+  "schema": "ciphermuseum-workbench-examples-v1",
+  "version": 1,
+  "title": "Historical workbench functional reference examples",
+  "purpose": "Reproduce supplied-key encoding and decoding answers for exhibits 175–184.",
+  "collection": "Separate implementation reference; not part of the archived v0.8 corpus, its engine manifest, or the shared 88-engine registry.",
+  "counts": { "pages": 10, "procedures": 15, "examples": 15 },
+  "normalizations": {
+    "naibbe-latin": "NFD and combining-mark removal, supported Latin ligature expansion, uppercase, J→I, K→C, W→UU; U and V remain distinct. Remove nonletters; reject unsupported letters before encoding.",
+    "morse-words": "NFD and combining-mark removal; uppercase; retain A–Z, digits 0–9 and whitespace. Remove punctuation, collapse whitespace and trim. Morse has one x between letters and xx between words.",
+    "latin-letters": "NFD and combining-mark removal; uppercase; retain A–Z only. Spaces, punctuation and digits are not recoverable.",
+    "hebern-letters": "NFD; remove combining marks U+0300–U+036F; uppercase; retain A–Z only.",
+    "teleprinter-letters": "NFD; remove combining marks U+0300–U+036F; uppercase; convert CR/CRLF to LF and tabs to spaces. Retain A–Z, spaces and newlines. Encode each newline as ITA2 CR then LF; preserve repeated spaces.",
+    "floradora-excerpt": "Trim, uppercase and collapse whitespace. Accept only the four supplied codebook words; reject punctuation and unknown words.",
+    "ragbaby-words": "NFD and combining-mark removal; uppercase; normalize curly apostrophes and U+2010/U+2011 hyphens. Extract words with internal apostrophes or hyphens, join with single spaces, map J→I and X→W. Internal punctuation does not advance the letter counter."
+  },
+  "paddingPolicies": {
+    "none": "No padding is inserted. Recover normalized plaintext, not the original punctuation or spelling.",
+    "morbit-pair": "Append one x Morse separator when the stream length is odd. Decoding ignores the final separator; no plaintext letter is added.",
+    "swagman-rectangle": "Append X to a multiple of key-square height, not its area. Decoding retains all X letters; only the recorded padding count can identify added letters.",
+    "cadenus-block": "Append X to a multiple of 25 times keyword length. Decoding retains all X letters; never infer padding by stripping trailing X."
+  },
+  "sources": {
+    "naibbe-tables": {
+      "title": "Michael Greshko, published Naibbe substitution tables",
+      "url": "https://github.com/greshko/naibbe-cipher/blob/5145f526b52741a6dca14201147f687e62c7162e/references/naibbe_tables.csv",
+      "revision": "5145f526b52741a6dca14201147f687e62c7162e",
+      "localFile": "lab/naibbe/tables.csv",
+      "notice": "lab/naibbe/NOTICE.txt"
+    },
+    "aca-pollux": { "title": "American Cryptogram Association, Pollux", "url": "https://www.cryptogram.org/downloads/aca.info/ciphers/Pollux.pdf" },
+    "aca-morbit": { "title": "American Cryptogram Association, Morbit", "url": "https://www.cryptogram.org/downloads/aca.info/ciphers/Morbit.pdf" },
+    "hebern-nsa": { "title": "NSA Friedman collection, Hebern Electric Code Machine, REF A27361B", "url": "https://www.nsa.gov/portals/75/documents/news-features/declassified-documents/friedman-documents/patent-equipment/FOLDER_116/41762849080198.pdf" },
+    "rockex-nsa": { "title": "NSA, USCIB 29.2/10, 13 September 1954, Rockex technical specification", "url": "https://www.nsa.gov/portals/75/documents/news-features/declassified-documents/friedman-documents/panel-committee-board/FOLDER_331/41730189076943.pdf" },
+    "t43-eyewitness": { "title": "Georg Glünder, Als Funker und Geheimschreiber, 1990 reprint, printed p. 9", "url": "https://www.cryptomuseum.com/crypto/siemens/t43/files/T43_Gluender_Pionier.pdf" },
+    "floradora-appendix": { "title": "Dermot Turing, Collaboration and Collation, HistoCrypt 2026, Appendix p. 170 (CL11231)", "url": "https://hdl.handle.net/10062/122068" },
+    "aca-quagmire-i": { "title": "American Cryptogram Association, Quagmire I", "url": "https://www.cryptogram.org/downloads/aca.info/ciphers/QuagmireI.pdf" },
+    "aca-quagmire-ii": { "title": "American Cryptogram Association, Quagmire II", "url": "https://www.cryptogram.org/downloads/aca.info/ciphers/QuagmireII.pdf" },
+    "aca-quagmire-iii": { "title": "American Cryptogram Association, Quagmire III", "url": "https://www.cryptogram.org/downloads/aca.info/ciphers/QuagmireIII.pdf" },
+    "aca-quagmire-iv": { "title": "American Cryptogram Association, Quagmire IV", "url": "https://www.cryptogram.org/downloads/aca.info/ciphers/QuagmireIV.pdf" },
+    "aca-gromark": { "title": "American Cryptogram Association, Gromark", "url": "https://www.cryptogram.org/downloads/aca.info/ciphers/Gromark.pdf" },
+    "aca-swagman": { "title": "American Cryptogram Association, Swagman", "url": "https://www.cryptogram.org/downloads/aca.info/ciphers/Swagman.pdf" },
+    "aca-cadenus": { "title": "American Cryptogram Association, Cadenus", "url": "https://www.cryptogram.org/downloads/aca.info/ciphers/Cadenus.pdf" },
+    "aca-ragbaby": { "title": "American Cryptogram Association, Ragbaby", "url": "https://www.cryptogram.org/downloads/aca.info/ciphers/Ragbaby.pdf" }
+  },
+  "examples": [
+    {
+      "id": "naibbe-recorded-published-mappings", "procedure": "naibbe", "exhibitId": 175,
+      "page": "ciphers/naibbe.html", "module": "lab/naibbe/core.js",
+      "plaintext": "J arm.", "normalization": "naibbe-latin", "padding": { "policy": "none", "count": 0 },
+      "parameters": {
+        "tablesFile": "lab/naibbe/tables.csv", "mode": "strict-v2", "deckSize": 52,
+        "dice": [[1, 2], [2, 1], [3, 1]],
+        "cards": ["Clubs-10", "Clubs-6", "Diamonds-10", "Clubs-1"]
+      },
+      "expected": {
+        "normalizedPlaintext": "IARM", "ciphertext": "otedy yteeor qokar", "recovered": "IARM",
+        "details": { "chunks": ["I", "AR", "M"], "parts": [["otedy"], ["yt", "eeor"], ["qokar"]], "tokens": 3, "draws": 4, "redraws": 0 }
+      },
+      "provenance": {
+        "kind": "published-mappings-with-recorded-choices", "sourceIds": ["naibbe-tables"],
+        "locator": "unigram_beta3_i; prefix_beta1_a; suffix_beta3_r; unigram_alpha_m",
+        "existingTest": "tests/naibbe/core-test.cjs",
+        "note": "Museum-selected dice and cards concatenate four exact published CSV entries. AR→yteeor and M→qokar are existing known answers; I→otedy is the named CSV row."
+      },
+      "limits": ["The run uses recorded choices, not a random draw. The validator places the four named cards first in a valid 52-card deck and replays the actual Engine.", "Lowercase EVA word spaces are significant. Recovery uses a fresh decoder with the complete published table set."]
+    },
+    {
+      "id": "pollux-cycle-and-published-decode", "procedure": "pollux", "exhibitId": 176,
+      "page": "ciphers/pollux-morbit.html", "module": "js/aca-ciphers.js",
+      "plaintext": "Luck helps.", "normalization": "morse-words", "padding": { "policy": "none", "count": 0 },
+      "parameters": { "dots": "0346", "dashes": "278", "dividers": "159", "selection": "cycle" },
+      "expected": {
+        "normalizedPlaintext": "LUCK HELPS", "ciphertext": "023416075832497681503469013246507839460", "recovered": "LUCK HELPS",
+        "details": { "morse": ".-..x..-x-.-.x-.-xx....x.x.-..x.--.x..." }
+      },
+      "additionalDecodes": [{ "ciphertext": "08639 34257 02417 68596 30414 56234 90874 5360", "recovered": "LUCK HELPS", "note": "ACA published ciphertext with different valid homophone choices." }],
+      "provenance": {
+        "kind": "museum-rule-fixture-and-published-decode", "sourceIds": ["aca-pollux"],
+        "locator": "LUCK HELPS worked example and digit groups", "existingTest": "tests/test-aca-ciphers.js",
+        "note": "The encoding answer was hand-calculated by cycling each symbol's ordered digit group from index zero. The additional decode preserves the ACA's printed ciphertext."
+      },
+      "limits": ["Cycle selection is reproducible; random selection can give a different valid ciphertext with the same key."]
+    },
+    {
+      "id": "morbit-aca-once-upon-a-time", "procedure": "morbit", "exhibitId": 176,
+      "page": "ciphers/pollux-morbit.html", "module": "js/aca-ciphers.js",
+      "plaintext": "Once upon a time.", "normalization": "morse-words", "padding": { "policy": "morbit-pair", "count": 1 },
+      "parameters": { "keyword": "WISECRACK" },
+      "expected": {
+        "normalizedPlaintext": "ONCE UPON A TIME", "ciphertext": "27435881512827465679378", "recovered": "ONCE UPON A TIME",
+        "details": { "ranks": "958427136" }
+      },
+      "provenance": { "kind": "published-known-answer", "sourceIds": ["aca-morbit"], "locator": "ONCE UPON A TIME / WISECRACK worked example", "existingTest": "tests/test-aca-ciphers.js" },
+      "limits": ["Pair order is .., .-, .x, -., --, -x, x., x-, xx. Equal keyword letters are ranked left to right."]
+    },
+    {
+      "id": "hebern-invented-two-contact-vector", "procedure": "hebern", "exhibitId": 177,
+      "page": "ciphers/hebern.html", "module": "js/machine-ciphers.js",
+      "plaintext": "À a!", "normalization": "hebern-letters", "padding": { "policy": "none", "count": 0 },
+      "parameters": { "position": 0, "wiring": "QWERCTYUOPSXZVIJADKFHNBLGM" },
+      "expected": {
+        "normalizedPlaintext": "AA", "ciphertext": "QV", "recovered": "AA",
+        "details": { "initialPosition": 0, "finalPosition": 2, "positionsBefore": [0, 1] }
+      },
+      "provenance": {
+        "kind": "museum-pedagogical-fixture", "sourceIds": ["hebern-nsa"],
+        "locator": "Early reciprocal single-rotor mechanism; museum-invented key", "existingTest": "tests/test-machine-ciphers.js",
+        "note": "Combines the independently checked A→Q contact at position 0 and A→V at position 1. Reciprocal pairs: AQ BW CE DR FT GY HU IO JP KS LX MZ NV."
+      },
+      "limits": ["Invented demonstration wiring, not recovered historical wiring.", "Output precedes stepping; recovery resets to position 0. This single-rotor model does not reconstruct the later multi-rotor patent."]
+    },
+    {
+      "id": "rockex-formatting-and-held-input", "procedure": "rockex", "exhibitId": 178,
+      "page": "ciphers/rockex-t43.html", "module": "js/machine-ciphers.js",
+      "plaintext": "E", "normalization": "teleprinter-letters", "padding": { "policy": "none", "count": 0 },
+      "parameters": { "keyTape": "111100 100100 000001 000011 000101 001001 001101" },
+      "expected": {
+        "normalizedPlaintext": "E", "ciphertext": "11100 00100 00001 00011 00101 01001 01100", "recovered": "E",
+        "details": {
+          "cipherValues": [28, 4, 1, 3, 5, 9, 12], "readable": "M EASDN", "consumed": 7, "unusedKeyCount": 0,
+          "encodeKinds": ["format", "format", "retry", "retry", "retry", "retry", "mix"],
+          "decodeKinds": ["format", "format", "discard", "discard", "discard", "discard", "decode"]
+        }
+      },
+      "provenance": {
+        "kind": "museum-rule-fixture", "sourceIds": ["rockex-nsa"], "locator": "Six-level key-tape formatting and letter discriminator", "existingTest": "tests/test-machine-ciphers.js",
+        "note": "Hand-calculated: hold E=1 while keys 1,3,5,9 would yield NUL,LF,SPACE,CR; transmit each key letter. Key 13 yields N=12. Two formatting cells precede these five data cells."
+      },
+      "limits": ["The leftmost key bit is the formatting channel; payload bits are displayed 5→1. This short tape is invented, not historical traffic.", "Formatting and retries consume key cells while holding the plaintext. The finite seven-cell tape never wraps; the historical paragraph-formatting cycle is omitted."]
+    },
+    {
+      "id": "t43-one-cell-payload", "procedure": "t43", "exhibitId": 178,
+      "page": "ciphers/rockex-t43.html", "module": "js/machine-ciphers.js",
+      "plaintext": "A", "normalization": "teleprinter-letters", "padding": { "policy": "none", "count": 0 },
+      "parameters": { "keyTape": "01001" },
+      "expected": {
+        "normalizedPlaintext": "A", "ciphertext": "01010", "recovered": "A",
+        "details": { "cipherValues": [10], "readable": "R", "consumed": 1, "unusedKeyCount": 0 }
+      },
+      "provenance": {
+        "kind": "museum-rule-fixture", "sourceIds": ["t43-eyewitness"], "locator": "Printed p. 9 / PDF p. 10, paired tape operation", "existingTest": "tests/test-machine-ciphers.js",
+        "note": "Hand-calculated payload example: ITA2 A=00011, key 01001, result 01010=R. This is not a recovered historical message."
+      },
+      "limits": ["Five-bit payload mixing, most-significant bit first, with a supplied finite tape.", "Control channels and read-then-overpunch are teaching visualizations, not recovered hardware circuitry or original key-production machinery."]
+    },
+    {
+      "id": "floradora-published-four-word-excerpt", "procedure": "floradora", "exhibitId": 179,
+      "page": "ciphers/floradora.html", "module": "js/floradora-cipher.js",
+      "plaintext": "SPAIN PROPOSE ATTACK GIBRALTAR", "normalization": "floradora-excerpt", "padding": { "policy": "none", "count": 0 },
+      "parameters": {
+        "mode": "words", "codebook": { "SPAIN": "72731", "PROPOSE": "29550", "ATTACK": "36139", "GIBRALTAR": "88421" },
+        "rowA": ["80304", "21030", "92715", "77634"], "rowB": ["79246", "91505", "87297", "01884"]
+      },
+      "expected": {
+        "normalizedPlaintext": "SPAIN PROPOSE ATTACK GIBRALTAR", "ciphertext": "21271 31085 05031 56839", "recovered": "SPAIN PROPOSE ATTACK GIBRALTAR",
+        "details": { "codeGroups": ["72731", "29550", "36139", "88421"], "firstSums": ["52035", "40580", "28844", "55055"] }
+      },
+      "provenance": { "kind": "published-known-answer", "sourceIds": ["floradora-appendix"], "locator": "Appendix p. 170, four-word worked example", "existingTest": "tests/test-floradora-cipher.js" },
+      "limits": ["Only the paper's four-entry illustrative codebook and finite additive rows, not the full historical codebook or tables.", "Keep five-digit strings and leading zeroes. Arithmetic is per digit modulo 10, without carry or borrow; neither row repeats or pads."]
+    },
+    {
+      "id": "quagmire-i-aca", "procedure": "quagmire-i", "exhibitId": 180,
+      "page": "ciphers/quagmire.html", "module": "js/aca-ciphers.js",
+      "plaintext": "The Quag One is a periodic cipher with a keyed plain alphabet run against a straight cipher alphabet.",
+      "normalization": "latin-letters", "padding": { "policy": "none", "count": 0 },
+      "parameters": { "variant": "I", "plainKeyword": "SPRINGFEVER", "cipherKeyword": "", "indicator": "FLOWER", "alignment": "A" },
+      "expected": {
+        "normalizedPlaintext": "THEQUAGONEISAPERIODICCIPHERWITHAKEYEDPLAINALPHABETRUNAGAINSTASTRAIGHTCIPHERALPHABET",
+        "ciphertext": "QPMGQRBUJUYIFDMPYAIFQYYJJJHJYCJLUUTPIDVWYMFSGAESDWHIZRBLIRVCFCZPELBPZYYJJJHWLJJLPUP",
+        "recovered": "THEQUAGONEISAPERIODICCIPHERWITHAKEYEDPLAINALPHABETRUNAGAINSTASTRAIGHTCIPHERALPHABET"
+      },
+      "provenance": { "kind": "published-known-answer", "sourceIds": ["aca-quagmire-i"], "locator": "SPRINGFEVER / FLOWER worked example", "existingTest": "tests/test-aca-ciphers.js" },
+      "limits": ["Keyed plaintext and straight ciphertext alphabets; indicator under plaintext A. cipherKeyword is unused."]
+    },
+    {
+      "id": "quagmire-ii-aca", "procedure": "quagmire-ii", "exhibitId": 180,
+      "page": "ciphers/quagmire.html", "module": "js/aca-ciphers.js",
+      "plaintext": "In the Quag Two a straight plain alphabet is run against a keyed cipher alphabet.",
+      "normalization": "latin-letters", "padding": { "policy": "none", "count": 0 },
+      "parameters": { "variant": "II", "plainKeyword": "", "cipherKeyword": "SPRINGFEVER", "indicator": "FLOWER", "alignment": "A" },
+      "expected": {
+        "normalizedPlaintext": "INTHEQUAGTWOASTRAIGHTPLAINALPHABETISRUNAGAINSTAKEYEDCIPHERALPHABET",
+        "ciphertext": "JICICOSLYKILFVCHEBDXCCORJIOEWAFMWKKTXBGWHRJIBKEDBJWZABUXWHEHUXOXCU",
+        "recovered": "INTHEQUAGTWOASTRAIGHTPLAINALPHABETISRUNAGAINSTAKEYEDCIPHERALPHABET"
+      },
+      "provenance": { "kind": "published-known-answer", "sourceIds": ["aca-quagmire-ii"], "locator": "SPRINGFEVER / FLOWER worked example", "existingTest": "tests/test-aca-ciphers.js" },
+      "limits": ["Straight plaintext and keyed ciphertext alphabets; indicator under plaintext A. plainKeyword is unused."]
+    },
+    {
+      "id": "quagmire-iii-aca", "procedure": "quagmire-iii", "exhibitId": 180,
+      "page": "ciphers/quagmire.html", "module": "js/aca-ciphers.js",
+      "plaintext": "The same keyed alphabet is used for plain and cipher alphabets.",
+      "normalization": "latin-letters", "padding": { "policy": "none", "count": 0 },
+      "parameters": { "variant": "III", "plainKeyword": "AUTOMOBILE", "cipherKeyword": "", "indicator": "HIGHWAY", "alignment": "A" },
+      "expected": {
+        "normalizedPlaintext": "THESAMEKEYEDALPHABETISUSEDFORPLAINANDCIPHERALPHABETS",
+        "ciphertext": "KRSLWMITJDVIABMRGQMTMLLIVIFUIXRHTNYONVRHHIIIRMCAOVEI",
+        "recovered": "THESAMEKEYEDALPHABETISUSEDFORPLAINANDCIPHERALPHABETS"
+      },
+      "provenance": { "kind": "published-known-answer", "sourceIds": ["aca-quagmire-iii"], "locator": "AUTOMOBILE / HIGHWAY worked example", "existingTest": "tests/test-aca-ciphers.js" },
+      "limits": ["The same keyed alphabet on both sides; indicator under plaintext A. cipherKeyword is unused."]
+    },
+    {
+      "id": "quagmire-iv-aca", "procedure": "quagmire-iv", "exhibitId": 180,
+      "page": "ciphers/quagmire.html", "module": "js/aca-ciphers.js",
+      "plaintext": "This one employs three keywords.", "normalization": "latin-letters", "padding": { "policy": "none", "count": 0 },
+      "parameters": { "variant": "IV", "plainKeyword": "SENSORY", "cipherKeyword": "PERCEPTION", "indicator": "EXTRA", "alignment": "S" },
+      "expected": { "normalizedPlaintext": "THISONEEMPLOYSTHREEKEYWORDS", "ciphertext": "VBMRFCYISPMPBRRHEICXRREIGDX", "recovered": "THISONEEMPLOYSTHREEKEYWORDS" },
+      "provenance": { "kind": "published-known-answer", "sourceIds": ["aca-quagmire-iv"], "locator": "SENSORY / PERCEPTION / EXTRA, indicator under S", "existingTest": "tests/test-aca-ciphers.js" },
+      "limits": ["Separate keyed alphabets; the published example aligns the indicator under plaintext S, not A."]
+    },
+    {
+      "id": "gromark-aca-enigma", "procedure": "gromark", "exhibitId": 181,
+      "page": "ciphers/gromark.html", "module": "js/aca-ciphers.js",
+      "plaintext": "There are up to ten substitutes per letter.", "normalization": "latin-letters", "padding": { "policy": "none", "count": 0 },
+      "parameters": { "keyword": "ENIGMA", "primer": "23452" },
+      "expected": {
+        "normalizedPlaintext": "THEREAREUPTOTENSUBSTITUTESPERLETTER", "ciphertext": "NFYCKBTIJCNWZYCACJNAYNLQPWWSTWPJQFL", "recovered": "THEREAREUPTOTENSUBSTITUTESPERLETTER",
+        "details": { "mixedAlphabet": "AJRXEBKSYGFPVIDOUMHQWNCLTZ", "runningKey": "23452579772664982037023072537978066", "checkDigit": 6, "formatted": "23452 NFYCK BTIJC NWZYC ACJNA YNLQP WWSTW PJQFL 6" }
+      },
+      "additionalDecodes": [{ "ciphertext": "23452 NFYCK BTIJC NWZYC ACJNA YNLQP WWSTW PJQFL 6", "recovered": "THEREAREUPTOTENSUBSTITUTESPERLETTER", "note": "Published primer / grouped ciphertext / final running-key digit framing." }],
+      "provenance": { "kind": "published-known-answer", "sourceIds": ["aca-gromark"], "locator": "ENIGMA / primer 23452 worked example", "existingTest": "tests/test-aca-ciphers.js" },
+      "limits": ["Uses the ACA column-reordered mixed alphabet. Preserve the five-digit primer as a string; the transmitted final digit is the last running-key digit."]
+    },
+    {
+      "id": "swagman-aca-five-row", "procedure": "swagman", "exhibitId": 182,
+      "page": "ciphers/swagman.html", "module": "js/structured-ciphers.js",
+      "plaintext": "DONTBEAFRAIDTOTAKEABIGLEAPIFONEISINDICATEDYOUCANNOTCROSSARIVERORACHASMINTWOSMALLJUMPS",
+      "normalization": "latin-letters", "padding": { "policy": "swagman-rectangle", "count": 0 },
+      "parameters": { "square": [[3, 2, 1, 4, 5], [1, 5, 3, 2, 4], [2, 4, 5, 3, 1], [5, 3, 4, 1, 2], [4, 1, 2, 5, 3]] },
+      "expected": {
+        "normalizedPlaintext": "DONTBEAFRAIDTOTAKEABIGLEAPIFONEISINDICATEDYOUCANNOTCROSSARIVERORACHASMINTWOSMALLJUMPS",
+        "ciphertext": "ENDSCMORDANIBOISICTNASTGBLTEWAOAREEFSAIDVPYRMOEAIAFUILRLDOCOTJNRAAENOUNCMITSOAPHSKATI",
+        "recovered": "DONTBEAFRAIDTOTAKEABIGLEAPIFONEISINDICATEDYOUCANNOTCROSSARIVERORACHASMINTWOSMALLJUMPS",
+        "details": { "height": 5, "width": 17 }
+      },
+      "provenance": { "kind": "published-known-answer", "sourceIds": ["aca-swagman"], "locator": "Five-row worked example beginning DONTBEAFRAID", "existingTest": "tests/test-structured-ciphers.js" },
+      "limits": ["The complete square repeats across columns. This 85-letter example needs no padding."]
+    },
+    {
+      "id": "cadenus-aca-easy", "procedure": "cadenus", "exhibitId": 183,
+      "page": "ciphers/cadenus.html", "module": "js/structured-ciphers.js",
+      "plaintext": "ASEVERELIMITATIONONTHEUSEFULNESSOFTHECADENUSISTHATEVERYMESSAGEMUSTBEAMULTIPLEOFTWENTYFIVELETTERSLONG",
+      "normalization": "latin-letters", "padding": { "policy": "cadenus-block", "count": 0 },
+      "parameters": { "keyword": "EASY" },
+      "expected": {
+        "normalizedPlaintext": "ASEVERELIMITATIONONTHEUSEFULNESSOFTHECADENUSISTHATEVERYMESSAGEMUSTBEAMULTIPLEOFTWENTYFIVELETTERSLONG",
+        "ciphertext": "SYSTRETOMTATTLUSOATLEEESFIYHEASDFNMSCHBHNEUVSNPMTOFARENUSEIEEIELTARLMENTIEETOGEVESITFAISLTNGEEUVOWUL",
+        "recovered": "ASEVERELIMITATIONONTHEUSEFULNESSOFTHECADENUSISTHATEVERYMESSAGEMUSTBEAMULTIPLEOFTWENTYFIVELETTERSLONG",
+        "details": { "blockSize": 100, "startingRows": [1, 22, 8, 3] }
+      },
+      "provenance": { "kind": "published-known-answer", "sourceIds": ["aca-cadenus"], "locator": "EASY / 100-letter worked example", "existingTest": "tests/test-structured-ciphers.js" },
+      "limits": ["V/W share only the key-row label; plaintext W stays W. Equal keyword letters retain left-to-right column order. This full block needs no padding."]
+    },
+    {
+      "id": "ragbaby-aca-grosbeak", "procedure": "ragbaby", "exhibitId": 184,
+      "page": "ciphers/ragbaby.html", "module": "js/structured-ciphers.js",
+      "plaintext": "Word divisions are kept.", "normalization": "ragbaby-words", "padding": { "policy": "none", "count": 0 },
+      "parameters": { "keyword": "GROSBEAK", "startWord": 1 },
+      "expected": {
+        "normalizedPlaintext": "WORD DIVISIONS ARE KEPT", "ciphertext": "YBBL HNGQDUFGL DEF HFYR", "recovered": "WORD DIVISIONS ARE KEPT",
+        "details": { "alphabet": "GROSBEAKCDFHILMNPQTUVWYZ", "startWord": 1 }
+      },
+      "provenance": { "kind": "published-known-answer", "sourceIds": ["aca-ragbaby"], "locator": "GROSBEAK / WORD DIVISIONS ARE KEPT worked example", "existingTest": "tests/test-structured-ciphers.js" },
+      "limits": ["The ACA 24-letter alphabet preserves word divisions; word number and letter position determine the offset, wrapping modulo 24."]
+    }
+  ]
+}

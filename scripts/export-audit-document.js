@@ -237,6 +237,7 @@ const jsonFiles = [
   'data/detective-challenges.json', 'data/research/v1/z340-section-1.json', 'data/research/v1/language-model.json',
   'public/corpus/v0.8/browser-sample.json', 'js/search-index.json', 'data/artifact-cards.json', 'data/exhibit-counts.json',
   'data/exhibit-trust.json', 'data/trust-labels.json', 'data/release-identifiers.json', 'data/corpus-v0.8-supplement-replay-audit.json',
+  'data/workbench-examples-v1.json',
   'corpus/engine-manifest.json', 'public/corpus/stats.json', 'public/corpus/v0.8/stats.json',
   'public/corpus/v0.8/cipher-corpus.schema.json', 'public/corpus/v0.8/supplements-manifest.json',
   'public/reports/benchmark-baselines.json', 'data/research/v1/exercises.json', 'data/research/v1/evaluation.json', 'manifest.webmanifest', 'public/teaching/columnar-classroom-fixtures.json',
