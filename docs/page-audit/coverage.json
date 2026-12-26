@@ -4246,8 +4246,8 @@
     {
       "path": "ciphers/naibbe.html",
       "title": "Naibbe Cipher — The Cipher Museum",
-      "words": 2299,
-      "sha256": "c424b42be36062fae17acc66044e8ac26eb27277507163231ce73a9cadeaf975",
+      "words": 2292,
+      "sha256": "07742d3e959c3fac5c5d03d8462597dba26a1be335ddfcf32fd19d96f6613a2c",
       "status": "Bounded visitor-presentation revision; automated browser behavior is a release gate.",
       "sources": [
         "KINNISON-VOYNICH-2026"
@@ -4275,7 +4275,7 @@
         "date": "2026-12-26",
         "exhibit_id": 175,
         "change_type": "visitor-presentation",
-        "notes": "The Glyphs button now works without a font: each EVA word is drawn with original, simplified strokes based on the EVA chart in Greshko CL13141, Figure 1, labelled on the page as a teaching aid and not the manuscript's handwriting. A loaded EVA font still takes precedence, and the stored text stays EVA ASCII. Playing cards and dice use ivory faces with black and red suits so they stand out from the dark page. The first-visit guide box keeps one height while the example plays. No font or raw Voynich corpus is bundled. Renamed the guide's return button from 'Try the full text' to 'Try a longer passage', following an outside review; the label now matches the page's existing hints.",
+        "notes": "The Glyphs button now works without a font: each EVA word is drawn with original, simplified strokes based on the EVA chart in Greshko CL13141, Figure 1, labelled on the page as a teaching aid and not the manuscript's handwriting. A loaded EVA font still takes precedence, and the stored text stays EVA ASCII. Playing cards and dice use ivory faces with black and red suits so they stand out from the dark page. The first-visit guide box keeps one height while the example plays. No font or raw Voynich corpus is bundled. Renamed the guide's return button from 'Try the full text' to 'Try a longer passage', following an outside review; the label now matches the page's existing hints. New page descriptions: the meta description now reads 'A playable demonstration of how simple medieval tools and random choices could generate writing with some of the Voynich Manuscript’s peculiar patterns', and the hero line and share preview invite the visitor to watch familiar words become something uncannily unfamiliar and follow every step back; the share preview keeps 'A modern experiment, not a decipherment.' Adapted from an outside review's wording, with its claim that the patterns come 'without producing meaning' corrected, since the ciphertext carries its plaintext.",
         "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
         "functional_validation": "Cipher core, published mappings and reference aggregates are unchanged. New unit test tests/naibbe/glyphs-test.cjs covers every unit the tables can produce. The CI visitor browser check now asserts that Glyphs draws every word and EVA restores it, and that the guide box keeps one height; both assertions were seen to fail with their fixes removed.",
         "limitations": "Earlier browser receipts apply to their recorded source snapshot. This entry does not claim a comprehensive accessibility, historical, or security audit.",
