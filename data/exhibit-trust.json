@@ -1368,6 +1368,78 @@
       "note": "A modern working hypothesis inspired by medieval tools; not a decipherment of the Voynich Manuscript. Uses the published substitution tables.",
       "collection": "cipher-history",
       "interactive": true
+    },
+    {
+      "number": 176,
+      "path": "ciphers/pollux-morbit.html",
+      "label": "historical",
+      "note": "Historical Morse-based procedures; the workbench follows the ACA examples and states its normalization and divider padding.",
+      "collection": "cipher-history",
+      "interactive": true
+    },
+    {
+      "number": 177,
+      "path": "ciphers/hebern.html",
+      "label": "historical",
+      "note": "Early single-rotor teaching model with invented reciprocal wiring; the later multi-rotor patent is a distinct design.",
+      "collection": "cipher-history",
+      "interactive": true
+    },
+    {
+      "number": 178,
+      "path": "ciphers/rockex-t43.html",
+      "label": "historical",
+      "note": "Source-scoped teleprinter teaching models; physical equipment, full operating procedures and original key production are outside this exhibit.",
+      "collection": "cipher-history",
+      "interactive": true
+    },
+    {
+      "number": 179,
+      "path": "ciphers/floradora.html",
+      "label": "historical",
+      "note": "Published illustrative example from CL11231; a four-entry teaching excerpt, not the full historical codebook or key tables.",
+      "collection": "cipher-history",
+      "interactive": true
+    },
+    {
+      "number": 180,
+      "path": "ciphers/quagmire.html",
+      "label": "historical",
+      "note": "Four ACA variants with supplied keys and explicit alignment conventions; punctuation and spacing are outside the normalized stream.",
+      "collection": "cipher-history",
+      "interactive": true
+    },
+    {
+      "number": 181,
+      "path": "ciphers/gromark.html",
+      "label": "historical",
+      "note": "ACA alphabet construction with a five-digit primer; the final digit checks stream position and is not authentication.",
+      "collection": "cipher-history",
+      "interactive": true
+    },
+    {
+      "number": 182,
+      "path": "ciphers/swagman.html",
+      "label": "historical",
+      "note": "ACA structured transposition; decryption retains all recovered letters, including any padding added during encryption.",
+      "collection": "cipher-history",
+      "interactive": true
+    },
+    {
+      "number": 183,
+      "path": "ciphers/cadenus.html",
+      "label": "historical",
+      "note": "ACA 25-row transposition; V/W share a key-row label while plaintext W remains distinct. Padding is retained on decoding.",
+      "collection": "cipher-history",
+      "interactive": true
+    },
+    {
+      "number": 184,
+      "path": "ciphers/ragbaby.html",
+      "label": "historical",
+      "note": "Traditional 24-letter ACA variant: I/J and W/X merge; offsets follow word number and letter position, not word length.",
+      "collection": "cipher-history",
+      "interactive": true
     }
   ]
 }

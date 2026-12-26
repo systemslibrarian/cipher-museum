@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ragbaby — The Cipher Museum</title>
+  <meta name="description" content="Explore the traditional 24-letter ACA Ragbaby cipher. Preserve word divisions, follow the advancing letter offsets, and decrypt using the same keyed alphabet.">
+  <meta property="og:title" content="Ragbaby — The Cipher Museum">
+  <meta property="og:description" content="Explore the traditional 24-letter ACA Ragbaby cipher. Preserve word divisions, follow the advancing letter offsets, and decrypt using the same keyed alphabet.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ciphermuseum.com/ciphers/ragbaby.html">
+  <meta property="og:image" content="https://ciphermuseum.com/images/og/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Cipher Museum — an interactive history of encryption">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ragbaby — The Cipher Museum">
+  <meta name="twitter:description" content="Explore the traditional 24-letter ACA Ragbaby cipher. Preserve word divisions, follow the advancing letter offsets, and decrypt using the same keyed alphabet.">
+  <meta name="twitter:image" content="https://ciphermuseum.com/images/og/og-default.png">
+  <meta name="theme-color" content="#0a0a0f">
+  <link rel="canonical" href="https://ciphermuseum.com/ciphers/ragbaby.html">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="stylesheet" href="../css/museum.css">
+  <link rel="stylesheet" href="../css/structured-demos.css">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<nav class="museum-nav" aria-label="Primary">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <svg class="nav-logo-icon" viewBox="0 0 32 32" fill="none">
+        <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="1.5"/>
+        <circle cx="16" cy="16" r="8" stroke="currentColor" stroke-width="1"/>
+        <circle cx="16" cy="16" r="2" fill="currentColor"/>
+      </svg>
+      <span class="nav-logo-text">The Cipher Museum</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="../museum-map.html">Explore</a></li>
+      <li><a href="../timeline.html">Timeline</a></li>
+      <li><a href="../learn.html">Learn</a></li>
+      <li><a href="../cipher-corpus.html">Cipher Corpus</a></li>
+      <li><a href="../cryptanalysis.html">Cryptanalysis</a></li>
+      <li><a href="../challenges.html">Challenges</a></li>
+      <li><a href="../lab/workbench.html">Lab</a></li>
+      <li><a href="../search.html">Search</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main-content" tabindex="-1">
+<div class="page-hero">
+  <div class="breadcrumb"><a href="../index.html">Entrance</a><span>&rsaquo;</span><a href="../halls/polyalphabetic.html">Hall III: Polyalphabetic Ciphers</a><span>&rsaquo;</span>Ragbaby</div>
+  <div class="page-meta"><span class="page-num">Exhibit 184 of 184</span><span class="badge era-modern">ACA hand-cipher tradition</span></div>
+  <h1 class="page-title">Ragbaby</h1>
+  <div class="trust-label-wrap"><a class="trust-label trust-label--historical" href="../museum-map.html#trust-labels" title="Obsolete or historical system; notes distinguish cryptanalysis from capture or other operational compromise." aria-label="Trust label: Historical Only. Obsolete or historical system; notes distinguish cryptanalysis from capture or other operational compromise."><svg class="trust-label__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h11v12a2 2 0 0 0 2 2H6a3 3 0 0 1-3-3V7z"/><path d="M16 5a2 2 0 0 1 2 2v8h3a0 0 0 0 1 0 0v2a2 2 0 0 1-2 2"/></svg><span class="trust-label__text">Historical Only</span></a></div>
+  <p class="page-tagline">Every word starts one place later; every letter advances the count again.</p>
+  <p class="exhibit-status-note">Traditional 24-letter ACA variant: I/J and W/X merge; offsets follow word number and letter position, not word length.</p>
+  <div class="exhibit-facts"><div class="fact"><span class="fact-label">Family</span><span class="fact-value">Progressive substitution</span></div><div class="fact"><span class="fact-label">Alphabet</span><span class="fact-value">24 letters; I/J and W/X paired</span></div><div class="fact"><span class="fact-label">Position</span><span class="fact-value">Word number + letter number − 1</span></div><div class="fact"><span class="fact-label">Word divisions</span><span class="fact-value">Preserved</span></div></div>
+</div>
+
+<section class="demo-section structured-demo" data-structured-demo="ragbaby" aria-labelledby="structured-title">
+ <div class="demo-panel">
+  <div class="demo-head"><h2 class="demo-title" id="structured-title">Try it yourself</h2></div>
+  <div class="demo-body">
+   <div class="demo-col">
+    <div class="mode-toggle" role="group" aria-label="Cipher mode"><button type="button" class="mode-btn active" data-mode="encrypt" aria-pressed="true">Encrypt</button><button type="button" class="mode-btn" data-mode="decrypt" aria-pressed="false">Decrypt</button></div>
+    <div class="input-group"><label class="input-label" for="structured-message" id="structured-message-label">Plaintext</label><textarea class="museum-input" id="structured-message" rows="4" maxlength="8192" spellcheck="false" aria-describedby="structured-limits">Word divisions are kept.</textarea></div>
+    <div class="input-group"><label class="input-label" for="structured-key">Alphabet keyword</label><input class="museum-input" id="structured-key" value="GROSBEAK" maxlength="64" spellcheck="false" aria-describedby="structured-key-help"></div><p class="structured-caption" id="structured-key-help">Repeated key letters are removed, then unused letters are appended in alphabetical order. J becomes I; X becomes W.</p><div class="input-group"><label class="input-label" for="structured-first-word">First word number — 1–24</label><input class="museum-input" id="structured-first-word" type="number" value="1" min="1" max="24" step="1" aria-describedby="structured-first-word-help"></div><p class="structured-caption" id="structured-first-word-help">Start a complete message at 1. A different value lets you resume an excerpt at a known word count.</p>
+    <p class="structured-caption" id="structured-limits">This is the traditional 24-letter variant. Encryption uppercases letters, folds accents, maps J→I and X→W, and normalizes word spacing. Internal apostrophes and hyphens stay within one word. Other punctuation and proper-name asterisks are omitted; no padding is added.</p>
+    <button type="button" class="btn btn-secondary" id="structured-sample">Load ACA worked example</button>
+   </div>
+   <div class="demo-col">
+    <div class="btn-group"><button type="button" class="btn btn-primary" id="structured-run">Encrypt message</button><button type="button" class="btn btn-secondary" id="structured-swap">Use output in opposite mode</button></div>
+    <div class="input-group"><span class="input-label" id="structured-output-label">Ciphertext output</span><div class="output-box" id="structured-output" role="region" aria-labelledby="structured-output-label" tabindex="0"></div></div>
+    <div class="structured-metrics" aria-label="Message details"><div class="structured-metric"><strong id="structured-count">0</strong><span>input letters</span></div><div class="structured-metric"><strong id="structured-padding">0</strong><span>padding letters</span></div><div class="structured-metric"><strong id="structured-shape">0</strong><span>words</span></div></div>
+    <button type="button" class="btn btn-secondary" id="structured-verify">Verify round trip</button>
+    <p id="structured-status" class="structured-status" role="status" aria-live="polite" aria-atomic="true"></p>
+    <p class="structured-caption">Everything in this workbench runs locally in your browser.</p>
+   </div>
+  </div>
+  <div class="structured-visual" id="structured-visual" hidden>
+   <h3>Follow the route</h3>
+   <div class="structured-step"><label class="input-label" for="structured-step">Inspect letter</label><button type="button" class="btn btn-secondary" id="structured-prev">Previous</button><input id="structured-step" type="range" min="1" max="1" value="1" step="1"><output id="structured-step-value" for="structured-step">1 / 1</output><button type="button" class="btn btn-secondary" id="structured-next">Next</button></div>
+   <p class="structured-caption" id="structured-explanation" aria-live="polite"></p>
+   <div id="structured-details"></div>
+  </div>
+ </div>
+ <noscript><p>Enable JavaScript for the workbench. The instructions and cited worked example below remain available without it.</p></noscript>
+</section>
+
+<div class="exhibit-layout">
+ <div class="exhibit-main">
+  <section class="cipher-significance"><h2>Why this matters</h2><p>Ragbaby makes word boundaries part of the encoding procedure. The first letter of word 1 moves one place, the first letter of word 2 moves two, and the remaining letters in each word continue that count. A keyed alphabet makes the movement visible.</p></section>
+  <section class="panel"><div class="panel-head"><h2 class="panel-title">The traditional alphabet</h2></div><div class="panel-body"><p>The <a href="https://www.cryptogram.org/downloads/aca.info/ciphers/Ragbaby.pdf">ACA specification</a> describes a traditional 24-letter keyed alphabet with I/J and W/X paired. With <code>GROSBEAK</code>, remove repeated letters and append the unused alphabet letters to obtain <code>GROSBEAKCDFHILMNPQTUVWYZ</code>.</p><p>The source also mentions 26- and 36-character variants. This exhibit selects the 24-letter convention explicitly, so its output and worked example use one consistent alphabet.</p></div></section><section class="panel"><div class="panel-head"><h2 class="panel-title">Count words and letters</h2></div><div class="panel-body"><p>For the first word, shift its letters by 1, 2, 3, and so on. The second word starts at 2; the third starts at 3. Wrap the count around the 24-letter alphabet. Encrypt by moving right; decrypt by moving left.</p><p>Word divisions stay in the ciphertext. A hyphenated word or a word with an apostrophe counts as one word; the punctuation itself does not consume a letter step. “Load ACA worked example” yields <code>YBBL HNGQDUFGL DEF HFYR</code> for the sample phrase.</p></div></section><section class="panel"><div class="panel-head"><h2 class="panel-title">What the counter means</h2></div><div class="panel-body"><p>The shift is the one-based word number plus the one-based letter position, minus one. It depends on both positions, rather than simply on a word’s length. The workbench shows zero-based alphabet positions beside the modular calculation.</p><p>The round-trip check restores the normalized words, their divisions, and internal hyphens or apostrophes. It cannot restore a discarded accent, original capitalization, or the distinction between the paired I/J and W/X letters. No nulls are needed.</p></div></section>
+ </div>
+ <aside class="exhibit-side" aria-label="Exhibit references">
+  <section class="panel"><div class="panel-head"><h2 class="panel-title">Quick facts</h2></div><div class="panel-body"><table class="cipher-table"><tbody><tr><th scope="row">Exhibit</th><td>184 of <span data-count="total">184</span></td></tr><tr><th scope="row">Family</th><td>Progressive substitution</td></tr><tr><th scope="row">Alphabet</th><td>24 letters; I/J and W/X paired</td></tr><tr><th scope="row">Position</th><td>Word number + letter number − 1</td></tr><tr><th scope="row">Word divisions</th><td>Preserved</td></tr></tbody></table></div></section>
+  <section class="panel"><div class="panel-head"><h2 class="panel-title">Source and conventions</h2></div><div class="panel-body"><p><a href="https://www.cryptogram.org/downloads/aca.info/ciphers/Ragbaby.pdf">American Cryptogram Association: Ragbaby rules and worked example (PDF)</a>.</p><p>The engine is independently implemented and checked against that published example. It uses the normalization and padding conventions shown beside the controls.</p></div></section>
+ </aside>
+</div>
+<section class="related-exhibits"><h2 class="related-exhibits__heading">Related exhibits</h2><div class="related-exhibits__grid"><a href="quagmire.html" class="related-card"><span class="related-card__number">Related</span><span class="related-card__name">Quagmire I–IV</span><span class="related-card__tag">Compare keyed alphabets and indicators</span></a><a href="vigenere.html" class="related-card"><span class="related-card__number">Related</span><span class="related-card__name">Vigenère</span><span class="related-card__tag">Compare a repeating keyword</span></a><a href="autokey.html" class="related-card"><span class="related-card__number">Related</span><span class="related-card__name">Autokey</span><span class="related-card__tag">Use message letters in the running key</span></a></div></section>
+<div class="hall-nav"><a href="../ciphers/gromark.html" class="hall-nav-link"><span class="hall-nav-dir">← Previous workbench</span><span class="hall-nav-name">Gromark</span></a><a href="../halls/polyalphabetic.html" class="hall-nav-link next"><span class="hall-nav-dir">Explore</span><span class="hall-nav-name">Hall III</span></a></div>
+</main>
+<footer></footer>
+<script src="../js/trust-labels.js"></script>
+<script src="../js/demo-loader.min.js"></script>
+<script src="../js/structured-ciphers.js"></script>
+<script src="../js/structured-workbenches.js"></script>
+<script src="../js/nav.js" defer></script>
+<script src="../js/lightbox.js"></script>
+</body>
+</html>

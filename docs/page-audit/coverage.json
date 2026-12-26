@@ -169,9 +169,9 @@
     {
       "path": "ciphers/adfgvx.html",
       "title": "ADFGVX Cipher — The Cipher Museum",
-      "words": 721,
-      "sha256": "c6ab98db18c931fb84086ee34e2fc74d33ac92ee1a1a52da19a05c6344ca39ed",
-      "status": "bounded review and local release validation complete",
+      "words": 738,
+      "sha256": "f37dc390ee114d6ce5621a2bec4be3412f4d2f2294a8c89cfa6a7cbd4b559c4b",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [
         "KAHN-1996"
       ],
@@ -205,14 +205,25 @@
         "scope": "Generated current collection total changed from 173 to 174. No substantive historical prose or example changed; previous reviews describe their recorded snapshots.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "c6ab98db18c931fb84086ee34e2fc74d33ac92ee1a1a52da19a05c6344ca39ed",
+        "previous_status": "bounded review and local release validation complete",
+        "comparison_baseline": "6a716b5",
+        "change_type": "generated-counts",
+        "notes": "Only generated exhibit ordinal totals changed from 174 to 184; baseline-to-current HTML contains only those substitutions.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
       }
     },
     {
       "path": "ciphers/adfgx.html",
       "title": "ADFGX Cipher — The Cipher Museum",
-      "words": 625,
-      "sha256": "659ca74d06404fe08fa95d8ebea7acc735d32ec0aeef41e785ca9fb1b6c158c1",
-      "status": "bounded review and local release validation complete",
+      "words": 604,
+      "sha256": "bfce134b20f209b9c5b543bdf060edd2627911eb95fc8a9bec899801d39fcc14",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [
         "KAHN-1996"
       ],
@@ -246,6 +257,17 @@
         "scope": "Generated current collection total changed from 173 to 174. No substantive historical prose or example changed; previous reviews describe their recorded snapshots.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "659ca74d06404fe08fa95d8ebea7acc735d32ec0aeef41e785ca9fb1b6c158c1",
+        "previous_status": "bounded review and local release validation complete",
+        "comparison_baseline": "6a716b5",
+        "change_type": "generated-counts",
+        "notes": "Only generated exhibit ordinal totals changed from 174 to 184; baseline-to-current HTML contains only those substitutions.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
       }
     },
     {
@@ -397,9 +419,9 @@
     {
       "path": "ciphers/alberti-disk.html",
       "title": "Alberti Cipher Disk — The Cipher Museum",
-      "words": 649,
-      "sha256": "07030733826368088ec8d6413116a34fa913275ce52bd20ec29d2f56b4bf4334",
-      "status": "bounded review and local release validation complete",
+      "words": 655,
+      "sha256": "61733ff5f285d5dd6a7434da20ce7af895639707c635696e22a6ad3fb2365e5b",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [
         "KAHN-1996"
       ],
@@ -433,6 +455,17 @@
         "scope": "Generated current collection total changed from 173 to 174. No substantive historical prose or example changed; previous reviews describe their recorded snapshots.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "07030733826368088ec8d6413116a34fa913275ce52bd20ec29d2f56b4bf4334",
+        "previous_status": "bounded review and local release validation complete",
+        "comparison_baseline": "6a716b5",
+        "change_type": "companion-navigation",
+        "notes": "Exhibit totals changed from 174 to 184. Added a Hebern companion panel linking hand-turned disks to the early reciprocal rotor model and identifying its demonstration wiring.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
       }
     },
     {
@@ -469,8 +502,8 @@
       "path": "ciphers/amsco.html",
       "title": "AMSCO Transposition — The Cipher Museum",
       "words": 815,
-      "sha256": "bb0be3d24b1e27e7f24dfc57fd9a4510dfe2d0f34345f0df7635ec066414517c",
-      "status": "bounded review and local release validation complete",
+      "sha256": "5328ce5e97646da8303dd5272e13657a814cfe497c7da1ed0599105a91ba6b37",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [
         "AMSCO-ACA"
       ],
@@ -504,6 +537,17 @@
         "scope": "Generated current collection total changed from 173 to 174. No substantive historical prose or example changed; previous reviews describe their recorded snapshots.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "bb0be3d24b1e27e7f24dfc57fd9a4510dfe2d0f34345f0df7635ec066414517c",
+        "previous_status": "bounded review and local release validation complete",
+        "comparison_baseline": "6a716b5",
+        "change_type": "generated-counts",
+        "notes": "Only generated exhibit ordinal totals changed from 174 to 184; baseline-to-current HTML contains only those substitutions.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
       }
     },
     {
@@ -594,9 +638,9 @@
     {
       "path": "ciphers/atbash.html",
       "title": "Atbash — The Cipher Museum",
-      "words": 542,
-      "sha256": "960ea813602e42fd378c2e3405656a566a3e2b58c824ee4e107a9c8934f4037b",
-      "status": "bounded review and local release validation complete",
+      "words": 517,
+      "sha256": "b98b8b4095d85d386aebd50220d06b5e0de9d0ac12d4c8bd0bd58d0f56162fdd",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [
         "KAHN-1996"
       ],
@@ -630,6 +674,17 @@
         "scope": "Generated current collection total changed from 173 to 174. No substantive historical prose or example changed; previous reviews describe their recorded snapshots.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "960ea813602e42fd378c2e3405656a566a3e2b58c824ee4e107a9c8934f4037b",
+        "previous_status": "bounded review and local release validation complete",
+        "comparison_baseline": "6a716b5",
+        "change_type": "generated-counts",
+        "notes": "Only generated exhibit ordinal totals changed from 174 to 184; baseline-to-current HTML contains only those substitutions.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
       }
     },
     {
@@ -663,9 +718,9 @@
     {
       "path": "ciphers/babington.html",
       "title": "The Babington Plot Cipher (1586) — The Cipher Museum",
-      "words": 1374,
-      "sha256": "05bbb62c9a42c6af99ffc654c4fb0124f4209fe44bba11ca3008007ff9c1d4d1",
-      "status": "bounded review and local release validation complete",
+      "words": 1335,
+      "sha256": "e801ae7a4adf9fc55dc475c96f2f87c64b1e89695e70b57c06fd141ff811f0fd",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [],
       "notes": "2026-12-13: Added original guided practice to make the procedure observable (One sign, three possible jobs). Static body word count. See tests/test-handwork.js for interaction checks. Older review statements concern the prior revision. Final exhibit_final_read consistency reread covered the complete public prose, metadata, displayed examples, sidebars and related cards. Corrections and exact review limits are recorded in tmp/exhibit-final-handoff.md. Existing source checks apply only to their recorded passages; no every-fact certification. Book invitation follow-up (2026-11-02): sourced routes/context and working reader exercises; see docs/book-companion-invitations.md for scope and validation. Follow-up to the November review: content-hash bundle URLs bypass an older cache-first service worker on the first online visit; the current worker revalidates JavaScript and retains an offline fallback. No historical prose changed. 2 Nov 2026 (PR #31): the two Babington script tags now carry content-hash query strings (?v=...), stamped by scripts/build-min.js from the bundle bytes. A returning reader holding the previous cache-first service worker fetches the corrected teaching model on the first online visit instead of replaying a stale engine. Delivery mechanism only; no historical, cryptographic or evidentiary claim changed. Source register: pending. The page cites Simon Singh, The Code Book, chapter 1, and Alan Bryson, “The Gallows Letter” (British Library). The only Singh Code Book entry in the register (SINGH-BOOK-POSITIONING) is the author’s description of the book, not the book, so no identity is assigned. 28 November 2026: Refreshed the shared demo bundle reference after correcting the Kryha demo label. 16 December 2026: Refreshed the shared demo bundle reference after adding read-only VIC and Great Cipher views for guided practice. No Babington prose or behaviour changed.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
@@ -703,6 +758,17 @@
         "scope": "Generated current collection total changed from 173 to 174. No substantive historical prose or example changed; previous reviews describe their recorded snapshots.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "05bbb62c9a42c6af99ffc654c4fb0124f4209fe44bba11ca3008007ff9c1d4d1",
+        "previous_status": "bounded review and local release validation complete",
+        "comparison_baseline": "6a716b5",
+        "change_type": "generated-counts",
+        "notes": "Only generated exhibit ordinal totals changed from 174 to 184; baseline-to-current HTML contains only those substitutions.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
       }
     },
     {
@@ -735,8 +801,8 @@
       "path": "ciphers/bacon.html",
       "title": "Bacon's Cipher — The Cipher Museum",
       "words": 574,
-      "sha256": "7de9a7761aeeca4375696828d678c9c7733b119a1cfdcb0e3797ed760c8fdc0c",
-      "status": "bounded review and local release validation complete",
+      "sha256": "71c9e7236a57e90339266e4b2b385cc12ce5317c4fba3554ae86d30c8178a41b",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [
         "KAHN-1996"
       ],
@@ -770,14 +836,25 @@
         "scope": "Generated current collection total changed from 173 to 174. No substantive historical prose or example changed; previous reviews describe their recorded snapshots.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "7de9a7761aeeca4375696828d678c9c7733b119a1cfdcb0e3797ed760c8fdc0c",
+        "previous_status": "bounded review and local release validation complete",
+        "comparison_baseline": "6a716b5",
+        "change_type": "generated-counts",
+        "notes": "Only generated exhibit ordinal totals changed from 174 to 184; baseline-to-current HTML contains only those substitutions.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
       }
     },
     {
       "path": "ciphers/bazeries.html",
       "title": "Bazeries Cipher — The Cipher Museum",
       "words": 505,
-      "sha256": "b715edaf0164a19506ef608f985b7b7869578db9add0731400a3154cc9cf68d6",
-      "status": "bounded review and local release validation complete",
+      "sha256": "868391747d878efacbbbce377e6eec94ae2f3acd10f42b03b2149722c0798fd8",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [
         "ACA-BAZERIES",
         "KAHN-1996"
@@ -812,14 +889,25 @@
         "scope": "Generated current collection total changed from 173 to 174. No substantive historical prose or example changed; previous reviews describe their recorded snapshots.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "b715edaf0164a19506ef608f985b7b7869578db9add0731400a3154cc9cf68d6",
+        "previous_status": "bounded review and local release validation complete",
+        "comparison_baseline": "6a716b5",
+        "change_type": "generated-counts",
+        "notes": "Only generated exhibit ordinal totals changed from 174 to 184; baseline-to-current HTML contains only those substitutions.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
       }
     },
     {
       "path": "ciphers/beale.html",
       "title": "Beale Ciphers — The Cipher Museum",
-      "words": 1051,
-      "sha256": "7840439e9ce7fb4d6fda32fb2a71628d6e16773f2178418fe73ef317467c944e",
-      "status": "bounded review and local release validation complete",
+      "words": 1012,
+      "sha256": "209947cd7a1c39be2963ea6cff392e3cc504d6e3fa58cc555b63a6a00822ae84",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [
         "KAHN-1996",
         "BEALE-PAPERS-1885"
@@ -858,14 +946,25 @@
         "scope": "Generated current collection total changed from 173 to 174. No substantive historical prose or example changed; previous reviews describe their recorded snapshots.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "7840439e9ce7fb4d6fda32fb2a71628d6e16773f2178418fe73ef317467c944e",
+        "previous_status": "bounded review and local release validation complete",
+        "comparison_baseline": "6a716b5",
+        "change_type": "generated-counts",
+        "notes": "Only generated exhibit ordinal totals changed from 174 to 184; baseline-to-current HTML contains only those substitutions.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
       }
     },
     {
       "path": "ciphers/beaufort.html",
       "title": "Beaufort Cipher — The Cipher Museum",
-      "words": 638,
-      "sha256": "c9e268922e1bd838dc2db8df5bae9882190a294ecc45ccefa595af120b6420c9",
-      "status": "bounded review and local release validation complete",
+      "words": 612,
+      "sha256": "5a487ca249b95261cb50de4f412c2d5ad0b358c03a2c33e97d933cb30305a3c2",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [
         "HAC-1997",
         "KAHN-1996"
@@ -900,6 +999,17 @@
         "scope": "Generated current collection total changed from 173 to 174. No substantive historical prose or example changed; previous reviews describe their recorded snapshots.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "c9e268922e1bd838dc2db8df5bae9882190a294ecc45ccefa595af120b6420c9",
+        "previous_status": "bounded review and local release validation complete",
+        "comparison_baseline": "6a716b5",
+        "change_type": "generated-counts",
+        "notes": "Only generated exhibit ordinal totals changed from 174 to 184; baseline-to-current HTML contains only those substitutions.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
       }
     },
     {
@@ -935,8 +1045,8 @@
       "path": "ciphers/bible-code.html",
       "title": "Bible Code (ELS) — The Cipher Museum",
       "words": 1345,
-      "sha256": "df700bfd1fc08487a57d2ff6d2a7f2627f54576cbd519d737723da468a174d67",
-      "status": "bounded review and local release validation complete",
+      "sha256": "08317395c3c35a13c39754d13634f834fb25f663be075f197c1402ccadd723d4",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [
         "MCKAY-1999",
         "MCKAY-MOBY"
@@ -971,14 +1081,25 @@
         "scope": "Generated current collection total changed from 173 to 174. No substantive historical prose or example changed; previous reviews describe their recorded snapshots.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "df700bfd1fc08487a57d2ff6d2a7f2627f54576cbd519d737723da468a174d67",
+        "previous_status": "bounded review and local release validation complete",
+        "comparison_baseline": "6a716b5",
+        "change_type": "generated-counts",
+        "notes": "Only generated exhibit ordinal totals changed from 174 to 184; baseline-to-current HTML contains only those substitutions.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
       }
     },
     {
       "path": "ciphers/bifid.html",
       "title": "Bifid Cipher — The Cipher Museum",
       "words": 1165,
-      "sha256": "91801043befd460881980685a1ff5f088f94a76b57017306286e588c14022e79",
-      "status": "bounded review and local release validation complete",
+      "sha256": "f775883dcff70669853415d4a5107f581b8632a496ee8c3461e1be11d3df6b09",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [
         "GAINES-1956",
         "KAHN-1996"
@@ -1025,6 +1146,17 @@
         "date": "2026-12-01",
         "scope": "Follow-up at the owner's request: the \"Analyst's assumptions\" readout now shows a status line per message (one can open before the other, since each mistake affects only its own message), and the overall verdict no longer says nothing is readable when one message is. Citation shortened to author, journal, volume, pages, year and DOI; the article title is no longer shown.",
         "validation": "tests/test-wichita-case.js extended; four new deliberate mutations each failed it."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "91801043befd460881980685a1ff5f088f94a76b57017306286e588c14022e79",
+        "previous_status": "bounded review and local release validation complete",
+        "comparison_baseline": "6a716b5",
+        "change_type": "generated-counts",
+        "notes": "Only generated exhibit ordinal totals changed from 174 to 184; baseline-to-current HTML contains only those substitutions.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
       }
     },
     {
@@ -1113,9 +1245,9 @@
     {
       "path": "ciphers/bombe.html",
       "title": "Turing–Welchman Bombe — The Cipher Museum",
-      "words": 591,
-      "sha256": "b67cba1be6cdb9c7486c8a382d2b8ad85ab5b71dceae767053810176659c1014",
-      "status": "bounded content and interaction review; current deployment tracked by the implementation pull request",
+      "words": 564,
+      "sha256": "de8cf144ecec53b55ca244c3f8d4cc0c5242e77b698861c32866f139f76500ae",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [
         "TNMOC-BOMBE",
         "WRIGHT-VICTORY-2017",
@@ -1158,6 +1290,17 @@
         "scope": "Generated current collection total changed from 173 to 174. No substantive historical prose or example changed; previous reviews describe their recorded snapshots.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "b67cba1be6cdb9c7486c8a382d2b8ad85ab5b71dceae767053810176659c1014",
+        "previous_status": "bounded content and interaction review; current deployment tracked by the implementation pull request",
+        "comparison_baseline": "6a716b5",
+        "change_type": "generated-counts",
+        "notes": "Only generated exhibit ordinal totals changed from 174 to 184; baseline-to-current HTML contains only those substitutions.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
       }
     },
     {
@@ -1215,11 +1358,47 @@
       "release_validation": "Local checks and GitHub CI passed; complete artifact deployed.26representative live files checked separately in live-verification.json."
     },
     {
+      "path": "ciphers/cadenus.html",
+      "title": "Cadenus — The Cipher Museum",
+      "words": 552,
+      "sha256": "1355368f1fdf31733d0e65db3190fb52eea8f231a4be4d414b675067012b4717",
+      "status": "Bounded workbench review and local functional checks complete; release tracked separately.",
+      "sources": [],
+      "notes": "Based on the ACA Cadenus specification and example. The bounded review covers 25-row blocks, the V/W convention, keyword order and explicit null/padding behavior rather than treating padded output as the original unpadded message.",
+      "source_record": "docs/EXHIBIT_WORKBENCH_SOURCES.md; the page contains corresponding public source links.",
+      "final_prose_review": {
+        "reader": "exhibit_workbench_team",
+        "status": "bounded source and convention review",
+        "scope": "Functional conventions, cited source scope and model limitations described in this entry; no whole-topic historical or security audit.",
+        "handoff": "docs/EXHIBIT_WORKBENCH_SOURCES.md"
+      },
+      "final_browser_review": {
+        "status": "passed",
+        "widths": [
+          1360,
+          390
+        ],
+        "evidence": "tests/test-exhibit-expansion-browser.py",
+        "local_receipt": "tmp/exhibit-expansion-browser/results.json (local run artifact)",
+        "scope": "Chromium 158 loaded all ten new pages at desktop and mobile widths and exercised their encode/decode flows, including four Quagmire variants and both tape modes. The final run after the Naibbe suit-font fix recorded no uncaught errors, failed responses, external requests or document-width overflow. Local functional/layout checks only, not comprehensive accessibility, security or historical certification."
+      },
+      "release_validation": "Local functional and layout checks completed. Final integration CI and publication are tracked separately; this entry does not assert a deployed release.",
+      "current_revision": {
+        "date": "2026-12-26",
+        "exhibit_id": 183,
+        "change_type": "new-exhibit",
+        "notes": "New public workbench registered with its exact current HTML hash and static word count.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "functional_validation": "Shared structured-cipher core and DOM suites passed 319 and 71 assertions across Swagman, Cadenus and Ragbaby, including published vectors, invalid inputs and round trips; see tests/test-structured-ciphers.js and tests/test-structured-dom.js.",
+        "limitations": "Shared-suite assertion counts are suite totals, not separate per-page totals. Source and browser reviews have the bounded scope stated above."
+      }
+    },
+    {
       "path": "ciphers/caesar.html",
       "title": "Caesar Cipher — The Cipher Museum",
-      "words": 1088,
-      "sha256": "098430ac6abb15dfa0f98e299d470d6c4b9ef54e3377a505e02f318833227783",
-      "status": "bounded review and local release validation complete",
+      "words": 1073,
+      "sha256": "92848a0683150a695d49d41f267d37909c282029f678b92122121acc3b9156fd",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [
         "KAHN-1996"
       ],
@@ -1253,6 +1432,17 @@
         "scope": "Generated current collection total changed from 173 to 174. No substantive historical prose or example changed; previous reviews describe their recorded snapshots.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "098430ac6abb15dfa0f98e299d470d6c4b9ef54e3377a505e02f318833227783",
+        "previous_status": "bounded review and local release validation complete",
+        "comparison_baseline": "6a716b5",
+        "change_type": "generated-counts",
+        "notes": "Only generated exhibit ordinal totals changed from 174 to 184; baseline-to-current HTML contains only those substitutions.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
       }
     },
     {
@@ -1314,9 +1504,9 @@
     {
       "path": "ciphers/chaocipher.html",
       "title": "Chaocipher — The Cipher Museum",
-      "words": 756,
-      "sha256": "95cd63e6f277f99afa4de6e71b64f20e54d395e72297438be4f085af27d7641e",
-      "status": "bounded review and local release validation complete",
+      "words": 730,
+      "sha256": "dabe17d4eab6624cb5ad5115ca638e0b12eed7463ce934f94ef01d7e0b403453",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [
         "RUBIN-CHAOCIPHER-2010",
         "CALOF-CHAOCIPHER-2014",
@@ -1352,6 +1542,17 @@
         "scope": "Generated current collection total changed from 173 to 174. No substantive historical prose or example changed; previous reviews describe their recorded snapshots.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "95cd63e6f277f99afa4de6e71b64f20e54d395e72297438be4f085af27d7641e",
+        "previous_status": "bounded review and local release validation complete",
+        "comparison_baseline": "6a716b5",
+        "change_type": "generated-counts",
+        "notes": "Only generated exhibit ordinal totals changed from 174 to 184; baseline-to-current HTML contains only those substitutions.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
       }
     },
     {
@@ -1443,8 +1644,8 @@
       "path": "ciphers/colossus.html",
       "title": "Colossus — The Cipher Museum",
       "words": 961,
-      "sha256": "d9e1ff177cc0b256e639b6a5a9041a65006db087d05bb2429f86899a19546c1f",
-      "status": "ebook follow-up implementation and local validation complete",
+      "sha256": "171baa5ca5d7124627268d3e49af64f1f24fcf14b7747b82b20206ce6c5ee8cc",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [
         "TNMOC-TUNNY",
         "TUNNY-1945",
@@ -1491,14 +1692,25 @@
         "scope": "Generated current collection total changed from 173 to 174. No substantive historical prose or example changed; previous reviews describe their recorded snapshots.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "d9e1ff177cc0b256e639b6a5a9041a65006db087d05bb2429f86899a19546c1f",
+        "previous_status": "ebook follow-up implementation and local validation complete",
+        "comparison_baseline": "6a716b5",
+        "change_type": "generated-counts",
+        "notes": "Only generated exhibit ordinal totals changed from 174 to 184; baseline-to-current HTML contains only those substitutions.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
       }
     },
     {
       "path": "ciphers/columnar.html",
       "title": "Columnar Transposition — The Cipher Museum",
-      "words": 1324,
-      "sha256": "d1110a1a21d0af820223183ad112508346dc759f2d76a200c037b2176aba6a0d",
-      "status": "ebook follow-up implementation and local validation complete",
+      "words": 1307,
+      "sha256": "fd048e4b41a81be731fbf77b1a8904dc86e6b8af7bf0fd17ceed72020d542014",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [
         "GAINES-1956",
         "HOLDEN-2017",
@@ -1545,6 +1757,17 @@
         "scope": "Generated current collection total changed from 173 to 174. No substantive historical prose or example changed; previous reviews describe their recorded snapshots.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "d1110a1a21d0af820223183ad112508346dc759f2d76a200c037b2176aba6a0d",
+        "previous_status": "ebook follow-up implementation and local validation complete",
+        "comparison_baseline": "6a716b5",
+        "change_type": "companion-navigation",
+        "notes": "Exhibit totals changed from 174 to 184. Added a companion panel linking the Swagman Latin-square and Cadenus 25-row workbenches.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
       }
     },
     {
@@ -1591,8 +1814,8 @@
       "path": "ciphers/confederate-vigenere.html",
       "title": "Confederate Vigenère — The Cipher Museum",
       "words": 734,
-      "sha256": "dd0e688091290f6ca07d504c07a4082a89be020dbf38aac901e89212f6f07071",
-      "status": "bounded review and local release validation complete",
+      "sha256": "b53cdaa7cfafbd774b5491906a2c12072db89652d2afb67df9be10f9ee5f1017",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [
         "KAHN-1996",
         "BOKLAN-2016-LEE"
@@ -1627,14 +1850,25 @@
         "scope": "Generated current collection total changed from 173 to 174. No substantive historical prose or example changed; previous reviews describe their recorded snapshots.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "dd0e688091290f6ca07d504c07a4082a89be020dbf38aac901e89212f6f07071",
+        "previous_status": "bounded review and local release validation complete",
+        "comparison_baseline": "6a716b5",
+        "change_type": "generated-counts",
+        "notes": "Only generated exhibit ordinal totals changed from 174 to 184; baseline-to-current HTML contains only those substitutions.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
       }
     },
     {
       "path": "ciphers/copiale.html",
       "title": "Copiale Cipher — The Cipher Museum",
-      "words": 516,
-      "sha256": "98710ac670348a68a8c5a346cd604f19ac3bbd3791649f96273286812a229384",
-      "status": "bounded review and local release validation complete",
+      "words": 695,
+      "sha256": "2205907aa17749bd7bc6197013c4135f79af1341e6dcec7178430822d7f2c9cb",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [
         "COPIALE-2011",
         "COPIALE-2012"
@@ -1669,6 +1903,17 @@
         "scope": "Generated current collection total changed from 173 to 174. No substantive historical prose or example changed; previous reviews describe their recorded snapshots.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "98710ac670348a68a8c5a346cd604f19ac3bbd3791649f96273286812a229384",
+        "previous_status": "bounded review and local release validation complete",
+        "comparison_baseline": "6a716b5",
+        "change_type": "generated-counts",
+        "notes": "Only generated exhibit ordinal totals changed from 174 to 184; baseline-to-current HTML contains only those substitutions.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
       }
     },
     {
@@ -1859,9 +2104,9 @@
     {
       "path": "ciphers/dictionary-code.html",
       "title": "Confederate Dictionary Code — The Cipher Museum",
-      "words": 671,
-      "sha256": "cf723833c1df47fb6d3eb8f6a8da0a4e4b96c3a68b42a2e8c7239969985969a6",
-      "status": "bounded review and local release validation complete",
+      "words": 665,
+      "sha256": "bf9c9984e6bb9a5d234bcbb1a097a9738a4aa0c30217ad2751258f6831f6c64c",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [
         "KAHN-1996"
       ],
@@ -1895,6 +2140,17 @@
         "scope": "Generated current collection total changed from 173 to 174. No substantive historical prose or example changed; previous reviews describe their recorded snapshots.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "cf723833c1df47fb6d3eb8f6a8da0a4e4b96c3a68b42a2e8c7239969985969a6",
+        "previous_status": "bounded review and local release validation complete",
+        "comparison_baseline": "6a716b5",
+        "change_type": "generated-counts",
+        "notes": "Only generated exhibit ordinal totals changed from 174 to 184; baseline-to-current HTML contains only those substitutions.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
       }
     },
     {
@@ -2005,8 +2261,8 @@
       "path": "ciphers/double-playfair.html",
       "title": "Doppelkastenschlüssel — German Double Playfair — The Cipher Museum",
       "words": 903,
-      "sha256": "73553c5bb74b073783d698e37665c0f9cb80186a630deb017b994e3c1e54b8cc",
-      "status": "bounded review and local release validation complete",
+      "sha256": "4f33e6a6da245504c80deaf321dbb2341865328600da4127349cf13bf5a5cb5a",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [
         "DP-MANUAL-1941"
       ],
@@ -2040,14 +2296,25 @@
         "scope": "Generated current collection total changed from 173 to 174. No substantive historical prose or example changed; previous reviews describe their recorded snapshots.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "73553c5bb74b073783d698e37665c0f9cb80186a630deb017b994e3c1e54b8cc",
+        "previous_status": "bounded review and local release validation complete",
+        "comparison_baseline": "6a716b5",
+        "change_type": "generated-counts",
+        "notes": "Only generated exhibit ordinal totals changed from 174 to 184; baseline-to-current HTML contains only those substitutions.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
       }
     },
     {
       "path": "ciphers/double-transposition.html",
       "title": "Double Transposition — The Cipher Museum",
-      "words": 632,
-      "sha256": "ff4c3a14e5112e27f996e651406e7eed46af49c5ee312e63f68235af728f257c",
-      "status": "bounded review and local release validation complete",
+      "words": 580,
+      "sha256": "fc4d39e92642364b6b149233045eb7d16258fc8bc6d3f04e417d1ac9224160ab",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [
         "KAHN-1996"
       ],
@@ -2081,6 +2348,17 @@
         "scope": "Generated current collection total changed from 173 to 174. No substantive historical prose or example changed; previous reviews describe their recorded snapshots.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "ff4c3a14e5112e27f996e651406e7eed46af49c5ee312e63f68235af728f257c",
+        "previous_status": "bounded review and local release validation complete",
+        "comparison_baseline": "6a716b5",
+        "change_type": "generated-counts",
+        "notes": "Only generated exhibit ordinal totals changed from 174 to 184; baseline-to-current HTML contains only those substitutions.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
       }
     },
     {
@@ -2209,9 +2487,9 @@
     {
       "path": "ciphers/enigma.html",
       "title": "Enigma Machine — The Cipher Museum",
-      "words": 3298,
-      "sha256": "0056f8268a74857e15832e5e18527d4f8ee98ce65a1463751b86b54926291ebb",
-      "status": "bounded review and local release validation complete",
+      "words": 3303,
+      "sha256": "61c4ee2e1b0859beb00ed2c7d530ae549693287fcb63643faff817db3cc27889",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [
         "PYRY-GCHQ",
         "TNMOC-BOMBE",
@@ -2260,6 +2538,17 @@
         "scope": "Generated current collection total changed from 173 to 174. No substantive historical prose or example changed; previous reviews describe their recorded snapshots.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "0056f8268a74857e15832e5e18527d4f8ee98ce65a1463751b86b54926291ebb",
+        "previous_status": "bounded review and local release validation complete",
+        "comparison_baseline": "6a716b5",
+        "change_type": "generated-counts",
+        "notes": "Only generated exhibit ordinal totals changed from 174 to 184; baseline-to-current HTML contains only those substitutions.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
       }
     },
     {
@@ -2321,11 +2610,47 @@
       "release_validation": "Local checks and GitHub CI passed; complete artifact deployed.26representative live files checked separately in live-verification.json."
     },
     {
+      "path": "ciphers/floradora.html",
+      "title": "Floradora — Double-Additive Code — The Cipher Museum",
+      "words": 796,
+      "sha256": "4862e9c5fc51b306ab333da03ddc245839bf6d859c8e6c8a14f8f587057357bb",
+      "status": "Bounded workbench review and local functional checks complete; release tracked separately.",
+      "sources": [],
+      "notes": "Explicitly an excerpted teaching codebook using the four-word published example in CL11231 Appendix p. 170. Bounded review covers the code groups, two finite additive rows, exact ciphertext and digitwise arithmetic. Unsupported vocabulary and row lengths are validated; the excerpt is not presented as complete historical key material.",
+      "source_record": "docs/EXHIBIT_WORKBENCH_SOURCES.md; the page contains corresponding public source links.",
+      "final_prose_review": {
+        "reader": "exhibit_workbench_team",
+        "status": "bounded source and convention review",
+        "scope": "Functional conventions, cited source scope and model limitations described in this entry; no whole-topic historical or security audit.",
+        "handoff": "docs/EXHIBIT_WORKBENCH_SOURCES.md"
+      },
+      "final_browser_review": {
+        "status": "passed",
+        "widths": [
+          1360,
+          390
+        ],
+        "evidence": "tests/test-exhibit-expansion-browser.py",
+        "local_receipt": "tmp/exhibit-expansion-browser/results.json (local run artifact)",
+        "scope": "Chromium 158 loaded all ten new pages at desktop and mobile widths and exercised their encode/decode flows, including four Quagmire variants and both tape modes. The final run after the Naibbe suit-font fix recorded no uncaught errors, failed responses, external requests or document-width overflow. Local functional/layout checks only, not comprehensive accessibility, security or historical certification."
+      },
+      "release_validation": "Local functional and layout checks completed. Final integration CI and publication are tracked separately; this entry does not assert a deployed release.",
+      "current_revision": {
+        "date": "2026-12-26",
+        "exhibit_id": 179,
+        "change_type": "new-exhibit",
+        "notes": "New public workbench registered with its exact current HTML hash and static word count.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "functional_validation": "Floradora core and DOM suites passed 337 and 59 assertions. Focused regressions cover the published vector, carry-free arithmetic, independent manual-ciphertext decoding, generated-ciphertext invalidation, failed-operation cleanup and reset provenance; see tests/test-floradora-cipher.js and tests/test-floradora-workbench.js.",
+        "limitations": "Shared-suite assertion counts are suite totals, not separate per-page totals. Source and browser reviews have the bounded scope stated above."
+      }
+    },
+    {
       "path": "ciphers/four-square.html",
       "title": "Four-Square Cipher — The Cipher Museum",
-      "words": 607,
-      "sha256": "235082b7b338a23941e21b63dfe3b566784631a7baf99526b6d8e8a15c9b9a2b",
-      "status": "bounded review and local release validation complete",
+      "words": 581,
+      "sha256": "1b71be9de2575c04ddb1449a87dc3926f629dd3cb994aadfa0006c6f44b2824e",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [
         "KAHN-1996"
       ],
@@ -2359,14 +2684,25 @@
         "scope": "Generated current collection total changed from 173 to 174. No substantive historical prose or example changed; previous reviews describe their recorded snapshots.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "235082b7b338a23941e21b63dfe3b566784631a7baf99526b6d8e8a15c9b9a2b",
+        "previous_status": "bounded review and local release validation complete",
+        "comparison_baseline": "6a716b5",
+        "change_type": "generated-counts",
+        "notes": "Only generated exhibit ordinal totals changed from 174 to 184; baseline-to-current HTML contains only those substitutions.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
       }
     },
     {
       "path": "ciphers/fractionated-morse.html",
       "title": "Fractionated Morse Cipher — The Cipher Museum",
-      "words": 482,
-      "sha256": "6b7ff2492fb093365fa157910ab0f33f1b14a25b6d9ef5978d64eb250bde9220",
-      "status": "bounded review and local release validation complete",
+      "words": 511,
+      "sha256": "e33d44227b7f91d08ae7b83ed4d07984378c7bf7f7f221160079c522f73a0072",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [
         "ACA-FRACTIONATED-MORSE"
       ],
@@ -2400,6 +2736,17 @@
         "scope": "Generated current collection total changed from 173 to 174. No substantive historical prose or example changed; previous reviews describe their recorded snapshots.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "6b7ff2492fb093365fa157910ab0f33f1b14a25b6d9ef5978d64eb250bde9220",
+        "previous_status": "bounded review and local release validation complete",
+        "comparison_baseline": "6a716b5",
+        "change_type": "companion-navigation",
+        "notes": "Exhibit totals changed from 174 to 184. Added a Pollux/Morbit companion panel comparing Morse symbols, pairs and triples.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
       }
     },
     {
@@ -2564,8 +2911,8 @@
       "path": "ciphers/great-cipher.html",
       "title": "The Great Cipher (Grand Chiffre des Rossignols) — The Cipher Museum",
       "words": 1212,
-      "sha256": "c8df7d1385f1e2d9ded0cfc32280c975aa8a3757552d721ecedcee1ee2c826e6",
-      "status": "bounded review and local release validation complete",
+      "sha256": "417de793984f6ea042b6a12553a99baeb469ba300a4b9b7cc862213849afa3bf",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [
         "KAHN-1996"
       ],
@@ -2599,6 +2946,17 @@
         "scope": "Generated current collection total changed from 173 to 174. No substantive historical prose or example changed; previous reviews describe their recorded snapshots.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "c8df7d1385f1e2d9ded0cfc32280c975aa8a3757552d721ecedcee1ee2c826e6",
+        "previous_status": "bounded review and local release validation complete",
+        "comparison_baseline": "6a716b5",
+        "change_type": "generated-counts",
+        "notes": "Only generated exhibit ordinal totals changed from 174 to 184; baseline-to-current HTML contains only those substitutions.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
       }
     },
     {
@@ -2606,7 +2964,7 @@
       "title": "Gripenstierna’s Cipher Machine — The Cipher Museum",
       "sources": [],
       "notes": "New Bauer-derived teaching addition; source and model boundaries in docs/BAUER_ADDITIONS.md. Source register: pending. The page cites Bauer, Decrypted Secrets, 4th ed. (2007), §7.5.2, pp. 131–132 and p. 51, and Hagelin, The Story of Hagelin Cryptos; neither has a register identity yet, and none is created here.",
-      "sha256": "a7f76f82f8ec169e70e8375b76e5c310022e350c08aab4684f00c092b94b6f96",
+      "sha256": "26666c12c9d3b37d733bb6ea8a8ce3d59ce0822c6e6bfa1de14586e7205702a3",
       "words": 488,
       "bauer_additions": {
         "date": "2026-11-03",
@@ -2620,14 +2978,61 @@
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
       },
-      "status": "bounded content and interaction review; current deployment tracked by the implementation pull request"
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "a7f76f82f8ec169e70e8375b76e5c310022e350c08aab4684f00c092b94b6f96",
+        "previous_status": "bounded content and interaction review; current deployment tracked by the implementation pull request",
+        "comparison_baseline": "6a716b5",
+        "change_type": "generated-counts",
+        "notes": "Only generated exhibit ordinal totals changed from 174 to 184; baseline-to-current HTML contains only those substitutions.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
+      }
+    },
+    {
+      "path": "ciphers/gromark.html",
+      "title": "Gromark — The Cipher Museum",
+      "words": 651,
+      "sha256": "5e3b65301f6c3796b055309d19a0583e8d35739062a40b27bd6dafc5611b0471",
+      "status": "Bounded workbench review and local functional checks complete; release tracked separately.",
+      "sources": [],
+      "notes": "The ACA specification supplies the functional procedure and published example. CL25207 is used only for opening historical context and bibliographic attribution. The page displays the mixed alphabet and expanding numerical key and states its normalization conventions.",
+      "source_record": "docs/EXHIBIT_WORKBENCH_SOURCES.md; the page contains corresponding public source links.",
+      "final_prose_review": {
+        "reader": "exhibit_workbench_team",
+        "status": "bounded source and convention review",
+        "scope": "Functional conventions, cited source scope and model limitations described in this entry; no whole-topic historical or security audit.",
+        "handoff": "docs/EXHIBIT_WORKBENCH_SOURCES.md"
+      },
+      "final_browser_review": {
+        "status": "passed",
+        "widths": [
+          1360,
+          390
+        ],
+        "evidence": "tests/test-exhibit-expansion-browser.py",
+        "local_receipt": "tmp/exhibit-expansion-browser/results.json (local run artifact)",
+        "scope": "Chromium 158 loaded all ten new pages at desktop and mobile widths and exercised their encode/decode flows, including four Quagmire variants and both tape modes. The final run after the Naibbe suit-font fix recorded no uncaught errors, failed responses, external requests or document-width overflow. Local functional/layout checks only, not comprehensive accessibility, security or historical certification."
+      },
+      "release_validation": "Local functional and layout checks completed. Final integration CI and publication are tracked separately; this entry does not assert a deployed release.",
+      "current_revision": {
+        "date": "2026-12-26",
+        "exhibit_id": 181,
+        "change_type": "new-exhibit",
+        "notes": "New public workbench registered with its exact current HTML hash and static word count.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "functional_validation": "Shared ACA core and DOM suites passed 395 and 39 assertions across the paired Morse, Quagmire and Gromark implementations; published-example, convention and round-trip checks are in tests/test-aca-ciphers.js and tests/test-aca-workbenches.js.",
+        "limitations": "Shared-suite assertion counts are suite totals, not separate per-page totals. Source and browser reviews have the bounded scope stated above."
+      }
     },
     {
       "path": "ciphers/gronsfeld.html",
       "title": "Gronsfeld Cipher — The Cipher Museum",
-      "words": 542,
-      "sha256": "ddb4249a5f0d8b77acb14f204a4e190da43bedb5ba623f0625a85e6d35a53576",
-      "status": "bounded review and local release validation complete",
+      "words": 572,
+      "sha256": "ed30821dcde24ce0878ed9b38d2ce4410cdc2622d26f9908bcf6ff0a7245e290",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [
         "KAHN-1996"
       ],
@@ -2661,14 +3066,25 @@
         "scope": "Generated current collection total changed from 173 to 174. No substantive historical prose or example changed; previous reviews describe their recorded snapshots.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "ddb4249a5f0d8b77acb14f204a4e190da43bedb5ba623f0625a85e6d35a53576",
+        "previous_status": "bounded review and local release validation complete",
+        "comparison_baseline": "6a716b5",
+        "change_type": "companion-navigation",
+        "notes": "Exhibit totals changed from 174 to 184. Added a companion panel linking the Gromark running-key and Quagmire keyed-alphabet workbenches.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
       }
     },
     {
       "path": "ciphers/hagelin-c36.html",
       "title": "Hagelin C-36 / C-52 Lineage — The Cipher Museum",
-      "words": 860,
-      "sha256": "dec9dc4145825042489646e35b6722ac715598136a838be9784ac8a54f1889e3",
-      "status": "bounded review and local release validation complete",
+      "words": 909,
+      "sha256": "06c4215bbac7b97c962eee6f6ec570628a7b8063d8eeb4f411e3cc0e4cb741db",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [
         "C36-CRYPTOMUSEUM",
         "WESSEL-2021",
@@ -2708,14 +3124,61 @@
         "scope": "Generated current collection total changed from 173 to 174. No substantive historical prose or example changed; previous reviews describe their recorded snapshots.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "dec9dc4145825042489646e35b6722ac715598136a838be9784ac8a54f1889e3",
+        "previous_status": "bounded review and local release validation complete",
+        "comparison_baseline": "6a716b5",
+        "change_type": "generated-counts",
+        "notes": "Only generated exhibit ordinal totals changed from 174 to 184; baseline-to-current HTML contains only those substitutions.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
+      }
+    },
+    {
+      "path": "ciphers/hebern.html",
+      "title": "Hebern Electric Code Machine — The Cipher Museum",
+      "words": 709,
+      "sha256": "d855531f861f51c01d515bb7c00f542e3c177f38d4db800b2ff3c5a955f08d7d",
+      "status": "Bounded workbench review and local functional checks complete; release tracked separately.",
+      "sources": [],
+      "notes": "The early reciprocal single-rotor teaching model uses explicitly invented demonstration wiring and output-before-step timing. NSA A27361B and the later 1928 patent are distinguished; CM1149 supplies bounded machine-history context. This is not presented as a later multirotor emulator or original wiring.",
+      "source_record": "docs/EXHIBIT_WORKBENCH_SOURCES.md; the page contains corresponding public source links.",
+      "final_prose_review": {
+        "reader": "exhibit_workbench_team",
+        "status": "bounded source and convention review",
+        "scope": "Functional conventions, cited source scope and model limitations described in this entry; no whole-topic historical or security audit.",
+        "handoff": "docs/EXHIBIT_WORKBENCH_SOURCES.md"
+      },
+      "final_browser_review": {
+        "status": "passed",
+        "widths": [
+          1360,
+          390
+        ],
+        "evidence": "tests/test-exhibit-expansion-browser.py",
+        "local_receipt": "tmp/exhibit-expansion-browser/results.json (local run artifact)",
+        "scope": "Chromium 158 loaded all ten new pages at desktop and mobile widths and exercised their encode/decode flows, including four Quagmire variants and both tape modes. The final run after the Naibbe suit-font fix recorded no uncaught errors, failed responses, external requests or document-width overflow. Local functional/layout checks only, not comprehensive accessibility, security or historical certification."
+      },
+      "release_validation": "Local functional and layout checks completed. Final integration CI and publication are tracked separately; this entry does not assert a deployed release.",
+      "current_revision": {
+        "date": "2026-12-26",
+        "exhibit_id": 177,
+        "change_type": "new-exhibit",
+        "notes": "New public workbench registered with its exact current HTML hash and static word count.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "functional_validation": "Shared machine core and DOM suites passed 3,867 and 54 assertions across Hebern and both tape modes, including reciprocal decoding, step/retry ordering, finite key validation and UI state handling; see tests/test-machine-ciphers.js and tests/test-machine-workbenches.js.",
+        "limitations": "Shared-suite assertion counts are suite totals, not separate per-page totals. Source and browser reviews have the bounded scope stated above."
       }
     },
     {
       "path": "ciphers/hill.html",
       "title": "Hill Cipher — The Cipher Museum",
-      "words": 828,
-      "sha256": "97deef10c3e8a051d2373c1c62bf85c301ac2b36c06ed327ac69711558602f52",
-      "status": "bounded review and local release validation complete",
+      "words": 802,
+      "sha256": "fec690fd574db30aa1fbeea6e734352c41aa6aa038d09af33bf3e1359e3a13b2",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [
         "HAC-1997",
         "HOLDEN-2017",
@@ -2751,6 +3214,17 @@
         "scope": "Generated current collection total changed from 173 to 174. No substantive historical prose or example changed; previous reviews describe their recorded snapshots.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "97deef10c3e8a051d2373c1c62bf85c301ac2b36c06ed327ac69711558602f52",
+        "previous_status": "bounded review and local release validation complete",
+        "comparison_baseline": "6a716b5",
+        "change_type": "generated-counts",
+        "notes": "Only generated exhibit ordinal totals changed from 174 to 184; baseline-to-current HTML contains only those substitutions.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
       }
     },
     {
@@ -2784,9 +3258,9 @@
     {
       "path": "ciphers/homophonic.html",
       "title": "Homophonic Substitution — The Cipher Museum",
-      "words": 954,
-      "sha256": "90562765a71d77991f65541a27a61c97f1e49538e430d7dd65b6185bb5c89b38",
-      "status": "2026-11-02 beginner lesson integration: bounded source and DOM review",
+      "words": 921,
+      "sha256": "e6c57620c7ff58408d5eef57221cdf57515ea1ad0087d573498797091ce6f2fb",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [
         "HAC-1997",
         "KAHN-1996"
@@ -2827,14 +3301,25 @@
         "scope": "Generated current collection total changed from 173 to 174. No substantive historical prose or example changed; previous reviews describe their recorded snapshots.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "90562765a71d77991f65541a27a61c97f1e49538e430d7dd65b6185bb5c89b38",
+        "previous_status": "2026-11-02 beginner lesson integration: bounded source and DOM review",
+        "comparison_baseline": "6a716b5",
+        "change_type": "generated-counts",
+        "notes": "Only generated exhibit ordinal totals changed from 174 to 184; baseline-to-current HTML contains only those substitutions.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
       }
     },
     {
       "path": "ciphers/ika.html",
       "title": "IKA Cipher Machine — The Cipher Museum",
       "words": 617,
-      "sha256": "9fdc9955f3c2f5037321ddb1de960029b44faf97f092f61af56ccb86e596521d",
-      "status": "4 November 2026 research-follow-up implementation; validation scoped in the linked receipt",
+      "sha256": "34160670d281da51b6ca0013a07de18dde602ef7dfa112421d7b5e3c725d8373",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [
         "CHRISTENSEN-IKA-2021"
       ],
@@ -2845,6 +3330,17 @@
         "scope": "New static exhibit 174 in Hall VII. Intercepted IKA behavior, captured M-1, American M-1 analogue and physical-mechanism hypotheses distinguished; no machine simulator or copied source images.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "9fdc9955f3c2f5037321ddb1de960029b44faf97f092f61af56ccb86e596521d",
+        "previous_status": "4 November 2026 research-follow-up implementation; validation scoped in the linked receipt",
+        "comparison_baseline": "6a716b5",
+        "change_type": "generated-counts",
+        "notes": "Only generated exhibit ordinal totals changed from 174 to 184; baseline-to-current HTML contains only those substitutions.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
       }
     },
     {
@@ -2881,8 +3377,8 @@
       "path": "ciphers/jefferson-disk.html",
       "title": "Jefferson Disk — The Cipher Museum",
       "words": 595,
-      "sha256": "bc19b8f340e6fd35b684992244602ad9d9d613c83927852ad36381163b761ea7",
-      "status": "bounded review and local release validation complete",
+      "sha256": "60d91791ccbdcc34709a3cc3c4587697737bd0334d27d6fe73ceb64925b148c5",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [
         "KAHN-1996"
       ],
@@ -2916,6 +3412,17 @@
         "scope": "Generated current collection total changed from 173 to 174. No substantive historical prose or example changed; previous reviews describe their recorded snapshots.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "bc19b8f340e6fd35b684992244602ad9d9d613c83927852ad36381163b761ea7",
+        "previous_status": "bounded review and local release validation complete",
+        "comparison_baseline": "6a716b5",
+        "change_type": "generated-counts",
+        "notes": "Only generated exhibit ordinal totals changed from 174 to 184; baseline-to-current HTML contains only those substitutions.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
       }
     },
     {
@@ -3294,8 +3801,8 @@
       "path": "ciphers/lorenz.html",
       "title": "Lorenz Cipher — The Cipher Museum",
       "words": 2035,
-      "sha256": "7131e7c76dfcf52d08521d72c1179c015cbf4cb6fce750bf03c598770ca8fd86",
-      "status": "bounded review and local release validation complete; revised in the 29 October 2026 research review",
+      "sha256": "cb05548182f3543b01decf83eb37342004b53e755f3bd78e555ceb253d7184d3",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [
         "TNMOC-TUNNY",
         "TUNNY-1945"
@@ -3349,7 +3856,18 @@
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
       },
-      "teaching_addition_2026_12_13": "Distinguish Colossus chi setting from American Dragon crib testing for psi and explain possible false matches. Reeds, pp. 22 and 28, and the National Cryptologic Museum feature."
+      "teaching_addition_2026_12_13": "Distinguish Colossus chi setting from American Dragon crib testing for psi and explain possible false matches. Reeds, pp. 22 and 28, and the National Cryptologic Museum feature.",
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "7131e7c76dfcf52d08521d72c1179c015cbf4cb6fce750bf03c598770ca8fd86",
+        "previous_status": "bounded review and local release validation complete; revised in the 29 October 2026 research review",
+        "comparison_baseline": "6a716b5",
+        "change_type": "generated-counts",
+        "notes": "Only generated exhibit ordinal totals changed from 174 to 184; baseline-to-current HTML contains only those substitutions.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
+      }
     },
     {
       "path": "ciphers/m-94.html",
@@ -3383,8 +3901,8 @@
       "path": "ciphers/m209.html",
       "title": "M-209 (Hagelin C-38) — The Cipher Museum",
       "words": 809,
-      "sha256": "8e41bf3ccdc931ea9f6336dc10447af300e5a3b04280c6b4e53caf3114c2475e",
-      "status": "bounded review and local release validation complete",
+      "sha256": "210090e25aaf5ce876a852e2d65db2ddcb08c164b12d5c04ebb76599080cf053",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [
         "LASRY-2018",
         "KAHN-1996",
@@ -3421,6 +3939,17 @@
         "scope": "Generated current collection total changed from 173 to 174. No substantive historical prose or example changed; previous reviews describe their recorded snapshots.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "8e41bf3ccdc931ea9f6336dc10447af300e5a3b04280c6b4e53caf3114c2475e",
+        "previous_status": "bounded review and local release validation complete",
+        "comparison_baseline": "6a716b5",
+        "change_type": "generated-counts",
+        "notes": "Only generated exhibit ordinal totals changed from 174 to 184; baseline-to-current HTML contains only those substitutions.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
       }
     },
     {
@@ -3579,9 +4108,9 @@
     {
       "path": "ciphers/monoalphabetic.html",
       "title": "Monoalphabetic Substitution — The Cipher Museum",
-      "words": 682,
-      "sha256": "c1dc3447b751836c7afdd4c2c247977df865bf0284df3ad295f325682ea0f86d",
-      "status": "bounded review and local release validation complete",
+      "words": 656,
+      "sha256": "41f337bd9dd0cf96dc02740bb4221ac07323215bd3743e31caa1e0cdc2635444",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [
         "HAC-1997"
       ],
@@ -3615,6 +4144,17 @@
         "scope": "Generated current collection total changed from 173 to 174. No substantive historical prose or example changed; previous reviews describe their recorded snapshots.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "c1dc3447b751836c7afdd4c2c247977df865bf0284df3ad295f325682ea0f86d",
+        "previous_status": "bounded review and local release validation complete",
+        "comparison_baseline": "6a716b5",
+        "change_type": "generated-counts",
+        "notes": "Only generated exhibit ordinal totals changed from 174 to 184; baseline-to-current HTML contains only those substitutions.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
       }
     },
     {
@@ -3648,9 +4188,9 @@
     {
       "path": "ciphers/myszkowski.html",
       "title": "Myszkowski Transposition — The Cipher Museum",
-      "words": 801,
-      "sha256": "f435fd4236d9c2709232bd186ac49dd7b564d9e6526069f9d9baf3a8eeb947b5",
-      "status": "bounded review and local release validation complete",
+      "words": 754,
+      "sha256": "dda958e624e48a145d1aca35c04bbc6d7f8f362851b67da1b62bc20105a54ecf",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [],
       "notes": "2026-12-13: Added original guided practice to make the procedure observable (When two columns share a rank). Static body word count. See tests/test-handwork.js for interaction checks. Older review statements concern the prior revision. TOMATO ranks, occupied grid and displayed output checked for consistency; no-padding and normalized-input rules explicit. ACA rule and1902bibliographic links retained as references; this final pass did not retrieve a new full historical source.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
@@ -3682,6 +4222,55 @@
         "scope": "Generated current collection total changed from 173 to 174. No substantive historical prose or example changed; previous reviews describe their recorded snapshots.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "f435fd4236d9c2709232bd186ac49dd7b564d9e6526069f9d9baf3a8eeb947b5",
+        "previous_status": "bounded review and local release validation complete",
+        "comparison_baseline": "6a716b5",
+        "change_type": "generated-counts",
+        "notes": "Only generated exhibit ordinal totals changed from 174 to 184; baseline-to-current HTML contains only those substitutions.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
+      }
+    },
+    {
+      "path": "ciphers/naibbe.html",
+      "title": "Naibbe Cipher — The Cipher Museum",
+      "words": 1638,
+      "sha256": "ab12de81f8852ddbaadd435b034f4ada8bb2a52efeadef8eae4be947386ab81a",
+      "status": "Bounded workbench review and local functional checks complete; release tracked separately.",
+      "sources": [
+        "KINNISON-VOYNICH-2026"
+      ],
+      "notes": "Grounded in Greshko CL13141 and official substitution tables pinned to commit 5145f526b52741a6dca14201147f687e62c7162e. Bounded review covers normalization, physical draws, reversible substitution and the distinction between live sample metrics and reported Kinnison positional/held-out comparisons. The page does not equate resemblance with historical identification, and it states that a glyph font and raw Voynich corpus are not bundled.",
+      "source_record": "docs/EXHIBIT_WORKBENCH_SOURCES.md; the page contains corresponding public source links.",
+      "final_prose_review": {
+        "reader": "exhibit_workbench_team",
+        "status": "bounded source and convention review",
+        "scope": "Functional conventions, cited source scope and model limitations described in this entry; no whole-topic historical or security audit.",
+        "handoff": "docs/EXHIBIT_WORKBENCH_SOURCES.md"
+      },
+      "final_browser_review": {
+        "status": "passed",
+        "widths": [
+          1360,
+          390
+        ],
+        "evidence": "tests/test-exhibit-expansion-browser.py",
+        "local_receipt": "tmp/exhibit-expansion-browser/results.json (local run artifact)",
+        "scope": "Chromium 158 loaded all ten new pages at desktop and mobile widths and exercised their encode/decode flows, including four Quagmire variants and both tape modes. The final run after the Naibbe suit-font fix recorded no uncaught errors, failed responses, external requests or document-width overflow. Local functional/layout checks only, not comprehensive accessibility, security or historical certification."
+      },
+      "release_validation": "Local functional and layout checks completed. Final integration CI and publication are tracked separately; this entry does not assert a deployed release.",
+      "current_revision": {
+        "date": "2026-12-26",
+        "exhibit_id": 175,
+        "change_type": "new-exhibit",
+        "notes": "New public workbench registered with its exact current HTML hash and static word count.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "functional_validation": "Naibbe core checks passed 61,268 assertions in 18 groups. Its dedicated 14-scenario browser suite passed before the final typography-only suit adjustment; the ten-page browser suite passed again after that adjustment.",
+        "limitations": "Shared-suite assertion counts are suite totals, not separate per-page totals. Source and browser reviews have the bounded scope stated above."
       }
     },
     {
@@ -3716,8 +4305,8 @@
       "path": "ciphers/navajo-code-talkers.html",
       "title": "Navajo Code Talkers — The Cipher Museum",
       "words": 1093,
-      "sha256": "926eb3054bdf0879a0e3224ea1c4b8ae12d78549e1c4392b1c6e7aa10c607d50",
-      "status": "bounded content and interaction review; current deployment tracked by the implementation pull request",
+      "sha256": "8db35be7136d2dd71856ffbcf0e23df4bad5e47b4be845848431d29f512c6997",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [
         "NAVAJO-NARA-2001",
         "NAVAJO-LOC",
@@ -3762,14 +4351,25 @@
         "scope": "Generated current collection total changed from 173 to 174. No substantive historical prose or example changed; previous reviews describe their recorded snapshots.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "926eb3054bdf0879a0e3224ea1c4b8ae12d78549e1c4392b1c6e7aa10c607d50",
+        "previous_status": "bounded content and interaction review; current deployment tracked by the implementation pull request",
+        "comparison_baseline": "6a716b5",
+        "change_type": "generated-counts",
+        "notes": "Only generated exhibit ordinal totals changed from 174 to 184; baseline-to-current HTML contains only those substitutions.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
       }
     },
     {
       "path": "ciphers/nema.html",
       "title": "NEMA — Swiss Rotor Machine — The Cipher Museum",
       "words": 663,
-      "sha256": "1140fd0d9ce0277b910cf6fcc22046b095377c2d0fa7df1f5ccdc3e4563307ea",
-      "status": "bounded review and local release validation complete",
+      "sha256": "3053d761abb0ec5cbf448c69e151ad7717ef0257de5d556dab7369992c11413f",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [
         "NEMA-CRYPTOMUSEUM"
       ],
@@ -3803,14 +4403,25 @@
         "scope": "Generated current collection total changed from 173 to 174. No substantive historical prose or example changed; previous reviews describe their recorded snapshots.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "1140fd0d9ce0277b910cf6fcc22046b095377c2d0fa7df1f5ccdc3e4563307ea",
+        "previous_status": "bounded review and local release validation complete",
+        "comparison_baseline": "6a716b5",
+        "change_type": "generated-counts",
+        "notes": "Only generated exhibit ordinal totals changed from 174 to 184; baseline-to-current HTML contains only those substitutions.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
       }
     },
     {
       "path": "ciphers/nfc-deployment.html",
       "title": "NFC Authentication: When the Tag Stays Unlocked — The Cipher Museum",
       "words": 727,
-      "sha256": "c2413d0cfcaa49bd878dd813506707dbbfbd4fc26aa5b888e881bcaed091ec66",
-      "status": "bounded review and local release validation complete",
+      "sha256": "ec9e077a1bbcc46a236bc39e4f10e9f819222f38a22150becb85d257ebd02a92",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [
         "NFC-2026-REV1.1"
       ],
@@ -3844,14 +4455,25 @@
         "scope": "Generated current collection total changed from 173 to 174. No substantive historical prose or example changed; previous reviews describe their recorded snapshots.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "c2413d0cfcaa49bd878dd813506707dbbfbd4fc26aa5b888e881bcaed091ec66",
+        "previous_status": "bounded review and local release validation complete",
+        "comparison_baseline": "6a716b5",
+        "change_type": "generated-counts",
+        "notes": "Only generated exhibit ordinal totals changed from 174 to 184; baseline-to-current HTML contains only those substitutions.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
       }
     },
     {
       "path": "ciphers/nihilist.html",
       "title": "Nihilist Cipher — The Cipher Museum",
       "words": 601,
-      "sha256": "20c86ad9cc1b02c921287adc0525a495217c0482590bd9478a24ba0972ff6556",
-      "status": "bounded review and local release validation complete",
+      "sha256": "de3e2e6436820a2bc2941135f32797fb45595f5f6c260972d0226bc4a7d8c46e",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [
         "KAHN-1996"
       ],
@@ -3885,6 +4507,17 @@
         "scope": "Generated current collection total changed from 173 to 174. No substantive historical prose or example changed; previous reviews describe their recorded snapshots.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "20c86ad9cc1b02c921287adc0525a495217c0482590bd9478a24ba0972ff6556",
+        "previous_status": "bounded review and local release validation complete",
+        "comparison_baseline": "6a716b5",
+        "change_type": "generated-counts",
+        "notes": "Only generated exhibit ordinal totals changed from 174 to 184; baseline-to-current HTML contains only those substitutions.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
       }
     },
     {
@@ -3955,9 +4588,9 @@
     {
       "path": "ciphers/one-time-pad.html",
       "title": "One-Time Pad — The Cipher Museum",
-      "words": 2346,
-      "sha256": "b92e6a860717141e59f1893f715c684f46ab4d3494f635d1182c68eabaa5e175",
-      "status": "bounded review and local release validation complete",
+      "words": 2302,
+      "sha256": "3367d85ce2358d339a6a862d30b2c7e875eee947d4383f67d4c820d85f377785",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [
         "SHANNON-1949",
         "BENSON-VENONA",
@@ -4003,6 +4636,17 @@
         "scope": "Generated current collection total changed from 173 to 174. No substantive historical prose or example changed; previous reviews describe their recorded snapshots.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "b92e6a860717141e59f1893f715c684f46ab4d3494f635d1182c68eabaa5e175",
+        "previous_status": "bounded review and local release validation complete",
+        "comparison_baseline": "6a716b5",
+        "change_type": "companion-navigation",
+        "notes": "Exhibit totals changed from 174 to 184. Added a Rockex/T43 companion panel about matched tape copies and the paired workbench operating conventions.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
       }
     },
     {
@@ -4073,9 +4717,9 @@
     {
       "path": "ciphers/pigpen.html",
       "title": "Pigpen Cipher — The Cipher Museum",
-      "words": 797,
-      "sha256": "3e905fee26e58557d7eef1716eead8786b0c6c456f5ece2cf665d80e40293cfb",
-      "status": "bounded review and local release validation complete",
+      "words": 749,
+      "sha256": "ec09a8a0ea91d57b26fcdec000a9271ade8bed9ffdb931b784ad0609958d3c8b",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [
         "KAHN-1996"
       ],
@@ -4109,14 +4753,25 @@
         "scope": "Generated current collection total changed from 173 to 174. No substantive historical prose or example changed; previous reviews describe their recorded snapshots.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "3e905fee26e58557d7eef1716eead8786b0c6c456f5ece2cf665d80e40293cfb",
+        "previous_status": "bounded review and local release validation complete",
+        "comparison_baseline": "6a716b5",
+        "change_type": "generated-counts",
+        "notes": "Only generated exhibit ordinal totals changed from 174 to 184; baseline-to-current HTML contains only those substitutions.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
       }
     },
     {
       "path": "ciphers/playfair.html",
       "title": "Playfair Cipher — The Cipher Museum",
-      "words": 1049,
-      "sha256": "ecfe679991f93119fc46516322076b6a97e45ac184b28f5f02e17a14fce18476",
-      "status": "bounded review and local release validation complete",
+      "words": 1017,
+      "sha256": "4e390beb7ad36a844ff73d3088a66997c8f654f49b7cc82674261a3162454224",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [
         "KAHN-1996"
       ],
@@ -4150,14 +4805,61 @@
         "scope": "Generated current collection total changed from 173 to 174. No substantive historical prose or example changed; previous reviews describe their recorded snapshots.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "ecfe679991f93119fc46516322076b6a97e45ac184b28f5f02e17a14fce18476",
+        "previous_status": "bounded review and local release validation complete",
+        "comparison_baseline": "6a716b5",
+        "change_type": "generated-counts",
+        "notes": "Only generated exhibit ordinal totals changed from 174 to 184; baseline-to-current HTML contains only those substitutions.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
+      }
+    },
+    {
+      "path": "ciphers/pollux-morbit.html",
+      "title": "Pollux & Morbit — The Cipher Museum",
+      "words": 590,
+      "sha256": "9ab526c05f4c41e5db067a23bfb55cb7657a2618aad7f43fde8aea43f53f445a",
+      "status": "Bounded workbench review and local functional checks complete; release tracked separately.",
+      "sources": [],
+      "notes": "Based on ACA Pollux and Morbit specifications and published examples. Bounded source/convention review covers Morse separators, digit mappings, pair formation and reversible decoding.",
+      "source_record": "docs/EXHIBIT_WORKBENCH_SOURCES.md; the page contains corresponding public source links.",
+      "final_prose_review": {
+        "reader": "exhibit_workbench_team",
+        "status": "bounded source and convention review",
+        "scope": "Functional conventions, cited source scope and model limitations described in this entry; no whole-topic historical or security audit.",
+        "handoff": "docs/EXHIBIT_WORKBENCH_SOURCES.md"
+      },
+      "final_browser_review": {
+        "status": "passed",
+        "widths": [
+          1360,
+          390
+        ],
+        "evidence": "tests/test-exhibit-expansion-browser.py",
+        "local_receipt": "tmp/exhibit-expansion-browser/results.json (local run artifact)",
+        "scope": "Chromium 158 loaded all ten new pages at desktop and mobile widths and exercised their encode/decode flows, including four Quagmire variants and both tape modes. The final run after the Naibbe suit-font fix recorded no uncaught errors, failed responses, external requests or document-width overflow. Local functional/layout checks only, not comprehensive accessibility, security or historical certification."
+      },
+      "release_validation": "Local functional and layout checks completed. Final integration CI and publication are tracked separately; this entry does not assert a deployed release.",
+      "current_revision": {
+        "date": "2026-12-26",
+        "exhibit_id": 176,
+        "change_type": "new-exhibit",
+        "notes": "New public workbench registered with its exact current HTML hash and static word count.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "functional_validation": "Shared ACA core and DOM suites passed 395 and 39 assertions across the paired Morse, Quagmire and Gromark implementations; published-example, convention and round-trip checks are in tests/test-aca-ciphers.js and tests/test-aca-workbenches.js.",
+        "limitations": "Shared-suite assertion counts are suite totals, not separate per-page totals. Source and browser reviews have the bounded scope stated above."
       }
     },
     {
       "path": "ciphers/polybius.html",
       "title": "Polybius Square — The Cipher Museum",
-      "words": 655,
-      "sha256": "5039c3d206ed873a43f2653598670069aad745140fae84361b82664376a0739a",
-      "status": "bounded review and local release validation complete",
+      "words": 634,
+      "sha256": "eae5b345dd556447f8331c4120a17455bbc1c8da78895958a283f700c9075d7e",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [
         "POLYBIUS-10"
       ],
@@ -4191,14 +4893,25 @@
         "scope": "Generated current collection total changed from 173 to 174. No substantive historical prose or example changed; previous reviews describe their recorded snapshots.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "5039c3d206ed873a43f2653598670069aad745140fae84361b82664376a0739a",
+        "previous_status": "bounded review and local release validation complete",
+        "comparison_baseline": "6a716b5",
+        "change_type": "generated-counts",
+        "notes": "Only generated exhibit ordinal totals changed from 174 to 184; baseline-to-current HTML contains only those substitutions.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
       }
     },
     {
       "path": "ciphers/porta.html",
       "title": "Porta Cipher — The Cipher Museum",
-      "words": 550,
-      "sha256": "3c8200024d0e2976144d55293075bab8c09d87a3bf757c65a787c4c96564e433",
-      "status": "bounded review and local release validation complete",
+      "words": 520,
+      "sha256": "b115847a76d03cfeabd5530242654edcaa6aa3a6cac0a577a26a70144dcd303c",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [
         "HAC-1997",
         "KAHN-1996"
@@ -4233,14 +4946,25 @@
         "scope": "Generated current collection total changed from 173 to 174. No substantive historical prose or example changed; previous reviews describe their recorded snapshots.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "3c8200024d0e2976144d55293075bab8c09d87a3bf757c65a787c4c96564e433",
+        "previous_status": "bounded review and local release validation complete",
+        "comparison_baseline": "6a716b5",
+        "change_type": "generated-counts",
+        "notes": "Only generated exhibit ordinal totals changed from 174 to 184; baseline-to-current HTML contains only those substitutions.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
       }
     },
     {
       "path": "ciphers/purple.html",
       "title": "Purple (Type 97) — The Cipher Museum",
-      "words": 1215,
-      "sha256": "d8e8893442eb6116b38aef092fda4adb7d9ec4d9f62b34e574f60a1e3846c640",
-      "status": "bounded review and local release validation complete",
+      "words": 1323,
+      "sha256": "19b921406dcd8f0cd332972a0f40099be70d0fef78bec9990ca2be943ff17e22",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [
         "ERSKINE-PURPLE-1997",
         "CHRISTENSEN-GROTJAN-2023",
@@ -4289,14 +5013,97 @@
         "scope": "Generated current collection total changed from 173 to 174. No substantive historical prose or example changed; previous reviews describe their recorded snapshots.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "d8e8893442eb6116b38aef092fda4adb7d9ec4d9f62b34e574f60a1e3846c640",
+        "previous_status": "bounded review and local release validation complete",
+        "comparison_baseline": "6a716b5",
+        "change_type": "generated-counts",
+        "notes": "Only generated exhibit ordinal totals changed from 174 to 184; baseline-to-current HTML contains only those substitutions.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
+      }
+    },
+    {
+      "path": "ciphers/quagmire.html",
+      "title": "Quagmire I–IV — The Cipher Museum",
+      "words": 550,
+      "sha256": "a49c806c5cc48e8b57d9205047da8aa1050e392b90708675fcf1071a9e58964a",
+      "status": "Bounded workbench review and local functional checks complete; release tracked separately.",
+      "sources": [],
+      "notes": "Covers all four ACA Quagmire variants. Bounded source/convention review covers keyed alphabets, indicator alignment and four published examples, with interface choices stated explicitly.",
+      "source_record": "docs/EXHIBIT_WORKBENCH_SOURCES.md; the page contains corresponding public source links.",
+      "final_prose_review": {
+        "reader": "exhibit_workbench_team",
+        "status": "bounded source and convention review",
+        "scope": "Functional conventions, cited source scope and model limitations described in this entry; no whole-topic historical or security audit.",
+        "handoff": "docs/EXHIBIT_WORKBENCH_SOURCES.md"
+      },
+      "final_browser_review": {
+        "status": "passed",
+        "widths": [
+          1360,
+          390
+        ],
+        "evidence": "tests/test-exhibit-expansion-browser.py",
+        "local_receipt": "tmp/exhibit-expansion-browser/results.json (local run artifact)",
+        "scope": "Chromium 158 loaded all ten new pages at desktop and mobile widths and exercised their encode/decode flows, including four Quagmire variants and both tape modes. The final run after the Naibbe suit-font fix recorded no uncaught errors, failed responses, external requests or document-width overflow. Local functional/layout checks only, not comprehensive accessibility, security or historical certification."
+      },
+      "release_validation": "Local functional and layout checks completed. Final integration CI and publication are tracked separately; this entry does not assert a deployed release.",
+      "current_revision": {
+        "date": "2026-12-26",
+        "exhibit_id": 180,
+        "change_type": "new-exhibit",
+        "notes": "New public workbench registered with its exact current HTML hash and static word count.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "functional_validation": "Shared ACA core and DOM suites passed 395 and 39 assertions across the paired Morse, Quagmire and Gromark implementations; published-example, convention and round-trip checks are in tests/test-aca-ciphers.js and tests/test-aca-workbenches.js. The final browser run exercised all four variants.",
+        "limitations": "Shared-suite assertion counts are suite totals, not separate per-page totals. Source and browser reviews have the bounded scope stated above."
+      }
+    },
+    {
+      "path": "ciphers/ragbaby.html",
+      "title": "Ragbaby — The Cipher Museum",
+      "words": 534,
+      "sha256": "46dea614dfcf5d0f52f3bd322946a28627ac18b9237d01b37375dccd494e2d19",
+      "status": "Bounded workbench review and local functional checks complete; release tracked separately.",
+      "sources": [],
+      "notes": "Based on the ACA Ragbaby specification and example. The bounded review covers the traditional alphabet, word/letter counters and normalization conventions so the displayed recovery can be interpreted accurately.",
+      "source_record": "docs/EXHIBIT_WORKBENCH_SOURCES.md; the page contains corresponding public source links.",
+      "final_prose_review": {
+        "reader": "exhibit_workbench_team",
+        "status": "bounded source and convention review",
+        "scope": "Functional conventions, cited source scope and model limitations described in this entry; no whole-topic historical or security audit.",
+        "handoff": "docs/EXHIBIT_WORKBENCH_SOURCES.md"
+      },
+      "final_browser_review": {
+        "status": "passed",
+        "widths": [
+          1360,
+          390
+        ],
+        "evidence": "tests/test-exhibit-expansion-browser.py",
+        "local_receipt": "tmp/exhibit-expansion-browser/results.json (local run artifact)",
+        "scope": "Chromium 158 loaded all ten new pages at desktop and mobile widths and exercised their encode/decode flows, including four Quagmire variants and both tape modes. The final run after the Naibbe suit-font fix recorded no uncaught errors, failed responses, external requests or document-width overflow. Local functional/layout checks only, not comprehensive accessibility, security or historical certification."
+      },
+      "release_validation": "Local functional and layout checks completed. Final integration CI and publication are tracked separately; this entry does not assert a deployed release.",
+      "current_revision": {
+        "date": "2026-12-26",
+        "exhibit_id": 184,
+        "change_type": "new-exhibit",
+        "notes": "New public workbench registered with its exact current HTML hash and static word count.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "functional_validation": "Shared structured-cipher core and DOM suites passed 319 and 71 assertions across Swagman, Cadenus and Ragbaby, including published vectors, invalid inputs and round trips; see tests/test-structured-ciphers.js and tests/test-structured-dom.js.",
+        "limitations": "Shared-suite assertion counts are suite totals, not separate per-page totals. Source and browser reviews have the bounded scope stated above."
       }
     },
     {
       "path": "ciphers/rail-fence.html",
       "title": "Rail Fence Cipher — The Cipher Museum",
-      "words": 470,
-      "sha256": "2f60f4fd34047d3db847183f3875bd4732feaf8a606d4a5b752020b33d48df74",
-      "status": "bounded review and local release validation complete",
+      "words": 449,
+      "sha256": "a19b7b4c8c9cf562b92ac1bc113174ef61d47917456fee6bb1ee35d09c809f04",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [],
       "notes": "2026-12-13: Added original guided practice to make the procedure observable (Rebuild the empty fence). Static body word count. See tests/test-handwork.js for interaction checks. Older review statements concern the prior revision. Unsupported1800sdate andguaranteedsecondsrecovery removed; modelboundedrailcount explained. Final public-prose consistency reread completed by research_cases; source and runtime limits remain separate.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
@@ -4328,6 +5135,17 @@
         "scope": "Generated current collection total changed from 173 to 174. No substantive historical prose or example changed; previous reviews describe their recorded snapshots.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "2f60f4fd34047d3db847183f3875bd4732feaf8a606d4a5b752020b33d48df74",
+        "previous_status": "bounded review and local release validation complete",
+        "comparison_baseline": "6a716b5",
+        "change_type": "generated-counts",
+        "notes": "Only generated exhibit ordinal totals changed from 174 to 184; baseline-to-current HTML contains only those substitutions.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
       }
     },
     {
@@ -4425,6 +5243,42 @@
       }
     },
     {
+      "path": "ciphers/rockex-t43.html",
+      "title": "Rockex & Siemens T43 — The Cipher Museum",
+      "words": 970,
+      "sha256": "e83aefe3c38b994b5bc87f90072bb7174eb6233001c786d67f240d337fc848a7",
+      "status": "Bounded workbench review and local functional checks complete; release tracked separately.",
+      "sources": [],
+      "notes": "Paired five-bit teaching models with explicit reconstruction limits. The Rockex operating convention is grounded in the NSA technical record; CM302 informs its history. The T43 read-then-overpunch illustration cites the Gluender memoir. Control-track and tape-visualization labels identify the model scope without claiming complete hardware emulation.",
+      "source_record": "docs/EXHIBIT_WORKBENCH_SOURCES.md; the page contains corresponding public source links.",
+      "final_prose_review": {
+        "reader": "exhibit_workbench_team",
+        "status": "bounded source and convention review",
+        "scope": "Functional conventions, cited source scope and model limitations described in this entry; no whole-topic historical or security audit.",
+        "handoff": "docs/EXHIBIT_WORKBENCH_SOURCES.md"
+      },
+      "final_browser_review": {
+        "status": "passed",
+        "widths": [
+          1360,
+          390
+        ],
+        "evidence": "tests/test-exhibit-expansion-browser.py",
+        "local_receipt": "tmp/exhibit-expansion-browser/results.json (local run artifact)",
+        "scope": "Chromium 158 loaded all ten new pages at desktop and mobile widths and exercised their encode/decode flows, including four Quagmire variants and both tape modes. The final run after the Naibbe suit-font fix recorded no uncaught errors, failed responses, external requests or document-width overflow. Local functional/layout checks only, not comprehensive accessibility, security or historical certification."
+      },
+      "release_validation": "Local functional and layout checks completed. Final integration CI and publication are tracked separately; this entry does not assert a deployed release.",
+      "current_revision": {
+        "date": "2026-12-26",
+        "exhibit_id": 178,
+        "change_type": "new-exhibit",
+        "notes": "New public workbench registered with its exact current HTML hash and static word count.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "functional_validation": "Shared machine core and DOM suites passed 3,867 and 54 assertions across Hebern and both tape modes, including reciprocal decoding, step/retry ordering, finite key validation and UI state handling; see tests/test-machine-ciphers.js and tests/test-machine-workbenches.js.",
+        "limitations": "Shared-suite assertion counts are suite totals, not separate per-page totals. Source and browser reviews have the bounded scope stated above."
+      }
+    },
+    {
       "path": "ciphers/rosetta-stone.html",
       "title": "The Rosetta Stone — The Cipher Museum",
       "words": 603,
@@ -4458,8 +5312,8 @@
       "path": "ciphers/rot13.html",
       "title": "ROT13 — The Cipher Museum",
       "words": 396,
-      "sha256": "860c23c5dc33f86318ba5f64dc5787cfa7fb36d434f42f5ccbeb3a6dae82ab6c",
-      "status": "bounded review and local release validation complete",
+      "sha256": "4043f1132c3043da89927fa507f63aea022f9a8b50908207d220d6fa8c74b2c3",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [
         "KAHN-1996"
       ],
@@ -4493,14 +5347,25 @@
         "scope": "Generated current collection total changed from 173 to 174. No substantive historical prose or example changed; previous reviews describe their recorded snapshots.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "860c23c5dc33f86318ba5f64dc5787cfa7fb36d434f42f5ccbeb3a6dae82ab6c",
+        "previous_status": "bounded review and local release validation complete",
+        "comparison_baseline": "6a716b5",
+        "change_type": "generated-counts",
+        "notes": "Only generated exhibit ordinal totals changed from 174 to 184; baseline-to-current HTML contains only those substitutions.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
       }
     },
     {
       "path": "ciphers/rs44.html",
       "title": "Rasterschlüssel 44 (RS44) — The Cipher Museum",
       "words": 946,
-      "sha256": "5ae4b0dbc94eacef2ad149957fccc550f5947f0e6ecaeba256b39e7b9c445361",
-      "status": "bounded review and local release validation complete",
+      "sha256": "3c2e028e39e21f4dbc1f8d9d002926d65dee26882b8059875e7ca1f26c7e79c2",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [
         "RS44-MANUAL-1944"
       ],
@@ -4534,6 +5399,17 @@
         "scope": "Generated current collection total changed from 173 to 174. No substantive historical prose or example changed; previous reviews describe their recorded snapshots.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "5ae4b0dbc94eacef2ad149957fccc550f5947f0e6ecaeba256b39e7b9c445361",
+        "previous_status": "bounded review and local release validation complete",
+        "comparison_baseline": "6a716b5",
+        "change_type": "generated-counts",
+        "notes": "Only generated exhibit ordinal totals changed from 174 to 184; baseline-to-current HTML contains only those substitutions.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
       }
     },
     {
@@ -4574,9 +5450,9 @@
     {
       "path": "ciphers/running-key.html",
       "title": "Running Key Cipher — The Cipher Museum",
-      "words": 693,
-      "sha256": "08091b6144d5083b0ea76f0013f98ed43c01c41ed052d112a833e2034700396d",
-      "status": "bounded review and local release validation complete",
+      "words": 668,
+      "sha256": "cc4a104954c2b553f81de2f4ad6866b14f9692f619c08f23ea44e2e65d85291b",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [],
       "notes": "2026-12-13: Added original guided practice to make the procedure observable (When does the passage run out?). Static body word count. See tests/test-handwork.js for interaction checks. Older review statements concern the prior revision. Unsupported1850sdate removed; modernkeystreamreuseisusagecondition notgeneratedguarantee. Final public-prose consistency reread completed by research_cases; source and runtime limits remain separate.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
@@ -4608,6 +5484,17 @@
         "scope": "Generated current collection total changed from 173 to 174. No substantive historical prose or example changed; previous reviews describe their recorded snapshots.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "08091b6144d5083b0ea76f0013f98ed43c01c41ed052d112a833e2034700396d",
+        "previous_status": "bounded review and local release validation complete",
+        "comparison_baseline": "6a716b5",
+        "change_type": "generated-counts",
+        "notes": "Only generated exhibit ordinal totals changed from 174 to 184; baseline-to-current HTML contains only those substitutions.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
       }
     },
     {
@@ -4641,9 +5528,9 @@
     {
       "path": "ciphers/scytale.html",
       "title": "Scytale — The Cipher Museum",
-      "words": 871,
-      "sha256": "9499f2225f2b64dd0022b49b0df3be77e4ddc73a79ac62d9092ca1f0f0189598",
-      "status": "bounded review and local release validation complete",
+      "words": 850,
+      "sha256": "95e185e48799178a2deeea44462fc4f2a70804eb155dedd608dbd57e797ba317",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [
         "KAHN-1996"
       ],
@@ -4677,6 +5564,17 @@
         "scope": "Generated current collection total changed from 173 to 174. No substantive historical prose or example changed; previous reviews describe their recorded snapshots.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "9499f2225f2b64dd0022b49b0df3be77e4ddc73a79ac62d9092ca1f0f0189598",
+        "previous_status": "bounded review and local release validation complete",
+        "comparison_baseline": "6a716b5",
+        "change_type": "generated-counts",
+        "notes": "Only generated exhibit ordinal totals changed from 174 to 184; baseline-to-current HTML contains only those substitutions.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
       }
     },
     {
@@ -4875,8 +5773,8 @@
       "path": "ciphers/sodark.html",
       "title": "SoDark and Radio Linking — The Cipher Museum",
       "words": 493,
-      "sha256": "68b415022088f4c3caadcfc1abad68e4b509a97519b5ab1db3645fe51836c344",
-      "status": "bounded review and local release validation complete",
+      "sha256": "631b346ad9d16846a0b336b821a2b082849a7f3a3296376c7ca9898278213fc2",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [
         "SODARK-2021"
       ],
@@ -4910,14 +5808,25 @@
         "scope": "Generated current collection total changed from 173 to 174. No substantive historical prose or example changed; previous reviews describe their recorded snapshots.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "68b415022088f4c3caadcfc1abad68e4b509a97519b5ab1db3645fe51836c344",
+        "previous_status": "bounded review and local release validation complete",
+        "comparison_baseline": "6a716b5",
+        "change_type": "generated-counts",
+        "notes": "Only generated exhibit ordinal totals changed from 174 to 184; baseline-to-current HTML contains only those substitutions.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
       }
     },
     {
       "path": "ciphers/solitaire.html",
       "title": "Solitaire / Pontifex — The Cipher Museum",
       "words": 1081,
-      "sha256": "401a0dd76ede5e94af497c30b44732a6464d2fd81918e726c662c219308877f9",
-      "status": "bounded review and local release validation complete",
+      "sha256": "27bd4898991cf53726279a0b274d947f92c165e01fe1fa9d4ed801d22ceb09ae",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [
         "CROWLEY-SOLITAIRE",
         "SCHNEIER-SOLITAIRE"
@@ -4958,6 +5867,17 @@
         "scope": "Generated current collection total changed from 173 to 174. No substantive historical prose or example changed; previous reviews describe their recorded snapshots.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "401a0dd76ede5e94af497c30b44732a6464d2fd81918e726c662c219308877f9",
+        "previous_status": "bounded review and local release validation complete",
+        "comparison_baseline": "6a716b5",
+        "change_type": "generated-counts",
+        "notes": "Only generated exhibit ordinal totals changed from 174 to 184; baseline-to-current HTML contains only those substitutions.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
       }
     },
     {
@@ -4991,9 +5911,9 @@
     {
       "path": "ciphers/stager.html",
       "title": "Stager Cipher — The Cipher Museum",
-      "words": 908,
-      "sha256": "0dd41ddbace4482511daaf2e151bdb4f5f7f32f4fb3ee8ff01a1e9b7e6ba6ba8",
-      "status": "bounded review and local release validation complete",
+      "words": 877,
+      "sha256": "3dc7544245da35000b564f26ad2bddd80f3fe815a94ed6269a88f8a71b623745",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [
         "KAHN-1996"
       ],
@@ -5027,6 +5947,17 @@
         "scope": "Generated current collection total changed from 173 to 174. No substantive historical prose or example changed; previous reviews describe their recorded snapshots.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "0dd41ddbace4482511daaf2e151bdb4f5f7f32f4fb3ee8ff01a1e9b7e6ba6ba8",
+        "previous_status": "bounded review and local release validation complete",
+        "comparison_baseline": "6a716b5",
+        "change_type": "generated-counts",
+        "notes": "Only generated exhibit ordinal totals changed from 174 to 184; baseline-to-current HTML contains only those substitutions.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
       }
     },
     {
@@ -5067,9 +5998,9 @@
     {
       "path": "ciphers/straddling-checkerboard.html",
       "title": "Straddling Checkerboard — The Cipher Museum",
-      "words": 618,
-      "sha256": "de5a9f81022cf77760dcd97d1fce48677907edc4fa98ae26c38b82020df5bdfe",
-      "status": "bounded review and local release validation complete",
+      "words": 595,
+      "sha256": "6cbe0fe286a04e754ffe2d75cc0cc1ed3aabff544c178e73ed32caa77f1677cf",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [],
       "notes": "2026-12-13: Added selectable boards and traced lookups to explain prefix choices. Checked Wikipedia and Crypto Corner example outputs and number handling with tests/test-checkerboard.js. Word count uses static body text. Browser review fields below refer to the earlier version. Firstlate1800sclaim anddirectlineagediagram corrected; variableprefixanalogy notidenticalUTF8. Final public-prose consistency reread completed by corpus_utilities; source and runtime limits remain separate.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
@@ -5101,14 +6032,61 @@
         "scope": "Generated current collection total changed from 173 to 174. No substantive historical prose or example changed; previous reviews describe their recorded snapshots.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "de5a9f81022cf77760dcd97d1fce48677907edc4fa98ae26c38b82020df5bdfe",
+        "previous_status": "bounded review and local release validation complete",
+        "comparison_baseline": "6a716b5",
+        "change_type": "generated-counts",
+        "notes": "Only generated exhibit ordinal totals changed from 174 to 184; baseline-to-current HTML contains only those substitutions.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
+      }
+    },
+    {
+      "path": "ciphers/swagman.html",
+      "title": "Swagman Transposition — The Cipher Museum",
+      "words": 577,
+      "sha256": "c8aab123247a618f3c37ddf32d507f0a7ce21d4b04baf3a26a18b43dcee37749",
+      "status": "Bounded workbench review and local functional checks complete; release tracked separately.",
+      "sources": [],
+      "notes": "Based on the ACA Swagman transposition procedure and example. The bounded review covers the Latin-square route, explicit null/padding conventions and the limits of what a round trip demonstrates.",
+      "source_record": "docs/EXHIBIT_WORKBENCH_SOURCES.md; the page contains corresponding public source links.",
+      "final_prose_review": {
+        "reader": "exhibit_workbench_team",
+        "status": "bounded source and convention review",
+        "scope": "Functional conventions, cited source scope and model limitations described in this entry; no whole-topic historical or security audit.",
+        "handoff": "docs/EXHIBIT_WORKBENCH_SOURCES.md"
+      },
+      "final_browser_review": {
+        "status": "passed",
+        "widths": [
+          1360,
+          390
+        ],
+        "evidence": "tests/test-exhibit-expansion-browser.py",
+        "local_receipt": "tmp/exhibit-expansion-browser/results.json (local run artifact)",
+        "scope": "Chromium 158 loaded all ten new pages at desktop and mobile widths and exercised their encode/decode flows, including four Quagmire variants and both tape modes. The final run after the Naibbe suit-font fix recorded no uncaught errors, failed responses, external requests or document-width overflow. Local functional/layout checks only, not comprehensive accessibility, security or historical certification."
+      },
+      "release_validation": "Local functional and layout checks completed. Final integration CI and publication are tracked separately; this entry does not assert a deployed release.",
+      "current_revision": {
+        "date": "2026-12-26",
+        "exhibit_id": 182,
+        "change_type": "new-exhibit",
+        "notes": "New public workbench registered with its exact current HTML hash and static word count.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "functional_validation": "Shared structured-cipher core and DOM suites passed 319 and 71 assertions across Swagman, Cadenus and Ragbaby, including published vectors, invalid inputs and round trips; see tests/test-structured-ciphers.js and tests/test-structured-dom.js.",
+        "limitations": "Shared-suite assertion counts are suite totals, not separate per-page totals. Source and browser reviews have the bounded scope stated above."
       }
     },
     {
       "path": "ciphers/tap-code.html",
       "title": "Tap Code — The Cipher Museum",
       "words": 586,
-      "sha256": "7112990894c29cd83be848440b723c92366ebc4b7011d438f0eaaf6ffe7f4822",
-      "status": "bounded review and local release validation complete",
+      "sha256": "d558c5da9588ec817c7837d1fd59ac071651a4407830f0f069b73dcbbe87972c",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [
         "HARRIS-2020"
       ],
@@ -5145,14 +6123,25 @@
         "scope": "Generated current collection total changed from 173 to 174. No substantive historical prose or example changed; previous reviews describe their recorded snapshots.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "7112990894c29cd83be848440b723c92366ebc4b7011d438f0eaaf6ffe7f4822",
+        "previous_status": "bounded review and local release validation complete",
+        "comparison_baseline": "6a716b5",
+        "change_type": "generated-counts",
+        "notes": "Only generated exhibit ordinal totals changed from 174 to 184; baseline-to-current HTML contains only those substitutions.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
       }
     },
     {
       "path": "ciphers/trifid.html",
       "title": "Trifid Cipher — The Cipher Museum",
       "words": 468,
-      "sha256": "deeb21d4451856de44055a693fdba6714fb674a5e8f9f15a6a45289477b00ee8",
-      "status": "bounded review and local release validation complete",
+      "sha256": "faf7a9978db19085bdf69b72918d22c128dfe31fd828542aa68f7bffb4e7ff6d",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [
         "GAINES-1956",
         "KAHN-1996"
@@ -5187,6 +6176,17 @@
         "scope": "Generated current collection total changed from 173 to 174. No substantive historical prose or example changed; previous reviews describe their recorded snapshots.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "deeb21d4451856de44055a693fdba6714fb674a5e8f9f15a6a45289477b00ee8",
+        "previous_status": "bounded review and local release validation complete",
+        "comparison_baseline": "6a716b5",
+        "change_type": "generated-counts",
+        "notes": "Only generated exhibit ordinal totals changed from 174 to 184; baseline-to-current HTML contains only those substitutions.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
       }
     },
     {
@@ -5221,8 +6221,8 @@
       "path": "ciphers/turning-grille.html",
       "title": "Fleissner Turning Grille — The Cipher Museum",
       "words": 773,
-      "sha256": "4e8d8e5577b1792f8c7e48464c35c810bee1226aefe9d48adac202ede508e2d3",
-      "status": "bounded review and local release validation complete",
+      "sha256": "35266ae87c3500b04c0167b44c0ecef14980aafba6be78613a1192059daedbcd",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [
         "DELEEUW-2018"
       ],
@@ -5256,14 +6256,25 @@
         "scope": "Generated current collection total changed from 173 to 174. No substantive historical prose or example changed; previous reviews describe their recorded snapshots.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "4e8d8e5577b1792f8c7e48464c35c810bee1226aefe9d48adac202ede508e2d3",
+        "previous_status": "bounded review and local release validation complete",
+        "comparison_baseline": "6a716b5",
+        "change_type": "generated-counts",
+        "notes": "Only generated exhibit ordinal totals changed from 174 to 184; baseline-to-current HTML contains only those substitutions.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
       }
     },
     {
       "path": "ciphers/two-square.html",
       "title": "Two-Square Cipher — The Cipher Museum",
-      "words": 624,
-      "sha256": "9f0f930d69069781714ee61f55da964a18b6c1ab59be14220d50fad9f996d880",
-      "status": "bounded review and local release validation complete",
+      "words": 596,
+      "sha256": "bf482ec3c6a8b48ba5f4d3c00b4718efd4f38df03775a162da327af67ec38cd2",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [],
       "notes": "2026-12-13: Added original guided practice to make the procedure observable (Which corner comes first?). Static body word count. See tests/test-handwork.js for interaction checks. Older review statements concern the prior revision. ACAprocedure retained; Delastelle1902attribution not established by citedspecification, nowexplicitlyunknown. Final public-prose consistency reread completed by corpus_utilities; source and runtime limits remain separate.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
@@ -5295,6 +6306,17 @@
         "scope": "Generated current collection total changed from 173 to 174. No substantive historical prose or example changed; previous reviews describe their recorded snapshots.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "9f0f930d69069781714ee61f55da964a18b6c1ab59be14220d50fad9f996d880",
+        "previous_status": "bounded review and local release validation complete",
+        "comparison_baseline": "6a716b5",
+        "change_type": "generated-counts",
+        "notes": "Only generated exhibit ordinal totals changed from 174 to 184; baseline-to-current HTML contains only those substitutions.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
       }
     },
     {
@@ -5340,8 +6362,8 @@
       "path": "ciphers/ua-8295.html",
       "title": "UA-8295: Forensic Cryptanalysis of a Message Terminal — The Cipher Museum",
       "words": 2026,
-      "sha256": "139c13691f62cf7acd62ff509ef96c20be3a19abeefeab6c1ebe4f20623a632d",
-      "status": "bounded review and local release validation complete; revised in the 29 October 2026 research review",
+      "sha256": "9fc6ab4ce5849dc7dee2b4622509a955b5df924466e9bfee07a88a467c4e90f6",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [
         "UA8295-2026"
       ],
@@ -5390,6 +6412,17 @@
         "scope": "Generated current collection total changed from 173 to 174. No substantive historical prose or example changed; previous reviews describe their recorded snapshots.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "139c13691f62cf7acd62ff509ef96c20be3a19abeefeab6c1ebe4f20623a632d",
+        "previous_status": "bounded review and local release validation complete; revised in the 29 October 2026 research review",
+        "comparison_baseline": "6a716b5",
+        "change_type": "generated-counts",
+        "notes": "Only generated exhibit ordinal totals changed from 174 to 184; baseline-to-current HTML contains only those substitutions.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
       }
     },
     {
@@ -5430,9 +6463,9 @@
     {
       "path": "ciphers/vernam.html",
       "title": "Vernam Cipher — The Cipher Museum",
-      "words": 777,
-      "sha256": "428368eb2963e33a1199d6e43d1537fba7b48889e926cf3a85182061b7ab2c54",
-      "status": "bounded review and local release validation complete",
+      "words": 804,
+      "sha256": "6cac5b972f553d5f0acbd5cbf704ae526df7653509ba366772a580892b24aad5",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [
         "SHANNON-1949",
         "BENSON-VENONA",
@@ -5481,14 +6514,25 @@
         "scope": "Generated current collection total changed from 173 to 174. No substantive historical prose or example changed; previous reviews describe their recorded snapshots.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "428368eb2963e33a1199d6e43d1537fba7b48889e926cf3a85182061b7ab2c54",
+        "previous_status": "bounded review and local release validation complete",
+        "comparison_baseline": "6a716b5",
+        "change_type": "companion-navigation",
+        "notes": "Exhibit totals changed from 174 to 184. Added a Rockex/T43 companion panel connecting five-bit mixing, tape cells and control symbols with the bounded machine models.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
       }
     },
     {
       "path": "ciphers/vic.html",
       "title": "VIC Cipher — The Cipher Museum",
       "words": 766,
-      "sha256": "185c7a23072417a8fc6a6e452d69ea3bfe665a1daf4b91d000356ddff4ea7615",
-      "status": "bounded review and local release validation complete",
+      "sha256": "a7e2209fa5d2d2f665c186b05a4cb293051b89b51c2a09e2a037d6a9c35c8499",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [
         "FBI-HOLLOW-NICKEL"
       ],
@@ -5522,6 +6566,17 @@
         "scope": "Generated current collection total changed from 173 to 174. No substantive historical prose or example changed; previous reviews describe their recorded snapshots.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "185c7a23072417a8fc6a6e452d69ea3bfe665a1daf4b91d000356ddff4ea7615",
+        "previous_status": "bounded review and local release validation complete",
+        "comparison_baseline": "6a716b5",
+        "change_type": "generated-counts",
+        "notes": "Only generated exhibit ordinal totals changed from 174 to 184; baseline-to-current HTML contains only those substitutions.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
       }
     },
     {
@@ -5556,9 +6611,9 @@
     {
       "path": "ciphers/vigenere.html",
       "title": "Vigenère Cipher — The Cipher Museum",
-      "words": 1610,
-      "sha256": "68b528148c4d3623a98876f1d5107e534e68bd3948614a028cad6cd6f0c06e5c",
-      "status": "2026-11-02 beginner lesson integration: bounded source and DOM review",
+      "words": 1578,
+      "sha256": "69d19ae36eddca5935f048b3b2c174a1672f4d4b2176aeb13670af2030dd7f1a",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [
         "HAC-1997",
         "KAHN-1996"
@@ -5598,14 +6653,25 @@
         "scope": "Generated current collection total changed from 173 to 174. No substantive historical prose or example changed; previous reviews describe their recorded snapshots.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "68b528148c4d3623a98876f1d5107e534e68bd3948614a028cad6cd6f0c06e5c",
+        "previous_status": "2026-11-02 beginner lesson integration: bounded source and DOM review",
+        "comparison_baseline": "6a716b5",
+        "change_type": "generated-counts",
+        "notes": "Only generated exhibit ordinal totals changed from 174 to 184; baseline-to-current HTML contains only those substitutions.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
       }
     },
     {
       "path": "ciphers/voynich.html",
       "title": "The Voynich Manuscript (c. 1404–1438) — The Cipher Museum",
-      "words": 1667,
-      "sha256": "7a8e1333741163cf94ac08aa6b5f17c84cf61568d641fe18ee3b86e2460806f6",
-      "status": "bounded review and local release validation complete",
+      "words": 1772,
+      "sha256": "3d26d17125e4ac6cef313ac66463d79a8862257cf4aa855d29da33208cf1d8e4",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [
         "REDDY-KNIGHT-2011",
         "DIMPERIO-1978",
@@ -5652,14 +6718,25 @@
         "scope": "Generated current collection total changed from 173 to 174. No substantive historical prose or example changed; previous reviews describe their recorded snapshots.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "7a8e1333741163cf94ac08aa6b5f17c84cf61568d641fe18ee3b86e2460806f6",
+        "previous_status": "bounded review and local release validation complete",
+        "comparison_baseline": "6a716b5",
+        "change_type": "companion-navigation",
+        "notes": "Exhibit totals changed from 174 to 184. Added Naibbe companion, workbench and source links; the new panel distinguishes a modern reversible construction and reported positional comparison from empirical conditional entropy and historical identification.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
       }
     },
     {
       "path": "ciphers/wadsworth-cipher.html",
       "title": "Wadsworth Cipher — The Cipher Museum",
       "words": 1587,
-      "sha256": "7835593b09bb0e4c24eb6a0a75cb5b5b90d4fe781bef3e06c17e0570695eb1d4",
-      "status": "bounded review and local release validation complete",
+      "sha256": "396dbaf8ea72bf499688e7c0c4b42374d87380ed6561f24404e18fed9ebd4dd7",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [
         "KAEDING-2020",
         "WADSWORTH-FRIEDMAN"
@@ -5698,6 +6775,17 @@
         "scope": "Generated current collection total changed from 173 to 174. No substantive historical prose or example changed; previous reviews describe their recorded snapshots.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "7835593b09bb0e4c24eb6a0a75cb5b5b90d4fe781bef3e06c17e0570695eb1d4",
+        "previous_status": "bounded review and local release validation complete",
+        "comparison_baseline": "6a716b5",
+        "change_type": "generated-counts",
+        "notes": "Only generated exhibit ordinal totals changed from 174 to 184; baseline-to-current HTML contains only those substitutions.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
       }
     },
     {
@@ -5857,8 +6945,8 @@
       "path": "ciphers/zodiac.html",
       "title": "Zodiac Cipher — The Cipher Museum",
       "words": 943,
-      "sha256": "9bba49815ceb3cb7d87d83ba40aa5b036ee45b609050cae6ac27df9af63b1f07",
-      "status": "bounded review and local release validation complete",
+      "sha256": "5857efeef73f2c301d8154ee74d50500dd110d563a1f032f13d51c00310079c4",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [
         "Z340-2024"
       ],
@@ -5892,6 +6980,17 @@
         "scope": "Generated current collection total changed from 173 to 174. No substantive historical prose or example changed; previous reviews describe their recorded snapshots.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "9bba49815ceb3cb7d87d83ba40aa5b036ee45b609050cae6ac27df9af63b1f07",
+        "previous_status": "bounded review and local release validation complete",
+        "comparison_baseline": "6a716b5",
+        "change_type": "generated-counts",
+        "notes": "Only generated exhibit ordinal totals changed from 174 to 184; baseline-to-current HTML contains only those substitutions.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
       }
     },
     {
@@ -5966,8 +7065,8 @@
       "path": "comparison.html",
       "title": "Cipher Comparison — The Cipher Museum",
       "words": 161,
-      "sha256": "b8bb3a14b087ff827297b3d117009c049d724524928ca80c7f5c462d50d23625",
-      "status": "bounded review and local release validation complete",
+      "sha256": "5f1d398d7a7443a54b60c9edb56bacf76589f04bbd7bd772731bb4409b1c3d0d",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [
         "KAHN-1996"
       ],
@@ -6000,6 +7099,17 @@
         "scope": "Generated current collection total changed from 173 to 174. No substantive historical prose or example changed; previous reviews describe their recorded snapshots.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "b8bb3a14b087ff827297b3d117009c049d724524928ca80c7f5c462d50d23625",
+        "previous_status": "bounded review and local release validation complete",
+        "comparison_baseline": "6a716b5",
+        "change_type": "generated-counts",
+        "notes": "Updated full-collection totals 174 to 184 in metadata and introductory copy; the separately stated comparison selection remains 120.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
       }
     },
     {
@@ -6877,9 +7987,9 @@
     {
       "path": "halls/machines.html",
       "title": "Hall VII: Mechanical Cipher Machines — The Cipher Museum",
-      "words": 841,
-      "sha256": "ea791b8c18440a4ee02d97a56e380c499e1beabd1774fa5b51b890a966c07d6a",
-      "status": "4 November 2026 research-follow-up implementation; validation scoped in the linked receipt",
+      "words": 881,
+      "sha256": "fa9d654b98956cd5722dad448c7d7f7a839b23c0166fe2b2921760b52fd32a65",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [],
       "notes": "Navigation/tour final reread reconciled dates, card summaries, count categories, teaching-model limits and mathematical assumptions with corrected exhibits. Five tours/51stops,12flow routes, quizzes and normal/blocked/malformed storage checked in targeted tests.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
@@ -6916,14 +8026,25 @@
         "scope": "Added IKA historical-exhibit card; inherited historical accounts unchanged.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "ea791b8c18440a4ee02d97a56e380c499e1beabd1774fa5b51b890a966c07d6a",
+        "previous_status": "4 November 2026 research-follow-up implementation; validation scoped in the linked receipt",
+        "comparison_baseline": "6a716b5",
+        "change_type": "hall-navigation",
+        "notes": "Added gallery cards for Hebern 177 and paired Rockex/T43 178.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
       }
     },
     {
       "path": "halls/military.html",
       "title": "Hall V: Military & Spy Ciphers — The Cipher Museum",
-      "words": 785,
-      "sha256": "39a01f699be6c616f622efbd40e797363cd5285601a29da5beaf5c44fc657d55",
-      "status": "bounded review and local release validation complete",
+      "words": 821,
+      "sha256": "6a15a42126ef32255e089c87ba83816591d1dc6b17e592c6d7f5e0eaf29bd0e2",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [],
       "notes": "Navigation/tour final reread reconciled dates, card summaries, count categories, teaching-model limits and mathematical assumptions with corrected exhibits. Five tours/51stops,12flow routes, quizzes and normal/blocked/malformed storage checked in targeted tests.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
@@ -6942,7 +8063,18 @@
         "evidence": "docs/page-audit/browser-final.json",
         "scope": "HTTP200, no uncaught script error or document overflow; external requests blocked; this is not factual certification."
       },
-      "release_validation": "Local checks and GitHub CI passed; complete artifact deployed.26representative live files checked separately in live-verification.json."
+      "release_validation": "Local checks and GitHub CI passed; complete artifact deployed.26representative live files checked separately in live-verification.json.",
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "39a01f699be6c616f622efbd40e797363cd5285601a29da5beaf5c44fc657d55",
+        "previous_status": "bounded review and local release validation complete",
+        "comparison_baseline": "6a716b5",
+        "change_type": "hall-navigation",
+        "notes": "Added the Floradora published-example workbench card, exhibit 179.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
+      }
     },
     {
       "path": "halls/modern-crypto.html",
@@ -6973,9 +8105,9 @@
     {
       "path": "halls/polyalphabetic.html",
       "title": "Hall III: The Polyalphabetic Revolution — The Cipher Museum",
-      "words": 697,
-      "sha256": "41bc82f91d586de06379a5842d1060cc7824506887625e80d947209fe7922238",
-      "status": "bounded review and local release validation complete",
+      "words": 740,
+      "sha256": "9fdf9d36034962411f5d55b75a56369b8db917a81299bc3e4aea774754dc967b",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [],
       "notes": "Navigation/tour final reread reconciled dates, card summaries, count categories, teaching-model limits and mathematical assumptions with corrected exhibits. Five tours/51stops,12flow routes, quizzes and normal/blocked/malformed storage checked in targeted tests.\n28 November 2026: Aligned the Porta card with the dated tables in Buonafalce, pp. 39–42 (CL22170), and Bonavoglia, pp. 459–463 (CL22205).",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
@@ -6994,7 +8126,18 @@
         "evidence": "docs/page-audit/browser-final.json",
         "scope": "HTTP200, no uncaught script error or document overflow; external requests blocked; this is not factual certification."
       },
-      "release_validation": "Local checks and GitHub CI passed; complete artifact deployed.26representative live files checked separately in live-verification.json."
+      "release_validation": "Local checks and GitHub CI passed; complete artifact deployed.26representative live files checked separately in live-verification.json.",
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "41bc82f91d586de06379a5842d1060cc7824506887625e80d947209fe7922238",
+        "previous_status": "bounded review and local release validation complete",
+        "comparison_baseline": "6a716b5",
+        "change_type": "hall-navigation",
+        "notes": "Added Quagmire I–IV 180, Gromark 181 and Ragbaby 184 gallery cards.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
+      }
     },
     {
       "path": "halls/puzzle.html",
@@ -7051,9 +8194,9 @@
     {
       "path": "halls/transposition.html",
       "title": "Hall IV: Transposition & Fractionation — The Cipher Museum",
-      "words": 631,
-      "sha256": "7a1b80ee7051fec41ee2c21d2ada8d3b25e57a52bcbc6f1453b8b61a8d24a14f",
-      "status": "bounded review and local release validation complete",
+      "words": 649,
+      "sha256": "899ac15c133c983c15c76b6ce9867ac8fa13baf07b36d3b0a8d0472c40d7c3c1",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [],
       "notes": "Navigation/tour final reread reconciled dates, card summaries, count categories, teaching-model limits and mathematical assumptions with corrected exhibits. Five tours/51stops,12flow routes, quizzes and normal/blocked/malformed storage checked in targeted tests.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
@@ -7072,14 +8215,25 @@
         "evidence": "docs/page-audit/browser-final.json",
         "scope": "HTTP200, no uncaught script error or document overflow; external requests blocked; this is not factual certification."
       },
-      "release_validation": "Local checks and GitHub CI passed; complete artifact deployed.26representative live files checked separately in live-verification.json."
+      "release_validation": "Local checks and GitHub CI passed; complete artifact deployed.26representative live files checked separately in live-verification.json.",
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "7a1b80ee7051fec41ee2c21d2ada8d3b25e57a52bcbc6f1453b8b61a8d24a14f",
+        "previous_status": "bounded review and local release validation complete",
+        "comparison_baseline": "6a716b5",
+        "change_type": "hall-navigation",
+        "notes": "Added Pollux/Morbit 176, Swagman 182 and Cadenus 183 gallery cards.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
+      }
     },
     {
       "path": "halls/unbreakable.html",
       "title": "Hall IX: The Unbreakable — The Cipher Museum",
-      "words": 880,
-      "sha256": "86aa61795cc08776adad07e4ae8cc785b0ab04f54eb64bc761955715267d4edd",
-      "status": "bounded review and local release validation complete",
+      "words": 968,
+      "sha256": "da0087e1878c7c51be8351d0d50d5bb6adb8b64b0fe7822442d5055bf69b553f",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [],
       "notes": "Navigation/tour final reread reconciled dates, card summaries, count categories, teaching-model limits and mathematical assumptions with corrected exhibits. Five tours/51stops,12flow routes, quizzes and normal/blocked/malformed storage checked in targeted tests.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
@@ -7103,14 +8257,25 @@
         "reader": "root",
         "status": "semantic overrides corrected; generated rebuild and final validation pending",
         "scope": "Root removed stale UA8295technical override; separated HallIX grouping from OTP classification for Enigma/Lorenz/Solitaire/Vernam; qualified SHA256length and Shamirconditions. Generator corrections are not a new historical-source verification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "86aa61795cc08776adad07e4ae8cc785b0ab04f54eb64bc761955715267d4edd",
+        "previous_status": "bounded review and local release validation complete",
+        "comparison_baseline": "6a716b5",
+        "change_type": "hall-navigation",
+        "notes": "Added a cross-hall gallery card for paired Rockex/T43 178.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
       }
     },
     {
       "path": "halls/unsolved.html",
       "title": "Hall XII: Unsolved Ciphers — The Cipher Museum",
-      "words": 511,
-      "sha256": "d0ac2958d0e2bbaae9efd9670f5ae356638576993c9b5c9c01dd7c963aa27ea2",
-      "status": "bounded review and local release validation complete",
+      "words": 547,
+      "sha256": "d53497cc2abe16d31ca0872cdef59913a7abded8929458ffde942eb5e7be6eda",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [],
       "notes": "Navigation/tour final reread reconciled dates, card summaries, count categories, teaching-model limits and mathematical assumptions with corrected exhibits. Five tours/51stops,12flow routes, quizzes and normal/blocked/malformed storage checked in targeted tests.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
@@ -7129,14 +8294,25 @@
         "evidence": "docs/page-audit/browser-final.json",
         "scope": "HTTP200, no uncaught script error or document overflow; external requests blocked; this is not factual certification."
       },
-      "release_validation": "Local checks and GitHub CI passed; complete artifact deployed.26representative live files checked separately in live-verification.json."
+      "release_validation": "Local checks and GitHub CI passed; complete artifact deployed.26representative live files checked separately in live-verification.json.",
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "d0ac2958d0e2bbaae9efd9670f5ae356638576993c9b5c9c01dd7c963aa27ea2",
+        "previous_status": "bounded review and local release validation complete",
+        "comparison_baseline": "6a716b5",
+        "change_type": "hall-navigation",
+        "notes": "Added the Naibbe 175 companion panel, framed as a modern construction to try rather than identification of the manuscript.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
+      }
     },
     {
       "path": "index.html",
       "title": "The Cipher Museum — Interactive History of Encryption",
       "words": 590,
-      "sha256": "f115015453dea060909614e1bcbab9fe12ad8093fd30a45c29220e588a316260",
-      "status": "2026-11-02 beginner lesson integration: bounded source and DOM review",
+      "sha256": "c086998d2b649c470d4be3949b57ef83961ff3550676ab9fd18afaa588e70b06",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [
         "KAHN-1996"
       ],
@@ -7188,6 +8364,17 @@
         "scope": "Updated the short book-description paragraph to name evidence judgments and optional museum activities; approved reader promise and book presentation preserved.",
         "record": "docs/RESEARCH_REVIEW_2026-11-04.md",
         "limits": "Targeted content/code consistency review. Earlier full-page source/browser records remain historical. Completion Chromium checks cover desktop/narrow layouts and the changed controls/prose; hosted report and screenshot review are recorded with PR #52, not a new historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "f115015453dea060909614e1bcbab9fe12ad8093fd30a45c29220e588a316260",
+        "previous_status": "2026-11-02 beginner lesson integration: bounded source and DOM review",
+        "comparison_baseline": "6a716b5",
+        "change_type": "generated-counts",
+        "notes": "Updated collection totals 174 to 184 and cipher/history totals 154 to 164 in metadata, structured data and visible counts.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
       }
     },
     {
@@ -7715,9 +8902,9 @@
     {
       "path": "museum-map.html",
       "title": "Museum Map — The Cipher Museum",
-      "words": 1154,
-      "sha256": "85ec661dce7e7c4ea93a586537f7229404ed608fcf9bb526278c1af5e627247b",
-      "status": "4 November 2026 research-follow-up implementation; validation scoped in the linked receipt",
+      "words": 1183,
+      "sha256": "2deed0409fd064097ed5fd75fd8ab9d0ecd6b17dec7faa7f07f4c1c0c2b5e93d",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [],
       "notes": "Navigation/tour final reread reconciled dates, card summaries, count categories, teaching-model limits and mathematical assumptions with corrected exhibits. Five tours/51stops,12flow routes, quizzes and normal/blocked/malformed storage checked in targeted tests.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
@@ -7749,6 +8936,17 @@
         "scope": "Added IKA row 174 and regenerated current collection totals.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "85ec661dce7e7c4ea93a586537f7229404ed608fcf9bb526278c1af5e627247b",
+        "previous_status": "4 November 2026 research-follow-up implementation; validation scoped in the linked receipt",
+        "comparison_baseline": "6a716b5",
+        "change_type": "map-roster-navigation",
+        "notes": "Updated collection totals 174 to 184 and cipher/history totals 154 to 164, and added roster entries 175–184 with hall assignments and trust labels.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
       }
     },
     {
@@ -7882,8 +9080,8 @@
       "path": "search.html",
       "title": "Search — The Cipher Museum",
       "words": 72,
-      "sha256": "32b1efd53dec37de842246c2b7a8dc69a9f6dbca957a39f2e2e6052bec6a6dbb",
-      "status": "bounded review and local release validation complete",
+      "sha256": "875bd83de3623eac828d7e6b628281f9814db73965f03abb74a333d62d519645",
+      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [],
       "notes": "Normalization, partial matches, era-token boundaries and URL state tested; count uses canonical integer exhibit identities. Final generated-index synchronization belongs to release validation.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
@@ -7915,6 +9113,17 @@
         "scope": "Generated current collection total changed from 173 to 174. No substantive historical prose or example changed; previous reviews describe their recorded snapshots.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "previous_sha256": "32b1efd53dec37de842246c2b7a8dc69a9f6dbca957a39f2e2e6052bec6a6dbb",
+        "previous_status": "bounded review and local release validation complete",
+        "comparison_baseline": "6a716b5",
+        "change_type": "generated-counts",
+        "notes": "Updated full-collection totals 174 to 184 in metadata, the static note and inline fallback status. No search implementation review is claimed.",
+        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
+        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
+        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
       }
     },
     {

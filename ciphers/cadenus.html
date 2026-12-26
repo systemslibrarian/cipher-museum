@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadenus — The Cipher Museum</title>
+  <meta name="description" content="Use the ACA Cadenus procedure: a keyword reorders columns and selects their starting rows. Inspect the 25-row blocks and verify encryption and decryption.">
+  <meta property="og:title" content="Cadenus — The Cipher Museum">
+  <meta property="og:description" content="Use the ACA Cadenus procedure: a keyword reorders columns and selects their starting rows. Inspect the 25-row blocks and verify encryption and decryption.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ciphermuseum.com/ciphers/cadenus.html">
+  <meta property="og:image" content="https://ciphermuseum.com/images/og/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Cipher Museum — an interactive history of encryption">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cadenus — The Cipher Museum">
+  <meta name="twitter:description" content="Use the ACA Cadenus procedure: a keyword reorders columns and selects their starting rows. Inspect the 25-row blocks and verify encryption and decryption.">
+  <meta name="twitter:image" content="https://ciphermuseum.com/images/og/og-default.png">
+  <meta name="theme-color" content="#0a0a0f">
+  <link rel="canonical" href="https://ciphermuseum.com/ciphers/cadenus.html">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="stylesheet" href="../css/museum.css">
+  <link rel="stylesheet" href="../css/structured-demos.css">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<nav class="museum-nav" aria-label="Primary">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <svg class="nav-logo-icon" viewBox="0 0 32 32" fill="none">
+        <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="1.5"/>
+        <circle cx="16" cy="16" r="8" stroke="currentColor" stroke-width="1"/>
+        <circle cx="16" cy="16" r="2" fill="currentColor"/>
+      </svg>
+      <span class="nav-logo-text">The Cipher Museum</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="../museum-map.html">Explore</a></li>
+      <li><a href="../timeline.html">Timeline</a></li>
+      <li><a href="../learn.html">Learn</a></li>
+      <li><a href="../cipher-corpus.html">Cipher Corpus</a></li>
+      <li><a href="../cryptanalysis.html">Cryptanalysis</a></li>
+      <li><a href="../challenges.html">Challenges</a></li>
+      <li><a href="../lab/workbench.html">Lab</a></li>
+      <li><a href="../search.html">Search</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main-content" tabindex="-1">
+<div class="page-hero">
+  <div class="breadcrumb"><a href="../index.html">Entrance</a><span>&rsaquo;</span><a href="../halls/transposition.html">Hall IV: Transposition &amp; Fractionation</a><span>&rsaquo;</span>Cadenus</div>
+  <div class="page-meta"><span class="page-num">Exhibit 183 of 184</span><span class="badge era-modern">ACA hand-cipher tradition</span></div>
+  <h1 class="page-title">Cadenus</h1>
+  <div class="trust-label-wrap"><a class="trust-label trust-label--historical" href="../museum-map.html#trust-labels" title="Obsolete or historical system; notes distinguish cryptanalysis from capture or other operational compromise." aria-label="Trust label: Historical Only. Obsolete or historical system; notes distinguish cryptanalysis from capture or other operational compromise."><svg class="trust-label__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h11v12a2 2 0 0 0 2 2H6a3 3 0 0 1-3-3V7z"/><path d="M16 5a2 2 0 0 1 2 2v8h3a0 0 0 0 1 0 0v2a2 2 0 0 1-2 2"/></svg><span class="trust-label__text">Historical Only</span></a></div>
+  <p class="page-tagline">One keyword decides where each column goes and where its reading begins.</p>
+  <p class="exhibit-status-note">ACA 25-row transposition; V/W share a key-row label while plaintext W remains distinct. Padding is retained on decoding.</p>
+  <div class="exhibit-facts"><div class="fact"><span class="fact-label">Family</span><span class="fact-value">Structured transposition</span></div><div class="fact"><span class="fact-label">Key</span><span class="fact-value">A keyword of 1–6 letters</span></div><div class="fact"><span class="fact-label">Block</span><span class="fact-value">25 rows × keyword length</span></div><div class="fact"><span class="fact-label">Row labels</span><span class="fact-value">V and W share one label</span></div></div>
+</div>
+
+<section class="demo-section structured-demo" data-structured-demo="cadenus" aria-labelledby="structured-title">
+ <div class="demo-panel">
+  <div class="demo-head"><h2 class="demo-title" id="structured-title">Try it yourself</h2></div>
+  <div class="demo-body">
+   <div class="demo-col">
+    <div class="mode-toggle" role="group" aria-label="Cipher mode"><button type="button" class="mode-btn active" data-mode="encrypt" aria-pressed="true">Encrypt</button><button type="button" class="mode-btn" data-mode="decrypt" aria-pressed="false">Decrypt</button></div>
+    <div class="input-group"><label class="input-label" for="structured-message" id="structured-message-label">Plaintext</label><textarea class="museum-input" id="structured-message" rows="4" maxlength="8192" spellcheck="false" aria-describedby="structured-limits">Turn the columns to their starting letters, then read across the rows to follow the message around the whole block.</textarea></div>
+    <div class="input-group"><label class="input-label" for="structured-key">Keyword — 1–6 letters</label><input class="museum-input" id="structured-key" value="EASY" maxlength="6" spellcheck="false" aria-describedby="structured-key-help"></div><p class="structured-caption" id="structured-key-help">Letters choose the starting row; alphabetical order chooses the destination column. Repeated key letters are ordered from left to right.</p>
+    <p class="structured-caption" id="structured-limits">Encryption keeps all 26 A–Z message letters and fills the last 25-row block with X. V/W share a key-row label only: a W in your message stays a W. Decryption retains padding.</p>
+    <button type="button" class="btn btn-secondary" id="structured-sample">Load ACA worked example</button>
+   </div>
+   <div class="demo-col">
+    <div class="btn-group"><button type="button" class="btn btn-primary" id="structured-run">Encrypt message</button><button type="button" class="btn btn-secondary" id="structured-swap">Use output in opposite mode</button></div>
+    <div class="input-group"><span class="input-label" id="structured-output-label">Ciphertext output</span><div class="output-box" id="structured-output" role="region" aria-labelledby="structured-output-label" tabindex="0"></div></div>
+    <div class="structured-metrics" aria-label="Message details"><div class="structured-metric"><strong id="structured-count">0</strong><span>input letters</span></div><div class="structured-metric"><strong id="structured-padding">0</strong><span>padding letters</span></div><div class="structured-metric"><strong id="structured-shape">0</strong><span>complete blocks</span></div></div>
+    <button type="button" class="btn btn-secondary" id="structured-verify">Verify round trip</button>
+    <p id="structured-status" class="structured-status" role="status" aria-live="polite" aria-atomic="true"></p>
+    <p class="structured-caption">Everything in this workbench runs locally in your browser.</p>
+   </div>
+  </div>
+  <div class="structured-visual" id="structured-visual" hidden>
+   <h3>Follow the route</h3>
+   <div class="structured-step"><label class="input-label" for="structured-step">Inspect destination column</label><button type="button" class="btn btn-secondary" id="structured-prev">Previous</button><input id="structured-step" type="range" min="1" max="1" value="1" step="1"><output id="structured-step-value" for="structured-step">1 / 1</output><button type="button" class="btn btn-secondary" id="structured-next">Next</button></div>
+   <p class="structured-caption" id="structured-explanation" aria-live="polite"></p>
+   <div id="structured-details"></div>
+  </div>
+ </div>
+ <noscript><p>Enable JavaScript for the workbench. The instructions and cited worked example below remain available without it.</p></noscript>
+</section>
+
+<div class="exhibit-layout">
+ <div class="exhibit-main">
+  <section class="cipher-significance"><h2>Why this matters</h2><p>Cadenus combines two reversible movements: rotate each column to a letter-selected starting point, then move it into keyword order. The 25-row layout lets a visitor see both operations on the same page.</p></section>
+  <section class="panel"><div class="panel-head"><h2 class="panel-title">The ACA procedure</h2></div><div class="panel-body"><p>Write a block by rows, with 25 rows and one column per key letter. The row labels run <code>A, Z, Y, X, V/W, U, …, B</code>. Start each column at the row named by its key letter, wrapping to the top when necessary. Reorder the columns alphabetically by the keyword, then read the result by rows. See the <a href="https://www.cryptogram.org/downloads/aca.info/ciphers/Cadenus.pdf">ACA specification and worked example</a>.</p><p>For the key <code>EASY</code>, the output columns are <code>A E S Y</code>. Their starting rows are <code>1, 22, 8, 3</code>, respectively. The example’s ciphertext begins <code>SYST</code>.</p></div></section><section class="panel"><div class="panel-head"><h2 class="panel-title">The V/W detail</h2></div><div class="panel-body"><p>The shared <code>V/W</code> label gives both key letters the same starting row. It does not merge V and W in the message. The published example contains a W and preserves it in the ciphertext.</p><p>This workbench uses ordinary alphabetical column order; repeated letters receive separate positions from left to right. The inspection tables identify the original column, destination, and starting row so the convention can be checked directly.</p></div></section><section class="panel"><div class="panel-head"><h2 class="panel-title">Blocks, nulls, and recovery</h2></div><div class="panel-body"><p>A four-letter key makes a 100-letter block. Longer input continues in another block using the same route. If your final block is short, the workbench fills its remaining cells with X and reports how many it added.</p><p>Decryption fills the reordered, rotated positions and returns each letter to its original cell. It keeps all recovered X letters because ciphertext alone does not reveal which were nulls. “Verify round trip” checks the full normalized message together with its reported padding.</p></div></section>
+ </div>
+ <aside class="exhibit-side" aria-label="Exhibit references">
+  <section class="panel"><div class="panel-head"><h2 class="panel-title">Quick facts</h2></div><div class="panel-body"><table class="cipher-table"><tbody><tr><th scope="row">Exhibit</th><td>183 of <span data-count="total">184</span></td></tr><tr><th scope="row">Family</th><td>Structured transposition</td></tr><tr><th scope="row">Key</th><td>A keyword of 1–6 letters</td></tr><tr><th scope="row">Block</th><td>25 rows × keyword length</td></tr><tr><th scope="row">Row labels</th><td>V and W share one label</td></tr></tbody></table></div></section>
+  <section class="panel"><div class="panel-head"><h2 class="panel-title">Source and conventions</h2></div><div class="panel-body"><p><a href="https://www.cryptogram.org/downloads/aca.info/ciphers/Cadenus.pdf">American Cryptogram Association: Cadenus rules and worked example (PDF)</a>.</p><p>The engine is independently implemented and checked against that published example. It uses the normalization and padding conventions shown beside the controls.</p></div></section>
+ </aside>
+</div>
+<section class="related-exhibits"><h2 class="related-exhibits__heading">Related exhibits</h2><div class="related-exhibits__grid"><a href="swagman.html" class="related-card"><span class="related-card__number">Related</span><span class="related-card__name">Swagman Transposition</span><span class="related-card__tag">A Latin square chooses row destinations</span></a><a href="columnar.html" class="related-card"><span class="related-card__number">Related</span><span class="related-card__name">Columnar Transposition</span><span class="related-card__tag">Reorder columns without rotating them</span></a><a href="myszkowski.html" class="related-card"><span class="related-card__number">Related</span><span class="related-card__name">Myszkowski Transposition</span><span class="related-card__tag">Compare a shared-rank tie rule</span></a></div></section>
+<div class="hall-nav"><a href="../ciphers/swagman.html" class="hall-nav-link"><span class="hall-nav-dir">← Previous workbench</span><span class="hall-nav-name">Swagman</span></a><a href="../halls/transposition.html" class="hall-nav-link next"><span class="hall-nav-dir">Explore</span><span class="hall-nav-name">Hall IV</span></a></div>
+</main>
+<footer></footer>
+<script src="../js/trust-labels.js"></script>
+<script src="../js/demo-loader.min.js"></script>
+<script src="../js/structured-ciphers.js"></script>
+<script src="../js/structured-workbenches.js"></script>
+<script src="../js/nav.js" defer></script>
+<script src="../js/lightbox.js"></script>
+</body>
+</html>

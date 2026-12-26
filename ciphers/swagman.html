@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Swagman Transposition — The Cipher Museum</title>
+  <meta name="description" content="Explore the ACA Swagman cipher: a Latin square rearranges each message column. Edit the key, inspect the route, and verify decryption with explicit padding.">
+  <meta property="og:title" content="Swagman Transposition — The Cipher Museum">
+  <meta property="og:description" content="Explore the ACA Swagman cipher: a Latin square rearranges each message column. Edit the key, inspect the route, and verify decryption with explicit padding.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ciphermuseum.com/ciphers/swagman.html">
+  <meta property="og:image" content="https://ciphermuseum.com/images/og/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Cipher Museum — an interactive history of encryption">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Swagman Transposition — The Cipher Museum">
+  <meta name="twitter:description" content="Explore the ACA Swagman cipher: a Latin square rearranges each message column. Edit the key, inspect the route, and verify decryption with explicit padding.">
+  <meta name="twitter:image" content="https://ciphermuseum.com/images/og/og-default.png">
+  <meta name="theme-color" content="#0a0a0f">
+  <link rel="canonical" href="https://ciphermuseum.com/ciphers/swagman.html">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="stylesheet" href="../css/museum.css">
+  <link rel="stylesheet" href="../css/structured-demos.css">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<nav class="museum-nav" aria-label="Primary">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <svg class="nav-logo-icon" viewBox="0 0 32 32" fill="none">
+        <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="1.5"/>
+        <circle cx="16" cy="16" r="8" stroke="currentColor" stroke-width="1"/>
+        <circle cx="16" cy="16" r="2" fill="currentColor"/>
+      </svg>
+      <span class="nav-logo-text">The Cipher Museum</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="../museum-map.html">Explore</a></li>
+      <li><a href="../timeline.html">Timeline</a></li>
+      <li><a href="../learn.html">Learn</a></li>
+      <li><a href="../cipher-corpus.html">Cipher Corpus</a></li>
+      <li><a href="../cryptanalysis.html">Cryptanalysis</a></li>
+      <li><a href="../challenges.html">Challenges</a></li>
+      <li><a href="../lab/workbench.html">Lab</a></li>
+      <li><a href="../search.html">Search</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main-content" tabindex="-1">
+<div class="page-hero">
+  <div class="breadcrumb"><a href="../index.html">Entrance</a><span>&rsaquo;</span><a href="../halls/transposition.html">Hall IV: Transposition &amp; Fractionation</a><span>&rsaquo;</span>Swagman Transposition</div>
+  <div class="page-meta"><span class="page-num">Exhibit 182 of 184</span><span class="badge era-modern">ACA hand-cipher tradition</span></div>
+  <h1 class="page-title">Swagman Transposition</h1>
+  <div class="trust-label-wrap"><a class="trust-label trust-label--historical" href="../museum-map.html#trust-labels" title="Obsolete or historical system; notes distinguish cryptanalysis from capture or other operational compromise." aria-label="Trust label: Historical Only. Obsolete or historical system; notes distinguish cryptanalysis from capture or other operational compromise."><svg class="trust-label__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h11v12a2 2 0 0 0 2 2H6a3 3 0 0 1-3-3V7z"/><path d="M16 5a2 2 0 0 1 2 2v8h3a0 0 0 0 1 0 0v2a2 2 0 0 1-2 2"/></svg><span class="trust-label__text">Historical Only</span></a></div>
+  <p class="page-tagline">A small square of numbers directs a much wider rectangle of letters.</p>
+  <p class="exhibit-status-note">ACA structured transposition; decryption retains all recovered letters, including any padding added during encryption.</p>
+  <div class="exhibit-facts"><div class="fact"><span class="fact-label">Family</span><span class="fact-value">Structured transposition</span></div><div class="fact"><span class="fact-label">Key</span><span class="fact-value">A 4–8 row Latin square</span></div><div class="fact"><span class="fact-label">Readout</span><span class="fact-value">Down each ciphertext column</span></div><div class="fact"><span class="fact-label">Convention</span><span class="fact-value">ACA Swagman procedure</span></div></div>
+</div>
+
+<section class="demo-section structured-demo" data-structured-demo="swagman" aria-labelledby="structured-title">
+ <div class="demo-panel">
+  <div class="demo-head"><h2 class="demo-title" id="structured-title">Try it yourself</h2></div>
+  <div class="demo-body">
+   <div class="demo-col">
+    <div class="mode-toggle" role="group" aria-label="Cipher mode"><button type="button" class="mode-btn active" data-mode="encrypt" aria-pressed="true">Encrypt</button><button type="button" class="mode-btn" data-mode="decrypt" aria-pressed="false">Decrypt</button></div>
+    <div class="input-group"><label class="input-label" for="structured-message" id="structured-message-label">Plaintext</label><textarea class="museum-input" id="structured-message" rows="4" maxlength="8192" spellcheck="false" aria-describedby="structured-limits">Write the message in rows and follow the numbers to read it again.</textarea></div>
+    <div class="input-group"><label class="input-label" for="structured-key">Key square — one row per line</label><textarea class="museum-input structured-keybox" id="structured-key" rows="5" maxlength="256" spellcheck="false" aria-describedby="structured-key-help">3 2 1 4 5
+1 5 3 2 4
+2 4 5 3 1
+5 3 4 1 2
+4 1 2 5 3</textarea></div><p class="structured-caption" id="structured-key-help">Use every number once in each row and column. The square may have 4–8 rows.</p><div class="structured-key-row"><div class="input-group"><label class="input-label" for="structured-height">Preset height</label><select class="museum-input" id="structured-height"><option>4</option><option selected>5</option><option>6</option><option>7</option><option>8</option></select></div><button type="button" class="btn btn-secondary" id="structured-cyclic">Use cyclic square</button></div>
+    <p class="structured-caption" id="structured-limits">Encryption keeps A–Z letters, removes accents and formatting, and adds X only to complete the rectangle. Decryption accepts letters and grouping spaces and retains all recovered X letters.</p>
+    <button type="button" class="btn btn-secondary" id="structured-sample">Load ACA worked example</button>
+   </div>
+   <div class="demo-col">
+    <div class="btn-group"><button type="button" class="btn btn-primary" id="structured-run">Encrypt message</button><button type="button" class="btn btn-secondary" id="structured-swap">Use output in opposite mode</button></div>
+    <div class="input-group"><span class="input-label" id="structured-output-label">Ciphertext output</span><div class="output-box" id="structured-output" role="region" aria-labelledby="structured-output-label" tabindex="0"></div></div>
+    <div class="structured-metrics" aria-label="Message details"><div class="structured-metric"><strong id="structured-count">0</strong><span>input letters</span></div><div class="structured-metric"><strong id="structured-padding">0</strong><span>padding letters</span></div><div class="structured-metric"><strong id="structured-shape">0</strong><span>rows × columns</span></div></div>
+    <button type="button" class="btn btn-secondary" id="structured-verify">Verify round trip</button>
+    <p id="structured-status" class="structured-status" role="status" aria-live="polite" aria-atomic="true"></p>
+    <p class="structured-caption">Everything in this workbench runs locally in your browser.</p>
+   </div>
+  </div>
+  <div class="structured-visual" id="structured-visual" hidden>
+   <h3>Follow the route</h3>
+   <div class="structured-step"><label class="input-label" for="structured-step">Inspect message column</label><button type="button" class="btn btn-secondary" id="structured-prev">Previous</button><input id="structured-step" type="range" min="1" max="1" value="1" step="1"><output id="structured-step-value" for="structured-step">1 / 1</output><button type="button" class="btn btn-secondary" id="structured-next">Next</button></div>
+   <p class="structured-caption" id="structured-explanation" aria-live="polite"></p>
+   <div id="structured-details"></div>
+  </div>
+ </div>
+ <noscript><p>Enable JavaScript for the workbench. The instructions and cited worked example below remain available without it.</p></noscript>
+</section>
+
+<div class="exhibit-layout">
+ <div class="exhibit-main">
+  <section class="cipher-significance"><h2>Why this matters</h2><p>Swagman separates a message’s size from its key’s size. A small Latin square supplies a repeating sequence of column permutations. The workbench makes the direction visible: a key number names a destination row, and the finished ciphertext is read down columns.</p></section>
+  <section class="panel"><div class="panel-head"><h2 class="panel-title">The ACA procedure</h2></div><div class="panel-body"><p>Choose a square of height 4–8 with each number appearing exactly once in every row and column. Write the message by rows into a rectangle of that height. Add null letters if needed to fill the last cells.</p><p>For each message column, use the corresponding key column, repeating the key across the page. A number in a source row tells you which ciphertext row receives that letter. Read the rearranged columns from top to bottom. These are the <a href="https://www.cryptogram.org/downloads/aca.info/ciphers/Swagman.pdf">American Cryptogram Association’s published rules</a>.</p></div></section><section class="panel"><div class="panel-head"><h2 class="panel-title">Follow one column</h2></div><div class="panel-body"><p>With the displayed five-row key, the first column has destinations <code>3, 1, 2, 5, 4</code>. Its first plaintext letter moves to row 3; its second moves to row 1. The readout therefore visits source rows <code>2, 3, 1, 5, 4</code>. Use the column control to inspect the next route.</p><p>The ACA example begins with plaintext column <code>D E N C S</code> and ciphertext column <code>E N D S C</code>. “Load ACA worked example” reproduces the full published vector.</p></div></section><section class="panel"><div class="panel-head"><h2 class="panel-title">What the round trip proves</h2></div><div class="panel-body"><p>Each key column is a permutation, so every letter has exactly one destination and one return route. Decryption rebuilds the same rectangle from the ciphertext length and key height, reverses each column assignment, and reads the plaintext by rows.</p><p>The check compares every recovered letter with the normalized, padded input. Original spaces and punctuation are outside that representation. A genuine final X and an X added as a null look alike; this exhibit reports the padding count when encrypting and keeps every letter when decrypting.</p></div></section>
+ </div>
+ <aside class="exhibit-side" aria-label="Exhibit references">
+  <section class="panel"><div class="panel-head"><h2 class="panel-title">Quick facts</h2></div><div class="panel-body"><table class="cipher-table"><tbody><tr><th scope="row">Exhibit</th><td>182 of <span data-count="total">184</span></td></tr><tr><th scope="row">Family</th><td>Structured transposition</td></tr><tr><th scope="row">Key</th><td>A 4–8 row Latin square</td></tr><tr><th scope="row">Readout</th><td>Down each ciphertext column</td></tr><tr><th scope="row">Convention</th><td>ACA Swagman procedure</td></tr></tbody></table></div></section>
+  <section class="panel"><div class="panel-head"><h2 class="panel-title">Source and conventions</h2></div><div class="panel-body"><p><a href="https://www.cryptogram.org/downloads/aca.info/ciphers/Swagman.pdf">American Cryptogram Association: Swagman Transposition rules and worked example (PDF)</a>.</p><p>The engine is independently implemented and checked against that published example. It uses the normalization and padding conventions shown beside the controls.</p></div></section>
+ </aside>
+</div>
+<section class="related-exhibits"><h2 class="related-exhibits__heading">Related exhibits</h2><div class="related-exhibits__grid"><a href="cadenus.html" class="related-card"><span class="related-card__number">Related</span><span class="related-card__name">Cadenus</span><span class="related-card__tag">Rotate and reorder columns</span></a><a href="columnar.html" class="related-card"><span class="related-card__number">Related</span><span class="related-card__name">Columnar Transposition</span><span class="related-card__tag">Compare a keyword-driven route</span></a><a href="myszkowski.html" class="related-card"><span class="related-card__number">Related</span><span class="related-card__name">Myszkowski Transposition</span><span class="related-card__tag">See a different rule for tied columns</span></a></div></section>
+<div class="hall-nav"><a href="../ciphers/pollux-morbit.html" class="hall-nav-link"><span class="hall-nav-dir">← Previous workbench</span><span class="hall-nav-name">Pollux &amp; Morbit</span></a><a href="../ciphers/cadenus.html" class="hall-nav-link next"><span class="hall-nav-dir">Next workbench →</span><span class="hall-nav-name">Cadenus</span></a></div>
+</main>
+<footer></footer>
+<script src="../js/trust-labels.js"></script>
+<script src="../js/demo-loader.min.js"></script>
+<script src="../js/structured-ciphers.js"></script>
+<script src="../js/structured-workbenches.js"></script>
+<script src="../js/nav.js" defer></script>
+<script src="../js/lightbox.js"></script>
+</body>
+</html>

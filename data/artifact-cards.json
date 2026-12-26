@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T15:04:38.884Z",
-  "totalExhibits": 158,
+  "generatedAt": "2026-12-26T15:16:58.491Z",
+  "totalExhibits": 167,
   "cards": {
     "adfgvx": {
       "name": "ADFGVX Cipher",
@@ -442,6 +442,23 @@
       "trust": null,
       "securityFailure": null,
       "modernLesson": "Postal interception provides an earlier comparison for communications intelligence"
+    },
+    "cadenus": {
+      "name": "Cadenus",
+      "hall": "IV",
+      "era": "ACA hand-cipher tradition",
+      "family": "25-row structured transposition",
+      "region": "American Cryptogram Association tradition",
+      "usedBy": "Historical and recreational cipher users",
+      "keyType": "Keyword-selected starting rows and column order",
+      "keyIdea": "Use the ACA Cadenus procedure: a keyword reorders columns and selects their starting rows. Inspect the 25-row blocks and verify encryption and decryption.",
+      "trust": {
+        "key": "historical",
+        "text": "Historical Only",
+        "description": "Obsolete or historical system; notes distinguish cryptanalysis from capture or other operational compromise."
+      },
+      "securityFailure": "ACA 25-row transposition; V/W share a key-row label while plaintext W remains distinct. Padding is retained on decoding.",
+      "modernLesson": "A shared key-row label for V/W does not merge those plaintext letters."
     },
     "caesar": {
       "name": "Caesar Cipher",
@@ -926,6 +943,23 @@
       "securityFailure": null,
       "modernLesson": "Concealing a message and encrypting its content are different aims"
     },
+    "floradora": {
+      "name": "Floradora",
+      "hall": "V",
+      "era": "WWII · German diplomatic system",
+      "family": "Codebook with two digitwise additives",
+      "region": "German diplomatic communications",
+      "usedBy": "The published Appendix example is a teaching excerpt",
+      "keyType": "Four codebook entries and two finite illustrative additive rows",
+      "keyIdea": "Follow a published Floradora encoding example: words become five-digit code groups, then two additive rows are applied without carries. Decode with the same rows.",
+      "trust": {
+        "key": "historical",
+        "text": "Historical Only",
+        "description": "Obsolete or historical system; notes distinguish cryptanalysis from capture or other operational compromise."
+      },
+      "securityFailure": "Published illustrative example from CL11231; a four-entry teaching excerpt, not the full historical codebook or key tables.",
+      "modernLesson": "Add and subtract each digit independently, preserving group boundaries and leading zeroes."
+    },
     "four-square": {
       "name": "Four-Square Cipher",
       "hall": "II",
@@ -1063,6 +1097,23 @@
       "securityFailure": "Historical device; original lost, later reconstructed from documents. No modern security claim.",
       "modernLesson": "Separate access to plaintext from handling ciphertext"
     },
+    "gromark": {
+      "name": "Gromark",
+      "hall": "III",
+      "era": "ACA cipher family",
+      "family": "Mixed-alphabet running-key substitution",
+      "region": "American Cryptogram Association tradition",
+      "usedBy": "W. J. Hall’s 1969 system, as described by Blackman (1989)",
+      "keyType": "Alphabet keyword and five-digit primer",
+      "keyIdea": "Build Gromark’s mixed alphabet and five-digit running key, follow every substitution, and check the ACA ENIGMA example in both directions.",
+      "trust": {
+        "key": "historical",
+        "text": "Historical Only",
+        "description": "Obsolete or historical system; notes distinguish cryptanalysis from capture or other operational compromise."
+      },
+      "securityFailure": "ACA alphabet construction with a five-digit primer; the final digit checks stream position and is not authentication.",
+      "modernLesson": "Distinguish alphabet construction, running-digit recurrence and a positional check digit."
+    },
     "gronsfeld": {
       "name": "Gronsfeld Cipher",
       "hall": "III",
@@ -1096,6 +1147,23 @@
       },
       "securityFailure": "The pin-and-lug family has published cryptanalytic attacks; Greenough’s 1999 C-52 attack uses known plaintext.",
       "modernLesson": "Public cryptanalysis and independent supplier review are separate requirements"
+    },
+    "hebern": {
+      "name": "Hebern Electric Code Machine",
+      "hall": "VII",
+      "era": "Early rotor era · 1921–1924",
+      "family": "Reciprocal single-rotor teaching model",
+      "region": "United States",
+      "usedBy": "Early Hebern design; this workbench uses invented demonstration wiring",
+      "keyType": "A reciprocal wiring and starting rotor position",
+      "keyIdea": "Trace an early reciprocal Hebern rotor, watch output-before-stepping, and decode with the same setting. A sourced teaching model with explicitly illustrative wiring.",
+      "trust": {
+        "key": "historical",
+        "text": "Historical Only",
+        "description": "Obsolete or historical system; notes distinguish cryptanalysis from capture or other operational compromise."
+      },
+      "securityFailure": "Early single-rotor teaching model with invented reciprocal wiring; the later multi-rotor patent is a distinct design.",
+      "modernLesson": "Wiring, signal direction and stepping order define a particular machine model."
     },
     "hill": {
       "name": "Hill Cipher",
@@ -1759,6 +1827,23 @@
       "securityFailure": "Digraph statistics · hill climbing",
       "modernLesson": "Block encryption and diffusion"
     },
+    "pollux-morbit": {
+      "name": "Pollux & Morbit",
+      "hall": "IV",
+      "era": "ACA cipher family",
+      "family": "Morse fractionation and substitution",
+      "region": "American Cryptogram Association tradition",
+      "usedBy": "Historical and recreational cipher users",
+      "keyType": "Digit partitions or a permutation of nine Morse pairs",
+      "keyIdea": "Compare Pollux and Morbit by converting messages to Morse, assigning digits, and decoding with a supplied key. Includes official ACA examples.",
+      "trust": {
+        "key": "historical",
+        "text": "Historical Only",
+        "description": "Obsolete or historical system; notes distinguish cryptanalysis from capture or other operational compromise."
+      },
+      "securityFailure": "Historical Morse-based procedures; the workbench follows the ACA examples and states its normalization and divider padding.",
+      "modernLesson": "The same Morse stream can be grouped and substituted in different reversible ways."
+    },
     "polybius": {
       "name": "Polybius Square",
       "hall": "I",
@@ -1809,6 +1894,40 @@
       },
       "securityFailure": "Frank Rowlett, Genevieve Grotjan & the US SIS · 20 September 1940",
       "modernLesson": "Distinct sub-ciphers per character class create exploitable structure"
+    },
+    "quagmire": {
+      "name": "Quagmire I–IV",
+      "hall": "III",
+      "era": "ACA cipher family",
+      "family": "Keyed-alphabet polyalphabetic substitution",
+      "region": "American Cryptogram Association tradition",
+      "usedBy": "Historical and recreational cipher users",
+      "keyType": "Plaintext/ciphertext keywords, repeating indicator and alignment letter",
+      "keyIdea": "Explore all four Quagmire variants with keyed alphabets, a repeating indicator, adjustable alignment, and verified ACA examples.",
+      "trust": {
+        "key": "historical",
+        "text": "Historical Only",
+        "description": "Obsolete or historical system; notes distinguish cryptanalysis from capture or other operational compromise."
+      },
+      "securityFailure": "Four ACA variants with supplied keys and explicit alignment conventions; punctuation and spacing are outside the normalized stream.",
+      "modernLesson": "State which alphabet is keyed and where the indicator is aligned."
+    },
+    "ragbaby": {
+      "name": "Ragbaby",
+      "hall": "III",
+      "era": "ACA hand-cipher tradition",
+      "family": "Progressive word-and-letter substitution",
+      "region": "American Cryptogram Association tradition",
+      "usedBy": "Historical and recreational cipher users",
+      "keyType": "A keyed 24-letter alphabet and word counter",
+      "keyIdea": "Explore the traditional 24-letter ACA Ragbaby cipher. Preserve word divisions, follow the advancing letter offsets, and decrypt using the same keyed alphabet.",
+      "trust": {
+        "key": "historical",
+        "text": "Historical Only",
+        "description": "Obsolete or historical system; notes distinguish cryptanalysis from capture or other operational compromise."
+      },
+      "securityFailure": "Traditional 24-letter ACA variant: I/J and W/X merge; offsets follow word number and letter position, not word length.",
+      "modernLesson": "Word divisions are part of the cipher’s state; the offset is not the word length."
     },
     "rail-fence": {
       "name": "Rail Fence Cipher",
@@ -1873,6 +1992,23 @@
       "trust": null,
       "securityFailure": null,
       "modernLesson": "Security depends on design quality, key management, and implementation."
+    },
+    "rockex-t43": {
+      "name": "Rockex & Siemens T43",
+      "hall": "VII",
+      "era": "WWII · 1943–1944",
+      "family": "One-time-tape teleprinter teaching models",
+      "region": "British and German wartime systems",
+      "usedBy": "Rockex and T43 operators; distinct physical systems",
+      "keyType": "Aligned key-tape cells; sixth-channel formatting in the Rockex model",
+      "keyIdea": "Operate two historical teleprinter teaching models: five-bit tape mixing, Rockex letter-only output and sixth-channel formatting, and T43 read-then-overpunch handling.",
+      "trust": {
+        "key": "historical",
+        "text": "Historical Only",
+        "description": "Obsolete or historical system; notes distinguish cryptanalysis from capture or other operational compromise."
+      },
+      "securityFailure": "Source-scoped teleprinter teaching models; physical equipment, full operating procedures and original key production are outside this exhibit.",
+      "modernLesson": "Mixing, alignment, control characters and tape handling are separate parts of an operating system."
     },
     "rosetta-stone": {
       "name": "The Rosetta Stone",
@@ -2184,6 +2320,23 @@
       },
       "securityFailure": "Weak (alone) · Strong (in VIC)",
       "modernLesson": "Variable-length codes resist character-aligned attacks"
+    },
+    "swagman": {
+      "name": "Swagman",
+      "hall": "IV",
+      "era": "ACA hand-cipher tradition",
+      "family": "Structured transposition",
+      "region": "American Cryptogram Association tradition",
+      "usedBy": "Historical and recreational cipher users",
+      "keyType": "A 4–8 row Latin square",
+      "keyIdea": "Explore the ACA Swagman cipher: a Latin square rearranges each message column. Edit the key, inspect the route, and verify decryption with explicit padding.",
+      "trust": {
+        "key": "historical",
+        "text": "Historical Only",
+        "description": "Obsolete or historical system; notes distinguish cryptanalysis from capture or other operational compromise."
+      },
+      "securityFailure": "ACA structured transposition; decryption retains all recovered letters, including any padding added during encryption.",
+      "modernLesson": "A permutation gives each letter one destination and one return route; padding remains visible."
     },
     "tap-code": {
       "name": "Tap Code",

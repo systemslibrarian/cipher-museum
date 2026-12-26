@@ -161,3 +161,30 @@ corpus family are `dictionaryCode`, `beale`, `cardanoGrille`, and `patterson`.
 [tests/engines/run.js](../tests/engines/run.js) via [package.json](../package.json).
 The runner executes all 88 per-engine specs, legacy KAT suites, full Enigma vectors,
 the three historical-procedure suites, and the 100,326-record corpus replay.
+
+
+## Dedicated historical workbenches added in December 2026
+
+These pages use scoped modules rather than the shared 88-engine registry. Their
+interactive exhibit registrations are included in the collection count; they
+are not added to the archived cipher corpus or its engine manifest.
+
+| Exhibit | Module | Evidence and scope |
+|---|---|---|
+|175 Naibbe|`lab/naibbe/core.js`|All 414 published CSV mappings, published dice/deck conventions, strict v2 ambiguity exclusions, independently decoded normalized stream. A modern construction, not a Voynich decipherment.|
+|176 Pollux/Morbit|`js/aca-ciphers.js`|ACA single-symbol homophones and ordered Morse pairs; published vectors, explicit dividers/padding.|
+|177 Hebern|`js/machine-ciphers.js`|Early reciprocal single rotor; output then step, with explicitly invented demonstration wiring. No claim to reconstruct the later multi-rotor patent.|
+|178 Rockex/T43|`js/machine-ciphers.js`|Sourced five-bit mixing, Rockex discriminator/sixth-channel formatting, T43 read-and-overpunch display. Machine and operating scope are stated separately.|
+|179 Floradora|`js/floradora-cipher.js`|CL11231 Appendix p.170 four-entry worked example; two finite additive rows, per-digit arithmetic and inverse. Not the full codebook/key tables.|
+|180 Quagmire I–IV|`js/aca-ciphers.js`|All four ACA alphabet arrangements and published examples, with indicator alignment explicit.|
+|181 Gromark|`js/aca-ciphers.js`|ACA mixed-alphabet construction, five-digit primer and positional check digit; Blackman (1989) supplies additional provenance and a primer example.|
+|182 Swagman|`js/structured-ciphers.js`|ACA Latin-square column permutations,4–8 rows, rectangular padding and source vector.|
+|183 Cadenus|`js/structured-ciphers.js`|ACA 25-row column rotation/reordering; V/W share a key-row label while plaintext letters remain distinct.|
+|184 Ragbaby|`js/structured-ciphers.js`|ACA 24-letter alphabet; word number and letter position control offsets. Internal hyphens/apostrophes preserve the word.|
+
+Run `npm run test:naibbe` and `npm run test:historical-workbenches` for the dedicated
+functional and DOM checks. The main runner includes these suites. Primary worked
+vectors are tested independently of round-trip checks. Each UI states the
+normalization, retained padding, bounded trace, and historical-model limitations.
+
+Source-reading and integration notes: [EXHIBIT_WORKBENCH_SOURCES.md](EXHIBIT_WORKBENCH_SOURCES.md).

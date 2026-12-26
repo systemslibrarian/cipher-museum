@@ -4,12 +4,20 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 
-// Every generated bundle participates in freshness, whether precached via
-// CORE or cached after its first fetch. Keep in sync with the minifier TARGETS.
+// Every generated bundle and dedicated workbench participates in freshness,
+// whether precached via CORE or cached after its first fetch. The minified
+// entries stay in sync with the minifier TARGETS.
 const EXTRA = [
   'js/ciphers/all-engines.min.js',
   'js/demo-loader.min.js',
-  'js/artifact-cards-data.min.js'
+  'js/artifact-cards-data.min.js',
+  // Dedicated workbenches are served directly and may be runtime-cached.
+  'js/aca-ciphers.js', 'js/aca-workbenches.js',
+  'js/structured-ciphers.js', 'js/structured-workbenches.js',
+  'js/machine-ciphers.js', 'js/machine-workbenches.js',
+  'js/floradora-cipher.js', 'js/floradora-workbench.js',
+  'css/aca-workbenches.css', 'css/structured-demos.css',
+  'css/machine-workbenches.css', 'css/floradora-workbench.css'
 ];
 
 // Everything sw.js precaches and then serves cache-first, read back out of

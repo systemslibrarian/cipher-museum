@@ -198,15 +198,27 @@ for (const rel of allHtml) {
     assert.deepEqual(card.trust, trustFor(rel), `${rel}: artifact classification and definition match source`);
     assert.equal(card.securityFailure, ownEntry.label === null ? null : (ownEntry.note || 'See the exhibit’s documented attacks and limitations.'),
       `${rel}: artifact history is current and separate from classification`);
-    assert(d.querySelector('script[src="../js/trust-labels.js"]'), `${rel}: shared badge renderer is loaded`);
-    dom.window.eval(read('js/trust-labels.js'));
-    dom.window.eval(read('js/artifact-cards-data.min.js'));
-    dom.window.eval(read('js/artifact-cards.js'));
-    const artifact = d.querySelector('.artifact-card');
-    assert(artifact, `${rel}: artifact renderer runs`);
-    assert.equal(artifact.querySelectorAll('.trust-label').length, ownEntry.label === null ? 0 : 1,
-      `${rel}: artifact omits context trust classification`);
-    if (ownEntry.label !== null) checkBadge(artifact.querySelector('.trust-label'), ownEntry, `${rel}: live artifact`);
+    if (rel === 'ciphers/naibbe.html') {
+      // Naibbe is intentionally a downloadable, self-contained context exhibit.
+      // Its canonical card/search classification is still checked above/below;
+      // it has no badge to render and cannot load shared external scripts.
+      assert.equal(ownEntry.label, null, `${rel}: reconstruction has no cipher security classification`);
+      assert.equal(d.querySelector('script[src]'), null, `${rel}: standalone runtime has no external scripts`);
+      assert.match(d.querySelector('meta[http-equiv="Content-Security-Policy"]')?.content || '',
+        /connect-src 'none'/, `${rel}: standalone policy forbids network connections`);
+      assert.match(d.querySelector('.intro-strip')?.textContent || '',
+        /not a decipherment/i, `${rel}: visible placard states the reconstruction's scope`);
+    } else {
+      assert(d.querySelector('script[src="../js/trust-labels.js"]'), `${rel}: shared badge renderer is loaded`);
+      dom.window.eval(read('js/trust-labels.js'));
+      dom.window.eval(read('js/artifact-cards-data.min.js'));
+      dom.window.eval(read('js/artifact-cards.js'));
+      const artifact = d.querySelector('.artifact-card');
+      assert(artifact, `${rel}: artifact renderer runs`);
+      assert.equal(artifact.querySelectorAll('.trust-label').length, ownEntry.label === null ? 0 : 1,
+        `${rel}: artifact omits context trust classification`);
+      if (ownEntry.label !== null) checkBadge(artifact.querySelector('.trust-label'), ownEntry, `${rel}: live artifact`);
+    }
   }
   dom.window.close();
 }

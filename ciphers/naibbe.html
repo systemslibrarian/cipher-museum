@@ -154,7 +154,7 @@
     .playing-card:nth-child(even) { transform: rotate(3deg); }
     .playing-card:nth-child(odd) { transform: rotate(-3deg); }
     .card-rank { font: 13px var(--mono); align-self: flex-start; color: var(--ink); }
-    .card-suit { font: 30px/1.2 var(--serif); color: var(--copper); }
+    .card-suit { max-width: 100%; overflow-wrap: anywhere; font: 17px/1.2 var(--serif); color: var(--copper); }
     .card-table { font: 27px/1.1 var(--serif); color: var(--wine); }
     .playing-card small { font: 9px/1.4 var(--mono); color: var(--muted); }
     .card-placeholder { display: flex; flex-direction: column; justify-content: center; gap: 7px; text-align: center; width: 101px; height: 143px; border: 1px dashed #c8bba6; border-radius: 7px; color: #a39584; background: #f4eddf; font: 27px var(--serif); }
@@ -377,7 +377,7 @@
       .playing-card { width: calc(50% - 3px); min-height: 117px; padding: 7px; }
       .card-placeholder { width: 73px; min-height: 117px; height: 117px; }
       .card-rank { font-size: 10px; }
-      .card-suit { font-size: 23px; }
+      .card-suit { font-size: 14px; }
       .card-table { font-size: 23px; }
       .playing-card small { font-size: 7px; }
       .deck-remaining { font-size: 9px; }
@@ -466,7 +466,7 @@
       <div class="breadcrumb"><a href="../museum-map.html">Explore the Museum</a> · <a href="../halls/unsolved.html">Hall XII: Unsolved Ciphers</a> · A working hypothesis</div>
       <section class="hero page-hero" aria-labelledby="exhibit-title">
         <div>
-          <p class="eyebrow wine"><span class="page-num">Exhibit 175 of 175</span><br>Research catalog CL13141 &nbsp; / &nbsp; NAIBBE CIPHER &nbsp; / &nbsp; <span class="badge era-digital">2025–2026 · modern construction</span></p>
+          <p class="eyebrow wine"><span class="page-num">Exhibit 175 of 184</span><br>Research catalog CL13141 &nbsp; / &nbsp; NAIBBE CIPHER &nbsp; / &nbsp; <span class="badge era-digital">2025–2026 · modern construction</span></p>
           <h1 id="exhibit-title" class="hero-title page-title">Naibbe Cipher<br><em>dealt by hand.</em></h1>
           <p class="hero-copy page-tagline">Two dice. A deck of cards. Six substitution tables. Turn ordinary Latin or Italian into writing with a curious resemblance to the Voynich Manuscript—and follow every step back.</p>
           <div class="hero-meta"><span><i class="status-dot" aria-hidden="true"></i> Interactive collection</span><span>4 physical stages</span><span>Runs entirely in your browser</span></div>

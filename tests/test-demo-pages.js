@@ -111,6 +111,8 @@ const HAND_BUILT = new Set(['caesar.html', 'playfair.html', 'vigenere.html', 'zo
   'bible-code.html', 'enigma.html']);
 // Pure-content modern-crypto, unsolved pages, and biography pages with no interactive demo:
 const STATIC_PAGES = new Set([
+  // Dedicated, source-checked historical workbenches.
+  'pollux-morbit.html', 'hebern.html', 'rockex-t43.html', 'floradora.html', 'quagmire.html', 'gromark.html', 'swagman.html', 'cadenus.html', 'ragbaby.html',
   // Self-contained Naibbe workbench: tests/naibbe covers its inline engine and UI.
   'naibbe.html',
   'ika.html',

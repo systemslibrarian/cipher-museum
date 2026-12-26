@@ -1,0 +1,28 @@
+[data-floradora-workbench] .demo-col{min-width:0}
+[data-floradora-workbench] .btn-group{flex-wrap:wrap}
+[data-floradora-workbench] .btn{flex:1 1 9rem}
+[data-floradora-workbench] .btn:disabled{opacity:.45;cursor:default;transform:none;box-shadow:none}
+[data-floradora-workbench] .museum-input{min-width:0;max-width:100%}
+[data-floradora-workbench] .output-box{white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;letter-spacing:.03em}
+.fw-note{font-size:.93rem;line-height:1.65;color:var(--tx2);margin:.35rem 0}
+.fw-note[data-kind="success"]{color:var(--green)}
+.fw-note[data-kind="error"]{color:#ffb0a4}
+.fw-normalized{font-family:var(--fm);font-size:.84rem;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--s1);border-left:3px solid var(--gold-dim);padding:.7rem 1rem}
+.fw-ledger{font-family:var(--fm);font-size:.83rem;color:var(--gold-lt);border-bottom:1px solid var(--gold-b);padding-bottom:.65rem}
+.fw-calculation{border:1px solid var(--gold-b);border-radius:var(--r);padding:1rem;background:var(--gold-glow)}
+.fw-calculation h3{font-size:1.05rem;margin-bottom:1rem}
+.fw-digit-row{display:grid;grid-template-columns:minmax(6.7rem,1fr) repeat(5,minmax(0,1.8rem));gap:.3rem;align-items:center;margin:.45rem 0}
+.fw-digit-label{font-size:.9rem;line-height:1.4;color:var(--tx2)}
+.fw-digit{font-family:var(--fm);font-size:1rem;display:grid;place-items:center;min-height:2rem;background:var(--s2);border:1px solid var(--s4);border-radius:3px}
+.fw-digit-row.is-result .fw-digit{border-color:var(--gold-b);color:var(--gold-lt);font-weight:bold}
+.fw-trace{overflow:auto;max-height:20rem;border:1px solid var(--s4);border-radius:var(--r)}
+.fw-trace table{margin:0;width:100%;font-family:var(--fm);font-size:.76rem;white-space:nowrap}
+.fw-trace th,.fw-trace td{padding:.5rem .6rem}
+.fw-trace caption{font-family:var(--fb);font-size:.95rem;padding:.6rem .8rem;text-align:left}
+.fw-trace:focus-visible{outline:2px solid var(--gold-lt);outline-offset:3px}
+.fw-example-table{overflow-x:auto}
+.fw-source-list{padding-left:1.1rem}
+.fw-source-list li{margin-bottom:.75rem;line-height:1.6}
+@media(max-width:760px){[data-floradora-workbench] .demo-body{grid-template-columns:1fr}}
+@media(max-width:420px){[data-floradora-workbench] .demo-body{padding:1rem}.fw-calculation{padding:.7rem}.fw-digit-row{gap:.2rem}.fw-digit{font-size:.9rem}[data-floradora-workbench] .btn{font-size:.7rem;padding:.7rem .6rem;flex-basis:8rem}}
+@media(prefers-reduced-motion:reduce){[data-floradora-workbench] *{scroll-behavior:auto!important;transition:none!important}}

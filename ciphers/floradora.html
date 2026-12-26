@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Floradora — Double-Additive Code — The Cipher Museum</title>
+  <meta name="description" content="Follow a published Floradora encoding example: words become five-digit code groups, then two additive rows are applied without carries. Decode with the same rows.">
+  <meta property="og:title" content="Floradora — Double-Additive Code — The Cipher Museum">
+  <meta property="og:description" content="Follow a published Floradora encoding example, inspect each digitwise sum, and decode with the same two additive rows. A clearly labeled four-word teaching excerpt.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ciphermuseum.com/ciphers/floradora.html">
+  <meta property="og:image" content="https://ciphermuseum.com/images/og/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Cipher Museum — an interactive history of encryption">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Floradora — Double-Additive Code — The Cipher Museum">
+  <meta name="twitter:description" content="A published four-word example of codebook substitution and two layers of digitwise addition, with independent decoding.">
+  <meta name="twitter:image" content="https://ciphermuseum.com/images/og/og-default.png">
+  <meta name="theme-color" content="#0a0a0f">
+  <link rel="canonical" href="https://ciphermuseum.com/ciphers/floradora.html">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="stylesheet" href="../css/museum.css">
+  <link rel="stylesheet" href="../css/floradora-workbench.css">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<nav class="museum-nav" aria-label="Primary">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <svg class="nav-logo-icon" viewBox="0 0 32 32" fill="none">
+        <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="1.5"/>
+        <circle cx="16" cy="16" r="8" stroke="currentColor" stroke-width="1"/>
+        <circle cx="16" cy="16" r="2" fill="currentColor"/>
+      </svg>
+      <span class="nav-logo-text">The Cipher Museum</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="../museum-map.html">Explore</a></li>
+      <li><a href="../timeline.html">Timeline</a></li>
+      <li><a href="../learn.html">Learn</a></li>
+      <li><a href="../cipher-corpus.html">Cipher Corpus</a></li>
+      <li><a href="../cryptanalysis.html">Cryptanalysis</a></li>
+      <li><a href="../challenges.html">Challenges</a></li>
+      <li><a href="../lab/workbench.html">Lab</a></li>
+      <li><a href="../search.html">Search</a></li>
+    </ul>
+  </div>
+</nav>
+<main id="main-content" tabindex="-1">
+<div class="page-hero" data-exhibit="179" data-cipher="floradora" data-hall="military">
+  <div class="breadcrumb"><a href="../index.html">Entrance</a><span>›</span><a href="../halls/military.html">Hall V: Military &amp; Spy Ciphers</a><span>›</span>Floradora</div>
+  <div class="page-meta"><span class="page-num">Exhibit 179 of 184</span><span class="badge era-wwii">WWII · German diplomatic system</span></div>
+  <h1 class="page-title">Floradora</h1>
+  <div class="trust-label-wrap"><a class="trust-label trust-label--historical" href="../museum-map.html#trust-labels" title="Obsolete or historical system; notes distinguish cryptanalysis from capture or other operational compromise." aria-label="Trust label: Historical Only. Obsolete or historical system; notes distinguish cryptanalysis from capture or other operational compromise."><svg class="trust-label__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h11v12a2 2 0 0 0 2 2H6a3 3 0 0 1-3-3V7z"/><path d="M16 5a2 2 0 0 1 2 2v8h3a0 0 0 0 1 0 0v2a2 2 0 0 1-2 2"/></svg><span class="trust-label__text">Historical Only</span></a></div>
+  <p class="page-tagline">A word becomes a number, then passes through two additive layers</p>
+  <p class="exhibit-status-note">Published illustrative example from CL11231; a four-entry teaching excerpt, not the full historical codebook or key tables.</p>
+  <div class="exhibit-facts">
+    <div class="fact"><span class="fact-label">Context</span><span class="fact-value">German Foreign Office · WWII</span></div>
+    <div class="fact"><span class="fact-label">Codebook</span><span class="fact-value">Deutsches Satzbuch (DeSaB)</span></div>
+    <div class="fact"><span class="fact-label">Operation</span><span class="fact-value">Two digitwise additions, no carries</span></div>
+    <div class="fact"><span class="fact-label">This model</span><span class="fact-value">Four published example entries</span></div>
+  </div>
+</div>
+
+<section class="demo-section" data-floradora-workbench aria-label="Floradora codebook and additive workbench">
+  <div class="demo-panel"><div class="demo-head"><h2 class="demo-title">Work through the published example</h2></div>
+  <div class="demo-body">
+    <div class="demo-col">
+      <div class="input-group"><label class="input-label" for="floradora-mode">Input mode</label><select class="museum-input" id="floradora-mode" data-role="mode"><option value="words">Four-word codebook excerpt</option><option value="groups">Five-digit code groups</option></select></div>
+      <div class="input-group"><label class="input-label" for="floradora-message" data-role="message-label">Plaintext · four-entry excerpt</label><textarea class="museum-input" id="floradora-message" data-role="message" rows="3" maxlength="3000" aria-describedby="floradora-mode-note"></textarea></div>
+      <p class="fw-note" id="floradora-mode-note" data-role="mode-note"></p>
+      <div><span class="input-label">Normalized input</span><div class="fw-normalized" data-role="normalized"></div></div>
+      <div class="input-group"><label class="input-label" for="floradora-row-a">Additive row A · example row 0356</label><textarea class="museum-input" id="floradora-row-a" data-role="row-a" rows="2" maxlength="3500" spellcheck="false" aria-describedby="floradora-row-note"></textarea></div>
+      <div class="input-group"><label class="input-label" for="floradora-row-b">Additive row B · example row 4870</label><textarea class="museum-input" id="floradora-row-b" data-role="row-b" rows="2" maxlength="3500" spellcheck="false" aria-describedby="floradora-row-note"></textarea></div>
+      <p class="fw-note" id="floradora-row-note">Supply exactly one five-digit group per input group in each row. Extra or missing entries are rejected. The workbench never repeats a row or adds zero padding.</p>
+      <div class="btn-group"><button class="btn btn-primary" type="button" data-role="run">Encode all groups</button><button class="btn btn-secondary" type="button" data-role="next">Step one group</button><button class="btn btn-secondary" type="button" data-role="reset">Reset steps</button></div>
+      <button class="btn btn-secondary" type="button" data-role="example">Load the published example</button>
+      <div class="input-group"><label class="input-label" for="floradora-cipher">Ciphertext · editable for independent decoding</label><textarea class="museum-input" id="floradora-cipher" data-role="cipher" rows="3" maxlength="3500" spellcheck="false"></textarea></div>
+      <button class="btn btn-secondary" type="button" data-role="decode">Decode with these rows</button>
+      <div><span class="input-label" id="floradora-recovered-label">Recovered words or code groups</span><div class="output-box" data-role="recovered" aria-labelledby="floradora-recovered-label"></div></div>
+      <p class="fw-note" data-role="proof" role="status" aria-live="polite"></p>
+    </div>
+    <div class="demo-col">
+      <p class="fw-ledger" data-role="group-readout">0 groups processed</p>
+      <div class="fw-calculation"><h3 data-role="calculation-title">Select Step to follow one group</h3><div data-role="digits"></div><p class="fw-note" data-role="calculation-note">Each digit has its own column. A sum of 12 leaves 2 in that column; no carry travels left.</p></div>
+      <div class="fw-trace" tabindex="0" aria-label="Scrollable Floradora group trace"><table class="cipher-table"><caption>Most recent ten groups · additions and inverse</caption><thead><tr><th scope="col">#</th><th scope="col">Input</th><th scope="col">Code</th><th scope="col">+ A</th><th scope="col">First sum</th><th scope="col">+ B</th><th scope="col">Cipher</th><th scope="col">Recovered code</th></tr></thead><tbody data-role="trace"></tbody></table></div>
+      <p class="fw-note" data-role="status" role="status" aria-live="polite"></p>
+      <details><summary>The example’s four-digit row indicators</summary><p class="fw-note">The Appendix supplies two message-key values and two bigram lookups. Add corresponding digits without carries to obtain the row numbers. These fixed lookups are the only indicator entries represented here.</p><div class="fw-example-table"><table class="cipher-table"><thead><tr><th scope="col">Key value</th><th scope="col">Bigram</th><th scope="col">Lookup</th><th scope="col">Row</th></tr></thead><tbody><tr><td>3915</td><td>QG</td><td>7441</td><td>0356</td></tr><tr><td>2280</td><td>HA</td><td>2690</td><td>4870</td></tr></tbody></table></div><p class="fw-note">The example’s quartet is reverse-repeated as <code>QGHA AHGQ</code>. The full secret indicator tables are outside this teaching excerpt.</p></details>
+    </div>
+  </div></div>
+  <noscript><p>Enable JavaScript to use the workbench. The complete published example appears below.</p></noscript>
+</section>
+
+<div class="exhibit-layout">
+  <div class="exhibit-main">
+    <div class="cipher-significance"><h2>Why This Matters</h2><p>A codebook and a cipher do different jobs. The codebook replaces meaningful words with numerical groups. Superencipherment then transforms those groups using additional key material. Floradora makes that layering visible: first a lookup, then two separate additions, all of which an authorized recipient can reverse.</p></div>
+    <section class="panel"><div class="panel-head"><h2 class="panel-title">Historical Context</h2></div><div class="panel-body"><p>Floradora was the British name for a German Foreign Office diplomatic system using the <em>Deutsches Satzbuch</em> codebook and additive tables. Dermot Turing’s 2026 HistoCrypt paper examines its wartime history and provides a worked encoding example in its Appendix. The example is the basis of this workbench. <a href="#floradora-source">[1]</a></p><p>The apparatus here is a clerk’s working arrangement: a codebook, two selected rows, and columns of digits. Its place beside military and spy ciphers shows another practical setting for wartime cryptography: diplomatic correspondence.</p></div></section>
+    <section class="panel"><div class="panel-head"><h2 class="panel-title">The published four-word example</h2></div><div class="panel-body"><p>The source illustrates the message “Spain Propose Attack Gibraltar” with these values. The two additive rows are shown as four-group excerpts. <a href="#floradora-source">[1, Appendix p. 170]</a></p><div class="fw-example-table"><table class="cipher-table"><thead><tr><th scope="col">Layer</th><th scope="col">Spain</th><th scope="col">Propose</th><th scope="col">Attack</th><th scope="col">Gibraltar</th></tr></thead><tbody><tr><th scope="row">Code group</th><td>72731</td><td>29550</td><td>36139</td><td>88421</td></tr><tr><th scope="row">Row 0356</th><td>80304</td><td>21030</td><td>92715</td><td>77634</td></tr><tr><th scope="row">Row 4870</th><td>79246</td><td>91505</td><td>87297</td><td>01884</td></tr><tr><th scope="row">Ciphertext</th><td>21271</td><td>31085</td><td>05031</td><td>56839</td></tr></tbody></table></div></div></section>
+    <section class="panel"><div class="panel-head"><h2 class="panel-title">Keep each digit in its column</h2></div><div class="panel-body"><p>This is digitwise arithmetic modulo ten. For the first group, <code>72731 + 80304 = 52035</code>, then <code>52035 + 79246 = 21271</code>. Each digit keeps only the units part of its own sum. Ordinary whole-number addition would give a different result.</p><p>Decryption reverses those two layers: subtract the second additive digitwise, then subtract the first. Leading zeroes matter. The cipher group <code>05031</code> must stay five digits when it is transmitted.</p></div></section>
+    <section class="panel"><div class="panel-head"><h2 class="panel-title">Adding a complement can perform subtraction</h2></div><div class="panel-body"><p>The Appendix also explains complementary additive values. The digitwise complement of <code>18846</code> is <code>92264</code>: each pair of corresponding digits adds to zero modulo ten. Thus <code>91254 − 18846 = 83418</code> can instead be computed as <code>91254 + 92264 = 83418</code>. <a href="#floradora-source">[1]</a></p><p>The interactive displays direct subtraction so that visitors can check the inverse against each addition. The complement is another way for a clerk with the appropriate table to carry out that same authorized decoding.</p></div></section>
+    <section class="panel"><div class="panel-head"><h2 class="panel-title">What this teaching excerpt includes</h2></div><div class="panel-body"><p>The four codebook entries, two example rows, ciphertext, and fixed indicator example come from the published Appendix. The workbench validates five-digit groups and uses exactly one entry from each row for each input group. It never extends the historical tables by invention.</p><p>Word mode is limited to the four displayed words. Numeric-group mode lets visitors supply their own five-digit groups and additive rows to explore the same arithmetic. Those visitor-supplied groups are mathematical examples, not asserted historical codebook entries.</p><p>The full DeSaB, complete additive tables, row-continuation conventions, secret indicator lookups, and traffic procedures are not reconstructed. Case and whitespace are normalized; the round trip verifies normalized words or groups.</p></div></section>
+  </div>
+  <aside class="exhibit-side" aria-label="Codebook excerpt and sources">
+    <section class="panel"><div class="panel-head"><h2 class="panel-title">The entire codebook in this workbench</h2></div><div class="panel-body"><table class="cipher-table"><thead><tr><th scope="col">Word</th><th scope="col">Group</th></tr></thead><tbody><tr><td>SPAIN</td><td>72731</td></tr><tr><td>PROPOSE</td><td>29550</td></tr><tr><td>ATTACK</td><td>36139</td></tr><tr><td>GIBRALTAR</td><td>88421</td></tr></tbody></table><p>Reorder or repeat these words while supplying the same number of groups in both additive rows. An unsupported word produces a visible error.</p></div></section>
+    <section class="panel" id="floradora-source"><div class="panel-head"><h2 class="panel-title">Source and provenance</h2></div><div class="panel-body"><ol class="fw-source-list"><li>Dermot Turing, <a href="https://hdl.handle.net/10062/122068"><em>Collaboration and Collation: Breaking German diplomatic ciphers in 1942</em></a>, <em>HistoCrypt 2026</em>, pp. 161–170. The functional example, indicator arithmetic, and complement illustration are in the Appendix, p. 170.</li></ol><p>Museum reading record: <strong>CL11231</strong>. The source’s example is reproduced as a small teaching excerpt. The interactive does not contain the full historical key material.</p></div></section>
+  </aside>
+</div>
+<section class="related-exhibits"><h2 class="related-exhibits__heading">Related Exhibits</h2><div class="related-exhibits__grid"><a href="../ciphers/commercial-codebooks.html" class="related-card"><span class="related-card__number">Related</span><span class="related-card__name">Commercial Codebooks</span><span class="related-card__tag">Words and phrases represented by code groups</span></a><a href="../ciphers/nihilist.html" class="related-card"><span class="related-card__number">Related</span><span class="related-card__name">Nihilist Cipher</span><span class="related-card__tag">Compare another numerical additive system</span></a><a href="../ciphers/rockex-t43.html" class="related-card"><span class="related-card__number">Related</span><span class="related-card__name">Rockex &amp; Siemens T43</span><span class="related-card__tag">Compare a key carried on punched tape</span></a></div></section>
+<div class="hall-nav"><a href="../halls/military.html" class="hall-nav-link"><span class="hall-nav-dir">Return to hall</span><span class="hall-nav-name">Hall V</span></a><a href="../halls/military.html" class="hall-nav-link next"><span class="hall-nav-dir">Explore</span><span class="hall-nav-name">Hall V</span></a></div>
+</main>
+<footer></footer>
+<script src="../js/trust-labels.js"></script>
+<script src="../js/demo-loader.min.js"></script>
+<script src="../js/floradora-cipher.js"></script>
+<script src="../js/floradora-workbench.js"></script>
+<script src="../js/nav.js" defer></script>
+</body>
+</html>

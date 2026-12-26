@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rockex &amp; Siemens T43 — The Cipher Museum</title>
+  <meta name="description" content="Operate two historical teleprinter teaching models: five-bit tape mixing, Rockex letter-only output and sixth-channel formatting, and T43 read-then-overpunch handling.">
+  <meta property="og:title" content="Rockex &amp; Siemens T43 — The Cipher Museum">
+  <meta property="og:description" content="Operate two historical teleprinter teaching models: five-bit tape mixing, Rockex letter-only output and sixth-channel formatting, and T43 read-then-overpunch handling.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ciphermuseum.com/ciphers/rockex-t43.html">
+  <meta property="og:image" content="https://ciphermuseum.com/images/og/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Cipher Museum — an interactive history of encryption">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Rockex &amp; Siemens T43 — The Cipher Museum">
+  <meta name="twitter:description" content="Operate two historical teleprinter teaching models: five-bit tape mixing, Rockex letter-only output and sixth-channel formatting, and T43 read-then-overpunch handling.">
+  <meta name="twitter:image" content="https://ciphermuseum.com/images/og/og-default.png">
+  <meta name="theme-color" content="#0a0a0f">
+  <link rel="canonical" href="https://ciphermuseum.com/ciphers/rockex-t43.html">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="stylesheet" href="../css/museum.css">
+  <link rel="stylesheet" href="../css/machine-workbenches.css">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<nav class="museum-nav" aria-label="Primary">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <svg class="nav-logo-icon" viewBox="0 0 32 32" fill="none">
+        <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="1.5"/>
+        <circle cx="16" cy="16" r="8" stroke="currentColor" stroke-width="1"/>
+        <circle cx="16" cy="16" r="2" fill="currentColor"/>
+      </svg>
+      <span class="nav-logo-text">The Cipher Museum</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="../museum-map.html">Explore</a></li>
+      <li><a href="../timeline.html">Timeline</a></li>
+      <li><a href="../learn.html">Learn</a></li>
+      <li><a href="../cipher-corpus.html">Cipher Corpus</a></li>
+      <li><a href="../cryptanalysis.html">Cryptanalysis</a></li>
+      <li><a href="../challenges.html">Challenges</a></li>
+      <li><a href="../lab/workbench.html">Lab</a></li>
+      <li><a href="../search.html">Search</a></li>
+    </ul>
+  </div>
+</nav>
+<main id="main-content" tabindex="-1">
+<div class="page-hero" data-exhibit="178" data-cipher="rockex-t43" data-hall="machines">
+  <div class="breadcrumb"><a href="../index.html">Entrance</a><span>›</span><a href="../halls/machines.html">Hall VII: Mechanical Cipher Machines</a><span>›</span>Rockex &amp; Siemens T43</div>
+  <div class="page-meta"><span class="page-num">Exhibit 178 of 184</span><span class="badge era-wwii">WWII · 1943–1944</span></div>
+  <h1 class="page-title">Rockex &amp; Siemens T43</h1>
+  <div class="trust-label-wrap"><a class="trust-label trust-label--historical" href="../museum-map.html#trust-labels" title="Obsolete or historical system; notes distinguish cryptanalysis from capture or other operational compromise." aria-label="Trust label: Historical Only. Obsolete or historical system; notes distinguish cryptanalysis from capture or other operational compromise."><svg class="trust-label__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h11v12a2 2 0 0 0 2 2H6a3 3 0 0 1-3-3V7z"/><path d="M16 5a2 2 0 0 1 2 2v8h3a0 0 0 0 1 0 0v2a2 2 0 0 1-2 2"/></svg><span class="trust-label__text">Historical Only</span></a></div>
+  <p class="page-tagline">Two machines, matched tapes, and a visible key for every character</p>
+  <p class="exhibit-status-note">Source-scoped teleprinter teaching models; physical equipment, full operating procedures and original key production are outside this exhibit.</p>
+  <div class="exhibit-facts"><div class="fact"><span class="fact-label">Family</span><span class="fact-value">One-time-tape teleprinter mixers</span></div><div class="fact"><span class="fact-label">Data</span><span class="fact-value">Five-bit ITA2 characters</span></div><div class="fact"><span class="fact-label">Rockex</span><span class="fact-value">Discriminator plus formatting channel</span></div><div class="fact"><span class="fact-label">T43</span><span class="fact-value">Read, mix, overpunch</span></div></div>
+</div>
+
+<section class="demo-section" data-machine-workbench="mixer" aria-label="Rockex and T43 tape workbench">
+  <div class="demo-panel"><div class="demo-head"><h2 class="demo-title">Feed the tape, follow the five bits</h2></div>
+  <div class="demo-body">
+    <div class="demo-col">
+      <div class="mw-settings"><div class="input-group"><label class="input-label" for="mixer-model">Machine model</label><select class="museum-input" id="mixer-model" data-role="model"><option value="rockex">Rockex · discriminator &amp; sixth channel</option><option value="t43">Siemens T43 · mix &amp; overpunch</option></select></div><div class="input-group"><label class="input-label" for="mixer-direction">Operation</label><select class="museum-input" id="mixer-direction" data-role="direction"><option value="encrypt">Encode plaintext</option><option value="decrypt">Decode ciphertext</option></select></div></div>
+      <p class="mw-note" data-role="model-note"></p>
+      <div class="input-group"><label class="input-label" for="mixer-message">Plaintext</label><textarea class="museum-input" id="mixer-message" data-role="message" rows="3" maxlength="160" aria-describedby="mixer-normalization">GOD IS LOVE</textarea></div>
+      <p class="mw-note" id="mixer-normalization">This letters-mode demo retains A–Z, spaces, and line breaks. It removes accents, punctuation, and digits; each line break becomes CR + LF on the tape.</p>
+      <div><span class="input-label">Normalized message</span><div class="mw-normalized" data-role="normalized"></div></div>
+      <button class="btn btn-secondary" type="button" data-role="generate">Generate a new demonstration tape</button>
+      <div class="input-group"><label class="input-label" for="mixer-key">Key-tape cells · editable</label><textarea class="museum-input" id="mixer-key" data-role="key" rows="5" maxlength="12000" spellcheck="false" aria-describedby="mixer-key-width mixer-key-note"></textarea></div>
+      <p class="mw-note" id="mixer-key-width" data-role="key-width"></p><p class="mw-note" id="mixer-key-note">Separate binary cells with spaces or newlines. The tape is generated locally; the same untouched copy is needed at the receiving end. Browser randomness here is a classroom stand-in for prepared tape.</p>
+      <div class="btn-group"><button class="btn btn-primary" type="button" data-role="run">Run selected operation</button><button class="btn btn-secondary" type="button" data-role="next">Step one tape cell</button><button class="btn btn-secondary" type="button" data-role="reset">Reset to tape start</button></div>
+      <div class="input-group"><label class="input-label" for="mixer-cipher">Transmitted five-bit cells · editable for decoding</label><textarea class="museum-input" id="mixer-cipher" data-role="cipher" rows="4" maxlength="12000" spellcheck="false" aria-describedby="mixer-cipher-note"></textarea></div>
+      <p class="mw-note" id="mixer-cipher-note">To decode independently, select Decode ciphertext and run with these cells and the matching key tape.</p>
+      <div><span class="input-label">Output symbols · controls shown by name</span><div class="output-box" data-role="readable">No ciphertext yet.</div></div>
+      <div><span class="input-label" id="mixer-recovered-label">Recovered normalized text</span><div class="output-box" data-role="recovered" aria-labelledby="mixer-recovered-label"></div></div>
+      <p class="mw-note" data-role="proof" role="status" aria-live="polite"></p>
+    </div>
+    <div class="demo-col">
+      <div class="mw-ledger"><span>Two matched tape copies</span><span data-role="step-readout">0 tape cells</span></div>
+      <p class="input-label" data-role="tape-caption"></p>
+      <div class="mw-tape-window" tabindex="0" aria-label="Scrollable key tape"><div class="mw-tape" data-role="tape"></div></div>
+      <p class="mw-note" data-role="tape-range"></p>
+      <p class="mw-path" data-role="path"></p>
+      <div class="mw-trace" tabindex="0" aria-label="Scrollable tape trace"><table class="cipher-table"><caption>Most recent ten tape operations</caption><thead><tr><th scope="col">Cell</th><th scope="col">Action</th><th scope="col">Input</th><th scope="col">Key</th><th scope="col">XOR</th><th scope="col">Emit</th></tr></thead><tbody data-role="trace"></tbody></table></div>
+      <p class="mw-note" data-role="status" role="status" aria-live="polite"></p>
+      <p class="mw-note">Tape diagrams use compact bit order 5→1, with Rockex control at the top. T43 overpunch marks symbolize destruction. Physical hole spacing, feed sprockets, and serial line timing are omitted.</p>
+    </div>
+  </div></div>
+  <noscript><p>Enable JavaScript to feed the tapes. The worked examples below explain the same operations without JavaScript.</p></noscript>
+</section>
+<div class="exhibit-layout"><div class="exhibit-main"><div class="cipher-significance"><h2>Why This Matters</h2><p>These machines move the changing key out of a rotor stack and onto paper tape. A visitor can see each data bit meet one key bit, then watch the tape move. Rockex adds a further engineering problem: how can a five-bit mixer produce ciphertext that a teleprinter can print neatly as letters?</p></div><section class="panel"><div class="panel-head"><h2 class="panel-title">Two wartime paths to tape encryption</h2></div><div class="panel-body"><p>The Australian Signals Directorate records Allied use of Rockex from 1943 onward. It combined five-bit teleprinter text with key-tape data and supported immediate decryption at the receiving end. Preparing and distributing sufficient matched tape was a major operational task. <a href="#mixer-sources">[1]</a></p><p>Australian records reproduced by Louis Kruh show the practical demands: a March 1946 proposal requested three Rockex machines for Melbourne—one for enciphering, one for deciphering, and a maintenance spare. <a href="#mixer-sources">[7]</a></p><p>Siemens T43 is documented in operator Georg Glünder’s recollection of 1944 service. His account describes paired tapes, marked starting positions, character-by-character XOR, and a punch that destroyed each used key character. <a href="#mixer-sources">[3]</a> The shared mixing principle is associated with Vernam’s telegraph system; these are distinct machines, with distinct controls and handling.</p></div></section><section class="panel"><div class="panel-head"><h2 class="panel-title">Five bits, one character</h2></div><div class="panel-body"><p>International Telegraph Alphabet No. 2 uses five code elements per character. In this display A is <code>00011</code> and the key cell D is <code>01001</code>. Their XOR is <code>01010</code>, the code for R. Repeating XOR with the same key cell recovers A. <a href="#mixer-sources">[4]</a></p><p>In T43 mode, each input cell consumes exactly one key cell. After the mix, the animation overpunches the sender’s cell. The receiving end has its own matching copy; the displayed reset lets visitors replay the mechanism for study.</p></div></section><section class="panel"><div class="panel-head"><h2 class="panel-title">Rockex: keep the printed cipher in letters</h2></div><div class="panel-body"><p>The 1954 NSA description specifies six-level key tape and a discriminator. The five data bits provide the key character. If the mix would produce a function code, Rockex emits the key letter itself, holds the plaintext character, and tries the next key cell. The receiver mixes each emitted letter with its corresponding key; a retry letter produces NUL and contributes no plaintext. <a href="#mixer-sources">[2]</a></p><p>The sixth channel carries formatting instructions and clear indicators. This exhibit includes those cells explicitly, so they advance the tape without consuming plaintext. Production tapes used larger paragraph and indicator cycles; this short teaching tape uses the illustrative indicator MUSEM and five-cell spacing.</p><div class="mw-example"><p><strong>Worked retry example:</strong> input E, key letters E A S D F. The first four mixes would be NUL, LF, SPACE, and CR, so the transmitted letters are the first four key letters. The fifth mix gives N. The transmitted string is <code>EASDN</code>; the matched receiver discards four NULs and recovers E.</p></div></div></section><section class="panel"><div class="panel-head"><h2 class="panel-title">Scope of the reconstruction</h2></div><div class="panel-body"><p>The workbench implements five-bit mixing, Rockex’s documented discriminator, explicit sixth-channel formatting, tape alignment, and the T43 read-then-overpunch sequence. It accepts letters, spaces, and line breaks. It does not emulate a full figures-shift keyboard, electrical timing, machinery, tape manufacture, or Rockex’s complete 49-group paragraph cycle.</p><p>For the transparent round trip, the decoder expects the exact transmitted cells, including the formatting shown here. A real operator could prepare a differently formatted reception tape. Historical accounts disagree about how some T43 key tapes were produced; this exhibit does not present a particular historical generator as established fact.</p><p>The mathematical one-time-pad conditions are explained in <a href="../ciphers/one-time-pad.html">Hall IX</a>. These browser controls are a model of the workflow and do not manage real communications keys.</p></div></section></div><aside class="exhibit-side" aria-label="Exhibit notes and sources"><section class="panel"><div class="panel-head"><h2 class="panel-title">What changes between the modes</h2></div><div class="panel-body"><div class="mw-model-comparison"><table class="cipher-table"><thead><tr><th scope="col">Feature</th><th scope="col">Rockex</th><th scope="col">T43</th></tr></thead><tbody><tr><th scope="row">Data operation</th><td>Five-bit XOR</td><td>Five-bit XOR</td></tr><tr><th scope="row">Key tape in model</th><td>Five data bits plus format channel</td><td>Five data bits</td></tr><tr><th scope="row">Input movement</th><td>May pause during formatting or retries</td><td>One cell for each input cell</td></tr><tr><th scope="row">Visible handling</th><td>Indicator, spacing, held characters</td><td>Used cell overpunched</td></tr></tbody></table></div></div></section><section class="panel"><div class="panel-head"><h2 class="panel-title">Sources and Further Reading</h2></div><div class="panel-body"><ol class="mw-source-list" id="mixer-sources"><li><a href="https://www.asd.gov.au/about/history/asd-stories/2022-04-01-rockex">Australian Signals Directorate: Rockex</a>. Official history and five-bit explanation.</li><li><a href="https://www.nsa.gov/portals/75/documents/news-features/declassified-documents/friedman-documents/panel-committee-board/FOLDER_331/41730189076943.pdf">NSA: Disclosure of Details of ROCKEX to the French</a>, 13/20 September 1954, enclosure §2. Primary discriminator and tape specification.</li><li><a href="https://www.cryptomuseum.com/crypto/siemens/t43/files/T43_Gluender_Pionier.pdf">Georg Glünder, <em>Als Funker und “Geheimschreiber” im Krieg 1941–1945</em></a>, 1990 reprint, p. 9 (PDF page 10). Operator’s account.</li><li><a href="https://www.itu.int/rec/T-REC-S.1/en">ITU-T S.1: International Telegraph Alphabet No. 2</a>. Code-element convention.</li><li>Christopher Smith, <a href="https://pure.coventry.ac.uk/ws/portalfiles/portal/8181360/rockex_paper_revised_2.pdf"><em>Bletchley Park and the Development of the Rockex Cipher Systems: Building a Technocratic Culture, 1941–1945</em></a>, <em>War in History</em> 24(2), 2017, pp. 176–194. Open author manuscript.</li><li><a href="https://www.cryptomuseum.com/crypto/uk/rockex/">Crypto Museum: Rockex</a> and <a href="https://www.cryptomuseum.com/crypto/siemens/t43/index.htm">Siemens T43</a>. Photographs, restoration context, and documentary leads.</li><li>Louis Kruh, <em>British Rockex Cipher Machines</em>, <em>Cryptologia</em> 11(4), 1987, pp. 245–247. Museum reading record CM302.</li></ol></div></section></aside></div>
+<section class="related-exhibits"><h2 class="related-exhibits__heading">Related Exhibits</h2><div class="related-exhibits__grid"><a href="../ciphers/vernam.html" class="related-card"><span class="related-card__number">Related</span><span class="related-card__name">Vernam Cipher</span><span class="related-card__tag">The telegraphic mixing principle</span></a><a href="../ciphers/one-time-pad.html" class="related-card"><span class="related-card__number">Related</span><span class="related-card__name">One-Time Pad</span><span class="related-card__tag">The conditions behind perfect secrecy</span></a><a href="../ciphers/hebern.html" class="related-card"><span class="related-card__number">Related</span><span class="related-card__name">Hebern Electric Code Machine</span><span class="related-card__tag">Compare a key carried inside a rotor</span></a></div></section>
+<div class="hall-nav"><a href="../ciphers/hebern.html" class="hall-nav-link"><span class="hall-nav-dir">← Previous workbench</span><span class="hall-nav-name">Hebern Electric Code Machine</span></a><a href="../halls/machines.html" class="hall-nav-link next"><span class="hall-nav-dir">Explore</span><span class="hall-nav-name">Hall VII</span></a></div>
+</main>
+<footer></footer>
+<script src="../js/trust-labels.js"></script>
+<script src="../js/demo-loader.min.js"></script>
+<script src="../js/machine-ciphers.js"></script>
+<script src="../js/machine-workbenches.js"></script>
+<script src="../js/nav.js" defer></script>
+</body>
+</html>

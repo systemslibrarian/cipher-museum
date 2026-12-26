@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hebern Electric Code Machine — The Cipher Museum</title>
+  <meta name="description" content="Trace an early reciprocal Hebern rotor, watch output-before-stepping, and decode with the same setting. A sourced teaching model with explicitly illustrative wiring.">
+  <meta property="og:title" content="Hebern Electric Code Machine — The Cipher Museum">
+  <meta property="og:description" content="Trace an early reciprocal Hebern rotor, watch output-before-stepping, and decode with the same setting. A sourced teaching model with explicitly illustrative wiring.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ciphermuseum.com/ciphers/hebern.html">
+  <meta property="og:image" content="https://ciphermuseum.com/images/og/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Cipher Museum — an interactive history of encryption">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Hebern Electric Code Machine — The Cipher Museum">
+  <meta name="twitter:description" content="Trace an early reciprocal Hebern rotor, watch output-before-stepping, and decode with the same setting. A sourced teaching model with explicitly illustrative wiring.">
+  <meta name="twitter:image" content="https://ciphermuseum.com/images/og/og-default.png">
+  <meta name="theme-color" content="#0a0a0f">
+  <link rel="canonical" href="https://ciphermuseum.com/ciphers/hebern.html">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="stylesheet" href="../css/museum.css">
+  <link rel="stylesheet" href="../css/machine-workbenches.css">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<nav class="museum-nav" aria-label="Primary">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <svg class="nav-logo-icon" viewBox="0 0 32 32" fill="none">
+        <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="1.5"/>
+        <circle cx="16" cy="16" r="8" stroke="currentColor" stroke-width="1"/>
+        <circle cx="16" cy="16" r="2" fill="currentColor"/>
+      </svg>
+      <span class="nav-logo-text">The Cipher Museum</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="../museum-map.html">Explore</a></li>
+      <li><a href="../timeline.html">Timeline</a></li>
+      <li><a href="../learn.html">Learn</a></li>
+      <li><a href="../cipher-corpus.html">Cipher Corpus</a></li>
+      <li><a href="../cryptanalysis.html">Cryptanalysis</a></li>
+      <li><a href="../challenges.html">Challenges</a></li>
+      <li><a href="../lab/workbench.html">Lab</a></li>
+      <li><a href="../search.html">Search</a></li>
+    </ul>
+  </div>
+</nav>
+<main id="main-content" tabindex="-1">
+<div class="page-hero" data-exhibit="177" data-cipher="hebern" data-hall="machines">
+  <div class="breadcrumb"><a href="../index.html">Entrance</a><span>›</span><a href="../halls/machines.html">Hall VII: Mechanical Cipher Machines</a><span>›</span>Hebern Electric Code Machine</div>
+  <div class="page-meta"><span class="page-num">Exhibit 177 of 184</span><span class="badge era-wwii">Early rotor era · 1921–1924</span></div>
+  <h1 class="page-title">Hebern Electric Code Machine</h1>
+  <div class="trust-label-wrap"><a class="trust-label trust-label--historical" href="../museum-map.html#trust-labels" title="Obsolete or historical system; notes distinguish cryptanalysis from capture or other operational compromise." aria-label="Trust label: Historical Only. Obsolete or historical system; notes distinguish cryptanalysis from capture or other operational compromise."><svg class="trust-label__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h11v12a2 2 0 0 0 2 2H6a3 3 0 0 1-3-3V7z"/><path d="M16 5a2 2 0 0 1 2 2v8h3a0 0 0 0 1 0 0v2a2 2 0 0 1-2 2"/></svg><span class="trust-label__text">Historical Only</span></a></div>
+  <p class="page-tagline">Watch electricity turn a moving alphabet into an automatic cipher</p>
+  <p class="exhibit-status-note">Early single-rotor teaching model with invented reciprocal wiring; the later multi-rotor patent is a distinct design.</p>
+  <div class="exhibit-facts"><div class="fact"><span class="fact-label">Inventor</span><span class="fact-value">Edward H. Hebern</span></div><div class="fact"><span class="fact-label">Model</span><span class="fact-value">Early reciprocal single rotor</span></div><div class="fact"><span class="fact-label">Motion</span><span class="fact-value">One step after each letter</span></div><div class="fact"><span class="fact-label">Key</span><span class="fact-value">Wiring and starting position</span></div></div>
+</div>
+
+<section class="demo-section" data-machine-workbench="hebern" aria-label="Hebern single-rotor workbench">
+  <div class="demo-panel"><div class="demo-head"><h2 class="demo-title">One keypress, one visible circuit</h2></div>
+  <div class="demo-body">
+    <div class="demo-col">
+      <div class="input-group"><label class="input-label" for="hebern-message">Plaintext</label><textarea class="museum-input" id="hebern-message" data-role="message" rows="3" maxlength="1000" aria-describedby="hebern-normalization">MEET AT THE LIBRARY</textarea></div>
+      <p class="mw-note" id="hebern-normalization">Letters become A–Z; accents, spaces, punctuation, and digits are removed. The round trip recovers this normalized stream.</p>
+      <div><span class="input-label">Normalized message</span><div class="mw-normalized" data-role="normalized"></div></div>
+      <div class="input-group"><label class="input-label" for="hebern-position">Starting rotor position</label><select class="museum-input" id="hebern-position" data-role="position" aria-describedby="hebern-key-note"></select></div>
+      <details><summary>Inspect or replace the teaching wiring</summary><div class="input-group"><label class="input-label" for="hebern-wiring">Contacts A–Z connect to these 26 letters</label><input class="museum-input" id="hebern-wiring" data-role="wiring" maxlength="26" spellcheck="false" autocomplete="off" aria-describedby="hebern-key-note"></div><p class="mw-note" id="hebern-key-note">Default demonstration pairs: AQ BW CE DR FT GY HU IO JP KS LX MZ NV. These are an invented teaching key. Every letter must occur once in a reciprocal pair.</p></details>
+      <div class="btn-group"><button class="btn btn-primary" type="button" data-role="run">Run message</button><button class="btn btn-secondary" type="button" data-role="next">Step one keypress</button><button class="btn btn-secondary" type="button" data-role="reset">Reset</button></div>
+      <div class="input-group"><label class="input-label" for="hebern-output">Ciphertext · editable for decoding</label><textarea class="museum-input" id="hebern-output" data-role="output" rows="3" maxlength="1600" spellcheck="false"></textarea></div>
+      <button class="btn btn-secondary" type="button" data-role="decode">Reset rotor &amp; decode ciphertext</button>
+      <div><span class="input-label" id="hebern-recovered-label">Recovered normalized text</span><div class="output-box" data-role="recovered" aria-labelledby="hebern-recovered-label"></div></div>
+      <p class="mw-note" data-role="proof" role="status" aria-live="polite"></p>
+    </div>
+    <div class="demo-col">
+      <div class="mw-ledger"><span>Next position <strong data-role="position-readout">A</strong></span><span data-role="step-readout">0 keypresses</span></div>
+      <svg class="mw-rotor" data-role="rotor" viewBox="0 0 320 320" role="img" aria-label="Rotor contacts and the current reciprocal path"></svg>
+      <p class="mw-note">Outer letters are the fixed endplate. Small inner letters are rotor contacts. The ring above shows the position used for the selected keypress; the readout shows the next position.</p>
+      <p class="mw-path" data-role="path"></p>
+      <div class="mw-trace" tabindex="0" aria-label="Scrollable Hebern trace"><table class="cipher-table"><caption>Most recent ten keypresses</caption><thead><tr><th scope="col">Press</th><th scope="col">In</th><th scope="col">Before</th><th scope="col">Rotor pair</th><th scope="col">Out</th><th scope="col">After</th></tr></thead><tbody data-role="trace"></tbody></table></div>
+      <p class="mw-note" data-role="status" role="status" aria-live="polite"></p>
+    </div>
+  </div></div>
+  <noscript><p>Enable JavaScript to operate the rotor. The worked example below describes one keypress without JavaScript.</p></noscript>
+</section>
+<div class="exhibit-layout"><div class="exhibit-main"><div class="cipher-significance"><h2>Why This Matters</h2><p>A cipher disk changes a substitution by turning a wheel. Hebern made electrical contacts carry that substitution from a keyboard to an output device, then arranged for the wheel to move automatically. This exhibit makes the ordering visible: produce the letter first, then advance the rotor.</p></div><section class="panel"><div class="panel-head"><h2 class="panel-title">The early machine and the later patent</h2></div><div class="panel-body"><p>The NSA’s declassified description identifies a single rotor with 26 contacts on each face, reciprocal wiring, and one step between letters. It cites patent <a href="https://patents.google.com/patent/US1510441A/en">US 1,510,441</a>, filed on 31 March 1921 and granted on 30 September 1924. A keyboard completed a circuit through the rotor to a solenoid-operated typewriter. <a href="#hebern-sources">[1]</a></p><p>The later <a href="https://patents.google.com/patent/US1683072A/en">US 1,683,072</a>, granted on 4 September 1928, describes multiple code wheels and a switch that reverses the current path for decoding. Its opening specification expressly distinguishes its noncomplementary substitutions from the earlier reciprocal arrangement. <a href="#hebern-sources">[2]</a></p></div></section><section class="panel"><div class="panel-head"><h2 class="panel-title">Follow a keypress</h2></div><div class="panel-body"><ol><li>The keyboard selects a fixed input contact.</li><li>The rotor’s current position brings one internal contact under it.</li><li>A wire carries current to its paired contact, which selects the output letter.</li><li>Current is cut off and the rotor advances one of its 26 positions.</li></ol><p>Our teaching rotor pairs A with Q. At starting position A, an A keypress therefore outputs Q; the next position becomes B. At starting position B, A meets rotor contact B, wired to W; the fixed output is V. These are checks of the displayed teaching key, not historical intercepted messages.</p></div></section><section class="panel"><div class="panel-head"><h2 class="panel-title">Why the same operation decodes</h2></div><div class="panel-body"><p>Each wire pair works in both directions. Reset the rotor to the same starting position, keep the same reciprocal wiring, and type the ciphertext: each corresponding keypress follows the reciprocal substitution and returns the normalized plaintext. Starting from the final position instead would use a different sequence of substitutions.</p><p>The original description reports automatic five-letter ciphertext grouping. Those spaces are presentation marks; the machine did not restore the original word divisions. <a href="#hebern-sources">[1]</a></p></div></section><section class="panel"><div class="panel-head"><h2 class="panel-title">What this model represents</h2></div><div class="panel-body"><p>The interactive implements the early single-rotor mechanism and its output-then-step order. The default 13 wire pairs are explicitly a teaching construction. They are not asserted to be a recovered service rotor. The drawing abstracts the endplates, wires, ratchet, and typewriter into one circuit view.</p><p>It does not emulate the later five-rotor machine, its selector switch, historical key distribution, or every Hebern variant. Hebern belongs among the early rotor inventors; this exhibit does not use a categorical “first rotor machine” claim.</p></div></section></div><aside class="exhibit-side" aria-label="Exhibit notes and sources"><section class="panel"><div class="panel-head"><h2 class="panel-title">Two models, two decoding arrangements</h2></div><div class="panel-body"><div class="mw-model-comparison"><table class="cipher-table"><thead><tr><th scope="col">Model</th><th scope="col">Decoding</th></tr></thead><tbody><tr><th scope="row">Early single rotor</th><td>Reciprocal pairs; same operation after resetting</td></tr><tr><th scope="row">1928 patent</th><td>Multiple rotors; reversed electrical path selected by a switch</td></tr></tbody></table></div></div></section><section class="panel"><div class="panel-head"><h2 class="panel-title">Sources and Further Reading</h2></div><div class="panel-body"><ol class="mw-source-list" id="hebern-sources"><li><a href="https://www.nsa.gov/portals/75/documents/news-features/declassified-documents/friedman-documents/patent-equipment/FOLDER_116/41762849080198.pdf">NSA Friedman Collection, A27361B: Hebern Electric Code Machine</a>, pp. 1–2. Primary description for the interactive.</li><li><a href="https://patents.google.com/patent/US1683072A/en">Edward H. Hebern, US1683072A</a>, granted 4 September 1928. Later multi-rotor design.</li><li><a href="https://americanhistory.si.edu/collections/object/nmah_763313">Smithsonian National Museum of American History: Hebern cipher machine</a>. Collection context.</li><li>Peter Zilahy Ingerman, <em>Two Hebern Cryptographic Machines</em>, <em>Cryptologia</em> 29(2), 2005. Museum reading record CM1149; documents two later surviving machines.</li></ol></div></section></aside></div>
+<section class="related-exhibits"><h2 class="related-exhibits__heading">Related Exhibits</h2><div class="related-exhibits__grid"><a href="../ciphers/alberti-disk.html" class="related-card"><span class="related-card__number">Related</span><span class="related-card__name">Alberti Disk</span><span class="related-card__tag">Turn a substitution by hand</span></a><a href="../ciphers/enigma.html" class="related-card"><span class="related-card__number">Related</span><span class="related-card__name">Enigma</span><span class="related-card__tag">Compare a different rotor architecture</span></a><a href="../ciphers/rockex-t43.html" class="related-card"><span class="related-card__number">Related</span><span class="related-card__name">Rockex &amp; Siemens T43</span><span class="related-card__tag">Follow a key stored on paper tape</span></a></div></section>
+<div class="hall-nav"><a href="../halls/machines.html" class="hall-nav-link"><span class="hall-nav-dir">Return to hall</span><span class="hall-nav-name">Hall VII</span></a><a href="../ciphers/rockex-t43.html" class="hall-nav-link next"><span class="hall-nav-dir">Next workbench →</span><span class="hall-nav-name">Rockex &amp; Siemens T43</span></a></div>
+</main>
+<footer></footer>
+<script src="../js/trust-labels.js"></script>
+<script src="../js/demo-loader.min.js"></script>
+<script src="../js/machine-ciphers.js"></script>
+<script src="../js/machine-workbenches.js"></script>
+<script src="../js/nav.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+/* Shared, scoped presentation for the ACA teaching workbenches. */
+[data-aca-demo] { scroll-margin-top: 6rem; }
+[data-aca-demo] .demo-col { min-width: 0; }
+[data-aca-demo] .demo-body { align-items: start; }
+[data-aca-demo] .aca-trace-body { display: block; padding-top: 0; }
+[data-aca-demo] fieldset { min-width: 0; margin: 1rem 0; padding: 1rem; border: 1px solid var(--s4, #373746); border-radius: 6px; }
+[data-aca-demo] fieldset[hidden] { display: none; }
+[data-aca-demo] legend { padding: 0 .4rem; font-weight: 600; }
+[data-aca-demo] select.museum-input { width: 100%; }
+[data-aca-demo] input:disabled { opacity: .55; }
+[data-aca-demo] .aca-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+[data-aca-demo] .aca-fields--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+[data-aca-demo] .aca-note { color: var(--tx2, #b9b9c5); font-size: .88rem; line-height: 1.65; margin: .7rem 0; }
+[data-aca-demo] .aca-status { min-height: 2.8em; line-height: 1.5; color: var(--gold, #d4af70); }
+[data-aca-demo] .aca-status--error { color: #ffb5aa; }
+[data-aca-demo] .output-box, [data-aca-demo] .aca-stream { white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; max-height: 20rem; overflow-y: auto; }
+[data-aca-demo] .aca-stream { font: .92rem/1.65 var(--fm, monospace); padding: .65rem; border: 1px solid var(--s4, #373746); border-radius: 4px; }
+[data-aca-demo] .aca-scroll { overflow-x: auto; margin: 1rem 0; max-width: 100%; }
+[data-aca-demo] .aca-alphabet-table td { white-space: nowrap; font-family: var(--fm, monospace); letter-spacing: .08em; }
+[data-aca-demo] summary { cursor: pointer; padding: .6rem 0; }
+[data-aca-demo] .btn-group { flex-wrap: wrap; }
+[data-aca-demo] .btn:disabled { opacity: .5; cursor: default; }
+@media (max-width: 560px) {
+  [data-aca-demo] .aca-fields, [data-aca-demo] .aca-fields--two { grid-template-columns: 1fr; }
+  [data-aca-demo] .btn-group > .btn { width: 100%; }
+}

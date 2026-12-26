@@ -381,6 +381,7 @@ const DEMO_WIRING = {
 // Pages carrying a data-cipher that demo-loader deliberately does NOT configure,
 // because the page hand-builds its own widget.
 const BESPOKE_DEMOS = new Set([
+  'hebern.html', 'rockex-t43.html', 'floradora.html', // Dedicated source-vector and DOM suites.
   'bach-motif.html', 'cicada-3301.html', 'dagapeyeff.html', 'dancing-men.html', 'dorabella.html',
   'egyptian-substitution.html', 'freemason-pigpen.html', 'gold-bug.html', 'histiaeus-tattoo.html',
   'krypto-arg.html', 'mccormick.html', 'mit-mystery-hunt.html', 'phaistos-disc.html',
