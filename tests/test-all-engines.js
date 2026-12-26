@@ -442,7 +442,17 @@ for (const file of htmlFiles) {
   if (hasDemoSection) hasDemo++;
   if (hasLoader) hasScripts++;
 
-  // Every exhibit should at least load demo-loader.js for sources
+  // Naibbe's explicit standalone requirement embeds its runtime and sources.
+  // Validate that contract instead of requiring a blocked external script.
+  // Its independent functional checks are registered in tests/run-all.js.
+  if (file === 'naibbe.html') {
+    assert(`${file}: embeds the cipher engine and workbench`,
+      /<script id="naibbe-core">/.test(content) && /<script id="naibbe-app">/.test(content));
+    assert(`${file}: keeps computation local with no external runtime`,
+      /connect-src 'none'/.test(content) && !/<script\b[^>]*\bsrc=/.test(content));
+    continue;
+  }
+  // Shared-loader exhibits receive their common runtime and source cards.
   assert(`${file}: loads demo-loader.js`, hasLoader,
     hasLoader ? '' : 'missing <script src="demo-loader.js">');
 }
