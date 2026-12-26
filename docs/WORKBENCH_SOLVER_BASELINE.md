@@ -6,7 +6,8 @@ the ciphertext. It never sees a key, a plaintext or a note.
 
 ## Results
 
-All 30 `blind` records of each type, run once after the method was fixed:
+All 30 `blind` records of each type, run once after the method was fixed
+(Quagmire IV was run a second time with a revised search; see below):
 
 | `cipher_type` | Solved exactly | Letters right | Fragments recovered |
 |---|---:|---:|---:|
@@ -15,7 +16,7 @@ All 30 `blind` records of each type, run once after the method was fixed:
 | `quagmire_i` | 26/30 | 99.6% | 97.1% |
 | `quagmire_ii` | 29/30 | 97.2% | 96.7% |
 | `quagmire_iii` | 25/30 | 84.5% | 83.3% |
-| `quagmire_iv` | 2/30 | 22.7% | 10.6% |
+| `quagmire_iv` | 12/30 | 61.0% | 47.7% |
 | `gromark` | 30/30 | 100.0% | 100.0% |
 | `ragbaby` | 30/30 | 100.0% | 100.0% |
 | `hebern` | 30/30 | 100.0% | 100.0% |
@@ -39,7 +40,8 @@ including every failure.
 | Cipher | Method |
 |---|---|
 | Pollux, Morbit | Tries every key and drops each one as soon as it cannot be Morse. |
-| Quagmire I–IV | Estimates the period, then searches keyword-style alphabets. Each column's shift is set by letter frequency. |
+| Quagmire I–III | Estimates the period, then searches keyword-style alphabets. Each column's shift is set by letter frequency. |
+| Quagmire IV | The same alphabets, searched by 12 chains at fixed temperatures that trade states (parallel tempering). The score also rewards English-like column frequencies, and the shortest of the near-tied periods is tried first. |
 | Gromark | Rebuilds the running key from the public primer, then searches the mixed alphabet. |
 | Ragbaby | Every shift is known from word and letter positions, so only the 24-letter alphabet is searched. |
 | Hebern | Searches the 13 wire pairs. |
@@ -58,8 +60,15 @@ before these records existed. No corpus record is in it.
 - Both splits are published. "Blind" means not used while developing the
   solver, not secret. The message lengths were rebalanced across the splits
   after a first blind run; the solver was not changed between the two runs.
-- Quagmire IV has two unknown alphabets, and most messages of this length defeat
-  this step budget. A better search should beat it.
+- Quagmire IV was solved by a revised search. The first version solved 2 of 30
+  blind records. The revision was developed on the public split only, then
+  run once on the blind records. Seeing the first blind score did influence
+  the decision to improve this cipher. Quagmire I–III were rerun afterwards and
+  gave identical results.
+- Quagmire IV still fails on most messages whose two keywords hold 14 or more
+  distinct letters between them. On those public failures, the true key always
+  scores far above what the search found, so the search, not the scoring, is
+  what falls short.
 - Rockex, Siemens T43 and Floradora are not attacked. Their records use one-time
   keys, so ciphertext alone cannot identify the message.
 

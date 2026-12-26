@@ -8,9 +8,13 @@
  *   node scripts/evaluate-workbench-solver.js --check   replay the first two per type
  *   node scripts/evaluate-workbench-solver.js --check --full   replay every record
  *   node scripts/evaluate-workbench-solver.js --types pollux,morbit --partial FILE
+ *   node scripts/evaluate-workbench-solver.js --types quagmire_iv --part 1/3 --partial FILE
+ *   node scripts/evaluate-workbench-solver.js --merge FILE,FILE
  *
  * The solver receives only cipher_type and ciphertext. Development used the
- * "public" split; the blind split was run after the method was fixed. Both
+ * "public" split; the blind split was run after the method was fixed. Quagmire
+ * IV was revised on the public split after its first blind run, then run once
+ * more; docs/WORKBENCH_SOLVER_BASELINE.md says so beside its result. Both
  * splits are published, so this is a baseline and not a secret held-out test.
  */
 
@@ -84,7 +88,11 @@ function main() {
   const merge = option('--merge');
   const rows = merge
     ? order(merge.split(',').flatMap(file => JSON.parse(fs.readFileSync(file, 'utf8'))))
-    : order(all.filter(r => types.includes(r.cipher_type)).map(measure));
+    : order(all.filter(r => types.includes(r.cipher_type)).filter((_, i) => {
+      // --part k/n takes every nth chosen record, so slow types can run in parallel
+      const part = option('--part'); if (!part) return true;
+      const [k, n] = part.split('/').map(Number); return i % n === k - 1;
+    }).map(measure));
   const partial = option('--partial');
   if (partial) { fs.writeFileSync(partial, JSON.stringify(rows)); return; }
   if (rows.length !== supportedTypes.length * 30) throw new Error('A report needs every blind record of every supported type');

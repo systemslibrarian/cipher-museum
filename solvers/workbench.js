@@ -99,6 +99,36 @@ function anneal(problem, { restarts, steps, hot = 8, cold = 0.3, seed = 9, enoug
   }
   return { state: best, score: bestScore };
 }
+/**
+ * Parallel tempering: several annealing chains at fixed temperatures, with
+ * neighbours trading states now and then so a good state found while hot can
+ * settle where it is cold. Same problem interface as anneal().
+ */
+function temper(problem, { replicas, steps, low, high, restarts = 1, seed = 9, enough = Infinity, every = 10 }) {
+  const random = rng(seed), heat = Array.from({ length: replicas }, (_, k) => low * (high / low) ** (k / (replicas - 1)));
+  let best = null, bestScore = -Infinity;
+  for (let r = 0; r < restarts && bestScore < enough; r++) {
+    const state = Array.from({ length: replicas }, () => problem.start(random)), score = state.map(problem.score);
+    for (let i = 0; i < steps && bestScore < enough; i++) {
+      for (let k = 0; k < replicas; k++) {
+        const undo = problem.move(state[k], random), next = problem.score(state[k]);
+        if (next >= score[k] || random() < Math.exp((next - score[k]) / heat[k])) {
+          score[k] = next;
+          if (next > bestScore) { bestScore = next; best = structuredClone(state[k]); }
+        } else undo();
+      }
+      if (i % every === 0) for (let k = 0; k + 1 < replicas; k++) {
+        const a = (score[k + 1] - score[k]) * (1 / heat[k] - 1 / heat[k + 1]);
+        if (a >= 0 || random() < Math.exp(a)) {
+          [state[k], state[k + 1]] = [state[k + 1], state[k]];
+          [score[k], score[k + 1]] = [score[k + 1], score[k]];
+        }
+      }
+    }
+  }
+  return { state: best, score: bestScore };
+}
+
 const swapUndo = (a, i, j) => { const t = a[i]; a[i] = a[j]; a[j] = t; return () => { const u = a[i]; a[i] = a[j]; a[j] = u; }; };
 function randomSwap(a, random) {
   const i = Math.floor(random() * a.length);
@@ -204,9 +234,13 @@ function periodRanking(c, longest = 12) {
     return { period, ic: sum / period };
   }).sort((a, b) => b.ic - a.ic);
 }
-function likelyPeriods(c) {
+function likelyPeriods(c, shortestFirst = false) {
   const ranked = periodRanking(c), top = ranked[0].ic;
   // A multiple of the true period scores about as well, so try shorter near-ties too.
+  if (shortestFirst) { // a tighter tie, tried first: the slower Quagmire IV search can afford fewer wrong guesses
+    const tied = ranked.filter(r => r.ic > top - 0.004).map(r => r.period).sort((a, b) => a - b);
+    return [...new Set([tied[0], ranked[0].period, ranked[1].period])].slice(0, 2);
+  }
   const close = ranked.filter(r => r.ic > top - 0.006).map(r => r.period).sort((a, b) => a - b);
   return [...new Set([ranked[0].period, close[0], ranked[1].period, ranked[2].period])].slice(0, 3);
 }
@@ -216,13 +250,14 @@ function quagmire(variant) {
     const c = codes(text), n = c.length, plain = new Uint8Array(n);
     const P = expand([], 26, new Uint8Array(26)), C = expand([], 26, new Uint8Array(26)), where = new Uint8Array(26);
     let best = { score: -Infinity };
-    for (const period of likelyPeriods(c)) {
+    for (const period of likelyPeriods(c, variant === 'IV')) {
       const columns = Array.from({ length: period }, (_, k) => {
         const counts = new Map();
         for (let i = k; i < n; i += period) counts.set(c[i], (counts.get(c[i]) || 0) + 1);
         return { letter: Uint8Array.from(counts.keys()), count: Uint8Array.from(counts.values()) };
       });
       const shift = new Uint8Array(period), weight = new Float32Array(52);
+      let fit = 0; // how English-like the column letter frequencies are
       // p[i] = P[ position of c[i] in C, minus the shift of its column ].
       // For given alphabets, each column's shift is the one whose letter
       // frequencies look most like English, so only the alphabets are searched.
@@ -231,6 +266,7 @@ function quagmire(variant) {
         if (keyedCipher) expand(s.cipher, 26, C);
         const source = same ? P : C;
         for (let i = 0; i < 26; i++) { where[source[i]] = i; weight[i] = weight[i + 26] = UNI[P[i]]; }
+        fit = 0;
         if (fixed) shift.set(fixed);
         else for (let k = 0; k < period; k++) {
           let top = -Infinity;
@@ -240,6 +276,7 @@ function quagmire(variant) {
             for (let j = 0; j < letter.length; j++) sum += count[j] * weight[where[letter[j]] - turn + 26];
             if (sum > top) { top = sum; shift[k] = turn; }
           }
+          fit += top;
         }
         for (let i = 0, k = 0; i < n; i++) {
           const at = where[c[i]] - shift[k]; plain[i] = P[at < 0 ? at + 26 : at];
@@ -249,10 +286,14 @@ function quagmire(variant) {
       };
       const enough = ENGLISH * (n - 3);
       const moveAlphabet = (s, random) => movePrefix(keyedPlain && (!keyedCipher || random() < 0.5) ? s.plain : s.cipher, 26, random);
-      const found = anneal({
-        start: random => ({ plain: startPrefix(26, random), cipher: startPrefix(26, random) }),
-        score: s => quadScore(decrypt(s)), move: moveAlphabet
-      }, { restarts: variant === 'III' ? 20 : variant === 'IV' ? 16 : 8, steps: 30000, hot: 10, cold: 0.6, seed: 100 + period, enough });
+      const start = random => ({ plain: startPrefix(26, random), cipher: startPrefix(26, random) });
+      // Two unknown alphabets defeat a single cooling run, so Quagmire IV adds
+      // the column-frequency fit to the score and tempers chains at fixed heat.
+      const found = variant === 'IV'
+        ? temper({ start, score: s => quadScore(decrypt(s)) + 3 * fit, move: moveAlphabet },
+          { replicas: 12, steps: 60000, low: 5 * n / 250, high: 14 * n / 250, restarts: 2, seed: 100 + period, enough })
+        : anneal({ start, score: s => quadScore(decrypt(s)), move: moveAlphabet },
+          { restarts: variant === 'III' ? 20 : 8, steps: 30000, hot: 10, cold: 0.6, seed: 100 + period, enough });
       // Short columns can fool the frequency fit, so finish with free shifts.
       decrypt(found.state);
       const fitted = { ...found.state, shift: shift.slice() };

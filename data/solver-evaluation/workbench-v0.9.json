@@ -3,7 +3,7 @@
   "corpus": "public/corpus/v0.9/additions.jsonl",
   "split": "blind",
   "inputs": {
-    "solver": "43054289c3f011ca816d4155817f43de200f7ee25fa9cc9bd002536417182716",
+    "solver": "5f7d53daba9270206b6acb90071d526c8ce6462bf5c3daea6f512f582920a746",
     "language_model": "5d7b3680d6671e49fa407d2db8020147a457c432e6730ab610902f87c7935f2e",
     "additions": "b5ba0417aa2bde6f3b7a214691ad5cb467817a7a223c39113ad2449a89e23963"
   },
@@ -57,9 +57,9 @@
     {
       "cipher_type": "quagmire_iv",
       "records": 30,
-      "exact": 2,
-      "mean_letter_accuracy": 0.2268,
-      "mean_fragment_recovery": 0.1058
+      "exact": 12,
+      "mean_letter_accuracy": 0.6096,
+      "mean_fragment_recovery": 0.4766
     },
     {
       "cipher_type": "gromark",
@@ -1310,15 +1310,7 @@
       "cipher_type": "quagmire_iv",
       "letters": 168,
       "exact": false,
-      "letter_accuracy": 0.1071,
-      "fragment_recovery": 0
-    },
-    {
-      "id": "v09-quagmire-iv-072",
-      "cipher_type": "quagmire_iv",
-      "letters": 181,
-      "exact": false,
-      "letter_accuracy": 0.1105,
+      "letter_accuracy": 0.2321,
       "fragment_recovery": 0
     },
     {
@@ -1326,15 +1318,7 @@
       "cipher_type": "quagmire_iv",
       "letters": 166,
       "exact": false,
-      "letter_accuracy": 0.0904,
-      "fragment_recovery": 0
-    },
-    {
-      "id": "v09-quagmire-iv-074",
-      "cipher_type": "quagmire_iv",
-      "letters": 169,
-      "exact": false,
-      "letter_accuracy": 0.1124,
+      "letter_accuracy": 0.0723,
       "fragment_recovery": 0
     },
     {
@@ -1342,79 +1326,39 @@
       "cipher_type": "quagmire_iv",
       "letters": 151,
       "exact": false,
-      "letter_accuracy": 0.0861,
-      "fragment_recovery": 0
-    },
-    {
-      "id": "v09-quagmire-iv-076",
-      "cipher_type": "quagmire_iv",
-      "letters": 177,
-      "exact": true,
-      "letter_accuracy": 1,
-      "fragment_recovery": 1
+      "letter_accuracy": 0.8742,
+      "fragment_recovery": 0.4028
     },
     {
       "id": "v09-quagmire-iv-077",
       "cipher_type": "quagmire_iv",
       "letters": 204,
       "exact": false,
-      "letter_accuracy": 0.0931,
-      "fragment_recovery": 0
-    },
-    {
-      "id": "v09-quagmire-iv-078",
-      "cipher_type": "quagmire_iv",
-      "letters": 231,
-      "exact": false,
-      "letter_accuracy": 0.0866,
+      "letter_accuracy": 0.1029,
       "fragment_recovery": 0
     },
     {
       "id": "v09-quagmire-iv-079",
       "cipher_type": "quagmire_iv",
       "letters": 224,
-      "exact": false,
-      "letter_accuracy": 0.183,
-      "fragment_recovery": 0
-    },
-    {
-      "id": "v09-quagmire-iv-080",
-      "cipher_type": "quagmire_iv",
-      "letters": 220,
-      "exact": false,
-      "letter_accuracy": 0.0273,
-      "fragment_recovery": 0
+      "exact": true,
+      "letter_accuracy": 1,
+      "fragment_recovery": 1
     },
     {
       "id": "v09-quagmire-iv-081",
       "cipher_type": "quagmire_iv",
       "letters": 213,
       "exact": false,
-      "letter_accuracy": 0.0516,
+      "letter_accuracy": 0.0751,
       "fragment_recovery": 0
-    },
-    {
-      "id": "v09-quagmire-iv-082",
-      "cipher_type": "quagmire_iv",
-      "letters": 240,
-      "exact": false,
-      "letter_accuracy": 0.9833,
-      "fragment_recovery": 0.8627
     },
     {
       "id": "v09-quagmire-iv-083",
       "cipher_type": "quagmire_iv",
       "letters": 208,
       "exact": false,
-      "letter_accuracy": 0.1298,
-      "fragment_recovery": 0
-    },
-    {
-      "id": "v09-quagmire-iv-084",
-      "cipher_type": "quagmire_iv",
-      "letters": 227,
-      "exact": false,
-      "letter_accuracy": 0.3172,
+      "letter_accuracy": 0.0721,
       "fragment_recovery": 0
     },
     {
@@ -1422,15 +1366,7 @@
       "cipher_type": "quagmire_iv",
       "letters": 228,
       "exact": false,
-      "letter_accuracy": 0.0614,
-      "fragment_recovery": 0
-    },
-    {
-      "id": "v09-quagmire-iv-086",
-      "cipher_type": "quagmire_iv",
-      "letters": 266,
-      "exact": false,
-      "letter_accuracy": 0.1391,
+      "letter_accuracy": 0.1096,
       "fragment_recovery": 0
     },
     {
@@ -1442,92 +1378,44 @@
       "fragment_recovery": 0
     },
     {
-      "id": "v09-quagmire-iv-088",
-      "cipher_type": "quagmire_iv",
-      "letters": 259,
-      "exact": false,
-      "letter_accuracy": 0.0116,
-      "fragment_recovery": 0
-    },
-    {
       "id": "v09-quagmire-iv-089",
       "cipher_type": "quagmire_iv",
       "letters": 284,
-      "exact": false,
-      "letter_accuracy": 0.1901,
-      "fragment_recovery": 0
-    },
-    {
-      "id": "v09-quagmire-iv-090",
-      "cipher_type": "quagmire_iv",
-      "letters": 262,
-      "exact": false,
-      "letter_accuracy": 0.0649,
-      "fragment_recovery": 0
+      "exact": true,
+      "letter_accuracy": 1,
+      "fragment_recovery": 1
     },
     {
       "id": "v09-quagmire-iv-091",
       "cipher_type": "quagmire_iv",
       "letters": 266,
-      "exact": false,
-      "letter_accuracy": 0.8684,
-      "fragment_recovery": 0.3127
-    },
-    {
-      "id": "v09-quagmire-iv-092",
-      "cipher_type": "quagmire_iv",
-      "letters": 276,
-      "exact": false,
-      "letter_accuracy": 0.0833,
-      "fragment_recovery": 0
+      "exact": true,
+      "letter_accuracy": 1,
+      "fragment_recovery": 1
     },
     {
       "id": "v09-quagmire-iv-093",
       "cipher_type": "quagmire_iv",
       "letters": 273,
       "exact": false,
-      "letter_accuracy": 0.0476,
-      "fragment_recovery": 0
-    },
-    {
-      "id": "v09-quagmire-iv-094",
-      "cipher_type": "quagmire_iv",
-      "letters": 281,
-      "exact": false,
-      "letter_accuracy": 0.3488,
+      "letter_accuracy": 0.1648,
       "fragment_recovery": 0
     },
     {
       "id": "v09-quagmire-iv-095",
       "cipher_type": "quagmire_iv",
       "letters": 317,
-      "exact": false,
-      "letter_accuracy": 0.0568,
-      "fragment_recovery": 0
-    },
-    {
-      "id": "v09-quagmire-iv-096",
-      "cipher_type": "quagmire_iv",
-      "letters": 309,
-      "exact": false,
-      "letter_accuracy": 0.0485,
-      "fragment_recovery": 0
+      "exact": true,
+      "letter_accuracy": 1,
+      "fragment_recovery": 1
     },
     {
       "id": "v09-quagmire-iv-097",
       "cipher_type": "quagmire_iv",
       "letters": 324,
-      "exact": false,
-      "letter_accuracy": 0.1173,
-      "fragment_recovery": 0
-    },
-    {
-      "id": "v09-quagmire-iv-098",
-      "cipher_type": "quagmire_iv",
-      "letters": 326,
-      "exact": false,
-      "letter_accuracy": 0.2055,
-      "fragment_recovery": 0
+      "exact": true,
+      "letter_accuracy": 1,
+      "fragment_recovery": 1
     },
     {
       "id": "v09-quagmire-iv-099",
@@ -1538,12 +1426,124 @@
       "fragment_recovery": 1
     },
     {
+      "id": "v09-quagmire-iv-072",
+      "cipher_type": "quagmire_iv",
+      "letters": 181,
+      "exact": false,
+      "letter_accuracy": 0.0663,
+      "fragment_recovery": 0
+    },
+    {
+      "id": "v09-quagmire-iv-074",
+      "cipher_type": "quagmire_iv",
+      "letters": 169,
+      "exact": false,
+      "letter_accuracy": 0.9822,
+      "fragment_recovery": 0.8951
+    },
+    {
+      "id": "v09-quagmire-iv-076",
+      "cipher_type": "quagmire_iv",
+      "letters": 177,
+      "exact": true,
+      "letter_accuracy": 1,
+      "fragment_recovery": 1
+    },
+    {
+      "id": "v09-quagmire-iv-078",
+      "cipher_type": "quagmire_iv",
+      "letters": 231,
+      "exact": false,
+      "letter_accuracy": 0.1861,
+      "fragment_recovery": 0
+    },
+    {
+      "id": "v09-quagmire-iv-080",
+      "cipher_type": "quagmire_iv",
+      "letters": 220,
+      "exact": false,
+      "letter_accuracy": 0.0773,
+      "fragment_recovery": 0
+    },
+    {
+      "id": "v09-quagmire-iv-082",
+      "cipher_type": "quagmire_iv",
+      "letters": 240,
+      "exact": false,
+      "letter_accuracy": 0.9833,
+      "fragment_recovery": 0.8627
+    },
+    {
+      "id": "v09-quagmire-iv-084",
+      "cipher_type": "quagmire_iv",
+      "letters": 227,
+      "exact": true,
+      "letter_accuracy": 1,
+      "fragment_recovery": 1
+    },
+    {
+      "id": "v09-quagmire-iv-086",
+      "cipher_type": "quagmire_iv",
+      "letters": 266,
+      "exact": false,
+      "letter_accuracy": 0.5677,
+      "fragment_recovery": 0
+    },
+    {
+      "id": "v09-quagmire-iv-088",
+      "cipher_type": "quagmire_iv",
+      "letters": 259,
+      "exact": false,
+      "letter_accuracy": 0.7568,
+      "fragment_recovery": 0.0873
+    },
+    {
+      "id": "v09-quagmire-iv-090",
+      "cipher_type": "quagmire_iv",
+      "letters": 262,
+      "exact": false,
+      "letter_accuracy": 0.6985,
+      "fragment_recovery": 0.051
+    },
+    {
+      "id": "v09-quagmire-iv-092",
+      "cipher_type": "quagmire_iv",
+      "letters": 276,
+      "exact": false,
+      "letter_accuracy": 0.1522,
+      "fragment_recovery": 0
+    },
+    {
+      "id": "v09-quagmire-iv-094",
+      "cipher_type": "quagmire_iv",
+      "letters": 281,
+      "exact": true,
+      "letter_accuracy": 1,
+      "fragment_recovery": 1
+    },
+    {
+      "id": "v09-quagmire-iv-096",
+      "cipher_type": "quagmire_iv",
+      "letters": 309,
+      "exact": true,
+      "letter_accuracy": 1,
+      "fragment_recovery": 1
+    },
+    {
+      "id": "v09-quagmire-iv-098",
+      "cipher_type": "quagmire_iv",
+      "letters": 326,
+      "exact": true,
+      "letter_accuracy": 1,
+      "fragment_recovery": 1
+    },
+    {
       "id": "v09-quagmire-iv-100",
       "cipher_type": "quagmire_iv",
       "letters": 340,
-      "exact": false,
-      "letter_accuracy": 0.0676,
-      "fragment_recovery": 0
+      "exact": true,
+      "letter_accuracy": 1,
+      "fragment_recovery": 1
     },
     {
       "id": "v09-gromark-071",
