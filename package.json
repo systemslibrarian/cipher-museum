@@ -39,7 +39,9 @@
     "check:profile-recovery": "node scripts/evaluate-profile-recovery.js --check",
     "replay:profile-recovery": "node scripts/evaluate-profile-recovery.js --replay",
     "sweep:solvers": "node scripts/sweep-solvers.js",
-    "check:browsers": "node scripts/check-browsers.js"
+    "check:browsers": "node scripts/check-browsers.js",
+    "build:naibbe": "python3 lab/naibbe/build.py",
+    "test:naibbe": "node tests/naibbe/core-test.cjs"
   },
   "repository": {
     "type": "git",

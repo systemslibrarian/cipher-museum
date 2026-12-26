@@ -1,0 +1,1668 @@
+{
+  "schema": "naibbe-tables-v1",
+  "label": "Greshko published tables",
+  "source": {
+    "repository": "https://github.com/greshko/naibbe-cipher",
+    "revision": "5145f526b52741a6dca14201147f687e62c7162e",
+    "file": "references/naibbe_tables.csv",
+    "doi": "10.1080/01611194.2025.2566408"
+  },
+  "rows": [
+    {
+      "code": "unigram_alpha_a",
+      "glyphs": "ol"
+    },
+    {
+      "code": "unigram_alpha_b",
+      "glyphs": "qokchdy"
+    },
+    {
+      "code": "unigram_alpha_c",
+      "glyphs": "chey"
+    },
+    {
+      "code": "unigram_alpha_d",
+      "glyphs": "cheey"
+    },
+    {
+      "code": "unigram_alpha_e",
+      "glyphs": "chedy"
+    },
+    {
+      "code": "unigram_alpha_f",
+      "glyphs": "qokchey"
+    },
+    {
+      "code": "unigram_alpha_g",
+      "glyphs": "qokchy"
+    },
+    {
+      "code": "unigram_alpha_h",
+      "glyphs": "qokchedy"
+    },
+    {
+      "code": "unigram_alpha_i",
+      "glyphs": "shedy"
+    },
+    {
+      "code": "unigram_alpha_l",
+      "glyphs": "qokal"
+    },
+    {
+      "code": "unigram_alpha_m",
+      "glyphs": "qokar"
+    },
+    {
+      "code": "unigram_alpha_n",
+      "glyphs": "daiin"
+    },
+    {
+      "code": "unigram_alpha_o",
+      "glyphs": "aiin"
+    },
+    {
+      "code": "unigram_alpha_p",
+      "glyphs": "qoky"
+    },
+    {
+      "code": "unigram_alpha_q",
+      "glyphs": "qokol"
+    },
+    {
+      "code": "unigram_alpha_r",
+      "glyphs": "qokeedy"
+    },
+    {
+      "code": "unigram_alpha_s",
+      "glyphs": "qokeey"
+    },
+    {
+      "code": "unigram_alpha_t",
+      "glyphs": "qokaiin"
+    },
+    {
+      "code": "unigram_alpha_u",
+      "glyphs": "qokain"
+    },
+    {
+      "code": "unigram_alpha_v",
+      "glyphs": "qokey"
+    },
+    {
+      "code": "unigram_alpha_x",
+      "glyphs": "qokor"
+    },
+    {
+      "code": "unigram_alpha_y",
+      "glyphs": "qokdy"
+    },
+    {
+      "code": "unigram_alpha_z",
+      "glyphs": "qokeeedy"
+    },
+    {
+      "code": "unigram_beta1_a",
+      "glyphs": "or"
+    },
+    {
+      "code": "unigram_beta1_b",
+      "glyphs": "okchdy"
+    },
+    {
+      "code": "unigram_beta1_c",
+      "glyphs": "okedy"
+    },
+    {
+      "code": "unigram_beta1_d",
+      "glyphs": "cheedy"
+    },
+    {
+      "code": "unigram_beta1_e",
+      "glyphs": "ar"
+    },
+    {
+      "code": "unigram_beta1_f",
+      "glyphs": "okchey"
+    },
+    {
+      "code": "unigram_beta1_g",
+      "glyphs": "okchy"
+    },
+    {
+      "code": "unigram_beta1_h",
+      "glyphs": "okchedy"
+    },
+    {
+      "code": "unigram_beta1_i",
+      "glyphs": "qokedy"
+    },
+    {
+      "code": "unigram_beta1_l",
+      "glyphs": "okal"
+    },
+    {
+      "code": "unigram_beta1_m",
+      "glyphs": "okar"
+    },
+    {
+      "code": "unigram_beta1_n",
+      "glyphs": "dal"
+    },
+    {
+      "code": "unigram_beta1_o",
+      "glyphs": "al"
+    },
+    {
+      "code": "unigram_beta1_p",
+      "glyphs": "oky"
+    },
+    {
+      "code": "unigram_beta1_q",
+      "glyphs": "okol"
+    },
+    {
+      "code": "unigram_beta1_r",
+      "glyphs": "okeedy"
+    },
+    {
+      "code": "unigram_beta1_s",
+      "glyphs": "okeey"
+    },
+    {
+      "code": "unigram_beta1_t",
+      "glyphs": "okaiin"
+    },
+    {
+      "code": "unigram_beta1_u",
+      "glyphs": "okain"
+    },
+    {
+      "code": "unigram_beta1_v",
+      "glyphs": "okey"
+    },
+    {
+      "code": "unigram_beta1_x",
+      "glyphs": "okor"
+    },
+    {
+      "code": "unigram_beta1_y",
+      "glyphs": "okdy"
+    },
+    {
+      "code": "unigram_beta1_z",
+      "glyphs": "okeeedy"
+    },
+    {
+      "code": "unigram_beta2_a",
+      "glyphs": "qol"
+    },
+    {
+      "code": "unigram_beta2_b",
+      "glyphs": "otchdy"
+    },
+    {
+      "code": "unigram_beta2_c",
+      "glyphs": "lkaiin"
+    },
+    {
+      "code": "unigram_beta2_d",
+      "glyphs": "lkain"
+    },
+    {
+      "code": "unigram_beta2_e",
+      "glyphs": "dar"
+    },
+    {
+      "code": "unigram_beta2_f",
+      "glyphs": "otchey"
+    },
+    {
+      "code": "unigram_beta2_g",
+      "glyphs": "otchy"
+    },
+    {
+      "code": "unigram_beta2_h",
+      "glyphs": "otchedy"
+    },
+    {
+      "code": "unigram_beta2_i",
+      "glyphs": "shey"
+    },
+    {
+      "code": "unigram_beta2_l",
+      "glyphs": "otal"
+    },
+    {
+      "code": "unigram_beta2_m",
+      "glyphs": "otar"
+    },
+    {
+      "code": "unigram_beta2_n",
+      "glyphs": "dain"
+    },
+    {
+      "code": "unigram_beta2_o",
+      "glyphs": "ain"
+    },
+    {
+      "code": "unigram_beta2_p",
+      "glyphs": "oty"
+    },
+    {
+      "code": "unigram_beta2_q",
+      "glyphs": "otol"
+    },
+    {
+      "code": "unigram_beta2_r",
+      "glyphs": "oteedy"
+    },
+    {
+      "code": "unigram_beta2_s",
+      "glyphs": "oteey"
+    },
+    {
+      "code": "unigram_beta2_t",
+      "glyphs": "otaiin"
+    },
+    {
+      "code": "unigram_beta2_u",
+      "glyphs": "otain"
+    },
+    {
+      "code": "unigram_beta2_v",
+      "glyphs": "otey"
+    },
+    {
+      "code": "unigram_beta2_x",
+      "glyphs": "otor"
+    },
+    {
+      "code": "unigram_beta2_y",
+      "glyphs": "otdy"
+    },
+    {
+      "code": "unigram_beta2_z",
+      "glyphs": "oteeedy"
+    },
+    {
+      "code": "unigram_beta3_a",
+      "glyphs": "chdy"
+    },
+    {
+      "code": "unigram_beta3_b",
+      "glyphs": "sheckhy"
+    },
+    {
+      "code": "unigram_beta3_c",
+      "glyphs": "shckhy"
+    },
+    {
+      "code": "unigram_beta3_d",
+      "glyphs": "chor"
+    },
+    {
+      "code": "unigram_beta3_e",
+      "glyphs": "dar"
+    },
+    {
+      "code": "unigram_beta3_f",
+      "glyphs": "shal"
+    },
+    {
+      "code": "unigram_beta3_g",
+      "glyphs": "shar"
+    },
+    {
+      "code": "unigram_beta3_h",
+      "glyphs": "shy"
+    },
+    {
+      "code": "unigram_beta3_i",
+      "glyphs": "otedy"
+    },
+    {
+      "code": "unigram_beta3_l",
+      "glyphs": "saiin"
+    },
+    {
+      "code": "unigram_beta3_m",
+      "glyphs": "sain"
+    },
+    {
+      "code": "unigram_beta3_n",
+      "glyphs": "dy"
+    },
+    {
+      "code": "unigram_beta3_o",
+      "glyphs": "y"
+    },
+    {
+      "code": "unigram_beta3_p",
+      "glyphs": "sheody"
+    },
+    {
+      "code": "unigram_beta3_q",
+      "glyphs": "shody"
+    },
+    {
+      "code": "unigram_beta3_r",
+      "glyphs": "sheol"
+    },
+    {
+      "code": "unigram_beta3_s",
+      "glyphs": "shol"
+    },
+    {
+      "code": "unigram_beta3_t",
+      "glyphs": "sheey"
+    },
+    {
+      "code": "unigram_beta3_u",
+      "glyphs": "sheedy"
+    },
+    {
+      "code": "unigram_beta3_v",
+      "glyphs": "shor"
+    },
+    {
+      "code": "unigram_beta3_x",
+      "glyphs": "shaiin"
+    },
+    {
+      "code": "unigram_beta3_y",
+      "glyphs": "shain"
+    },
+    {
+      "code": "unigram_beta3_z",
+      "glyphs": "sheeey"
+    },
+    {
+      "code": "unigram_gamma1_a",
+      "glyphs": "chol"
+    },
+    {
+      "code": "unigram_gamma1_b",
+      "glyphs": "qotchdy"
+    },
+    {
+      "code": "unigram_gamma1_c",
+      "glyphs": "sar"
+    },
+    {
+      "code": "unigram_gamma1_d",
+      "glyphs": "chckhey"
+    },
+    {
+      "code": "unigram_gamma1_e",
+      "glyphs": "chckhy"
+    },
+    {
+      "code": "unigram_gamma1_f",
+      "glyphs": "qotchey"
+    },
+    {
+      "code": "unigram_gamma1_g",
+      "glyphs": "qotchy"
+    },
+    {
+      "code": "unigram_gamma1_h",
+      "glyphs": "qotchedy"
+    },
+    {
+      "code": "unigram_gamma1_i",
+      "glyphs": "raiin"
+    },
+    {
+      "code": "unigram_gamma1_l",
+      "glyphs": "qotal"
+    },
+    {
+      "code": "unigram_gamma1_m",
+      "glyphs": "qotar"
+    },
+    {
+      "code": "unigram_gamma1_n",
+      "glyphs": "dair"
+    },
+    {
+      "code": "unigram_gamma1_o",
+      "glyphs": "air"
+    },
+    {
+      "code": "unigram_gamma1_p",
+      "glyphs": "qoty"
+    },
+    {
+      "code": "unigram_gamma1_q",
+      "glyphs": "qotol"
+    },
+    {
+      "code": "unigram_gamma1_r",
+      "glyphs": "qoteedy"
+    },
+    {
+      "code": "unigram_gamma1_s",
+      "glyphs": "qoteey"
+    },
+    {
+      "code": "unigram_gamma1_t",
+      "glyphs": "qotaiin"
+    },
+    {
+      "code": "unigram_gamma1_u",
+      "glyphs": "qotain"
+    },
+    {
+      "code": "unigram_gamma1_v",
+      "glyphs": "qotey"
+    },
+    {
+      "code": "unigram_gamma1_x",
+      "glyphs": "qotor"
+    },
+    {
+      "code": "unigram_gamma1_y",
+      "glyphs": "qotdy"
+    },
+    {
+      "code": "unigram_gamma1_z",
+      "glyphs": "qoteeedy"
+    },
+    {
+      "code": "unigram_gamma2_a",
+      "glyphs": "cheol"
+    },
+    {
+      "code": "unigram_gamma2_b",
+      "glyphs": "olkchdy"
+    },
+    {
+      "code": "unigram_gamma2_c",
+      "glyphs": "lchey"
+    },
+    {
+      "code": "unigram_gamma2_d",
+      "glyphs": "olkedy"
+    },
+    {
+      "code": "unigram_gamma2_e",
+      "glyphs": "lchedy"
+    },
+    {
+      "code": "unigram_gamma2_f",
+      "glyphs": "olkchey"
+    },
+    {
+      "code": "unigram_gamma2_g",
+      "glyphs": "olkchy"
+    },
+    {
+      "code": "unigram_gamma2_h",
+      "glyphs": "olkchedy"
+    },
+    {
+      "code": "unigram_gamma2_i",
+      "glyphs": "qotedy"
+    },
+    {
+      "code": "unigram_gamma2_l",
+      "glyphs": "olkal"
+    },
+    {
+      "code": "unigram_gamma2_m",
+      "glyphs": "olkar"
+    },
+    {
+      "code": "unigram_gamma2_n",
+      "glyphs": "dam"
+    },
+    {
+      "code": "unigram_gamma2_o",
+      "glyphs": "am"
+    },
+    {
+      "code": "unigram_gamma2_p",
+      "glyphs": "olky"
+    },
+    {
+      "code": "unigram_gamma2_q",
+      "glyphs": "olkol"
+    },
+    {
+      "code": "unigram_gamma2_r",
+      "glyphs": "olkeedy"
+    },
+    {
+      "code": "unigram_gamma2_s",
+      "glyphs": "olkeey"
+    },
+    {
+      "code": "unigram_gamma2_t",
+      "glyphs": "olkaiin"
+    },
+    {
+      "code": "unigram_gamma2_u",
+      "glyphs": "olkain"
+    },
+    {
+      "code": "unigram_gamma2_v",
+      "glyphs": "olkey"
+    },
+    {
+      "code": "unigram_gamma2_x",
+      "glyphs": "olkor"
+    },
+    {
+      "code": "unigram_gamma2_y",
+      "glyphs": "olkdy"
+    },
+    {
+      "code": "unigram_gamma2_z",
+      "glyphs": "olkeeedy"
+    },
+    {
+      "code": "prefix_alpha_a",
+      "glyphs": "sh"
+    },
+    {
+      "code": "prefix_alpha_b",
+      "glyphs": "dol"
+    },
+    {
+      "code": "prefix_alpha_c",
+      "glyphs": "lch"
+    },
+    {
+      "code": "prefix_alpha_d",
+      "glyphs": "o"
+    },
+    {
+      "code": "prefix_alpha_e",
+      "glyphs": "ch"
+    },
+    {
+      "code": "prefix_alpha_f",
+      "glyphs": "shckh"
+    },
+    {
+      "code": "prefix_alpha_g",
+      "glyphs": "cph"
+    },
+    {
+      "code": "prefix_alpha_h",
+      "glyphs": "qotch"
+    },
+    {
+      "code": "prefix_alpha_i",
+      "glyphs": "k"
+    },
+    {
+      "code": "prefix_alpha_l",
+      "glyphs": "cth"
+    },
+    {
+      "code": "prefix_alpha_m",
+      "glyphs": "l"
+    },
+    {
+      "code": "prefix_alpha_n",
+      "glyphs": "opch"
+    },
+    {
+      "code": "prefix_alpha_o",
+      "glyphs": "r"
+    },
+    {
+      "code": "prefix_alpha_p",
+      "glyphs": "dch"
+    },
+    {
+      "code": "prefix_alpha_q",
+      "glyphs": "dl"
+    },
+    {
+      "code": "prefix_alpha_r",
+      "glyphs": "t"
+    },
+    {
+      "code": "prefix_alpha_s",
+      "glyphs": "lk"
+    },
+    {
+      "code": "prefix_alpha_t",
+      "glyphs": "qok"
+    },
+    {
+      "code": "prefix_alpha_u",
+      "glyphs": "ot"
+    },
+    {
+      "code": "prefix_alpha_v",
+      "glyphs": "qockh"
+    },
+    {
+      "code": "prefix_alpha_x",
+      "glyphs": "lpch"
+    },
+    {
+      "code": "prefix_alpha_y",
+      "glyphs": "ry"
+    },
+    {
+      "code": "prefix_alpha_z",
+      "glyphs": "ols"
+    },
+    {
+      "code": "prefix_beta1_a",
+      "glyphs": "yt"
+    },
+    {
+      "code": "prefix_beta1_b",
+      "glyphs": "qolch"
+    },
+    {
+      "code": "prefix_beta1_c",
+      "glyphs": "tsh"
+    },
+    {
+      "code": "prefix_beta1_d",
+      "glyphs": "dal"
+    },
+    {
+      "code": "prefix_beta1_e",
+      "glyphs": "ok"
+    },
+    {
+      "code": "prefix_beta1_f",
+      "glyphs": "rsh"
+    },
+    {
+      "code": "prefix_beta1_g",
+      "glyphs": "solch"
+    },
+    {
+      "code": "prefix_beta1_h",
+      "glyphs": "oiin"
+    },
+    {
+      "code": "prefix_beta1_i",
+      "glyphs": "yk"
+    },
+    {
+      "code": "prefix_beta1_l",
+      "glyphs": "ypch"
+    },
+    {
+      "code": "prefix_beta1_m",
+      "glyphs": "s"
+    },
+    {
+      "code": "prefix_beta1_n",
+      "glyphs": "kch"
+    },
+    {
+      "code": "prefix_beta1_o",
+      "glyphs": "lkch"
+    },
+    {
+      "code": "prefix_beta1_p",
+      "glyphs": "qoksh"
+    },
+    {
+      "code": "prefix_beta1_q",
+      "glyphs": "of"
+    },
+    {
+      "code": "prefix_beta1_r",
+      "glyphs": "tch"
+    },
+    {
+      "code": "prefix_beta1_s",
+      "glyphs": "or"
+    },
+    {
+      "code": "prefix_beta1_t",
+      "glyphs": "pch"
+    },
+    {
+      "code": "prefix_beta1_u",
+      "glyphs": "olk"
+    },
+    {
+      "code": "prefix_beta1_v",
+      "glyphs": "daly"
+    },
+    {
+      "code": "prefix_beta1_x",
+      "glyphs": "f"
+    },
+    {
+      "code": "prefix_beta1_y",
+      "glyphs": "sok"
+    },
+    {
+      "code": "prefix_beta1_z",
+      "glyphs": "lfch"
+    },
+    {
+      "code": "prefix_beta2_a",
+      "glyphs": "olch"
+    },
+    {
+      "code": "prefix_beta2_b",
+      "glyphs": "dor"
+    },
+    {
+      "code": "prefix_beta2_c",
+      "glyphs": "y"
+    },
+    {
+      "code": "prefix_beta2_d",
+      "glyphs": "otsh"
+    },
+    {
+      "code": "prefix_beta2_e",
+      "glyphs": "ol"
+    },
+    {
+      "code": "prefix_beta2_f",
+      "glyphs": "ly"
+    },
+    {
+      "code": "prefix_beta2_g",
+      "glyphs": "ssh"
+    },
+    {
+      "code": "prefix_beta2_h",
+      "glyphs": "aly"
+    },
+    {
+      "code": "prefix_beta2_i",
+      "glyphs": "qot"
+    },
+    {
+      "code": "prefix_beta2_l",
+      "glyphs": "sch"
+    },
+    {
+      "code": "prefix_beta2_m",
+      "glyphs": "shcth"
+    },
+    {
+      "code": "prefix_beta2_n",
+      "glyphs": "okch"
+    },
+    {
+      "code": "prefix_beta2_o",
+      "glyphs": "lt"
+    },
+    {
+      "code": "prefix_beta2_p",
+      "glyphs": "qolk"
+    },
+    {
+      "code": "prefix_beta2_q",
+      "glyphs": "dary"
+    },
+    {
+      "code": "prefix_beta2_r",
+      "glyphs": "qopch"
+    },
+    {
+      "code": "prefix_beta2_s",
+      "glyphs": "sol"
+    },
+    {
+      "code": "prefix_beta2_t",
+      "glyphs": "od"
+    },
+    {
+      "code": "prefix_beta2_u",
+      "glyphs": "p"
+    },
+    {
+      "code": "prefix_beta2_v",
+      "glyphs": "sar"
+    },
+    {
+      "code": "prefix_beta2_x",
+      "glyphs": "do"
+    },
+    {
+      "code": "prefix_beta2_y",
+      "glyphs": "olpch"
+    },
+    {
+      "code": "prefix_beta2_z",
+      "glyphs": "om"
+    },
+    {
+      "code": "prefix_beta3_a",
+      "glyphs": "ls"
+    },
+    {
+      "code": "prefix_beta3_b",
+      "glyphs": "octh"
+    },
+    {
+      "code": "prefix_beta3_c",
+      "glyphs": "och"
+    },
+    {
+      "code": "prefix_beta3_d",
+      "glyphs": "dar"
+    },
+    {
+      "code": "prefix_beta3_e",
+      "glyphs": "qo"
+    },
+    {
+      "code": "prefix_beta3_f",
+      "glyphs": "osh"
+    },
+    {
+      "code": "prefix_beta3_g",
+      "glyphs": "orch"
+    },
+    {
+      "code": "prefix_beta3_h",
+      "glyphs": "qoch"
+    },
+    {
+      "code": "prefix_beta3_i",
+      "glyphs": "ych"
+    },
+    {
+      "code": "prefix_beta3_l",
+      "glyphs": "ykch"
+    },
+    {
+      "code": "prefix_beta3_m",
+      "glyphs": "aiiin"
+    },
+    {
+      "code": "prefix_beta3_n",
+      "glyphs": "oly"
+    },
+    {
+      "code": "prefix_beta3_o",
+      "glyphs": "ody"
+    },
+    {
+      "code": "prefix_beta3_p",
+      "glyphs": "ofch"
+    },
+    {
+      "code": "prefix_beta3_q",
+      "glyphs": "es"
+    },
+    {
+      "code": "prefix_beta3_r",
+      "glyphs": "ysh"
+    },
+    {
+      "code": "prefix_beta3_s",
+      "glyphs": "chcth"
+    },
+    {
+      "code": "prefix_beta3_t",
+      "glyphs": "ar"
+    },
+    {
+      "code": "prefix_beta3_u",
+      "glyphs": "op"
+    },
+    {
+      "code": "prefix_beta3_v",
+      "glyphs": "dyk"
+    },
+    {
+      "code": "prefix_beta3_x",
+      "glyphs": "qolsh"
+    },
+    {
+      "code": "prefix_beta3_y",
+      "glyphs": "opsh"
+    },
+    {
+      "code": "prefix_beta3_z",
+      "glyphs": "daiir"
+    },
+    {
+      "code": "prefix_gamma1_a",
+      "glyphs": "chckh"
+    },
+    {
+      "code": "prefix_gamma1_b",
+      "glyphs": "psh"
+    },
+    {
+      "code": "prefix_gamma1_c",
+      "glyphs": "qofch"
+    },
+    {
+      "code": "prefix_gamma1_d",
+      "glyphs": "qol"
+    },
+    {
+      "code": "prefix_gamma1_e",
+      "glyphs": "dsh"
+    },
+    {
+      "code": "prefix_gamma1_f",
+      "glyphs": "qotsh"
+    },
+    {
+      "code": "prefix_gamma1_g",
+      "glyphs": "sy"
+    },
+    {
+      "code": "prefix_gamma1_h",
+      "glyphs": "ory"
+    },
+    {
+      "code": "prefix_gamma1_i",
+      "glyphs": "sal"
+    },
+    {
+      "code": "prefix_gamma1_l",
+      "glyphs": "qokch"
+    },
+    {
+      "code": "prefix_gamma1_m",
+      "glyphs": "q"
+    },
+    {
+      "code": "prefix_gamma1_n",
+      "glyphs": "aiir"
+    },
+    {
+      "code": "prefix_gamma1_o",
+      "glyphs": "solk"
+    },
+    {
+      "code": "prefix_gamma1_p",
+      "glyphs": "qor"
+    },
+    {
+      "code": "prefix_gamma1_q",
+      "glyphs": "air"
+    },
+    {
+      "code": "prefix_gamma1_r",
+      "glyphs": "qop"
+    },
+    {
+      "code": "prefix_gamma1_s",
+      "glyphs": "ytch"
+    },
+    {
+      "code": "prefix_gamma1_t",
+      "glyphs": "rch"
+    },
+    {
+      "code": "prefix_gamma1_u",
+      "glyphs": "ckh"
+    },
+    {
+      "code": "prefix_gamma1_v",
+      "glyphs": "da"
+    },
+    {
+      "code": "prefix_gamma1_x",
+      "glyphs": "dk"
+    },
+    {
+      "code": "prefix_gamma1_y",
+      "glyphs": "sk"
+    },
+    {
+      "code": "prefix_gamma1_z",
+      "glyphs": "so"
+    },
+    {
+      "code": "prefix_gamma2_a",
+      "glyphs": "al"
+    },
+    {
+      "code": "prefix_gamma2_b",
+      "glyphs": "ary"
+    },
+    {
+      "code": "prefix_gamma2_c",
+      "glyphs": "olt"
+    },
+    {
+      "code": "prefix_gamma2_d",
+      "glyphs": "sair"
+    },
+    {
+      "code": "prefix_gamma2_e",
+      "glyphs": "lsh"
+    },
+    {
+      "code": "prefix_gamma2_f",
+      "glyphs": "dair"
+    },
+    {
+      "code": "prefix_gamma2_g",
+      "glyphs": "dyt"
+    },
+    {
+      "code": "prefix_gamma2_h",
+      "glyphs": "qocth"
+    },
+    {
+      "code": "prefix_gamma2_i",
+      "glyphs": "olsh"
+    },
+    {
+      "code": "prefix_gamma2_l",
+      "glyphs": "ockh"
+    },
+    {
+      "code": "prefix_gamma2_m",
+      "glyphs": "d"
+    },
+    {
+      "code": "prefix_gamma2_n",
+      "glyphs": "os"
+    },
+    {
+      "code": "prefix_gamma2_o",
+      "glyphs": "oksh"
+    },
+    {
+      "code": "prefix_gamma2_p",
+      "glyphs": "chcph"
+    },
+    {
+      "code": "prefix_gamma2_q",
+      "glyphs": "oiiin"
+    },
+    {
+      "code": "prefix_gamma2_r",
+      "glyphs": "otch"
+    },
+    {
+      "code": "prefix_gamma2_s",
+      "glyphs": "ksh"
+    },
+    {
+      "code": "prefix_gamma2_t",
+      "glyphs": "sor"
+    },
+    {
+      "code": "prefix_gamma2_u",
+      "glyphs": "fch"
+    },
+    {
+      "code": "prefix_gamma2_v",
+      "glyphs": "soiin"
+    },
+    {
+      "code": "prefix_gamma2_x",
+      "glyphs": "x"
+    },
+    {
+      "code": "prefix_gamma2_y",
+      "glyphs": "ail"
+    },
+    {
+      "code": "prefix_gamma2_z",
+      "glyphs": "chcfh"
+    },
+    {
+      "code": "suffix_alpha_a",
+      "glyphs": "aiin"
+    },
+    {
+      "code": "suffix_alpha_b",
+      "glyphs": "l"
+    },
+    {
+      "code": "suffix_alpha_c",
+      "glyphs": "eeey"
+    },
+    {
+      "code": "suffix_alpha_d",
+      "glyphs": "eeody"
+    },
+    {
+      "code": "suffix_alpha_e",
+      "glyphs": "edy"
+    },
+    {
+      "code": "suffix_alpha_f",
+      "glyphs": "eam"
+    },
+    {
+      "code": "suffix_alpha_g",
+      "glyphs": "g"
+    },
+    {
+      "code": "suffix_alpha_h",
+      "glyphs": "eedal"
+    },
+    {
+      "code": "suffix_alpha_i",
+      "glyphs": "dy"
+    },
+    {
+      "code": "suffix_alpha_l",
+      "glyphs": "es"
+    },
+    {
+      "code": "suffix_alpha_m",
+      "glyphs": "ody"
+    },
+    {
+      "code": "suffix_alpha_n",
+      "glyphs": "al"
+    },
+    {
+      "code": "suffix_alpha_o",
+      "glyphs": "or"
+    },
+    {
+      "code": "suffix_alpha_p",
+      "glyphs": "edar"
+    },
+    {
+      "code": "suffix_alpha_q",
+      "glyphs": "iin"
+    },
+    {
+      "code": "suffix_alpha_r",
+      "glyphs": "eedy"
+    },
+    {
+      "code": "suffix_alpha_s",
+      "glyphs": "ar"
+    },
+    {
+      "code": "suffix_alpha_t",
+      "glyphs": "y"
+    },
+    {
+      "code": "suffix_alpha_u",
+      "glyphs": "eey"
+    },
+    {
+      "code": "suffix_alpha_v",
+      "glyphs": "edor"
+    },
+    {
+      "code": "suffix_alpha_x",
+      "glyphs": "edo"
+    },
+    {
+      "code": "suffix_alpha_y",
+      "glyphs": "oin"
+    },
+    {
+      "code": "suffix_alpha_z",
+      "glyphs": "eeaiin"
+    },
+    {
+      "code": "suffix_beta1_a",
+      "glyphs": "eol"
+    },
+    {
+      "code": "suffix_beta1_b",
+      "glyphs": "ory"
+    },
+    {
+      "code": "suffix_beta1_c",
+      "glyphs": "r"
+    },
+    {
+      "code": "suffix_beta1_d",
+      "glyphs": "eeos"
+    },
+    {
+      "code": "suffix_beta1_e",
+      "glyphs": "ey"
+    },
+    {
+      "code": "suffix_beta1_f",
+      "glyphs": "iiin"
+    },
+    {
+      "code": "suffix_beta1_g",
+      "glyphs": "eols"
+    },
+    {
+      "code": "suffix_beta1_h",
+      "glyphs": "er"
+    },
+    {
+      "code": "suffix_beta1_i",
+      "glyphs": "eody"
+    },
+    {
+      "code": "suffix_beta1_l",
+      "glyphs": "eedaiin"
+    },
+    {
+      "code": "suffix_beta1_m",
+      "glyphs": "edain"
+    },
+    {
+      "code": "suffix_beta1_n",
+      "glyphs": "d"
+    },
+    {
+      "code": "suffix_beta1_o",
+      "glyphs": "eos"
+    },
+    {
+      "code": "suffix_beta1_p",
+      "glyphs": "as"
+    },
+    {
+      "code": "suffix_beta1_q",
+      "glyphs": "als"
+    },
+    {
+      "code": "suffix_beta1_r",
+      "glyphs": "daiin"
+    },
+    {
+      "code": "suffix_beta1_s",
+      "glyphs": "eeo"
+    },
+    {
+      "code": "suffix_beta1_t",
+      "glyphs": "am"
+    },
+    {
+      "code": "suffix_beta1_u",
+      "glyphs": "eo"
+    },
+    {
+      "code": "suffix_beta1_v",
+      "glyphs": "sy"
+    },
+    {
+      "code": "suffix_beta1_x",
+      "glyphs": "eeeos"
+    },
+    {
+      "code": "suffix_beta1_y",
+      "glyphs": "eory"
+    },
+    {
+      "code": "suffix_beta1_z",
+      "glyphs": "eds"
+    },
+    {
+      "code": "suffix_beta2_a",
+      "glyphs": "air"
+    },
+    {
+      "code": "suffix_beta2_b",
+      "glyphs": "oy"
+    },
+    {
+      "code": "suffix_beta2_c",
+      "glyphs": "aiiin"
+    },
+    {
+      "code": "suffix_beta2_d",
+      "glyphs": "dol"
+    },
+    {
+      "code": "suffix_beta2_e",
+      "glyphs": "ol"
+    },
+    {
+      "code": "suffix_beta2_f",
+      "glyphs": "daiiin"
+    },
+    {
+      "code": "suffix_beta2_g",
+      "glyphs": "saiin"
+    },
+    {
+      "code": "suffix_beta2_h",
+      "glyphs": "eaiin"
+    },
+    {
+      "code": "suffix_beta2_i",
+      "glyphs": "eor"
+    },
+    {
+      "code": "suffix_beta2_l",
+      "glyphs": "edol"
+    },
+    {
+      "code": "suffix_beta2_m",
+      "glyphs": "dain"
+    },
+    {
+      "code": "suffix_beta2_n",
+      "glyphs": "oiin"
+    },
+    {
+      "code": "suffix_beta2_o",
+      "glyphs": "eeedy"
+    },
+    {
+      "code": "suffix_beta2_p",
+      "glyphs": "eeod"
+    },
+    {
+      "code": "suffix_beta2_q",
+      "glyphs": "edaiiin"
+    },
+    {
+      "code": "suffix_beta2_r",
+      "glyphs": "s"
+    },
+    {
+      "code": "suffix_beta2_s",
+      "glyphs": "edal"
+    },
+    {
+      "code": "suffix_beta2_t",
+      "glyphs": "edaiin"
+    },
+    {
+      "code": "suffix_beta2_u",
+      "glyphs": "eeol"
+    },
+    {
+      "code": "suffix_beta2_v",
+      "glyphs": "sdy"
+    },
+    {
+      "code": "suffix_beta2_x",
+      "glyphs": "ery"
+    },
+    {
+      "code": "suffix_beta2_y",
+      "glyphs": "osy"
+    },
+    {
+      "code": "suffix_beta2_z",
+      "glyphs": "eda"
+    },
+    {
+      "code": "suffix_beta3_a",
+      "glyphs": "ed"
+    },
+    {
+      "code": "suffix_beta3_b",
+      "glyphs": "eoy"
+    },
+    {
+      "code": "suffix_beta3_c",
+      "glyphs": "aiir"
+    },
+    {
+      "code": "suffix_beta3_d",
+      "glyphs": "oly"
+    },
+    {
+      "code": "suffix_beta3_e",
+      "glyphs": "ain"
+    },
+    {
+      "code": "suffix_beta3_f",
+      "glyphs": "do"
+    },
+    {
+      "code": "suffix_beta3_g",
+      "glyphs": "eeam"
+    },
+    {
+      "code": "suffix_beta3_h",
+      "glyphs": "eeoy"
+    },
+    {
+      "code": "suffix_beta3_i",
+      "glyphs": "o"
+    },
+    {
+      "code": "suffix_beta3_l",
+      "glyphs": "edair"
+    },
+    {
+      "code": "suffix_beta3_m",
+      "glyphs": "eedar"
+    },
+    {
+      "code": "suffix_beta3_n",
+      "glyphs": "eod"
+    },
+    {
+      "code": "suffix_beta3_o",
+      "glyphs": "edam"
+    },
+    {
+      "code": "suffix_beta3_p",
+      "glyphs": "e"
+    },
+    {
+      "code": "suffix_beta3_q",
+      "glyphs": "ols"
+    },
+    {
+      "code": "suffix_beta3_r",
+      "glyphs": "eeor"
+    },
+    {
+      "code": "suffix_beta3_s",
+      "glyphs": "eed"
+    },
+    {
+      "code": "suffix_beta3_t",
+      "glyphs": "ees"
+    },
+    {
+      "code": "suffix_beta3_u",
+      "glyphs": "eal"
+    },
+    {
+      "code": "suffix_beta3_v",
+      "glyphs": "sd"
+    },
+    {
+      "code": "suffix_beta3_x",
+      "glyphs": "ch"
+    },
+    {
+      "code": "suffix_beta3_y",
+      "glyphs": "yl"
+    },
+    {
+      "code": "suffix_beta3_z",
+      "glyphs": "ady"
+    },
+    {
+      "code": "suffix_gamma1_a",
+      "glyphs": "dal"
+    },
+    {
+      "code": "suffix_gamma1_b",
+      "glyphs": "eeed"
+    },
+    {
+      "code": "suffix_gamma1_c",
+      "glyphs": "ail"
+    },
+    {
+      "code": "suffix_gamma1_d",
+      "glyphs": "eeeody"
+    },
+    {
+      "code": "suffix_gamma1_e",
+      "glyphs": "ear"
+    },
+    {
+      "code": "suffix_gamma1_f",
+      "glyphs": "eel"
+    },
+    {
+      "code": "suffix_gamma1_g",
+      "glyphs": "ok"
+    },
+    {
+      "code": "suffix_gamma1_h",
+      "glyphs": "eedam"
+    },
+    {
+      "code": "suffix_gamma1_i",
+      "glyphs": "od"
+    },
+    {
+      "code": "suffix_gamma1_l",
+      "glyphs": "daly"
+    },
+    {
+      "code": "suffix_gamma1_m",
+      "glyphs": "dor"
+    },
+    {
+      "code": "suffix_gamma1_n",
+      "glyphs": "eees"
+    },
+    {
+      "code": "suffix_gamma1_o",
+      "glyphs": "dair"
+    },
+    {
+      "code": "suffix_gamma1_p",
+      "glyphs": "eoly"
+    },
+    {
+      "code": "suffix_gamma1_q",
+      "glyphs": "ealy"
+    },
+    {
+      "code": "suffix_gamma1_r",
+      "glyphs": "dam"
+    },
+    {
+      "code": "suffix_gamma1_s",
+      "glyphs": "an"
+    },
+    {
+      "code": "suffix_gamma1_t",
+      "glyphs": "ary"
+    },
+    {
+      "code": "suffix_gamma1_u",
+      "glyphs": "ee"
+    },
+    {
+      "code": "suffix_gamma1_v",
+      "glyphs": "aiis"
+    },
+    {
+      "code": "suffix_gamma1_x",
+      "glyphs": "dl"
+    },
+    {
+      "code": "suffix_gamma1_y",
+      "glyphs": "ry"
+    },
+    {
+      "code": "suffix_gamma1_z",
+      "glyphs": "in"
+    },
+    {
+      "code": "suffix_gamma2_a",
+      "glyphs": "aly"
+    },
+    {
+      "code": "suffix_gamma2_b",
+      "glyphs": "eom"
+    },
+    {
+      "code": "suffix_gamma2_c",
+      "glyphs": "esy"
+    },
+    {
+      "code": "suffix_gamma2_d",
+      "glyphs": "a"
+    },
+    {
+      "code": "suffix_gamma2_e",
+      "glyphs": "dar"
+    },
+    {
+      "code": "suffix_gamma2_f",
+      "glyphs": "sairy"
+    },
+    {
+      "code": "suffix_gamma2_g",
+      "glyphs": "iir"
+    },
+    {
+      "code": "suffix_gamma2_h",
+      "glyphs": "eer"
+    },
+    {
+      "code": "suffix_gamma2_i",
+      "glyphs": "m"
+    },
+    {
+      "code": "suffix_gamma2_l",
+      "glyphs": "eesy"
+    },
+    {
+      "code": "suffix_gamma2_m",
+      "glyphs": "eeal"
+    },
+    {
+      "code": "suffix_gamma2_n",
+      "glyphs": "eain"
+    },
+    {
+      "code": "suffix_gamma2_o",
+      "glyphs": "aim"
+    },
+    {
+      "code": "suffix_gamma2_p",
+      "glyphs": "ais"
+    },
+    {
+      "code": "suffix_gamma2_q",
+      "glyphs": "oiiin"
+    },
+    {
+      "code": "suffix_gamma2_r",
+      "glyphs": "eear"
+    },
+    {
+      "code": "suffix_gamma2_s",
+      "glyphs": "os"
+    },
+    {
+      "code": "suffix_gamma2_t",
+      "glyphs": "om"
+    },
+    {
+      "code": "suffix_gamma2_u",
+      "glyphs": "eedain"
+    },
+    {
+      "code": "suffix_gamma2_v",
+      "glyphs": "eeeo"
+    },
+    {
+      "code": "suffix_gamma2_x",
+      "glyphs": "eedo"
+    },
+    {
+      "code": "suffix_gamma2_y",
+      "glyphs": "yr"
+    },
+    {
+      "code": "suffix_gamma2_z",
+      "glyphs": "alsy"
+    }
+  ]
+}

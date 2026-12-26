@@ -1,0 +1,4 @@
+browser-artifacts/
+browser-test-results.json
+core-test-results.json
+__pycache__/

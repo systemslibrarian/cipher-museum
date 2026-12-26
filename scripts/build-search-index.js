@@ -200,6 +200,7 @@ function buildTags(...items) {
 // a hyphenated designation does not belong here, because search already matches
 // a separator-insensitive form ("m209" reaches "M-209").
 const CIPHER_KEYWORDS = {
+  'naibbe.html': ['naibbe', 'greshko', 'kinnison', 'voynich', 'eva', 'dice', 'cards', 'cl13141'],
   'enigma.html': ['rejewski', 'cycle structure', 'conjugation', 'non-crashing wheel order', 'key rules'],
   'joan-clarke.html': ['banburismus', 'decibans', 'likelihood ratio', 'bayesian evidence'],
   // Named for the modern language that inherited the script; the exhibit and
@@ -230,7 +231,8 @@ function processCipherPage(file) {
   const trust = trustFor(rel);
   const note = byPath.get(rel).note || '';
   const badgeText = trust?.text || '';
-  const kind    = classifyKind(hall.href, note || badgeText);
+  // Naibbe is a known modern construction displayed beside an undeciphered manuscript.
+  const kind    = slug === 'naibbe.html' ? 'cipher' : classifyKind(hall.href, note || badgeText);
   const tags    = buildTags(eraKw, hallDisp, badgeText, ...(CIPHER_KEYWORDS[slug] || []));
 
   return {

@@ -1553,6 +1553,19 @@
       "securityFailure": "Repeated-keyword transposition preserves letter frequencies and is vulnerable to statistical and keyword-search attacks.",
       "modernLesson": "Specify tie handling and incomplete rows to make a permutation reversible"
     },
+    "naibbe": {
+      "name": "Naibbe Cipher",
+      "hall": "XII",
+      "era": "2025–2026 · modern construction",
+      "family": "Verbose homophonic substitution",
+      "region": "Inspired by fifteenth-century European tools",
+      "usedBy": "Michael Greshko’s modern experiment; no historical use established",
+      "keyType": "Six published substitution tables; dice and weighted card draws",
+      "keyIdea": "One or two plaintext letters become a reversible EVA word through dice and card choices.",
+      "trust": null,
+      "securityFailure": null,
+      "modernLesson": "Statistical resemblance alone does not establish a historical decipherment."
+    },
     "national-treasure": {
       "name": "National Treasure",
       "hall": "XIII",

@@ -66,6 +66,7 @@ const suites = [
   'tests/test-mobile.js',
   'tests/test-demo-pages.js',
   'tests/test-playground.js',
+  'tests/naibbe/core-test.cjs',
   'tests/test-structural.js',
   'tests/test-local-links.js',
   'tests/test-nav-reciprocity.js',

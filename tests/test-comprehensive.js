@@ -59,6 +59,8 @@ const HAND_BUILT = new Set(['caesar', 'playfair', 'vigenere', 'zodiac',
 // Pages that are intentionally static (no engine, no interactive widget) -
 // modern-crypto math walkthroughs, unsolved manuscripts, biography pages.
 const STATIC_PAGES = new Set([
+  // Self-contained Naibbe workbench: tests/naibbe covers its inline engine and UI.
+  'naibbe',
   'ika',
   'gripenstierna',
 

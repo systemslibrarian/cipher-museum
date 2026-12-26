@@ -96,6 +96,14 @@ function main(check = false) {
   // key agreement, a hash, a signature, a sharing scheme and a proof system
   // all protect something without encrypting anything.
   const OVERRIDES = {
+    naibbe: {
+      name: 'Naibbe Cipher', family: 'Verbose homophonic substitution',
+      era: '2025–2026 · modern construction', region: 'Inspired by fifteenth-century European tools',
+      usedBy: 'Michael Greshko’s modern experiment; no historical use established',
+      keyType: 'Six published substitution tables; dice and weighted card draws',
+      keyIdea: 'One or two plaintext letters become a reversible EVA word through dice and card choices.',
+      modernLesson: 'Statistical resemblance alone does not establish a historical decipherment.'
+    },
     gripenstierna: { family: 'Mechanical polyalphabetic cipher device', region: 'Sweden', usedBy: 'Documented 1786 construction; operational use not established here' },
     enigma: { family: 'Rotor machine' },
     lorenz: { family: 'Teleprinter stream cipher' },

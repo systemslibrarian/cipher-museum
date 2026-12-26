@@ -1,0 +1,26 @@
+Copyright (c) 2025, Michael A. Greshko
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software, datasets, and associated documentation files (the "Software
+and Datasets"), to deal in the Software and Datasets without restriction,
+including without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software and Datasets, and to
+permit persons to whom the Software is furnished to do so, subject to the
+following conditions:
+
+- The above copyright notice and this permission notice shall be included
+  in all copies or substantial portions of the Software and Datasets.
+- Any publications making use of the Software and Datasets, or any substantial
+  portions thereof, shall cite the Software and Datasets's original publication:
+
+> Greshko, Michael A. (2025). The Naibbe cipher: a substitution cipher that
+  encrypts Latin and Italian as Voynich Manuscript-like ciphertext.
+  Cryptologia. https://doi.org/10.1080/01611194.2025.2566408
+  
+THE SOFTWARE AND DATASETS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO
+EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR
+OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE AND DATASETS.

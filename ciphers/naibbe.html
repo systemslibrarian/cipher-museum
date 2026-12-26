@@ -1,0 +1,1405 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data: blob:; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An interactive Naibbe cipher exhibit from The Cipher Museum: divide text with dice, draw substitution tables with cards, and explore the structure of Voynich-like writing.">
+  <meta name="color-scheme" content="light">
+  <title>Naibbe Cipher — The Cipher Museum</title>
+  <link rel="canonical" href="https://ciphermuseum.com/ciphers/naibbe.html">
+  <meta property="og:title" content="Naibbe Cipher — The Cipher Museum">
+  <meta property="og:description" content="Roll dice, draw cards, and follow a reversible modern cipher inspired by medieval tools. A Voynich companion, not a decipherment.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ciphermuseum.com/ciphers/naibbe.html">
+  <meta property="og:image" content="https://ciphermuseum.com/images/og/og-default.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f5f0e6">
+  <style>
+    /* All styling is local. To use an installed EVA font, this hook is enough.
+       @font-face { font-family: 'EVA Hand 1'; src: local('EVA Hand 1'); }
+       A user-selected font may also be loaded into 'Imported EVA' by the engine.
+       Never change the underlying EVA text when changing its presentation. */
+    :root {
+      --paper: #f5f0e6; --paper-light: #fcf9f1; --paper-deep: #e9e0cf;
+      --ink: #30292d; --muted: #75696a; --line: #d7ccba;
+      --wine: #702c3f; --wine-light: #f0e1df; --copper: #926538;
+      --green: #345d49; --green-light: #e7eee3; --night: #342d33;
+      --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+      --serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --shadow: 0 6px 0 -3px #d2c6b4, 0 10px 24px #4a382510;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.6; }
+    body::before { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: -1; background: radial-gradient(ellipse at 8% 3%, #e7d5b633, transparent 50%), radial-gradient(ellipse at 92% 40%, #c4b7a222, transparent 50%); }
+    a { color: var(--wine); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    a:hover { text-decoration-thickness: 2px; }
+    button, input, select, textarea { font: inherit; }
+    button, select, input[type=file], input[type=range], input[type=checkbox] { cursor: pointer; }
+    button { min-height: 44px; border: 1px solid var(--line); border-radius: 5px; padding: 10px 17px; background: var(--paper-light); color: var(--ink); font-size: 13px; font-weight: 650; transition: background .15s, transform .15s, border-color .15s; }
+    button:hover:not(:disabled) { background: #eee5d7; border-color: #b7a68c; }
+    button:active:not(:disabled) { transform: translateY(1px); }
+    button:disabled { opacity: .45; cursor: not-allowed; }
+    button.primary { color: #fff9ef; background: var(--wine); border-color: var(--wine); }
+    button.primary:hover:not(:disabled) { background: #592232; border-color: #592232; }
+    button.secondary { border-color: #8b7165; background: transparent; }
+    button.text-button { border-color: transparent; background: transparent; padding-inline: 10px; color: var(--muted); }
+    button.small { min-height: 42px; padding: 8px 12px; font-size: 12px; }
+    :focus-visible { outline: 3px solid var(--copper); outline-offset: 4px; }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline-offset: 2px; }
+    input[type=text], textarea, select { width: 100%; min-width: 0; border: 1px solid var(--line); border-radius: 5px; padding: 11px 12px; color: var(--ink); background: #fffdf7; }
+    select { min-height: 46px; padding-right: 30px; }
+    textarea { resize: vertical; min-height: 150px; line-height: 1.65; }
+    input[type=file] { max-width: 100%; font-size: 12px; color: var(--muted); }
+    input[type=file]::file-selector-button { margin-right: 10px; padding: 9px 12px; border: 1px solid var(--line); background: var(--paper-light); border-radius: 4px; color: var(--ink); font: inherit; }
+    input[type=range] { width: 100%; accent-color: var(--wine); min-height: 22px; }
+    input[type=checkbox] { width: 17px; height: 17px; accent-color: var(--green); }
+    label { display: block; margin-bottom: 7px; font-size: 12px; font-weight: 650; }
+    h1, h2, h3, h4, p { margin-top: 0; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 500; }
+    h1 { font-size: clamp(46px, 6.7vw, 82px); line-height: 1.03; letter-spacing: -.045em; margin-bottom: 21px; }
+    h2 { font-size: clamp(29px, 3.1vw, 39px); line-height: 1.15; letter-spacing: -.025em; margin-bottom: 10px; }
+    h3 { font-size: 24px; line-height: 1.25; margin-bottom: 10px; }
+    .normalized-heading, h4 { font-size: 13px; font-weight: 650; margin-bottom: 9px; }
+    p { margin-bottom: 16px; }
+    pre { margin: 0; font-family: var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+    code { font-family: var(--mono); font-size: .91em; }
+    small, .small-copy { font-size: 12px; line-height: 1.6; }
+    .muted { color: var(--muted); }
+    .mono { font-family: var(--mono); }
+    .eyebrow { font: 10px/1.5 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+    .eyebrow.wine { color: var(--wine); }
+    .wrap { width: min(1192px, calc(100% - 64px)); margin-inline: auto; }
+    .skip { position: absolute; left: 16px; top: -80px; padding: 12px 20px; z-index: 10; background: var(--paper-light); }
+    .skip:focus { top: 12px; }
+    .site-header { min-height: 87px; display: flex; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 1px solid var(--line); }
+    .brand { display: flex; align-items: center; gap: 14px; color: var(--ink); text-decoration: none; font-size: 10px; font-weight: 750; line-height: 1.4; letter-spacing: .18em; }
+    .brand-seal { display: grid; place-items: center; width: 39px; height: 39px; border: 1px solid var(--copper); transform: rotate(45deg); color: var(--copper); }
+    .brand-seal span { transform: rotate(-45deg); font: 25px var(--serif); }
+    .header-back { font-size: 12px; color: var(--muted); text-decoration: none; }
+    .header-back span { padding-right: 8px; }
+    .hero { display: grid; grid-template-columns: 1.35fr .8fr; align-items: center; gap: 70px; padding-block: 58px 55px; }
+    .hero .eyebrow { margin-bottom: 20px; }
+    .hero-title em { font-style: italic; color: var(--wine); }
+    .hero-copy { max-width: 590px; color: #675d5d; font-size: 16px; line-height: 1.75; margin-bottom: 22px; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 9px 22px; font: 10px var(--mono); letter-spacing: .035em; color: var(--muted); }
+    .hero-meta span { display: inline-flex; align-items: center; gap: 7px; }
+    .status-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+    .hero-art { position: relative; min-height: 255px; display: grid; place-items: center; isolation: isolate; }
+    .hero-orbit { position: absolute; width: 248px; height: 248px; border: 1px solid #c6b99e; border-radius: 50%; opacity: .65; }
+    .hero-orbit::before { content: ''; position: absolute; inset: 18px; border: 1px dashed #c6b99e; border-radius: 50%; }
+    .hero-orbit::after { content: 'FORTUNA · ORDO · LITTERAE'; position: absolute; bottom: -24px; left: 15px; right: 15px; text-align: center; color: var(--copper); font: 9px var(--mono); letter-spacing: .15em; }
+    .art-card { position: absolute; width: 122px; height: 181px; border: 1px solid #b9a589; border-radius: 8px; background: var(--paper-light); box-shadow: 0 10px 22px #4f35231c; padding: 11px; display: flex; flex-direction: column; justify-content: space-between; }
+    .art-card.back { transform: translate(-37px,-1px) rotate(-18deg); background: repeating-linear-gradient(45deg, #e8dfcc 0, #e8dfcc 3px, #f2eadb 3px, #f2eadb 9px); border: 6px solid var(--paper-light); outline: 1px solid #b9a589; }
+    .art-card.front { transform: translate(22px,0) rotate(11deg); color: var(--wine); }
+    .art-corner { font: 15px/1.1 var(--serif); }
+    .art-corner:last-child { align-self: flex-end; transform: rotate(180deg); }
+    .art-alpha { font: italic 61px var(--serif); text-align: center; line-height: 1; }
+    .art-die { position: absolute; left: calc(50% - 95px); bottom: 14px; width: 52px; height: 52px; border-radius: 9px; background: #fffaf0; border: 1px solid #b9a589; box-shadow: 3px 5px 0 #d8cbb7, 0 12px 20px #4f352322; display: grid; place-items: center; transform: rotate(-10deg); font: 40px/1 var(--serif); color: var(--ink); }
+    .intro-strip { display: flex; align-items: flex-start; gap: 15px; padding: 17px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-bottom: 36px; }
+    .intro-strip .index { color: var(--copper); font: 20px var(--serif); padding-top: 1px; }
+    .intro-strip p { max-width: 960px; font-size: 12px; color: var(--muted); margin: 0; }
+    .intro-strip strong { color: var(--ink); font-weight: 600; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 24px; }
+    .section-heading .eyebrow { margin-bottom: 9px; }
+    .section-heading p { color: var(--muted); margin-bottom: 0; max-width: 480px; font-size: 13px; }
+    .section-number { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .section-number::before { content: ''; height: 1px; width: 23px; background: var(--copper); }
+    .workbench { margin-bottom: 55px; }
+    .bench-grid { display: grid; grid-template-columns: minmax(0, 340px) minmax(0,1fr); border: 1px solid var(--line); border-radius: 9px 9px 0 0; overflow: hidden; background: var(--paper-light); box-shadow: 0 10px 30px #4f352307; }
+    .source-panel { padding: 27px; border-right: 1px solid var(--line); background: #f2eadc77; }
+    .source-panel label { margin-top: 17px; }
+    .source-panel label:first-of-type { margin-top: 0; }
+    .source-panel .small-copy { color: var(--muted); margin: 8px 0 17px; }
+    .source-panel textarea { min-height: 173px; font-family: var(--serif); font-size: 16px; }
+    .source-panel .input-actions { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 20px; }
+    .source-panel .input-actions button { flex: 1; }
+    .stage-label { display: flex; align-items: center; gap: 9px; font: 10px var(--mono); letter-spacing: .09em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+    .stage-number { display: grid; place-items: center; width: 24px; height: 24px; flex: 0 0 24px; border: 1px solid #cabbac; border-radius: 50%; font-size: 10px; letter-spacing: 0; color: var(--muted); }
+    .stage.active .stage-number { color: #fffaf0; background: var(--wine); border-color: var(--wine); box-shadow: 0 0 0 4px #702c3f10; }
+    .stage.done .stage-number { color: var(--green); background: var(--green-light); border-color: #afc4b2; }
+    .normalized-box { background: #eee6d7; border-left: 2px solid var(--copper); padding: 12px; max-height: 118px; overflow-y: auto; font: 12px/1.85 var(--mono); letter-spacing: .06em; }
+    .normalized-box mark, .normalized-box .current { color: #fffaf0; background: var(--wine); padding: 2px; border-radius: 2px; }
+    .normalized-box .processed { color: #80786f; }
+    .source-note { margin-top: 9px; font-size: 11px; line-height: 1.55; color: var(--muted); }
+    .source-divider { border: 0; border-top: 1px solid var(--line); margin: 23px 0; }
+    .deck-help { margin: 9px 0 0 !important; font-size: 11px !important; }
+    .bench-main { display: flex; flex-direction: column; min-width: 0; }
+    .bench-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 20px 24px; border-bottom: 1px solid var(--line); background: #fffcf5; }
+    .control-spacer { flex: 1; }
+    .speed-control { display: flex; flex-direction: column; width: 112px; margin-left: auto; }
+    .speed-control label { display: flex; justify-content: space-between; margin: 0; color: var(--muted); font-size: 10px; }
+    .speed-control output { font: 9px var(--mono); }
+    .progress-row { padding: 15px 25px 0; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 16px; }
+    progress { width: 100%; height: 4px; appearance: none; border: 0; background: #e6dccb; border-radius: 3px; overflow: hidden; }
+    progress::-webkit-progress-bar { background: #e6dccb; }
+    progress::-webkit-progress-value { background: var(--wine); border-radius: 3px; transition: width .15s; }
+    progress::-moz-progress-bar { background: var(--wine); border-radius: 3px; }
+    #progress-label { font: 10px var(--mono); color: var(--muted); white-space: nowrap; }
+    .bench-stages { padding: 15px 25px 22px; display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); gap: 23px; flex: 1; }
+    .bench-stages h3 { font-size: 22px; margin-bottom: 7px; }
+    .bench-stages .small-copy { font-size: 11px; color: var(--muted); }
+    .dice-stage { padding-right: 20px; border-right: 1px solid var(--line); }
+    .dice-pair { display: flex; gap: 12px; padding: 16px 0 14px; }
+    .die { width: 64px; height: 64px; display: grid; place-items: center; border: 1px solid #b9aa94; background: #fffaf1; border-radius: 11px; box-shadow: 0 4px 0 #d1c4b0, 0 7px 10px #4f352310; color: var(--ink); font: 40px var(--serif); }
+    .die svg { display: block; width: 50px; height: 50px; }
+    .die svg circle { fill: currentColor; }
+    .dice-annotation { font: 11px/1.6 var(--mono); min-height: 36px; color: var(--muted); }
+    .chunk-token { display: inline-flex; justify-content: center; align-items: center; min-width: 60px; min-height: 47px; padding: 4px 13px; background: var(--wine-light); border: 1px solid #dbbfbf; border-radius: 4px; color: var(--wine); font: 24px var(--mono); letter-spacing: .1em; margin-top: 13px; }
+    .dice-rule { margin: 14px 0 0; font-size: 11px; color: var(--muted); line-height: 1.6; }
+    .card-zone { display: flex; gap: 14px; padding: 14px 0 10px; min-height: 172px; align-items: center; }
+    .playing-card { width: 101px; min-height: 143px; border: 1px solid #baa88e; border-radius: 7px; box-shadow: 0 4px 0 #d7c9b3, 0 8px 18px #4f352311; background: #fffaf1; color: var(--wine); padding: 10px; position: relative; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
+    .playing-card:nth-child(even) { transform: rotate(3deg); }
+    .playing-card:nth-child(odd) { transform: rotate(-3deg); }
+    .card-rank { font: 13px var(--mono); align-self: flex-start; color: var(--ink); }
+    .card-suit { font: 30px/1.2 var(--serif); color: var(--copper); }
+    .card-table { font: 27px/1.1 var(--serif); color: var(--wine); }
+    .playing-card small { font: 9px/1.4 var(--mono); color: var(--muted); }
+    .card-placeholder { display: flex; flex-direction: column; justify-content: center; gap: 7px; text-align: center; width: 101px; height: 143px; border: 1px dashed #c8bba6; border-radius: 7px; color: #a39584; background: #f4eddf; font: 27px var(--serif); }
+    .card-placeholder span { font: 9px var(--mono); text-transform: uppercase; letter-spacing: .08em; }
+    .deck-remaining { font: 10px/1.6 var(--mono); color: var(--muted); }
+    .substitution-stage { padding: 20px 25px 22px; border-top: 1px solid var(--line); background: #f3ecdf66; }
+    .substitution-stage .stage-label { margin-bottom: 8px; }
+    .substitution-display { min-height: 53px; display: flex; flex-wrap: wrap; gap: 9px; align-items: center; font: 24px var(--mono); color: var(--wine); overflow-wrap: anywhere; }
+    .substitution-display small, .substitution-display .mapping-label { font: 10px/1.5 var(--mono); color: var(--muted); }
+    .substitution-display .prefix { color: var(--wine); }
+    .substitution-display .suffix { color: var(--green); }
+    .bench-status { display: flex; align-items: center; gap: 12px; padding: 12px 25px; background: var(--night); color: #dfd2c5; min-height: 46px; }
+    .bench-status .phase { font: 9px/1.5 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: #cbb39d; white-space: nowrap; padding-right: 12px; border-right: 1px solid #61515a; }
+    .bench-status p { font-size: 11px; line-height: 1.5; margin: 0; }
+    .output-panel { background: #fffcf5; border: 1px solid var(--line); border-top: 0; border-radius: 0 0 9px 9px; padding: 25px; }
+    .output-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 18px; }
+    .output-heading h3 { margin: 0; font-size: 23px; }
+    .output-heading .eyebrow { margin-left: 9px; }
+    .output-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .segmented { display: inline-flex; padding: 3px; background: #eee7da; border: 1px solid var(--line); border-radius: 5px; gap: 2px; }
+    .segmented button { background: transparent; border-color: transparent; min-height: 35px; padding: 5px 13px; font: 11px var(--mono); }
+    .segmented button[aria-pressed=true], .segmented button.active { background: #fffdf6; border-color: #d7ccba; box-shadow: 0 1px 4px #4f35230c; color: var(--wine); }
+    .cipher-output { min-height: 121px; max-height: 335px; overflow-y: auto; padding: 16px 19px; border: 1px solid #dfd4c2; border-radius: 4px; background: repeating-linear-gradient(transparent, transparent 35px, #ebe2d133 35px, #ebe2d133 36px), #f6efe2; font: 19px/1.9 var(--mono); word-spacing: .1em; overflow-wrap: anywhere; }
+    .cipher-token { display: inline; min-height: auto; padding: 2px 1px; margin-right: .45em; font: inherit; letter-spacing: inherit; word-spacing: inherit; border: none; border-radius: 2px; background: transparent; color: inherit; }
+    button.cipher-token:hover:not(:disabled) { background: #e5d6c4; }
+    .cipher-token.current, .cipher-token.selected { background: #e8d0ce; color: var(--wine); }
+    .glyph-view { font-family: 'Imported EVA', 'EVA Hand 1', 'EVA Hand 1 Regular', monospace; font-size: 29px; letter-spacing: .04em; }
+    .cipher-output:empty::before { content: 'Your ciphertext will appear here.'; font: italic 17px var(--serif); color: #938779; }
+    .output-footnotes { display: flex; justify-content: space-between; gap: 10px; margin: 10px 0 19px; color: var(--muted); font-size: 10px; }
+    .check-label { display: flex; align-items: center; gap: 9px; margin: 0; cursor: pointer; font-size: 12px; font-weight: 600; }
+    .verification { border-top: 1px solid var(--line); padding-top: 17px; }
+    .verification-top { display: flex; justify-content: space-between; align-items: center; gap: 15px; flex-wrap: wrap; }
+    .verify-status { color: var(--green); font: 10px/1.6 var(--mono); }
+    .verify-status.error, .error { color: #8b3031 !important; }
+    .success { color: var(--green); }
+    .roundtrip-content { margin-top: 13px; padding: 14px 17px; border: 1px solid #cbd6c5; border-radius: 5px; background: var(--green-light); }
+    .roundtrip-content pre { color: #31513e; font: 11px/1.8 var(--mono); max-height: 142px; overflow-y: auto; }
+    .roundtrip-content p { margin: 8px 0 0; color: #617364; font-size: 10px; }
+    .verification button { margin-left: auto; }
+    details { border-bottom: 1px solid var(--line); }
+    summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; list-style: none; cursor: pointer; padding: 19px 0; font-size: 12px; font-weight: 600; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: '+'; font: 22px var(--serif); color: var(--copper); }
+    details[open] > summary::after { content: '−'; }
+    .details-body { padding-bottom: 23px; }
+    .details-body > p { color: var(--muted); font-size: 12px; }
+    .table-scroll { overflow-x: auto; max-width: 100%; }
+    table { width: 100%; border-collapse: collapse; font-size: 11px; text-align: left; }
+    caption { text-align: left; color: var(--muted); margin-bottom: 10px; font-size: 11px; }
+    th { color: var(--muted); font: 9px/1.6 var(--mono); text-transform: uppercase; letter-spacing: .06em; font-weight: 500; white-space: nowrap; }
+    td, th { padding: 10px 12px 10px 0; border-bottom: 1px solid #e0d6c5; vertical-align: top; }
+    td:last-child, th:last-child { padding-right: 0; }
+    td { font-family: var(--mono); }
+    #journal td { white-space: nowrap; }
+    #journal tr:last-child td { border-bottom: 0; }
+    .journal-meta { color: var(--muted); font: 10px/1.6 var(--mono); }
+    .metrics-section { margin-bottom: 53px; }
+    .metric-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr 1fr; border-block: 1px solid var(--line); margin-bottom: 25px; }
+    .metric { padding: 21px 22px; border-right: 1px solid var(--line); min-width: 0; }
+    .metric:first-child { padding-left: 0; }
+    .metric:last-child { border-right: 0; padding-right: 0; }
+    .metric-label { font: 9px/1.6 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 13px; }
+    .metric-value { font: 31px/1.15 var(--mono); letter-spacing: -.06em; color: var(--wine); }
+    .metric-value small { font-size: 10px; letter-spacing: 0; color: var(--muted); margin-left: 6px; }
+    .metric p { margin: 10px 0 0; font-size: 10px; line-height: 1.6; color: var(--muted); }
+    .metric .metric-sub { color: var(--ink); font: 10px/1.6 var(--mono); }
+    .metric-summary { display: flex; flex-wrap: wrap; gap: 12px 26px; padding-bottom: 18px; font: 10px/1.6 var(--mono); color: var(--muted); }
+    .metric-summary strong { color: var(--ink); font-weight: 500; }
+    .sample-warning { border-left: 2px solid var(--copper); padding-left: 11px; font-size: 11px; color: var(--muted); }
+    .chart-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 25px; }
+    .chart-panel { min-width: 0; padding: 22px; border: 1px solid var(--line); border-radius: 7px; background: #faf6ed; }
+    .chart-panel.wide { grid-column: 1 / -1; display: grid; grid-template-columns: .7fr 1.3fr; gap: 35px; align-items: center; }
+    .chart-title { font-size: 19px; margin-bottom: 6px; }
+    .chart-panel p { color: var(--muted); font-size: 11px; line-height: 1.7; margin-bottom: 10px; }
+    .chart-panel svg { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--mono); }
+    .chart-panel svg text { font-family: var(--mono); fill: var(--muted); font-size: 11px; }
+    .chart-panel svg .axis { stroke: var(--line); stroke-width: 1; }
+    .chart-panel svg .grid { stroke: #e4dac9; stroke-dasharray: 3 4; }
+    .chart-panel svg .cipher-bar, .chart-panel svg .cipher-dot { fill: #7c353e; }
+    .chart-panel svg .reference-bar, .chart-panel svg .reference-dot { fill: #406b63; }
+    .chart-legend { display: flex; flex-wrap: wrap; gap: 15px; color: var(--muted); font: 9px/1.6 var(--mono); margin-top: 12px; }
+    .legend-key { display: inline-flex; align-items: center; gap: 6px; }
+    .legend-key i { display: inline-block; width: 7px; height: 7px; border-radius: 1px; background: #7c353e; }
+    .legend-key.reference i { background: #406b63; }
+    .legend-key.plain i { background: #ae7743; }
+    .chart-note { color: var(--muted); font-size: 10px; margin: 10px 0 0; }
+    #chart-tooltip { min-height: 20px; font: 10px/1.7 var(--mono); margin-top: 10px; color: var(--muted); }
+    .benchmark-section { margin-top: 29px; padding: 25px 27px; border: 1px solid var(--line); border-radius: 7px; background: #ece3d5; }
+    .benchmark-header { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+    .benchmark-header h3 { font-size: 22px; margin: 0; }
+    .reference-badge { font: 9px var(--mono); letter-spacing: .07em; text-transform: uppercase; color: var(--copper); border: 1px solid #c4ad91; padding: 5px 8px; border-radius: 3px; }
+    .benchmark-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .benchmark { min-width: 0; }
+    .benchmark + .benchmark { border-left: 1px solid #cdbcaa; padding-left: 28px; }
+    .benchmark .eyebrow { letter-spacing: .045em; margin-bottom: 12px; color: #756554; }
+    .benchmark-values { display: flex; align-items: baseline; gap: 15px; margin-bottom: 11px; }
+    .benchmark-values strong { font: 26px var(--mono); color: var(--ink); letter-spacing: -.045em; }
+    .benchmark-values strong:last-child { color: var(--copper); }
+    .benchmark-values span { font: 16px var(--serif); color: #a3917b; }
+    .benchmark p { font-size: 11px; color: #766858; margin: 0; }
+    .benchmark-clarification { margin: 20px 0 0; padding-top: 16px; border-top: 1px solid #cdbcaa; font-size: 11px; color: #766858; }
+    .history-section { border-top: 1px solid var(--line); padding-top: 38px; margin-bottom: 38px; }
+    .history-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 62px; }
+    .history-grid p { color: var(--muted); font-size: 13px; line-height: 1.85; }
+    .history-grid .lede { font: 22px/1.55 var(--serif); color: var(--ink); }
+    .historical-timeline { display: flex; gap: 23px; border-top: 1px solid var(--line); padding-top: 18px; margin-top: 25px; }
+    .historical-timeline div { flex: 1; }
+    .historical-timeline strong { font: 20px var(--serif); color: var(--copper); display: block; margin-bottom: 5px; }
+    .historical-timeline span { font-size: 10px; line-height: 1.6; color: var(--muted); display: block; }
+    .caveat-item { display: grid; grid-template-columns: 24px 1fr; gap: 10px; border-bottom: 1px solid var(--line); padding: 15px 0; }
+    .caveat-item:first-of-type { padding-top: 7px; }
+    .caveat-index { color: var(--copper); font: 13px var(--mono); padding-top: 2px; }
+    .caveat-item h4 { font-size: 12px; margin: 0 0 5px; }
+    .caveat-item p { margin: 0; font-size: 11px; line-height: 1.7; }
+    .conclusion-note { font: italic 17px/1.55 var(--serif) !important; color: var(--wine) !important; margin-top: 21px; }
+    .integration { margin-bottom: 38px; border-top: 1px solid var(--line); }
+    .advanced-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .advanced-block { min-width: 0; padding: 18px 20px; background: #eee6d7; border: 1px solid #ddd1bd; border-radius: 5px; }
+    .advanced-block h4 { font: 19px var(--serif); }
+    .advanced-block p { color: var(--muted); font-size: 11px; }
+    .advanced-block label { font-size: 11px; margin-top: 12px; }
+    .advanced-block .button-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .advanced-block .status-copy { margin: 12px 0 0; font: 10px/1.7 var(--mono); overflow-wrap: anywhere; }
+    .advanced-block textarea { font-family: var(--mono); font-size: 12px; min-height: 110px; }
+    .advanced-block pre { padding-top: 13px; color: var(--green); font: 11px/1.8 var(--mono); max-height: 180px; overflow-y: auto; }
+    .full-width { grid-column: 1 / -1; }
+    .sources { padding-block: 32px 26px; border-top: 1px solid var(--line); }
+    .sources-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 40px; }
+    .source-entry { display: grid; grid-template-columns: 22px 1fr; gap: 9px; font-size: 10px; color: var(--muted); line-height: 1.75; }
+    .source-entry .number { font-family: var(--mono); color: var(--copper); }
+    .source-entry p { margin: 0; }
+    .source-entry cite { font-style: normal; color: var(--ink); }
+    .footer { border-top: 1px solid var(--line); padding-block: 22px 35px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 15px; color: var(--muted); font: 9px/1.6 var(--mono); }
+    .footer a { color: var(--muted); }
+    [hidden] { display: none !important; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    @media (max-width: 1000px) {
+      .wrap { width: min(1192px, calc(100% - 44px)); }
+      .hero { gap: 30px; grid-template-columns: 1.25fr .65fr; }
+      .hero-art { transform: scale(.9); }
+      .bench-grid { grid-template-columns: minmax(0,295px) minmax(0,1fr); }
+      .source-panel { padding: 23px; }
+      .bench-controls { padding: 17px 20px; }
+      .bench-stages { padding-inline: 20px; gap: 16px; grid-template-columns: minmax(0,.9fr) minmax(0,1fr); }
+      .dice-stage { padding-right: 14px; }
+      .die { width: 54px; height: 54px; }
+      .card-zone { gap: 10px; }
+      .playing-card, .card-placeholder { width: 83px; min-height: 132px; }
+      .speed-control { width: 95px; }
+      .history-grid { gap: 35px; }
+      .benchmark-values { gap: 10px; }
+      .benchmark-values strong { font-size: 23px; }
+    }
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr 180px; padding-block: 42px; }
+      .hero-art { transform: scale(.75); }
+      .hero-copy { font-size: 14px; }
+      .hero-meta { gap: 8px 15px; font-size: 9px; }
+      .bench-grid { grid-template-columns: 1fr; }
+      .source-panel { border-right: 0; border-bottom: 1px solid var(--line); }
+      .source-panel .source-form { display: grid; grid-template-columns: 1fr 1fr; gap: 0 23px; }
+      .source-panel .source-text { grid-row: span 2; }
+      .source-panel .input-actions { margin-bottom: 0; }
+      .source-panel .source-divider { display: none; }
+      .source-panel .source-deck { padding-top: 10px; }
+      .source-panel textarea { min-height: 156px; }
+      .bench-stages { grid-template-columns: 1fr 1fr; padding: 20px 23px; gap: 25px; }
+      .playing-card, .card-placeholder { width: 101px; min-height: 143px; }
+      .die { width: 64px; height: 64px; }
+      .metric { padding-inline: 15px; }
+      .metric-value { font-size: 26px; }
+      .metric-label { font-size: 8px; }
+      .metric p { font-size: 9px; }
+      .chart-panel { padding: 20px; }
+      .chart-panel.wide { gap: 20px; }
+      .benchmark-values { display: block; }
+      .benchmark-values span { margin: 0 5px; }
+      .benchmark-values strong { font-size: 22px; }
+      .history-grid { gap: 28px; }
+    }
+    @media (max-width: 600px) {
+      .wrap { width: calc(100% - 32px); }
+      .site-header { min-height: 76px; gap: 15px; }
+      .brand { gap: 10px; font-size: 8px; letter-spacing: .15em; }
+      .brand-seal { width: 30px; height: 30px; }
+      .brand-seal span { font-size: 21px; }
+      .header-back { font-size: 10px; max-width: 135px; line-height: 1.4; text-align: right; }
+      .hero { grid-template-columns: 1fr; padding-block: 35px 27px; gap: 10px; }
+      .hero h1 { font-size: 53px; max-width: 340px; }
+      .hero-art { display: none; }
+      .hero .eyebrow { font-size: 9px; margin-bottom: 17px; }
+      .hero-copy { font-size: 14px; }
+      .intro-strip { margin-bottom: 28px; }
+      .intro-strip p { font-size: 11px; }
+      .section-heading { display: block; margin-bottom: 20px; }
+      .section-heading p { font-size: 12px; }
+      .section-heading h2 { font-size: 31px; }
+      .source-panel { padding: 20px; }
+      .source-panel .source-form { display: block; }
+      .source-panel .source-deck { padding-top: 0; }
+      .source-panel .source-divider { display: block; margin-block: 19px; }
+      .source-panel .input-actions { margin-bottom: 18px; }
+      .source-panel textarea { min-height: 130px; }
+      .bench-controls { padding: 16px; gap: 7px; }
+      .bench-controls button { padding-inline: 11px; font-size: 11px; }
+      .bench-controls .control-spacer { display: none; }
+      .speed-control { width: 100%; display: grid; grid-template-columns: 110px 1fr; gap: 15px; align-items: center; margin: 6px 0 0; }
+      .progress-row { padding-inline: 17px; }
+      .bench-stages { padding-inline: 17px; gap: 15px; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); }
+      .bench-stages h3 { font-size: 20px; }
+      .stage-label { font-size: 8px; gap: 6px; letter-spacing: .055em; }
+      .stage-number { width: 21px; height: 21px; flex-basis: 21px; font-size: 9px; }
+      .dice-stage { padding-right: 11px; }
+      .dice-pair { gap: 9px; padding-top: 13px; }
+      .die { width: 46px; height: 46px; border-radius: 8px; }
+      .die svg { width: 37px; height: 37px; }
+      .dice-annotation { font-size: 9px; }
+      .dice-rule { font-size: 10px; }
+      .card-zone { gap: 8px; padding-top: 12px; min-height: 142px; }
+      .playing-card { width: calc(50% - 3px); min-height: 117px; padding: 7px; }
+      .card-placeholder { width: 73px; min-height: 117px; height: 117px; }
+      .card-rank { font-size: 10px; }
+      .card-suit { font-size: 23px; }
+      .card-table { font-size: 23px; }
+      .playing-card small { font-size: 7px; }
+      .deck-remaining { font-size: 9px; }
+      .substitution-stage { padding: 18px; }
+      .substitution-display { font-size: 21px; }
+      .bench-status { padding: 12px 17px; gap: 9px; }
+      .bench-status p { font-size: 10px; }
+      .bench-status .phase { font-size: 8px; padding-right: 9px; }
+      .output-panel { padding: 19px 17px; }
+      .output-heading { gap: 12px; }
+      .output-heading h3 { font-size: 22px; }
+      .output-tools { gap: 5px; }
+      .output-tools > button { font-size: 10px; padding-inline: 9px; }
+      .segmented button { font-size: 10px; padding-inline: 9px; }
+      .cipher-output { font-size: 16px; min-height: 140px; padding: 13px; }
+      .glyph-view { font-size: 25px; }
+      .output-footnotes { display: block; font-size: 9px; }
+      .output-footnotes span { display: block; margin-top: 4px; }
+      .verification-top { gap: 10px; }
+      .check-label { font-size: 11px; }
+      .verification button { font-size: 10px; }
+      .metric-grid { grid-template-columns: 1fr 1fr; }
+      .metric { padding: 18px 15px; }
+      .metric:nth-child(2) { border-right: 0; }
+      .metric:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+      .metric:nth-child(3) { padding-left: 0; }
+      .metric-value { font-size: 30px; }
+      .metric-label { font-size: 9px; }
+      .metric p { font-size: 10px; }
+      .metric-summary { gap: 8px 17px; font-size: 9px; }
+      .chart-grid { grid-template-columns: 1fr; gap: 15px; }
+      .chart-panel { padding: 20px 17px; }
+      .chart-panel.wide { display: block; }
+      .chart-panel.wide svg { margin-top: 18px; }
+      .benchmark-section { padding: 20px 18px; }
+      .benchmark-grid { grid-template-columns: 1fr; gap: 19px; }
+      .benchmark + .benchmark { border-left: 0; border-top: 1px solid #cdbcaa; padding-left: 0; padding-top: 19px; }
+      .benchmark-values { display: flex; }
+      .benchmark-values strong { font-size: 25px; }
+      .history-section { padding-top: 31px; }
+      .history-grid { grid-template-columns: 1fr; gap: 32px; }
+      .history-grid .lede { font-size: 21px; }
+      .advanced-grid, .sources-grid { grid-template-columns: 1fr; }
+      .advanced-block { padding: 17px; }
+      .full-width { grid-column: auto; }
+      .sources-grid { gap: 18px; }
+      .footer { font-size: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+    @media print {
+      body { background: white; }
+      .wrap { width: 100%; }
+      .hero { padding-block: 20px; }
+      .hero-art, .bench-controls, .input-actions, .output-tools, .integration, .skip { display: none; }
+      .bench-grid { grid-template-columns: 1fr 2fr; }
+      .normalized-box, .cipher-output, .roundtrip-content pre, .advanced-block pre { max-height: none; overflow: visible; }
+      .chart-panel, .benchmark-section, .history-grid { break-inside: avoid; }
+    }
+  
+    .card-slot { font-size: 10px; font-family: var(--mono); color: var(--muted); }
+    .sub-part, .sub-result { overflow-wrap: anywhere; }
+    .sub-plus, .sub-equals { color: var(--muted); font: 15px var(--mono); }
+    [data-error="true"] { color: #8f2435; }
+    #state-message[data-error="true"] { color: #ffd7c7; }
+    #chart-tooltip { overflow-wrap: anywhere; }
+    .chart-panel svg [tabindex]:focus { outline: 2px solid var(--wine); outline-offset: 3px; }
+    #decrypted, #decode-result, #normalized { white-space: pre-wrap; overflow-wrap: anywhere; }
+    .die.just-rolled { animation: settle .26s ease-out; }
+    @keyframes settle { 0% {transform:rotate(-13deg) translateY(-6px)} 60% {transform:rotate(6deg)} 100% {transform:none} }
+    @media(prefers-reduced-motion:reduce) { .die.just-rolled {animation:none} }
+  .breadcrumb { font: 12px var(--sans); margin: 0 0 24px; color: var(--muted); }
+    .breadcrumb a { color: var(--wine); }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main-content">Skip to main content</a>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="brand" href="../index.html" aria-label="The Cipher Museum home"><span class="brand-seal" aria-hidden="true"><span>ϟ</span></span><span>THE CIPHER<br>MUSEUM</span></a>
+      <a class="header-back" href="voynich.html"><span aria-hidden="true">←</span> The Voynich exhibit</a>
+    </header>
+    <main id="main-content" tabindex="-1">
+      <div class="breadcrumb"><a href="../museum-map.html">Explore the Museum</a> · <a href="../halls/unsolved.html">Hall XII: Unsolved Ciphers</a> · A working hypothesis</div>
+      <section class="hero page-hero" aria-labelledby="exhibit-title">
+        <div>
+          <p class="eyebrow wine"><span class="page-num">Exhibit 175 of 175</span><br>Research catalog CL13141 &nbsp; / &nbsp; NAIBBE CIPHER &nbsp; / &nbsp; <span class="badge era-digital">2025–2026 · modern construction</span></p>
+          <h1 id="exhibit-title" class="hero-title page-title">Naibbe Cipher<br><em>dealt by hand.</em></h1>
+          <p class="hero-copy page-tagline">Two dice. A deck of cards. Six substitution tables. Turn ordinary Latin or Italian into writing with a curious resemblance to the Voynich Manuscript—and follow every step back.</p>
+          <div class="hero-meta"><span><i class="status-dot" aria-hidden="true"></i> Interactive collection</span><span>4 physical stages</span><span>Runs entirely in your browser</span></div>
+        </div>
+        <div class="hero-art" aria-hidden="true"><div class="hero-orbit"></div><div class="art-card back"></div><div class="art-card front"><span class="art-corner">A<br>◇</span><span class="art-alpha">α</span><span class="art-corner">A<br>◇</span></div><div class="art-die">⚄</div></div>
+      </section>
+      <aside class="intro-strip" aria-label="About this reconstruction"><span class="index" aria-hidden="true">✦</span><p><strong>A modern experiment with medieval tools.</strong> Michael Greshko designed Naibbe to test whether a hand-operated cipher could produce Voynich-like statistical patterns. It is a reconstruction of a possible mechanism, not a decipherment of Beinecke MS 408. <a href="#sources">Explore the research ↓</a></p></aside>
+
+      <section class="workbench" id="workbench" aria-labelledby="workbench-title">
+        <div class="section-heading"><div><p class="eyebrow section-number">01 &nbsp; THE WORKBENCH</p><h2 id="workbench-title">Let chance choose the spelling.</h2></div><p>Start with a sample, then step through a roll and a draw. Every ciphertext word represents one or two plaintext letters.</p></div>
+        <div class="bench-grid">
+          <aside class="source-panel stage" id="stage-1" aria-label="Stage one: prepare the plaintext">
+            <div class="stage-label"><span class="stage-number">1</span> Prepare the text</div>
+            <div class="source-form">
+              <div class="source-text">
+                <label for="sample-select">Choose a starting text</label>
+                <select id="sample-select"><option value="herbal">Herbal notebook · Latin</option><option value="astronomy">The night sky · Latin</option><option value="italian">A garden recipe · Italian</option></select>
+                <label for="plaintext">Your plaintext</label>
+                <textarea id="plaintext" maxlength="20000" spellcheck="false" aria-describedby="sample-description"></textarea>
+                <p class="small-copy" id="sample-description">Original, period-inspired examples for this exhibit; not historical quotations. Or paste up to 20,000 characters of your own.</p>
+                <div class="input-actions"><button id="normalize-btn" class="secondary" type="button">Prepare text</button><button id="reset-btn" class="text-button" type="button">Start over</button></div>
+              </div>
+              <div class="source-normalized">
+                <h3 class="normalized-heading">Normalized letter stream</h3><pre class="normalized-box" id="normalized" aria-label="Normalized plaintext"></pre>
+                <p class="source-note" id="normalization-note">Spaces, punctuation, accents, and case disappear. J → I, K → C, and W → UU; U and V remain distinct.</p>
+              </div>
+              <div class="source-deck"><hr class="source-divider"><label for="deck-select">Choose your deck</label><select id="deck-select"><option value="52">52 cards · Mamluk-derived structure</option><option value="78">78 cards · Sola Busca tarocchi</option></select><p class="small-copy deck-help">Each deck favors some tables more than others. Cards are drawn without replacement; an exhausted deck is reshuffled.</p></div>
+            </div>
+          </aside>
+          <div class="bench-main">
+            <div class="bench-controls" aria-label="Playback controls"><button class="primary" id="step-btn" type="button">Step forward →</button><button id="play-btn" type="button">▶ Play</button><button id="finish-btn" type="button">Finish text</button><span class="control-spacer"></span><div class="speed-control"><label for="speed">Pace <output id="speed-label" for="speed">450 ms</output></label><input id="speed" type="range" min="100" max="1200" step="50" value="450"></div></div>
+            <div class="progress-row"><progress id="progress" max="1" value="0" aria-label="Encryption progress"></progress><span id="progress-label">0 / 0 letters</span></div>
+            <div class="bench-stages">
+              <section class="dice-stage stage" id="stage-2" aria-labelledby="dice-title"><div class="stage-label"><span class="stage-number">2</span> Divide by chance</div><h3 id="dice-title">Roll the dice.</h3><div class="dice-pair"><div id="dice-one" class="die" role="img" aria-label="Left die, not yet rolled">·</div><div id="dice-two" class="die" role="img" aria-label="Right die, not yet rolled">·</div></div><div class="dice-annotation" id="dice-caption">Waiting for the first roll.</div><div class="chunk-token" id="chunk-display" aria-label="Current plaintext chunk">—</div><p class="dice-rule">Left die odd: <strong>one letter.</strong><br>Left die even: <strong>two letters.</strong><br>Exception: snake eyes takes two.<br><span class="mono">17/36 single · 19/36 double</span></p></section>
+              <section class="card-stage stage" id="stage-3" aria-labelledby="cards-title"><div class="stage-label"><span class="stage-number">3</span> Choose the table</div><h3 id="cards-title">Draw the cards.</h3><div id="card-zone" class="card-zone" aria-live="off"><div class="card-placeholder" aria-hidden="true">α<span>Your next draw</span></div></div><p class="deck-remaining" id="deck-remaining">A fresh deck is waiting.</p><p class="small-copy" id="rule-note">One card for a single letter. Two successive cards for a pair: first the prefix, then the suffix.</p></section>
+            </div>
+            <section class="substitution-stage stage" id="stage-4" aria-labelledby="substitution-title"><div class="stage-label"><span class="stage-number">4</span> Write the ciphertext</div><h3 id="substitution-title" class="visually-hidden">Apply the substitution tables</h3><div id="substitution-display" class="substitution-display"><small>The selected entries will meet here.</small></div></section>
+            <div class="bench-status"><span class="phase" id="phase-label">READY</span><p id="state-message" role="status" aria-live="polite">Prepare a text, then make your first roll.</p></div>
+          </div>
+        </div>
+        <section class="output-panel" aria-labelledby="ciphertext-title">
+          <div class="output-heading"><h3 id="ciphertext-title">The written result <span id="token-count" class="eyebrow">0 WORDS</span></h3><div class="output-tools"><div class="segmented" role="group" aria-label="Ciphertext presentation"><button id="view-eva" type="button" aria-pressed="true">EVA text</button><button id="view-glyph" type="button" aria-pressed="false">Glyphs</button></div><button id="copy-btn" type="button" class="small">Copy</button><button id="download-btn" type="button" class="small">Save run</button></div></div>
+          <div id="cipher-output" class="cipher-output" tabindex="0" aria-label="Generated EVA ciphertext"></div>
+          <div class="output-footnotes"><span>Spaces separate encoded chunks, not the words of the source text.</span><span id="font-status">EVA transcription · optional local glyph font</span></div>
+          <div class="verification"><div class="verification-top"><label class="check-label" for="roundtrip-toggle"><input type="checkbox" id="roundtrip-toggle" checked> Show the round-trip proof</label><span class="verify-status" id="roundtrip-status" aria-live="polite">Waiting for ciphertext</span><button id="verify-btn" type="button" class="small">Verify independently</button></div><div class="roundtrip-content" id="roundtrip-panel"><pre id="decrypted" aria-label="Recovered normalized plaintext">The recovered letters will appear here.</pre><p>The check recovers the normalized stream. Original spacing, punctuation, accents, and case were removed before encryption.</p></div></div>
+        </section>
+        <details><summary>Open the record of rolls and draws</summary><div class="details-body"><p id="journal-summary" class="journal-meta">Every completed chunk has its own record.</p><div class="table-scroll"><table><caption class="visually-hidden">Encryption history</caption><thead><tr><th scope="col">No.</th><th scope="col">Dice</th><th scope="col">Input</th><th scope="col">Cards / tables</th><th scope="col">EVA output</th></tr></thead><tbody id="journal"></tbody></table></div></div></details>
+        <details><summary>How the cards weight the six tables</summary><div class="details-body"><p>Table labels are α, β₁, β₂, β₃, γ₁, and γ₂. The 52-card mapping uses familiar modern ranks to represent a Mamluk-derived pack; the 78-card mapping follows the Sola Busca tarocchi structure. The weights below are exact counts in a fresh deck.</p><div class="table-scroll"><table><caption>Weights and card assignments from Greshko’s specification</caption><thead><tr><th scope="col">Table</th><th scope="col">52-card count</th><th scope="col">52-card assignment</th><th scope="col">78-card count</th><th scope="col">78-card assignment</th></tr></thead><tbody id="table-weights"></tbody></table></div></div></details>
+      </section>
+
+      <section class="metrics-section" id="statistics" aria-labelledby="statistics-title">
+        <div class="section-heading"><div><p class="eyebrow section-number">02 &nbsp; THE PATTERN IN THE WRITING</p><h2 id="statistics-title">Random choices. Ordered words.</h2></div><p>Watch the structure of your output emerge. These are measurements of the text on the workbench; a short sample can move sharply with every draw.</p></div>
+        <div class="metric-grid">
+          <div class="metric"><div class="metric-label">Conditional character entropy · h₂</div><div class="metric-value"><span id="metric-h2">—</span><small>bits</small></div><p>Next EVA character, given the current one.</p><p class="metric-sub">Plaintext: <span id="metric-plain-h2">—</span> bits</p></div>
+          <div class="metric"><div class="metric-label">Character entropy · H₁</div><div class="metric-value"><span id="metric-h1">—</span><small>bits</small></div><p>Uncertainty without a previous character.</p></div>
+          <div class="metric"><div class="metric-label">Type–token ratio</div><div class="metric-value"><span id="metric-ttr">—</span></div><p>Distinct ciphertext words ÷ all ciphertext words.</p></div>
+          <div class="metric"><div class="metric-label">One-edit type neighbors</div><div class="metric-value"><span id="metric-neighbor">—</span></div><p>Second-half types within one edit of a first-half type.</p></div>
+        </div>
+        <div class="metric-summary"><span>WORDS <strong id="metric-words">0</strong></span><span>DISTINCT TYPES <strong id="metric-types">0</strong></span><span>MEAN LENGTH <strong id="metric-mean-length">—</strong> EVA characters</span></div>
+        <p id="sample-warning" class="sample-warning">Small samples are exploratory. More text makes these descriptive measurements steadier.</p>
+        <div class="chart-grid">
+          <div class="chart-panel wide"><div><h3 class="chart-title">The low-entropy paradox</h3><p>Random table choices can produce strongly patterned spelling. A constrained prefix–suffix structure can make the next character more predictable even while a plaintext letter has several possible spellings.</p><p><code>h₂ = H(next | current)</code>, measured within words. Spaces are excluded; EVA transcription characters are the counting units. This is an in-sample estimate.</p><p id="comparison-note">Voynich EVA reference · 33,499 clean tokens. The built-in distribution uses the same counting rules as your output; it is a different corpus selection from Kinnison’s experiment.</p></div><div><svg id="h2-chart" viewBox="0 0 520 185" role="img" aria-label="Conditional character entropy comparison"><text x="260" y="90" text-anchor="middle">Generate text to begin the comparison.</text></svg><div class="chart-legend"><span class="legend-key"><i></i> Your ciphertext</span><span class="legend-key plain"><i></i> Your plaintext</span><span class="legend-key reference"><i></i> Voynich / loaded reference</span></div></div></div>
+          <div class="chart-panel"><h3 class="chart-title">Word-length distribution</h3><p>How often do short and long ciphertext words occur? Counts use EVA characters, not individual manuscript glyphs.</p><svg id="length-chart" viewBox="0 0 520 250" role="img" aria-label="Word-length distribution"><text x="260" y="125" text-anchor="middle">Your word-length profile will appear here.</text></svg><div class="chart-legend"><span class="legend-key"><i></i> Your ciphertext</span><span class="legend-key reference"><i></i> Loaded reference</span></div></div>
+          <div class="chart-panel"><h3 class="chart-title">Rank and repetition</h3><p>Word frequency against rank, on logarithmic axes. A Zipf-like trend describes repetition; it does not establish a language or a meaning.</p><svg id="zipf-chart" viewBox="0 0 520 250" role="img" aria-label="Log-log word rank and frequency chart"><text x="260" y="125" text-anchor="middle">Repeated words will form a profile here.</text></svg><div class="chart-legend"><span class="legend-key"><i></i> Your ciphertext</span><span class="legend-key reference"><i></i> Loaded reference</span></div></div>
+        </div>
+        <output id="chart-tooltip" aria-live="polite">Hover or focus a chart mark to inspect its value.</output><p class="chart-note" id="neighbor-note">The type-neighbor score splits this run by token order. It is a separate measure from the type–token ratio and is especially sample-dependent.</p>
+        <aside class="benchmark-section" aria-labelledby="benchmark-title"><div class="benchmark-header"><h3 id="benchmark-title">The Kinnison comparison</h3><span class="reference-badge">Published reference figures</span></div><div class="benchmark-grid"><div class="benchmark"><p class="eyebrow">Reported medial positional cost</p><div class="benchmark-values"><strong>3.3772</strong><span>/</span><strong>3.3556</strong></div><p><strong>Naibbe-style Latin / Voynich</strong> · bits per medial character, measured on held-out text. This positional prediction cost is a different statistic from the live h₂ above.</p></div><div class="benchmark"><p class="eyebrow">Held-out types within one edit of training</p><div class="benchmark-values"><strong>99.8366%</strong><span>/</span><strong>88.3977%</strong></div><p><strong>Naibbe-style Latin / Voynich</strong> · distinct test words with an exact match or a one-character insertion, deletion, or substitution away from a training word.</p></div></div><p class="benchmark-clarification">The similar prediction costs and different word-neighbor rates describe two aspects of the same comparison. They do not show that the manuscript’s text has been recovered. These fixed figures are source context, not targets fitted to your run. <a href="https://doi.org/10.5281/zenodo.18155058" target="_blank" rel="noopener noreferrer">Kinnison’s author preprint ↗</a></p></aside>
+      </section>
+
+      <section class="history-section" aria-labelledby="history-title">
+        <div class="history-grid"><div><p class="eyebrow section-number">03 &nbsp; THE MUSEUM PLACARD</p><h2 id="history-title">An old toolbox.<br>A modern question.</h2><p class="lede">Could an unfamiliar-looking manuscript begin with familiar words?</p><p>Naibbe explores that possibility with a verbose homophonic substitution: one source letter can take several forms, and a pair can become one constructed word. Dice determine the chunk sizes. Playing cards, or <em>naibi</em>, supply weighted choices among six tables.</p><p>The materials and hand operations are compatible with a medieval workshop. The cipher itself is Greshko’s modern construction. Historical plausibility demonstrates a possibility; it does not establish the method used by the manuscript’s makers.</p><div class="historical-timeline"><div><strong>15th century</strong><span>The physical toolkit: dice, playing cards, and handwritten tables.</span></div><div><strong>2025–2026</strong><span>A modern construction and comparative experiments.</span></div></div></div><div><p class="eyebrow">WHERE THE RESEMBLANCE ENDS</p><h3>The manuscript keeps its secrets.</h3><div class="caveat-item"><span class="caveat-index">01</span><div><h4>Lines have their own structure.</h4><p>Ordinary card draws do not encode the manuscript’s position-dependent preferences at line beginnings and endings.</p></div></div><div class="caveat-item"><span class="caveat-index">02</span><div><h4>Paragraphs change the pattern.</h4><p>This engine applies the same rules throughout. It does not reproduce paragraph-level drift or evolving scribal context.</p></div></div><div class="caveat-item"><span class="caveat-index">03</span><div><h4>Similarity is not semantics.</h4><p>Local spelling statistics do not establish long-range topic structure, semantic correlations, or a reading of the manuscript.</p></div></div><p class="conclusion-note">A playable model of how patterns might arise—and an invitation to ask what those patterns can actually tell us.</p></div></div>
+      </section>
+
+      <section class="integration" aria-label="Curator and integration controls">
+        <details><summary>Curator tools · substitution tables, reference text, and EVA fonts</summary><div class="details-body"><p>Everything here is processed locally. Choose files from your computer to replace the six mappings, measure a reference transcription, or display a licensed EVA font. The page makes no background requests.</p><div class="advanced-grid">
+          <div class="advanced-block"><h4>The six substitution tables</h4><p>Import the repository’s <code>code,glyphs</code> CSV or the exhibit’s JSON schema. Keys follow <code>unigram_alpha_a</code>, <code>prefix_beta1_b</code>, and <code>suffix_gamma2_c</code>. Import validation protects the independent round-trip check.</p><label for="table-file">Load table data</label><input id="table-file" type="file" accept=".csv,.json,text/csv,application/json"><div class="button-row"><button id="restore-tables-btn" class="small" type="button">Restore published tables</button><button id="export-tables-btn" class="small" type="button">Export table JSON</button></div><p id="table-status" class="status-copy" role="status">Published substitution mappings are embedded in the exhibit.</p></div>
+          <div class="advanced-block"><h4>A measured reference corpus</h4><p>The embedded baseline contains 33,499 clean EVA tokens from the Gaskell–Bowern corpus copy in Greshko’s repository. Tokens with uncertainty or separator markers are excluded. Replace it with your own cleaned, whitespace-separated EVA transcription; the same counting rules apply to both texts.</p><label for="baseline-name">Reference label and provenance</label><input id="baseline-name" type="text" maxlength="120" placeholder="For example: Takahashi EVA · cleaned export"><label for="baseline-file">Load reference text</label><input id="baseline-file" type="file" accept=".txt,text/plain"><div class="button-row"><button id="clear-baseline-btn" class="small" type="button">Restore published reference</button></div><p id="baseline-status" class="status-copy" role="status">Voynich EVA reference · 33,499 clean tokens · 7,201 word types.</p></div>
+          <div class="advanced-block"><h4>Render the EVA glyphs</h4><p>ASCII transcription always remains available. For connected handwritten glyphs, load an EVA-compatible font you have permission to use, or select an installed font such as EVA Hand 1.</p><label for="font-file">Font file from this computer</label><input id="font-file" type="file" accept=".ttf,.otf,.woff,.woff2"><label for="font-name">Or an installed EVA font</label><input id="font-name" type="text" value="EVA Hand 1" maxlength="100"><div class="button-row"><button id="font-load-btn" class="small" type="button">Use installed font</button></div><p class="status-copy">If a compatible font is unavailable, the display falls back to legible EVA text. No font is downloaded.</p></div>
+          <div class="advanced-block"><h4>Read ciphertext independently</h4><p>This reader uses only the loaded substitution tables and the EVA words you paste. It does not need the dice, card order, or encryption history.</p><label for="decode-input">Space-separated EVA ciphertext</label><textarea id="decode-input" spellcheck="false" maxlength="250000" placeholder="Paste EVA ciphertext here…"></textarea><div class="button-row"><button id="decode-btn" class="small" type="button">Decode these words</button></div><p id="decode-status" class="status-copy" role="status">Ready for a separate ciphertext.</p><pre id="decode-result" aria-label="Independent decryption output"></pre></div>
+        </div></div></details>
+      </section>
+
+      <section id="sources" class="sources" aria-labelledby="sources-title"><p class="eyebrow" id="sources-title">RESEARCH &amp; PROVENANCE</p><div class="sources-grid">
+        <div class="source-entry"><span class="number">[1]</span><p>Michael A. Greshko. <cite>The Naibbe cipher: a substitution cipher that encrypts Latin and Italian as Voynich Manuscript-like ciphertext.</cite> <em>Cryptologia</em> (2025/2026). <a href="https://doi.org/10.1080/01611194.2025.2566408" target="_blank" rel="noopener noreferrer">doi:10.1080/01611194.2025.2566408 ↗</a></p></div>
+        <div class="source-entry"><span class="number">[2]</span><p>Michael A. Greshko. <cite>Naibbe cipher reference code and substitution datasets.</cite> Published table mappings and deck weights; adapted with attribution under the repository’s license. <a href="https://github.com/greshko/naibbe-cipher" target="_blank" rel="noopener noreferrer">greshko/naibbe-cipher ↗</a></p></div>
+        <div class="source-entry"><span class="number">[3]</span><p>Rod Kinnison. <cite>The Voynich Manuscript’s positional entropy collapse: comparative evidence from languages and ciphers.</cite> <em>Cryptologia</em> (2026). <a href="https://doi.org/10.1080/01611194.2026.2697318" target="_blank" rel="noopener noreferrer">Published study ↗</a> · <a href="https://doi.org/10.5281/zenodo.18155058" target="_blank" rel="noopener noreferrer">Author preprint ↗</a>. Reference figures use the author’s specified corpus partitions and estimator.</p></div>
+        <div class="source-entry"><span class="number">[4]</span><p><cite>The Voynich Manuscript · Beinecke MS 408.</cite> Continue through the history, competing explanations, and unresolved questions in the museum’s companion exhibit. <a href="voynich.html">Visit the Voynich exhibit →</a></p></div>
+      </div><details class="details-body"><summary>Exact data provenance and implementation choices</summary>
+<p>The embedded tables contain all 414 entries from Greshko’s <code>references/naibbe_tables.csv</code>, repository commit <code>5145f526b52741a6dca14201147f687e62c7162e</code>. This engine follows the stricter unambiguous bigram selection in <code>naibbe_v2.py</code>: redraw words that overlap a unigram or have more than one prefix/suffix route. It stops if no valid draw can be found. Ciphertext spaces are retained.</p>
+<p>The Voynich comparison embeds aggregate counts derived from the Gaskell–Bowern EVA Basic dataset mirrored in that repository. Lowercase whitespace tokens are retained only if the entire token consists of a–z. This retains 33,499 tokens and excludes 3,762 uncertain tokens or separators. Lengths count EVA characters; pairs never cross word boundaries. The raw transcription is not redistributed. This reference is not Kinnison’s separately selected Takahashi-layer corpus. <a href="https://github.com/greshko/naibbe-cipher/blob/5145f526b52741a6dca14201147f687e62c7162e/figure_utils/gaskell_bowern_2022/README.md" target="_blank" rel="noopener noreferrer">Dataset documentation ↗</a></p>
+<p>Kinnison’s figures are reported from author preprint v1.01, pp. 16 and 22. Its manuscript split is recto to verso, while its cipher control uses ordered halves. The author’s public <code>positional_bpc</code> routine uses separate initial, medial and final character distributions with smoothing; these fixed positional costs must not be substituted for this exhibit’s empirical adjacent-character entropy. <a href="https://github.com/OrcusLabs/voynich/blob/main/vw_suite.py" target="_blank" rel="noopener noreferrer">Author’s measurement code ↗</a></p>
+<p>The display-only glyph adapter uses common EVA Hand connection capitals. Stored output remains lowercase ASCII. See <a href="https://www.voynich.nu/hist/gabriel/eva2_reference.pdf" target="_blank" rel="noopener noreferrer">Landini’s EVA font reference ↗</a>. The three sample passages are newly written teaching examples.</p>
+<p>Greshko’s source and substitution datasets are © 2025 Michael A. Greshko, used under the repository’s modified MIT terms, including its publication citation requirement. The complete notice is embedded in this document’s source. Everything on the workbench runs locally; source links open only when selected.</p></details></section>
+    </main>
+    <footer class="footer"><span>THE CIPHER MUSEUM &nbsp; / &nbsp; CL13141 &nbsp; / &nbsp; NAIBBE</span><span>Local computation · No telemetry · <a href="#workbench">Return to the workbench ↑</a></span></footer>
+  </div>
+  <noscript><p style="padding:20px;text-align:center">Enable JavaScript to operate the workbench. The historical context and references remain readable above.</p></noscript>
+  <script id="naibbe-core">
+/*
+Copyright (c) 2025, Michael A. Greshko
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software, datasets, and associated documentation files (the "Software
+and Datasets"), to deal in the Software and Datasets without restriction,
+including without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software and Datasets, and to
+permit persons to whom the Software is furnished to do so, subject to the
+following conditions:
+
+- The above copyright notice and this permission notice shall be included
+  in all copies or substantial portions of the Software and Datasets.
+- Any publications making use of the Software and Datasets, or any substantial
+  portions thereof, shall cite the Software and Datasets's original publication:
+
+> Greshko, Michael A. (2025). The Naibbe cipher: a substitution cipher that
+  encrypts Latin and Italian as Voynich Manuscript-like ciphertext.
+  Cryptologia. https://doi.org/10.1080/01611194.2025.2566408
+  
+THE SOFTWARE AND DATASETS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO
+EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR
+OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE AND DATASETS.
+*/
+/* Naibbe exhibit CL13141 — browser-only implementation.
+ * Source mechanics and tables: Michael A. Greshko (2025),
+ * https://doi.org/10.1080/01611194.2025.2566408
+ * Repository snapshot: 5145f526b52741a6dca14201147f687e62c7162e.
+ * See the embedded attribution notice for Greshko's modified MIT terms.
+ * This module deliberately has no DOM, network, storage, or framework dependency.
+ */
+(() => {
+  'use strict';
+  const TABLES = Object.freeze(['alpha','beta1','beta2','beta3','gamma1','gamma2']);
+  const LABELS = Object.freeze({alpha:'α',beta1:'β₁',beta2:'β₂',beta3:'β₃',gamma1:'γ₁',gamma2:'γ₂'});
+  const STATES = Object.freeze(['unigram','prefix','suffix']);
+  const ALPHABET = 'ABCDEFGHILMNOPQRSTUVXYZ';
+  const WEIGHTS = Object.freeze({52:[20,8,8,8,4,4],78:[28,14,11,11,7,7]});
+  const SOURCE = Object.freeze({
+    label: 'Greshko published tables',
+    repository: 'https://github.com/greshko/naibbe-cipher',
+    revision: '5145f526b52741a6dca14201147f687e62c7162e',
+    doi: '10.1080/01611194.2025.2566408',
+    file: 'references/naibbe_tables.csv',
+    mode: 'Strict unambiguous bigrams; preserved ciphertext spaces'
+  });
+
+  /* TABLE REPLACEMENT POINT.
+   * The build embeds ALL 414 official CSV rows here; these are not invented
+   * Voynich-looking placeholders. The import adapter also accepts the source
+   * CSV unchanged (including a UTF-8 BOM), flat {code:glyphs} dictionaries,
+   * {schema:'naibbe-tables-v1', rows:[{code,glyphs}, ...]} JSON, or six nested
+   * tables: {alpha:{unigram:{A:'...'},prefix:{A:'...'},suffix:{A:'...'}}, ...}.
+   * Keys use source spellings, e.g. unigram_alpha_a, prefix_beta1_a,
+   * suffix_gamma2_r. All 23 letters in all three states are required for
+   * each of alpha, beta1, beta2, beta3, gamma1, gamma2. Do not insert the
+   * literal placeholder strings as ciphertext; they are schema examples.
+   */
+  const BUILTIN_ROWS = [{"code":"unigram_alpha_a","glyphs":"ol"},{"code":"unigram_alpha_b","glyphs":"qokchdy"},{"code":"unigram_alpha_c","glyphs":"chey"},{"code":"unigram_alpha_d","glyphs":"cheey"},{"code":"unigram_alpha_e","glyphs":"chedy"},{"code":"unigram_alpha_f","glyphs":"qokchey"},{"code":"unigram_alpha_g","glyphs":"qokchy"},{"code":"unigram_alpha_h","glyphs":"qokchedy"},{"code":"unigram_alpha_i","glyphs":"shedy"},{"code":"unigram_alpha_l","glyphs":"qokal"},{"code":"unigram_alpha_m","glyphs":"qokar"},{"code":"unigram_alpha_n","glyphs":"daiin"},{"code":"unigram_alpha_o","glyphs":"aiin"},{"code":"unigram_alpha_p","glyphs":"qoky"},{"code":"unigram_alpha_q","glyphs":"qokol"},{"code":"unigram_alpha_r","glyphs":"qokeedy"},{"code":"unigram_alpha_s","glyphs":"qokeey"},{"code":"unigram_alpha_t","glyphs":"qokaiin"},{"code":"unigram_alpha_u","glyphs":"qokain"},{"code":"unigram_alpha_v","glyphs":"qokey"},{"code":"unigram_alpha_x","glyphs":"qokor"},{"code":"unigram_alpha_y","glyphs":"qokdy"},{"code":"unigram_alpha_z","glyphs":"qokeeedy"},{"code":"unigram_beta1_a","glyphs":"or"},{"code":"unigram_beta1_b","glyphs":"okchdy"},{"code":"unigram_beta1_c","glyphs":"okedy"},{"code":"unigram_beta1_d","glyphs":"cheedy"},{"code":"unigram_beta1_e","glyphs":"ar"},{"code":"unigram_beta1_f","glyphs":"okchey"},{"code":"unigram_beta1_g","glyphs":"okchy"},{"code":"unigram_beta1_h","glyphs":"okchedy"},{"code":"unigram_beta1_i","glyphs":"qokedy"},{"code":"unigram_beta1_l","glyphs":"okal"},{"code":"unigram_beta1_m","glyphs":"okar"},{"code":"unigram_beta1_n","glyphs":"dal"},{"code":"unigram_beta1_o","glyphs":"al"},{"code":"unigram_beta1_p","glyphs":"oky"},{"code":"unigram_beta1_q","glyphs":"okol"},{"code":"unigram_beta1_r","glyphs":"okeedy"},{"code":"unigram_beta1_s","glyphs":"okeey"},{"code":"unigram_beta1_t","glyphs":"okaiin"},{"code":"unigram_beta1_u","glyphs":"okain"},{"code":"unigram_beta1_v","glyphs":"okey"},{"code":"unigram_beta1_x","glyphs":"okor"},{"code":"unigram_beta1_y","glyphs":"okdy"},{"code":"unigram_beta1_z","glyphs":"okeeedy"},{"code":"unigram_beta2_a","glyphs":"qol"},{"code":"unigram_beta2_b","glyphs":"otchdy"},{"code":"unigram_beta2_c","glyphs":"lkaiin"},{"code":"unigram_beta2_d","glyphs":"lkain"},{"code":"unigram_beta2_e","glyphs":"dar"},{"code":"unigram_beta2_f","glyphs":"otchey"},{"code":"unigram_beta2_g","glyphs":"otchy"},{"code":"unigram_beta2_h","glyphs":"otchedy"},{"code":"unigram_beta2_i","glyphs":"shey"},{"code":"unigram_beta2_l","glyphs":"otal"},{"code":"unigram_beta2_m","glyphs":"otar"},{"code":"unigram_beta2_n","glyphs":"dain"},{"code":"unigram_beta2_o","glyphs":"ain"},{"code":"unigram_beta2_p","glyphs":"oty"},{"code":"unigram_beta2_q","glyphs":"otol"},{"code":"unigram_beta2_r","glyphs":"oteedy"},{"code":"unigram_beta2_s","glyphs":"oteey"},{"code":"unigram_beta2_t","glyphs":"otaiin"},{"code":"unigram_beta2_u","glyphs":"otain"},{"code":"unigram_beta2_v","glyphs":"otey"},{"code":"unigram_beta2_x","glyphs":"otor"},{"code":"unigram_beta2_y","glyphs":"otdy"},{"code":"unigram_beta2_z","glyphs":"oteeedy"},{"code":"unigram_beta3_a","glyphs":"chdy"},{"code":"unigram_beta3_b","glyphs":"sheckhy"},{"code":"unigram_beta3_c","glyphs":"shckhy"},{"code":"unigram_beta3_d","glyphs":"chor"},{"code":"unigram_beta3_e","glyphs":"dar"},{"code":"unigram_beta3_f","glyphs":"shal"},{"code":"unigram_beta3_g","glyphs":"shar"},{"code":"unigram_beta3_h","glyphs":"shy"},{"code":"unigram_beta3_i","glyphs":"otedy"},{"code":"unigram_beta3_l","glyphs":"saiin"},{"code":"unigram_beta3_m","glyphs":"sain"},{"code":"unigram_beta3_n","glyphs":"dy"},{"code":"unigram_beta3_o","glyphs":"y"},{"code":"unigram_beta3_p","glyphs":"sheody"},{"code":"unigram_beta3_q","glyphs":"shody"},{"code":"unigram_beta3_r","glyphs":"sheol"},{"code":"unigram_beta3_s","glyphs":"shol"},{"code":"unigram_beta3_t","glyphs":"sheey"},{"code":"unigram_beta3_u","glyphs":"sheedy"},{"code":"unigram_beta3_v","glyphs":"shor"},{"code":"unigram_beta3_x","glyphs":"shaiin"},{"code":"unigram_beta3_y","glyphs":"shain"},{"code":"unigram_beta3_z","glyphs":"sheeey"},{"code":"unigram_gamma1_a","glyphs":"chol"},{"code":"unigram_gamma1_b","glyphs":"qotchdy"},{"code":"unigram_gamma1_c","glyphs":"sar"},{"code":"unigram_gamma1_d","glyphs":"chckhey"},{"code":"unigram_gamma1_e","glyphs":"chckhy"},{"code":"unigram_gamma1_f","glyphs":"qotchey"},{"code":"unigram_gamma1_g","glyphs":"qotchy"},{"code":"unigram_gamma1_h","glyphs":"qotchedy"},{"code":"unigram_gamma1_i","glyphs":"raiin"},{"code":"unigram_gamma1_l","glyphs":"qotal"},{"code":"unigram_gamma1_m","glyphs":"qotar"},{"code":"unigram_gamma1_n","glyphs":"dair"},{"code":"unigram_gamma1_o","glyphs":"air"},{"code":"unigram_gamma1_p","glyphs":"qoty"},{"code":"unigram_gamma1_q","glyphs":"qotol"},{"code":"unigram_gamma1_r","glyphs":"qoteedy"},{"code":"unigram_gamma1_s","glyphs":"qoteey"},{"code":"unigram_gamma1_t","glyphs":"qotaiin"},{"code":"unigram_gamma1_u","glyphs":"qotain"},{"code":"unigram_gamma1_v","glyphs":"qotey"},{"code":"unigram_gamma1_x","glyphs":"qotor"},{"code":"unigram_gamma1_y","glyphs":"qotdy"},{"code":"unigram_gamma1_z","glyphs":"qoteeedy"},{"code":"unigram_gamma2_a","glyphs":"cheol"},{"code":"unigram_gamma2_b","glyphs":"olkchdy"},{"code":"unigram_gamma2_c","glyphs":"lchey"},{"code":"unigram_gamma2_d","glyphs":"olkedy"},{"code":"unigram_gamma2_e","glyphs":"lchedy"},{"code":"unigram_gamma2_f","glyphs":"olkchey"},{"code":"unigram_gamma2_g","glyphs":"olkchy"},{"code":"unigram_gamma2_h","glyphs":"olkchedy"},{"code":"unigram_gamma2_i","glyphs":"qotedy"},{"code":"unigram_gamma2_l","glyphs":"olkal"},{"code":"unigram_gamma2_m","glyphs":"olkar"},{"code":"unigram_gamma2_n","glyphs":"dam"},{"code":"unigram_gamma2_o","glyphs":"am"},{"code":"unigram_gamma2_p","glyphs":"olky"},{"code":"unigram_gamma2_q","glyphs":"olkol"},{"code":"unigram_gamma2_r","glyphs":"olkeedy"},{"code":"unigram_gamma2_s","glyphs":"olkeey"},{"code":"unigram_gamma2_t","glyphs":"olkaiin"},{"code":"unigram_gamma2_u","glyphs":"olkain"},{"code":"unigram_gamma2_v","glyphs":"olkey"},{"code":"unigram_gamma2_x","glyphs":"olkor"},{"code":"unigram_gamma2_y","glyphs":"olkdy"},{"code":"unigram_gamma2_z","glyphs":"olkeeedy"},{"code":"prefix_alpha_a","glyphs":"sh"},{"code":"prefix_alpha_b","glyphs":"dol"},{"code":"prefix_alpha_c","glyphs":"lch"},{"code":"prefix_alpha_d","glyphs":"o"},{"code":"prefix_alpha_e","glyphs":"ch"},{"code":"prefix_alpha_f","glyphs":"shckh"},{"code":"prefix_alpha_g","glyphs":"cph"},{"code":"prefix_alpha_h","glyphs":"qotch"},{"code":"prefix_alpha_i","glyphs":"k"},{"code":"prefix_alpha_l","glyphs":"cth"},{"code":"prefix_alpha_m","glyphs":"l"},{"code":"prefix_alpha_n","glyphs":"opch"},{"code":"prefix_alpha_o","glyphs":"r"},{"code":"prefix_alpha_p","glyphs":"dch"},{"code":"prefix_alpha_q","glyphs":"dl"},{"code":"prefix_alpha_r","glyphs":"t"},{"code":"prefix_alpha_s","glyphs":"lk"},{"code":"prefix_alpha_t","glyphs":"qok"},{"code":"prefix_alpha_u","glyphs":"ot"},{"code":"prefix_alpha_v","glyphs":"qockh"},{"code":"prefix_alpha_x","glyphs":"lpch"},{"code":"prefix_alpha_y","glyphs":"ry"},{"code":"prefix_alpha_z","glyphs":"ols"},{"code":"prefix_beta1_a","glyphs":"yt"},{"code":"prefix_beta1_b","glyphs":"qolch"},{"code":"prefix_beta1_c","glyphs":"tsh"},{"code":"prefix_beta1_d","glyphs":"dal"},{"code":"prefix_beta1_e","glyphs":"ok"},{"code":"prefix_beta1_f","glyphs":"rsh"},{"code":"prefix_beta1_g","glyphs":"solch"},{"code":"prefix_beta1_h","glyphs":"oiin"},{"code":"prefix_beta1_i","glyphs":"yk"},{"code":"prefix_beta1_l","glyphs":"ypch"},{"code":"prefix_beta1_m","glyphs":"s"},{"code":"prefix_beta1_n","glyphs":"kch"},{"code":"prefix_beta1_o","glyphs":"lkch"},{"code":"prefix_beta1_p","glyphs":"qoksh"},{"code":"prefix_beta1_q","glyphs":"of"},{"code":"prefix_beta1_r","glyphs":"tch"},{"code":"prefix_beta1_s","glyphs":"or"},{"code":"prefix_beta1_t","glyphs":"pch"},{"code":"prefix_beta1_u","glyphs":"olk"},{"code":"prefix_beta1_v","glyphs":"daly"},{"code":"prefix_beta1_x","glyphs":"f"},{"code":"prefix_beta1_y","glyphs":"sok"},{"code":"prefix_beta1_z","glyphs":"lfch"},{"code":"prefix_beta2_a","glyphs":"olch"},{"code":"prefix_beta2_b","glyphs":"dor"},{"code":"prefix_beta2_c","glyphs":"y"},{"code":"prefix_beta2_d","glyphs":"otsh"},{"code":"prefix_beta2_e","glyphs":"ol"},{"code":"prefix_beta2_f","glyphs":"ly"},{"code":"prefix_beta2_g","glyphs":"ssh"},{"code":"prefix_beta2_h","glyphs":"aly"},{"code":"prefix_beta2_i","glyphs":"qot"},{"code":"prefix_beta2_l","glyphs":"sch"},{"code":"prefix_beta2_m","glyphs":"shcth"},{"code":"prefix_beta2_n","glyphs":"okch"},{"code":"prefix_beta2_o","glyphs":"lt"},{"code":"prefix_beta2_p","glyphs":"qolk"},{"code":"prefix_beta2_q","glyphs":"dary"},{"code":"prefix_beta2_r","glyphs":"qopch"},{"code":"prefix_beta2_s","glyphs":"sol"},{"code":"prefix_beta2_t","glyphs":"od"},{"code":"prefix_beta2_u","glyphs":"p"},{"code":"prefix_beta2_v","glyphs":"sar"},{"code":"prefix_beta2_x","glyphs":"do"},{"code":"prefix_beta2_y","glyphs":"olpch"},{"code":"prefix_beta2_z","glyphs":"om"},{"code":"prefix_beta3_a","glyphs":"ls"},{"code":"prefix_beta3_b","glyphs":"octh"},{"code":"prefix_beta3_c","glyphs":"och"},{"code":"prefix_beta3_d","glyphs":"dar"},{"code":"prefix_beta3_e","glyphs":"qo"},{"code":"prefix_beta3_f","glyphs":"osh"},{"code":"prefix_beta3_g","glyphs":"orch"},{"code":"prefix_beta3_h","glyphs":"qoch"},{"code":"prefix_beta3_i","glyphs":"ych"},{"code":"prefix_beta3_l","glyphs":"ykch"},{"code":"prefix_beta3_m","glyphs":"aiiin"},{"code":"prefix_beta3_n","glyphs":"oly"},{"code":"prefix_beta3_o","glyphs":"ody"},{"code":"prefix_beta3_p","glyphs":"ofch"},{"code":"prefix_beta3_q","glyphs":"es"},{"code":"prefix_beta3_r","glyphs":"ysh"},{"code":"prefix_beta3_s","glyphs":"chcth"},{"code":"prefix_beta3_t","glyphs":"ar"},{"code":"prefix_beta3_u","glyphs":"op"},{"code":"prefix_beta3_v","glyphs":"dyk"},{"code":"prefix_beta3_x","glyphs":"qolsh"},{"code":"prefix_beta3_y","glyphs":"opsh"},{"code":"prefix_beta3_z","glyphs":"daiir"},{"code":"prefix_gamma1_a","glyphs":"chckh"},{"code":"prefix_gamma1_b","glyphs":"psh"},{"code":"prefix_gamma1_c","glyphs":"qofch"},{"code":"prefix_gamma1_d","glyphs":"qol"},{"code":"prefix_gamma1_e","glyphs":"dsh"},{"code":"prefix_gamma1_f","glyphs":"qotsh"},{"code":"prefix_gamma1_g","glyphs":"sy"},{"code":"prefix_gamma1_h","glyphs":"ory"},{"code":"prefix_gamma1_i","glyphs":"sal"},{"code":"prefix_gamma1_l","glyphs":"qokch"},{"code":"prefix_gamma1_m","glyphs":"q"},{"code":"prefix_gamma1_n","glyphs":"aiir"},{"code":"prefix_gamma1_o","glyphs":"solk"},{"code":"prefix_gamma1_p","glyphs":"qor"},{"code":"prefix_gamma1_q","glyphs":"air"},{"code":"prefix_gamma1_r","glyphs":"qop"},{"code":"prefix_gamma1_s","glyphs":"ytch"},{"code":"prefix_gamma1_t","glyphs":"rch"},{"code":"prefix_gamma1_u","glyphs":"ckh"},{"code":"prefix_gamma1_v","glyphs":"da"},{"code":"prefix_gamma1_x","glyphs":"dk"},{"code":"prefix_gamma1_y","glyphs":"sk"},{"code":"prefix_gamma1_z","glyphs":"so"},{"code":"prefix_gamma2_a","glyphs":"al"},{"code":"prefix_gamma2_b","glyphs":"ary"},{"code":"prefix_gamma2_c","glyphs":"olt"},{"code":"prefix_gamma2_d","glyphs":"sair"},{"code":"prefix_gamma2_e","glyphs":"lsh"},{"code":"prefix_gamma2_f","glyphs":"dair"},{"code":"prefix_gamma2_g","glyphs":"dyt"},{"code":"prefix_gamma2_h","glyphs":"qocth"},{"code":"prefix_gamma2_i","glyphs":"olsh"},{"code":"prefix_gamma2_l","glyphs":"ockh"},{"code":"prefix_gamma2_m","glyphs":"d"},{"code":"prefix_gamma2_n","glyphs":"os"},{"code":"prefix_gamma2_o","glyphs":"oksh"},{"code":"prefix_gamma2_p","glyphs":"chcph"},{"code":"prefix_gamma2_q","glyphs":"oiiin"},{"code":"prefix_gamma2_r","glyphs":"otch"},{"code":"prefix_gamma2_s","glyphs":"ksh"},{"code":"prefix_gamma2_t","glyphs":"sor"},{"code":"prefix_gamma2_u","glyphs":"fch"},{"code":"prefix_gamma2_v","glyphs":"soiin"},{"code":"prefix_gamma2_x","glyphs":"x"},{"code":"prefix_gamma2_y","glyphs":"ail"},{"code":"prefix_gamma2_z","glyphs":"chcfh"},{"code":"suffix_alpha_a","glyphs":"aiin"},{"code":"suffix_alpha_b","glyphs":"l"},{"code":"suffix_alpha_c","glyphs":"eeey"},{"code":"suffix_alpha_d","glyphs":"eeody"},{"code":"suffix_alpha_e","glyphs":"edy"},{"code":"suffix_alpha_f","glyphs":"eam"},{"code":"suffix_alpha_g","glyphs":"g"},{"code":"suffix_alpha_h","glyphs":"eedal"},{"code":"suffix_alpha_i","glyphs":"dy"},{"code":"suffix_alpha_l","glyphs":"es"},{"code":"suffix_alpha_m","glyphs":"ody"},{"code":"suffix_alpha_n","glyphs":"al"},{"code":"suffix_alpha_o","glyphs":"or"},{"code":"suffix_alpha_p","glyphs":"edar"},{"code":"suffix_alpha_q","glyphs":"iin"},{"code":"suffix_alpha_r","glyphs":"eedy"},{"code":"suffix_alpha_s","glyphs":"ar"},{"code":"suffix_alpha_t","glyphs":"y"},{"code":"suffix_alpha_u","glyphs":"eey"},{"code":"suffix_alpha_v","glyphs":"edor"},{"code":"suffix_alpha_x","glyphs":"edo"},{"code":"suffix_alpha_y","glyphs":"oin"},{"code":"suffix_alpha_z","glyphs":"eeaiin"},{"code":"suffix_beta1_a","glyphs":"eol"},{"code":"suffix_beta1_b","glyphs":"ory"},{"code":"suffix_beta1_c","glyphs":"r"},{"code":"suffix_beta1_d","glyphs":"eeos"},{"code":"suffix_beta1_e","glyphs":"ey"},{"code":"suffix_beta1_f","glyphs":"iiin"},{"code":"suffix_beta1_g","glyphs":"eols"},{"code":"suffix_beta1_h","glyphs":"er"},{"code":"suffix_beta1_i","glyphs":"eody"},{"code":"suffix_beta1_l","glyphs":"eedaiin"},{"code":"suffix_beta1_m","glyphs":"edain"},{"code":"suffix_beta1_n","glyphs":"d"},{"code":"suffix_beta1_o","glyphs":"eos"},{"code":"suffix_beta1_p","glyphs":"as"},{"code":"suffix_beta1_q","glyphs":"als"},{"code":"suffix_beta1_r","glyphs":"daiin"},{"code":"suffix_beta1_s","glyphs":"eeo"},{"code":"suffix_beta1_t","glyphs":"am"},{"code":"suffix_beta1_u","glyphs":"eo"},{"code":"suffix_beta1_v","glyphs":"sy"},{"code":"suffix_beta1_x","glyphs":"eeeos"},{"code":"suffix_beta1_y","glyphs":"eory"},{"code":"suffix_beta1_z","glyphs":"eds"},{"code":"suffix_beta2_a","glyphs":"air"},{"code":"suffix_beta2_b","glyphs":"oy"},{"code":"suffix_beta2_c","glyphs":"aiiin"},{"code":"suffix_beta2_d","glyphs":"dol"},{"code":"suffix_beta2_e","glyphs":"ol"},{"code":"suffix_beta2_f","glyphs":"daiiin"},{"code":"suffix_beta2_g","glyphs":"saiin"},{"code":"suffix_beta2_h","glyphs":"eaiin"},{"code":"suffix_beta2_i","glyphs":"eor"},{"code":"suffix_beta2_l","glyphs":"edol"},{"code":"suffix_beta2_m","glyphs":"dain"},{"code":"suffix_beta2_n","glyphs":"oiin"},{"code":"suffix_beta2_o","glyphs":"eeedy"},{"code":"suffix_beta2_p","glyphs":"eeod"},{"code":"suffix_beta2_q","glyphs":"edaiiin"},{"code":"suffix_beta2_r","glyphs":"s"},{"code":"suffix_beta2_s","glyphs":"edal"},{"code":"suffix_beta2_t","glyphs":"edaiin"},{"code":"suffix_beta2_u","glyphs":"eeol"},{"code":"suffix_beta2_v","glyphs":"sdy"},{"code":"suffix_beta2_x","glyphs":"ery"},{"code":"suffix_beta2_y","glyphs":"osy"},{"code":"suffix_beta2_z","glyphs":"eda"},{"code":"suffix_beta3_a","glyphs":"ed"},{"code":"suffix_beta3_b","glyphs":"eoy"},{"code":"suffix_beta3_c","glyphs":"aiir"},{"code":"suffix_beta3_d","glyphs":"oly"},{"code":"suffix_beta3_e","glyphs":"ain"},{"code":"suffix_beta3_f","glyphs":"do"},{"code":"suffix_beta3_g","glyphs":"eeam"},{"code":"suffix_beta3_h","glyphs":"eeoy"},{"code":"suffix_beta3_i","glyphs":"o"},{"code":"suffix_beta3_l","glyphs":"edair"},{"code":"suffix_beta3_m","glyphs":"eedar"},{"code":"suffix_beta3_n","glyphs":"eod"},{"code":"suffix_beta3_o","glyphs":"edam"},{"code":"suffix_beta3_p","glyphs":"e"},{"code":"suffix_beta3_q","glyphs":"ols"},{"code":"suffix_beta3_r","glyphs":"eeor"},{"code":"suffix_beta3_s","glyphs":"eed"},{"code":"suffix_beta3_t","glyphs":"ees"},{"code":"suffix_beta3_u","glyphs":"eal"},{"code":"suffix_beta3_v","glyphs":"sd"},{"code":"suffix_beta3_x","glyphs":"ch"},{"code":"suffix_beta3_y","glyphs":"yl"},{"code":"suffix_beta3_z","glyphs":"ady"},{"code":"suffix_gamma1_a","glyphs":"dal"},{"code":"suffix_gamma1_b","glyphs":"eeed"},{"code":"suffix_gamma1_c","glyphs":"ail"},{"code":"suffix_gamma1_d","glyphs":"eeeody"},{"code":"suffix_gamma1_e","glyphs":"ear"},{"code":"suffix_gamma1_f","glyphs":"eel"},{"code":"suffix_gamma1_g","glyphs":"ok"},{"code":"suffix_gamma1_h","glyphs":"eedam"},{"code":"suffix_gamma1_i","glyphs":"od"},{"code":"suffix_gamma1_l","glyphs":"daly"},{"code":"suffix_gamma1_m","glyphs":"dor"},{"code":"suffix_gamma1_n","glyphs":"eees"},{"code":"suffix_gamma1_o","glyphs":"dair"},{"code":"suffix_gamma1_p","glyphs":"eoly"},{"code":"suffix_gamma1_q","glyphs":"ealy"},{"code":"suffix_gamma1_r","glyphs":"dam"},{"code":"suffix_gamma1_s","glyphs":"an"},{"code":"suffix_gamma1_t","glyphs":"ary"},{"code":"suffix_gamma1_u","glyphs":"ee"},{"code":"suffix_gamma1_v","glyphs":"aiis"},{"code":"suffix_gamma1_x","glyphs":"dl"},{"code":"suffix_gamma1_y","glyphs":"ry"},{"code":"suffix_gamma1_z","glyphs":"in"},{"code":"suffix_gamma2_a","glyphs":"aly"},{"code":"suffix_gamma2_b","glyphs":"eom"},{"code":"suffix_gamma2_c","glyphs":"esy"},{"code":"suffix_gamma2_d","glyphs":"a"},{"code":"suffix_gamma2_e","glyphs":"dar"},{"code":"suffix_gamma2_f","glyphs":"sairy"},{"code":"suffix_gamma2_g","glyphs":"iir"},{"code":"suffix_gamma2_h","glyphs":"eer"},{"code":"suffix_gamma2_i","glyphs":"m"},{"code":"suffix_gamma2_l","glyphs":"eesy"},{"code":"suffix_gamma2_m","glyphs":"eeal"},{"code":"suffix_gamma2_n","glyphs":"eain"},{"code":"suffix_gamma2_o","glyphs":"aim"},{"code":"suffix_gamma2_p","glyphs":"ais"},{"code":"suffix_gamma2_q","glyphs":"oiiin"},{"code":"suffix_gamma2_r","glyphs":"eear"},{"code":"suffix_gamma2_s","glyphs":"os"},{"code":"suffix_gamma2_t","glyphs":"om"},{"code":"suffix_gamma2_u","glyphs":"eedain"},{"code":"suffix_gamma2_v","glyphs":"eeeo"},{"code":"suffix_gamma2_x","glyphs":"eedo"},{"code":"suffix_gamma2_y","glyphs":"yr"},{"code":"suffix_gamma2_z","glyphs":"alsy"}];
+  const BUILTIN_BASELINE = {"id":"greshko_eva_basic_clean_tokens","label":"Voynich · EVA Basic (filtered reference)","sourceUrl":"https://github.com/greshko/naibbe-cipher/blob/5145f526b52741a6dca14201147f687e62c7162e/figure_utils/gaskell_bowern_2022/data/voynichese/Voynichese%20-%20EVA%20Basic.txt","sourceCommit":"5145f526b52741a6dca14201147f687e62c7162e","rawSha256":"c201b163e0767146d5e478b2e772ab46577f442c011376516c41507755237777","rawBytes":244521,"derivedAt":"2026-12-26","attribution":"Voynich EVA Basic transcription from the Gaskell–Bowern (2022) dataset mirrored in Michael A. Greshko’s Naibbe repository. Original transcript attribution should follow the dataset documentation. Only descriptive aggregate counts are embedded here, not the corpus.","sourceDocumentation":"https://github.com/greshko/naibbe-cipher/blob/5145f526b52741a6dca14201147f687e62c7162e/figure_utils/gaskell_bowern_2022/README.md","preprocessing":"Lowercase ASCII EVA; split on whitespace; retain entire tokens matching /^[a-z]+$/ only. Drop tokens containing uncertainty markers, punctuation, numerals or separators. No Unicode ligature merging. Word length counts EVA ASCII characters. Adjacent pairs counted within retained tokens only; no spaces, boundary sentinels or cross-token pairs. All token lengths, including singletons, included in character, word-length and rank statistics.","rawWhitespaceTokens":37261,"excludedTokens":3762,"tokens":33499,"types":7201,"characters":169584,"pairs":136085,"alphabet":"acdefghiklmnopqrstvxy","h1":3.845311103046746,"h2WithinWords":2.1242627489754007,"typeTokenRatio":0.21496164064598944,"charCounts":{"a":11851,"c":12144,"d":11710,"e":18471,"f":425,"g":78,"h":16295,"i":9700,"k":9622,"l":9285,"m":961,"n":4530,"o":22750,"p":1414,"q":4909,"r":6602,"s":6433,"t":6232,"v":4,"x":27,"y":16141},"contextCounts":{"a":11720,"c":12142,"d":11108,"e":18360,"f":409,"g":12,"h":16225,"i":9657,"k":9552,"l":3792,"m":53,"n":132,"o":21627,"p":1391,"q":4908,"r":1335,"s":5278,"t":6189,"v":1,"x":17,"y":2177},"pairCounts":{"aa":3,"ac":12,"ad":35,"ae":10,"af":2,"ag":4,"ai":5042,"ak":26,"al":2762,"am":686,"an":104,"ao":8,"ap":4,"ar":2917,"as":78,"at":12,"ax":1,"ay":14,"cc":3,"cf":73,"ch":10025,"ck":878,"co":7,"cp":202,"cs":43,"ct":906,"cy":5,"da":3502,"dc":328,"dd":28,"de":118,"df":1,"dg":6,"di":5,"dk":24,"dl":75,"dm":5,"do":503,"dp":8,"dr":9,"ds":165,"dt":6,"dx":1,"dy":6324,"ea":412,"ec":384,"ed":4654,"ee":4808,"ef":41,"eg":18,"eh":4,"ei":6,"ek":423,"el":11,"em":9,"en":15,"eo":3109,"ep":67,"er":29,"es":433,"et":186,"ey":3751,"fa":64,"fc":167,"fd":4,"fe":3,"fh":75,"fo":50,"fs":20,"fy":26,"ga":2,"gd":1,"ge":2,"gl":1,"gm":1,"go":2,"gs":1,"gy":2,"ha":681,"hc":616,"hd":986,"he":7460,"hf":4,"hg":5,"hh":77,"hi":3,"hk":194,"hl":58,"hm":3,"ho":3713,"hp":30,"hr":25,"hs":138,"ht":95,"hx":4,"hy":2133,"ia":1,"ic":7,"id":17,"ie":3,"if":6,"ih":3,"ii":4317,"ik":39,"il":38,"im":58,"in":4401,"io":8,"ip":12,"ir":661,"is":59,"it":23,"ix":1,"iy":3,"ka":2317,"kc":1005,"kd":9,"ke":3643,"kg":1,"kh":897,"ki":9,"kl":34,"ko":735,"kr":1,"ks":201,"ky":700,"la":349,"lc":591,"ld":392,"le":53,"lf":34,"lg":12,"li":1,"lk":843,"ll":24,"lm":4,"lo":504,"lp":38,"lq":6,"lr":34,"ls":347,"lt":81,"lx":3,"ly":476,"ma":6,"mc":4,"md":5,"mg":1,"mk":1,"mm":1,"mo":20,"mq":1,"ms":4,"my":10,"na":7,"nc":19,"nd":20,"ne":1,"nm":1,"nn":1,"no":36,"nq":2,"nr":1,"ns":19,"ny":25,"oa":234,"oc":557,"od":2058,"oe":364,"of":138,"og":12,"oh":9,"oi":285,"ok":5485,"ol":5018,"om":178,"on":4,"oo":70,"op":534,"oq":14,"or":2516,"os":495,"ot":3517,"ox":5,"oy":134,"pa":166,"pc":681,"pd":21,"pe":5,"ph":205,"pi":1,"po":191,"ps":59,"py":62,"qa":4,"qc":22,"qe":59,"qf":1,"qk":13,"ql":1,"qo":4796,"qp":1,"qs":2,"qt":2,"qy":7,"ra":530,"rc":107,"rd":36,"re":18,"rf":1,"rg":3,"ri":14,"rk":15,"rl":13,"rm":1,"rn":1,"ro":308,"rp":1,"rq":3,"rr":2,"rs":35,"rt":1,"rx":2,"ry":244,"sa":469,"sc":77,"sd":35,"se":93,"sf":2,"sh":4094,"si":1,"sk":16,"sl":3,"sm":1,"sn":1,"so":338,"sp":2,"sq":2,"sr":1,"ss":30,"st":2,"sy":111,"ta":1303,"tc":925,"td":13,"te":1696,"tg":1,"th":903,"ti":3,"tk":1,"tl":10,"to":705,"ts":173,"ty":456,"vo":1,"xa":7,"xo":8,"xy":2,"ya":22,"yc":298,"yd":200,"ye":12,"yf":21,"yh":1,"yi":1,"yk":639,"yl":41,"ym":1,"yo":110,"yp":81,"yq":15,"yr":19,"ys":147,"yt":523,"yy":46},"tokenLengthCounts":{"1":634,"2":2124,"3":3159,"4":6096,"5":8662,"6":6529,"7":3919,"8":1463,"9":509,"10":172,"11":83,"12":65,"13":30,"14":19,"15":12,"16":14,"17":3,"18":1,"19":4,"21":1},"typeLengthCounts":{"1":19,"2":70,"3":245,"4":642,"5":1286,"6":1635,"7":1525,"8":940,"9":442,"10":165,"11":83,"12":65,"13":30,"14":19,"15":12,"16":14,"17":3,"18":1,"19":4,"21":1},"rankCounts":[796,523,486,451,421,379,344,340,333,302,299,294,270,263,261,250,241,224,205,201,194,186,171,170,170,162,151,147,146,146,141,138,138,137,135,135,133,132,132,127,121,119,116,114,111,110,110,105,104,102,102,101,98,96,95,93,91,89,88,88,85,85,83,81,81,81,80,77,76,75,75,74,74,74,73,72,70,70,69,67,65,64,63,62,60,59,59,58,57,56,56,55,55,54,53,53,53,52,51,51,51,50,50,50,48,47,47,47,46,46,46,46,45,45,45,45,44,44,43,43,43,43,42,42,42,42,41,41,41,41,41,41,41,41,40,40,39,39,39,39,39,39,39,38,38,37,37,37,37,36,36,35,35,34,34,34,34,34,33,33,32,32,32,32,32,32,31,31,31,31,31,31,31,31,31,30,30,30,30,30,30,30,29,29,29,29,28,28,28,28,28,28,27,27,27,26,26,26,26,26,26,26,26,26,25,25,25,25,24,24,24,24,24,24,24,23,23,23,23,23,23,23,23,23,23,23,23,23,23,22,22,22,22,22,21,21,21,21,21,21,21,21,21,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,19,19,19,19,19,19,19,19,19,19,19,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,17,17,17,17,17,17,17,17,17,17,17,17,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,15,15,15,15,15,15,15,15,15,15,15,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"notes":["This baseline is a corpus-derived descriptive reference, not Kinnison’s separately preprocessed Takahashi-layer result.","The Gaskell–Bowern README excludes Voynichese and meaningful-text corpora from its MIT dataset grant; therefore distribute these aggregate statistics and attribution, not the raw transcription.","Empirical h₂ here is H(next EVA character | current EVA character), evaluated within words. It is not held-out cross-entropy or a two-character-context model.","Short user samples will have downward-biased empirical entropy and unstable word-type ratios."]};
+
+  function normalize(text) {
+    const substitutions = {'æ':'ae','Æ':'ae','œ':'oe','Œ':'oe','ð':'d','Ð':'d',
+      'þ':'th','Þ':'th','ł':'l','Ł':'l','ß':'ss','ø':'o','Ø':'o','ſ':'s'};
+    const expanded = String(text).normalize('NFD').replace(/\p{M}/gu,'')
+      .replace(/[æÆœŒðÐþÞłŁßøØſ]/g,c=>substitutions[c]);
+    const unsupported = [...expanded].filter(c=>/\p{L}/u.test(c) && !/[A-Za-z]/.test(c));
+    const stream = expanded.toUpperCase().replace(/W/g,'UU').replace(/J/g,'I')
+      .replace(/K/g,'C').replace(/[^A-Z]/g,'');
+    return {stream,unsupported:[...new Set(unsupported)],sourceLength:[...String(text)].length};
+  }
+
+  // Rejection sampling avoids modulo bias. This is local browser randomness;
+  // the demo is a historical teaching model, not a communications product.
+  function randomInt(n) {
+    if (!Number.isInteger(n) || n<1 || n>0x100000000) throw new Error('Invalid random range.');
+    if (!globalThis.crypto?.getRandomValues) throw new Error('This browser needs Web Crypto random values.');
+    const word = new Uint32Array(1), limit = 0x100000000 - (0x100000000 % n);
+    do { globalThis.crypto.getRandomValues(word); } while (word[0]>=limit);
+    return word[0]%n;
+  }
+
+  function diceLength(left,right) {
+    if (![left,right].every(x=>Number.isInteger(x)&&x>=1&&x<=6)) throw new Error('Dice must be 1–6.');
+    return (left===1&&right===1)||left%2===0 ? 2 : 1;
+  }
+
+  function makeDeck(size) {
+    size=Number(size);
+    if (![52,78].includes(size)) throw new Error('Choose a 52- or 78-card deck.');
+    const cards=[];
+    if (size===52) {
+      // Modern suit/rank labels from the paper's 52-card reference, not a
+      // facsimile Mamluk deck. Its architecture is Mamluk-derived.
+      const suits=[['♣','Clubs'],['♦','Diamonds'],['♥','Hearts'],['♠','Spades']];
+      for (const [symbol,suit] of suits) for(let rank=1;rank<=13;rank++) {
+        const table=rank<=5?'alpha':rank<=7?'beta1':rank<=9?'beta2':rank<=11?'beta3':rank===12?'gamma1':'gamma2';
+        const face=({1:'A',11:'J',12:'Q',13:'K'})[rank]||String(rank);
+        cards.push({id:`${suit}-${rank}`,rank,face,suit,symbol,table,label:`${face} of ${suit}`});
+      }
+    } else {
+      const suits=[['✤','Clubs'],['⚔','Swords'],['∪','Cups'],['◉','Coins']];
+      for(const [symbol,suit] of suits) for(let rank=1;rank<=14;rank++) {
+        const table=suit==='Clubs'||suit==='Swords'?'alpha':suit==='Cups'?'beta1':rank<=7?'gamma1':'gamma2';
+        cards.push({id:`${suit}-${rank}`,rank,face:String(rank),suit,symbol,table,label:`${rank} of ${suit}`});
+      }
+      for(let rank=0;rank<=21;rank++) {
+        const table=rank<=10?'beta2':'beta3';
+        cards.push({id:`Trump-${rank}`,rank,face:rank===0?'0':String(rank),suit:rank===0?'Fool':'Trionfi',symbol:'✦',table,label:rank===0?'The Fool':`Trump ${rank}`});
+      }
+    }
+    return cards;
+  }
+
+  class Deck {
+    constructor(size=52,int=randomInt) {this.size=Number(size);this.int=int;this.round=0;this.draws=0;this.shuffle();}
+    shuffle() {
+      this.cards=makeDeck(this.size);
+      for(let i=this.cards.length-1;i>0;i--) {const j=this.int(i+1);[this.cards[i],this.cards[j]]=[this.cards[j],this.cards[i]];}
+      this.index=0;this.round++;
+    }
+    draw() {
+      if(this.index===this.cards.length) this.shuffle();
+      this.draws++;
+      return {...this.cards[this.index++],round:this.round,position:this.index};
+    }
+    get remaining() {return this.size-this.index;}
+  }
+
+  function parseCSV(raw) {
+    const text=String(raw).replace(/^\uFEFF/,'');
+    const records=[];let row=[],field='',quoted=false;
+    for(let i=0;i<text.length;i++) {
+      const c=text[i];
+      if(c==='"') {
+        if(quoted&&text[i+1]==='"') {field+='"';i++;}
+        else quoted=!quoted;
+      } else if(!quoted&&(c===','||c==='\r'||c==='\n')) {
+        row.push(field);field='';
+        if(c!==',') {if(row.some(x=>x.trim())) records.push(row);row=[];if(c==='\r'&&text[i+1]==='\n') i++;}
+      } else field+=c;
+    }
+    if(quoted) throw new Error('The CSV has an unclosed quoted field.');
+    if(field.length||row.length) {row.push(field);if(row.some(x=>x.trim())) records.push(row);}
+    const header=records.shift()?.map(x=>x.trim().toLowerCase())||[];
+    const code=header.indexOf('code'),glyphs=header.indexOf('glyphs');
+    if(code<0||glyphs<0) throw new Error('CSV must have code and glyphs columns.');
+    return records.map((r,i)=>{if(r[code]===undefined||r[glyphs]===undefined) throw new Error(`CSV row ${i+2} is incomplete.`);return {code:r[code].trim(),glyphs:r[glyphs].trim()};});
+  }
+
+  function parseTables(raw,filename='tables.json') {
+    if(/\.csv$/i.test(filename)||/^\uFEFF?\s*"?code"?\s*,/i.test(raw)) return parseCSV(raw);
+    const obj=JSON.parse(String(raw).replace(/^\uFEFF/,''));
+    if(Array.isArray(obj)) return obj;
+    if(!obj||typeof obj!=='object') throw new Error('The JSON must contain table data.');
+    if(Array.isArray(obj.rows)) return obj.rows;
+    const data=obj.tables||obj;
+    if(TABLES.every(t=>data[t]&&typeof data[t]==='object')) {
+      const rows=[];
+      for(const t of TABLES) for(const s of STATES) {
+        const dict=data[t][s];if(!dict||typeof dict!=='object') throw new Error(`Missing ${t}.${s}.`);
+        for(const [letter,glyphs] of Object.entries(dict)) rows.push({code:`${s}_${t}_${letter.toLowerCase()}`,glyphs});
+      }
+      return rows;
+    }
+    return Object.entries(data).map(([code,glyphs])=>({code,glyphs}));
+  }
+
+  class Codebook {
+    constructor(rows,label=SOURCE.label) {
+      if(!Array.isArray(rows)||rows.length!==414) throw new Error('Supply all 414 mappings: 23 letters × 6 tables × 3 states.');
+      this.label=String(label).slice(0,180);this.map=new Map();this.rows=[];
+      const valid=new RegExp(`^(unigram|prefix|suffix)_(alpha|beta1|beta2|beta3|gamma1|gamma2)_([${ALPHABET.toLowerCase()}])$`);
+      for(const row of rows) {
+        if(!row||typeof row.code!=='string'||typeof row.glyphs!=='string') throw new Error('Each row needs string code and glyphs fields.');
+        const code=row.code.trim().toLowerCase(),glyphs=row.glyphs.trim();
+        if(!valid.test(code)) throw new Error(`Unrecognized mapping key: ${code.slice(0,70)}`);
+        if(!/^[a-z]{1,32}$/.test(glyphs)) throw new Error(`${code}: use 1–32 lowercase EVA ASCII letters, without spaces.`);
+        if(this.map.has(code)) throw new Error(`Duplicate mapping key: ${code}`);
+        this.map.set(code,glyphs);this.rows.push({code,glyphs});
+      }
+      for(const t of TABLES) for(const s of STATES) for(const letter of ALPHABET) this.get(s,t,letter);
+      this.unigrams=new Map();this.bigrams=new Map();this.decodeMap=new Map();
+      for(const t of TABLES) for(const letter of ALPHABET) {
+        const w=this.get('unigram',t,letter);
+        if(this.unigrams.has(w)&&this.unigrams.get(w)!==letter) throw new Error('Unigram spellings must identify one plaintext letter.');
+        this.unigrams.set(w,letter);
+      }
+      for(const t1 of TABLES) for(const a of ALPHABET) for(const t2 of TABLES) for(const b of ALPHABET) {
+        const w=this.get('prefix',t1,a)+this.get('suffix',t2,b);
+        if(!this.bigrams.has(w)) this.bigrams.set(w,[]);
+        this.bigrams.get(w).push({plain:a+b,prefixTable:t1,suffixTable:t2});
+      }
+      for(const [w,letter] of this.unigrams) this.decodeMap.set(w,letter);
+      this.excludedUnigramOverlaps=0;this.excludedBigramCollisions=0;
+      const safeByPlain=new Map();
+      for(const [w,possibilities] of this.bigrams) {
+        if(this.unigrams.has(w)) {this.excludedUnigramOverlaps++;continue;}
+        // Match naibbe_v2's strict table-pair criterion, even for imported
+        // alternatives that might give the same plaintext by multiple routes.
+        if(possibilities.length!==1) {this.excludedBigramCollisions++;continue;}
+        const plain=possibilities[0].plain;this.decodeMap.set(w,plain);
+        safeByPlain.set(plain,(safeByPlain.get(plain)||0)+1);
+      }
+      for(const a of ALPHABET) for(const b of ALPHABET) if(!safeByPlain.has(a+b))
+        throw new Error(`No unambiguous encoding remains for ${a+b}. Tables were not installed.`);
+      this.minimumSafeVariants=Math.min(...safeByPlain.values());
+    }
+    get(state,table,letter) {
+      const code=`${state}_${table}_${letter.toLowerCase()}`;
+      if(!this.map.has(code)) throw new Error(`Missing mapping: ${code}`);
+      return this.map.get(code);
+    }
+    isSafeBigram(word,plain) {return !this.unigrams.has(word)&&this.bigrams.get(word)?.length===1&&this.decodeMap.get(word)===plain;}
+    decode(text) {
+      const raw=String(text).trim();
+      if(!raw) return {text:'',tokens:0};
+      if(!/^[a-z\s]+$/.test(raw)) throw new Error('Paste lowercase EVA ASCII words separated by spaces.');
+      const words=raw.split(/\s+/);let out='';
+      for(let i=0;i<words.length;i++) {
+        const word=words[i];
+        if(!this.decodeMap.has(word)) throw new Error(`Word ${i+1}, “${word.slice(0,40)}”, is unknown or ambiguous in the active tables.`);
+        out+=this.decodeMap.get(word);
+      }
+      return {text:out,tokens:words.length};
+    }
+  }
+
+  class Engine {
+    constructor(text,book,size=52,int=randomInt) {
+      this.normalization=normalize(text);this.text=this.normalization.stream;
+      if(!this.text) throw new Error('Enter at least one Latin-alphabet letter.');
+      if(this.normalization.unsupported.length) throw new Error(`Unsupported letters: ${this.normalization.unsupported.join(' ')}. Use Latin or Italian text.`);
+      if(this.text.length>40000) throw new Error('Use at most 40,000 normalized letters.');
+      this.book=book;this.int=int;this.deck=new Deck(size,int);
+      this.position=0;this.records=[];this.pending=null;this.phase='roll';this.retries=0;
+    }
+    roll() {
+      if(this.phase!=='roll') throw new Error('Roll after committing the previous word.');
+      const dice=[this.int(6)+1,this.int(6)+1],requested=diceLength(...dice);
+      const plain=this.text.slice(this.position,this.position+requested);
+      this.pending={sequence:this.records.length+1,position:this.position,dice,requested,plain,
+        forcedSingle:plain.length<requested,attempts:[],cards:[],parts:[],word:''};
+      this.phase='draw';return this.pending;
+    }
+    draw() {
+      if(this.phase!=='draw') throw new Error('Roll the dice before drawing cards.');
+      const p=this.pending;
+      for(let attempt=0;attempt<10000;attempt++) {
+        const cards=Array.from({length:p.plain.length},()=>this.deck.draw());
+        const parts=p.plain.length===1?[this.book.get('unigram',cards[0].table,p.plain)]:[
+          this.book.get('prefix',cards[0].table,p.plain[0]),this.book.get('suffix',cards[1].table,p.plain[1])];
+        const word=parts.join(''),valid=p.plain.length===1||this.book.isSafeBigram(word,p.plain);
+        p.attempts.push({cards,word,accepted:valid});
+        if(valid) {Object.assign(p,{cards,parts,word,retries:attempt});this.phase='write';return p;}
+        this.retries++;
+      }
+      // Never emit an ambiguous word if the safety fuse fires.
+      throw new Error('10,000 redraw attempts were exhausted. No ambiguous word was written. Reset or load valid tables.');
+    }
+    write() {
+      if(this.phase!=='write') throw new Error('Draw cards before writing the word.');
+      const p=this.pending;
+      if(this.book.decode(p.word).text!==p.plain) throw new Error('The proposed word did not round-trip; it was not written.');
+      this.records.push(p);this.position+=p.plain.length;this.pending=null;
+      this.phase=this.position===this.text.length?'done':'roll';return p;
+    }
+    step() {return this.phase==='roll'?this.roll():this.phase==='draw'?this.draw():this.phase==='write'?this.write():null;}
+    finish() {while(this.phase!=='done') this.step();return this.ciphertext;}
+    get ciphertext() {return this.records.map(r=>r.word).join(' ');}
+    get recovered() {return this.book.decode(this.ciphertext).text;}
+    get complete() {return this.phase==='done';}
+  }
+
+  function countStats(words) {
+    const frequencies=new Map(),chars=new Map(),pairs=new Map(),outgoing=new Map(),lengths=new Map();
+    let charCount=0,pairCount=0;
+    for(const word of words) {
+      if(!word) continue;
+      frequencies.set(word,(frequencies.get(word)||0)+1);
+      lengths.set(word.length,(lengths.get(word.length)||0)+1);
+      for(const char of word) {chars.set(char,(chars.get(char)||0)+1);charCount++;}
+      // Within-token adjacency only. No boundary symbols or cross-word pairs.
+      for(let i=1;i<word.length;i++) {
+        const a=word[i-1],pair=a+word[i];
+        pairs.set(pair,(pairs.get(pair)||0)+1);outgoing.set(a,(outgoing.get(a)||0)+1);pairCount++;
+      }
+    }
+    let h1=0,h2=0;
+    if(charCount) for(const n of chars.values()) h1-=n/charCount*Math.log2(n/charCount);
+    if(pairCount) for(const [pair,n] of pairs) h2-=n/pairCount*Math.log2(n/outgoing.get(pair[0]));
+    const tokens=[...frequencies.values()].reduce((a,b)=>a+b,0);
+    const rank=[...frequencies.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+    return {tokens,types:frequencies.size,charCount,pairCount,h1:charCount?h1:null,h2:pairCount?h2:null,
+      ttr:tokens?frequencies.size/tokens:null,meanLength:tokens?charCount/tokens:null,
+      lengths:Object.fromEntries([...lengths.entries()].sort((a,b)=>a[0]-b[0])),rank,
+      frequencies,chars,pairs,outgoing};
+  }
+
+  function summarizeStats(s) {
+    return {tokens:s.tokens,types:s.types,charCount:s.charCount,pairCount:s.pairCount,
+      h1:s.h1,h2:s.h2,ttr:s.ttr,meanLength:s.meanLength,lengths:s.lengths,
+      rankCounts:s.rank.map(x=>x[1])};
+  }
+
+  function atMostOneEdit(a,b) {
+    if(Math.abs(a.length-b.length)>1) return false;
+    let i=0,j=0,edits=0;
+    while(i<a.length&&j<b.length) {
+      if(a[i]===b[j]) {i++;j++;continue;}
+      if(++edits>1) return false;
+      if(a.length>=b.length) i++;
+      if(b.length>=a.length) j++;
+    }
+    return edits+(i<a.length||j<b.length?1:0)<=1;
+  }
+
+  function deletionVariants(w) {return [...new Set([...w].map((_,i)=>w.slice(0,i)+w.slice(i+1)))];}
+  // Exact Levenshtein <=1 for word types, with candidate pruning only.
+  // First/second halves mimic the ordered split of the published controls.
+  function neighborRate(words) {
+    if(words.length<4) return {rate:null,trainTypes:0,testTypes:0,matched:0};
+    const split=Math.floor(words.length/2),train=new Set(words.slice(0,split)),test=new Set(words.slice(split));
+    const deleted=new Map();
+    for(const word of train) for(const d of deletionVariants(word)) {
+      if(!deleted.has(d)) deleted.set(d,new Set());deleted.get(d).add(word);
+    }
+    let matched=0;
+    for(const word of test) {
+      if(train.has(word)) {matched++;continue;}
+      const variants=deletionVariants(word);let found=variants.some(d=>train.has(d));
+      if(!found) for(const longer of deleted.get(word)||[]) if(atMostOneEdit(word,longer)) {found=true;break;}
+      if(!found) for(const d of variants) {
+        for(const candidate of deleted.get(d)||[]) if(atMostOneEdit(word,candidate)) {found=true;break;}
+        if(found) break;
+      }
+      if(found) matched++;
+    }
+    return {rate:matched/test.size,trainTypes:train.size,testTypes:test.size,matched,split};
+  }
+
+  function parseCorpus(text) {
+    // Local reference import accepts CLEAN lowercase EVA. Fail loudly on
+    // IVTFF locators, uncertain readings, punctuation, or comment syntax.
+    const raw=String(text).replace(/^\uFEFF/,'').trim();
+    if(!raw||!/^[a-z\s]+$/.test(raw)) throw new Error('Import cleaned lowercase EVA words separated by spaces or newlines. Remove folio tags, punctuation and uncertain-reading markers first.');
+    const words=raw.split(/\s+/);
+    if(words.some(w=>w.length>128)) throw new Error('A reference word exceeds 128 characters; check its spacing.');
+    return words;
+  }
+
+  function glyphPresentation(word) {
+    // Display-only capitalization for EVA Hand connection conventions.
+    // Preserve raw ASCII everywhere in decoding, metrics and exports.
+    return word.replace(/c([tkpf])h/g,(_,c)=>`c${c.toUpperCase()}h`).replace(/sh/g,'Sh');
+  }
+
+  const api={TABLES,LABELS,STATES,ALPHABET,WEIGHTS,SOURCE,BUILTIN_ROWS,BUILTIN_BASELINE,
+    normalize,randomInt,diceLength,makeDeck,Deck,parseCSV,parseTables,Codebook,Engine,
+    countStats,summarizeStats,atMostOneEdit,neighborRate,parseCorpus,glyphPresentation};
+  globalThis.NaibbeCore=Object.freeze(api);
+  if(typeof module!=='undefined'&&module.exports) module.exports=api;
+})();
+
+</script>
+<script id="naibbe-app">
+/* Presentation and interaction layer. All data stay in this document. */
+(() => {
+  'use strict';
+  const C=globalThis.NaibbeCore, $=id=>document.getElementById(id);
+  const NS='http://www.w3.org/2000/svg';
+  const COLORS={cipher:'#7c353e',plain:'#ae7743',reference:'#406b63',grid:'#ded4c3',ink:'#55474b'};
+  const SAMPLES={
+    herbal:'In horto crescit salvia. Folia eius mane colliguntur, dum ros super terram manet. Radices in umbra siccantur, deinde in vase fictili servantur. Scriba nomina herbarum et formas foliorum in libro notat. Aqua clara per canalem fluit; apes circa flores volant. Singulis diebus hortulanus terram inspicit et novas plantas diligenter describit.',
+    astronomy:'Post occasum solis stellae in caelo apparent. Luna per noctem super montes lucet, et umbra turris paulatim movetur. Observator astra numerat et tempora in tabula scribit. In circulo zodiaci signa sua loca habent. Dies et noctes secundum anni cursum mutantur. Ad orientem lux redit, dum ultimae stellae ante auroram evanescunt.',
+    italian:'Nel giardino del monastero crescono la salvia e il rosmarino. Al mattino il custode raccoglie le foglie e osserva i fiori. Le radici riposano in un vaso di terra, vicino alla finestra. Lo scrivano disegna ogni pianta e ne conserva il nome nel suo libro. Quando viene la sera, chiude il quaderno e guarda la luna sopra il cortile.'
+  };
+  let book,engine=null,lastRecord=null,selectedIndex=null,playing=false,finishing=false,timer=null,epoch=0;
+  let glyphMode=false,fontReady=false,baseline=null,baselineVersion=0,metricsVersion='',lastMetricData=null;
+  let neighborTimer=null,lastNeighborTokens=-1,inspectMessage='';
+
+  function set(id,value) {$(id).textContent=String(value);}
+  function element(tag,cls,text) {const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;}
+  function svgNode(tag,attrs={},text) {const n=document.createElementNS(NS,tag);for(const [k,v]of Object.entries(attrs)) n.setAttribute(k,String(v));if(text!==undefined)n.textContent=text;return n;}
+  function num(n,digits=3) {return n===null||n===undefined||!Number.isFinite(n)?'—':n.toFixed(digits);}
+  function pct(n,digits=1) {return n===null||n===undefined?'—':`${(100*n).toFixed(digits)}%`;}
+  function displayedRecord() {return selectedIndex!==null?engine?.records[selectedIndex]:engine?.pending||lastRecord;}
+  function message(text,error=false) {set('state-message',text);$('state-message').dataset.error=String(error);}
+  function readFail(id,e) {set(id,e.message||String(e));$(id).dataset.error='true';}
+
+  function referenceFromBuiltin() {
+    const b=C.BUILTIN_BASELINE;if(!b) return null;
+    return {label:b.label,tokens:b.tokens,types:b.types,charCount:b.characters,pairCount:b.pairs,
+      h1:b.h1,h2:b.h2WithinWords,ttr:b.typeTokenRatio,meanLength:b.characters/b.tokens,
+      lengths:b.tokenLengthCounts,rankCounts:b.rankCounts,source:b.sourceUrl,
+      preprocessing:b.preprocessing,excluded:b.excludedTokens,kind:'embedded'};
+  }
+
+  function tip(node,description) {
+    const title=svgNode('title',{},description);node.appendChild(title);
+    node.setAttribute('tabindex','0');node.setAttribute('role','img');node.setAttribute('aria-label',description);
+    node.addEventListener('pointerenter',()=>set('chart-tooltip',description));
+    node.addEventListener('focus',()=>set('chart-tooltip',description));
+    node.addEventListener('click',()=>set('chart-tooltip',description));
+    return node;
+  }
+
+  function clearChart(id,label,viewBox) {
+    const svg=$(id);svg.replaceChildren(svgNode('title',{},label));svg.setAttribute('viewBox',viewBox);
+    svg.setAttribute('aria-label',label);return svg;
+  }
+
+  function entropyChart(stats,plain) {
+    const svg=clearChart('h2-chart','Empirical within-word conditional entropy comparison in bits','0 0 520 200');
+    const x0=133,x1=468,w=x1-x0,scaleMax=5;
+    for(let t=0;t<=5;t++) {
+      const x=x0+w*t/scaleMax;
+      svg.append(svgNode('line',{x1:x,y1:15,x2:x,y2:154,stroke:COLORS.grid}),svgNode('text',{x,y:178,'text-anchor':'middle','font-size':11,fill:COLORS.ink},String(t)));
+    }
+    const series=[['Your ciphertext',stats.h2,COLORS.cipher],['Original word text',plain.h2,COLORS.plain],
+      [baseline?.kind==='embedded'?'Voynich EVA':'Loaded reference',baseline?.h2,COLORS.reference]];
+    series.forEach(([name,value,color],i)=>{
+      const y=25+i*46;svg.append(svgNode('text',{x:x0-12,y:y+15,'text-anchor':'end','font-size':10,fill:COLORS.ink},name));
+      if(value===null||value===undefined) {svg.append(svgNode('text',{x:x0+8,y:y+15,'font-size':11,fill:COLORS.ink},'No pairs yet'));return;}
+      const width=Math.max(1,w*value/scaleMax);
+      svg.append(tip(svgNode('rect',{x:x0,y,width,height:23,rx:2,fill:color}),`${name}: ${value.toFixed(6)} bits per character; within-word empirical H(next | current).`));
+      svg.append(svgNode('text',{x:Math.min(x1+10,x0+width+7),y:y+16,'font-size':11,fill:COLORS.ink},value.toFixed(3)));
+    });
+    svg.append(svgNode('text',{x:(x0+x1)/2,y:197,'text-anchor':'middle','font-size':10,fill:COLORS.ink},'bits per EVA / Latin character'));
+  }
+
+  function lengthChart(stats) {
+    const svg=clearChart('length-chart','Word length distribution: percentages of word tokens','0 0 520 265');
+    const x0=45,y0=218,w=455,h=182,maxBin=16;
+    const own=Array(maxBin+1).fill(0),ref=Array(maxBin+1).fill(0);
+    for(const [len,count]of Object.entries(stats.lengths)) own[Math.min(+len,maxBin)]+=count;
+    if(baseline) for(const [len,count]of Object.entries(baseline.lengths)) ref[Math.min(+len,maxBin)]+=count;
+    const proportions=own.map(n=>stats.tokens?n/stats.tokens:0),rp=ref.map(n=>baseline?.tokens?n/baseline.tokens:0);
+    const ymax=Math.max(.1,Math.ceil(Math.max(...proportions,...rp)*10)/10);
+    for(let t=0;t<=4;t++) {
+      const frac=t/4,y=y0-h*frac;svg.append(svgNode('line',{x1:x0,y1:y,x2:x0+w,y2:y,stroke:COLORS.grid}),
+        svgNode('text',{x:x0-7,y:y+4,'text-anchor':'end','font-size':10,fill:COLORS.ink},`${(ymax*frac*100).toFixed(0)}%`));
+    }
+    const bw=w/maxBin;
+    for(let len=1;len<=maxBin;len++) {
+      const x=x0+(len-1)*bw,label=len===maxBin?'16+':String(len);
+      if(baseline) {const height=h*rp[len]/ymax;svg.append(tip(svgNode('rect',{x:x+bw*.13,y:y0-height,width:bw*.31,height,fill:COLORS.reference,opacity:.65}),`${baseline.label}; length ${label}: ${ref[len]} words (${(rp[len]*100).toFixed(3)}%).`));}
+      if(stats.tokens) {const height=h*proportions[len]/ymax;svg.append(tip(svgNode('rect',{x:x+bw*.48,y:y0-height,width:bw*.31,height,fill:COLORS.cipher}),`Your ciphertext; length ${label}: ${own[len]} words (${(proportions[len]*100).toFixed(3)}%).`));}
+      svg.append(svgNode('text',{x:x+bw/2,y:y0+17,'text-anchor':'middle','font-size':10,fill:COLORS.ink},label));
+    }
+    svg.append(svgNode('text',{x:x0+w/2,y:261,'text-anchor':'middle','font-size':10,fill:COLORS.ink},'word length in EVA ASCII characters (16+ pooled)'));
+  }
+
+  function zipfChart(stats) {
+    const svg=clearChart('zipf-chart','Word rank versus relative frequency; both axes logarithmic','0 0 520 265');
+    const x0=52,x1=500,y0=218,y1=30;
+    const own=stats.rank.map(x=>x[1]),ref=baseline?.rankCounts||[];
+    const maxRank=Math.max(10,own.length,ref.length),xMax=Math.ceil(Math.log10(maxRank));
+    const allMin=[stats.tokens?1/stats.tokens:1,baseline?.tokens?1/baseline.tokens:1];
+    const yMin=Math.floor(Math.log10(Math.min(...allMin))),yMax=0;
+    const sx=r=>x0+Math.log10(r)/xMax*(x1-x0);
+    const sy=p=>y0-(Math.log10(p)-yMin)/(yMax-yMin||1)*(y0-y1);
+    for(let e=yMin;e<=0;e++) {const y=sy(10**e);svg.append(svgNode('line',{x1:x0,y1:y,x2:x1,y2:y,stroke:COLORS.grid}),
+      svgNode('text',{x:x0-6,y:y+4,'text-anchor':'end','font-size':9,fill:COLORS.ink},`${(100*10**e).toPrecision(1)}%`));}
+    for(let e=0;e<=xMax;e++) {const x=sx(10**e);svg.append(svgNode('line',{x1:x,y1:y1,x2:x,y2:y0,stroke:COLORS.grid}),
+      svgNode('text',{x,y:y0+17,'text-anchor':'middle','font-size':10,fill:COLORS.ink},(10**e).toLocaleString()));}
+    function draw(counts,total,color,label,words=[]) {
+      if(!counts.length||!total) return;
+      // Preserve log-rank geometry while limiting accessible focus stops.
+      const samples=new Set([0,counts.length-1]);
+      for(let i=0;i<Math.min(25,counts.length);i++) samples.add(i);
+      for(let i=0;i<90;i++) samples.add(Math.min(counts.length-1,Math.round(Math.exp(i/89*Math.log(counts.length)))-1));
+      const indices=[...samples].filter(i=>i>=0).sort((a,b)=>a-b);
+      const points=indices.map(i=>`${sx(i+1)},${sy(counts[i]/total)}`).join(' ');
+      svg.append(svgNode('polyline',{points,fill:'none',stroke:color,'stroke-width':2,'stroke-linejoin':'round',opacity:.8}));
+      // Focus/touch marks at most ~20 per trace, including the tails.
+      const stride=Math.max(1,Math.ceil(indices.length/18));
+      indices.filter((_,i)=>i%stride===0||i===indices.length-1).forEach(i=>{
+        const word=words[i]?.[0];svg.append(tip(svgNode('circle',{cx:sx(i+1),cy:sy(counts[i]/total),r:3.2,fill:color}),
+          `${label}; rank ${i+1}${word?`, ${word}`:''}: ${counts[i]} occurrences (${(counts[i]/total*100).toFixed(4)}%).`));
+      });
+    }
+    if(baseline) draw(ref,baseline.tokens,COLORS.reference,baseline.label);
+    draw(own,stats.tokens,COLORS.cipher,'Your ciphertext',stats.rank);
+    svg.append(svgNode('text',{x:280,y:262,'text-anchor':'middle','font-size':10,fill:COLORS.ink},'word rank · logarithmic scale'));
+  }
+
+  function plainWords() {
+    // Boundaries are preserved for the BEFORE-respacing control only.
+    return ($('plaintext').value.match(/[\p{L}\p{M}]+/gu)||[]).map(w=>C.normalize(w).stream.toLowerCase()).filter(Boolean);
+  }
+  function renderMetrics(force=false) {
+    const words=engine?engine.records.map(r=>r.word):[];
+    const version=`${epoch}:${words.length}:${baselineVersion}`;
+    if(!force&&version===metricsVersion) return;
+    metricsVersion=version;
+    const stats=C.countStats(words),plain=C.countStats(plainWords());lastMetricData={stats,plain};
+    set('metric-h2',num(stats.h2));set('metric-plain-h2',num(plain.h2));set('metric-h1',num(stats.h1));
+    set('metric-ttr',pct(stats.ttr));set('metric-words',stats.tokens.toLocaleString());set('metric-types',stats.types.toLocaleString());
+    set('metric-mean-length',num(stats.meanLength,2));
+    set('sample-warning',!stats.tokens?'Generate words to measure this run. The reference curve is already visible.':stats.tokens<500?`Small sample: ${stats.tokens} ciphertext words. Empirical entropy tends downward with limited data; word ratios and shapes can fluctuate. Try a longer passage.`:`${stats.tokens.toLocaleString()} words measured. Corpus, transcription and sample size still affect every comparison; this is not a fitted target.`);
+    set('comparison-note',baseline?`${baseline.label}: ${baseline.tokens.toLocaleString()} tokens, h₂ = ${num(baseline.h2,4)} bits. All three series count within-word adjacent characters; the plaintext control keeps its original word boundaries before respacing. The reference is separate from Kinnison’s experiment.`:'No reference loaded. Your ciphertext and original-word plaintext use the same within-word estimator.');
+    entropyChart(stats,plain);lengthChart(stats);zipfChart(stats);
+    clearTimeout(neighborTimer);
+    if(!words.length) {lastNeighborTokens=-1;set('metric-neighbor','—');set('neighbor-note','Generate at least four words to split the run into training and test halves.');return;}
+    if(force||engine?.complete||words.length<100||Math.abs(words.length-lastNeighborTokens)>=50) {
+      const runEpoch=epoch;
+      set('metric-neighbor','…');
+      neighborTimer=setTimeout(()=>{
+        if(runEpoch!==epoch) return;
+        const n=C.neighborRate(words);lastNeighborTokens=words.length;
+        set('metric-neighbor',pct(n.rate));
+        set('neighbor-note',n.rate===null?'At least four words are needed for a meaningful split.':`${n.matched} of ${n.testTypes} distinct test words have a training word within one edit. Ordered split: ${n.split} training tokens / ${words.length-n.split} test tokens; ${n.trainTypes} training types. This uses your generated sample, not manuscript word overlap or Kinnison’s folio split.`);
+      },playing?150:0);
+    } else set('neighbor-note',`Type-neighbor measurement through ${lastNeighborTokens} words; refreshes every 50 words and at completion. This is separate from type–token ratio.`);
+  }
+
+  function dieSVG(value) {
+    const svg=svgNode('svg',{viewBox:'0 0 60 60','aria-hidden':'true'});
+    const positions={1:[[30,30]],2:[[16,16],[44,44]],3:[[16,16],[30,30],[44,44]],4:[[16,16],[44,16],[16,44],[44,44]],5:[[16,16],[44,16],[30,30],[16,44],[44,44]],6:[[16,14],[44,14],[16,30],[44,30],[16,46],[44,46]]};
+    for(const [cx,cy]of positions[value]||[]) svg.append(svgNode('circle',{cx,cy,r:5,fill:'currentColor'}));
+    return svg;
+  }
+
+  function renderCards(record) {
+    const zone=$('card-zone');zone.replaceChildren();
+    if(!record?.cards?.length) {const p=element('div','card-placeholder');p.append(element('span','','✦'),element('small','','Awaiting a draw'));zone.append(p);return;}
+    record.cards.forEach((card,i)=>{
+      const a=element('article','playing-card');a.setAttribute('aria-label',`${card.label}; table ${C.LABELS[card.table]}; ${record.cards.length===1?'unigram':i===0?'prefix':'suffix'}`);
+      a.title=`Pack ${card.round}, card ${card.position}. ${card.label} → table ${C.LABELS[card.table]}`;
+      a.append(element('span','card-rank',`${card.face} ${card.symbol}`),element('span','card-suit',card.suit),element('strong','card-table',C.LABELS[card.table]),element('small','card-slot',record.cards.length===1?'unigram':i===0?'prefix':'suffix'));
+      zone.append(a);
+    });
+  }
+
+  function renderRecord(record) {
+    if(!record) {
+      $('dice-one').replaceChildren(document.createTextNode('·'));$('dice-two').replaceChildren(document.createTextNode('·'));
+      $('dice-one').setAttribute('aria-label','Left die, not yet rolled');$('dice-two').setAttribute('aria-label','Right die, not yet rolled');
+      set('dice-caption','Waiting for the first roll.');set('chunk-display','—');set('substitution-display','A word will take shape here.');set('rule-note','One card for a unigram; two successive cards for a bigram.');renderCards(null);return;
+    }
+    const [left,right]=record.dice;
+    $('dice-one').replaceChildren(dieSVG(left));$('dice-two').replaceChildren(dieSVG(right));
+    $('dice-one').setAttribute('aria-label',`Left die: ${left}`);$('dice-two').setAttribute('aria-label',`Right die: ${right}`);
+    const rule=left===1&&right===1?'Snake eyes: two letters':left%2===0?'Even left die: two letters':'Odd left die: one letter';
+    set('dice-caption',`L ${left} · R ${right} · ${rule}${record.forcedSingle?' · only one letter remains':''}.`);
+    set('chunk-display',record.plain);renderCards(record);
+    const sub=$('substitution-display');sub.replaceChildren();
+    if(record.word) {
+      record.parts.forEach((part,i)=>{if(i) sub.append(element('span','sub-plus','+'));sub.append(element('span','sub-part',glyphMode&&fontReady?C.glyphPresentation(part):part));});
+      if(record.parts.length>1) sub.append(element('span','sub-equals','→'),element('strong','sub-result',glyphMode&&fontReady?C.glyphPresentation(record.word):record.word));
+      sub.classList.toggle('glyph-view',glyphMode&&fontReady);
+      set('rule-note',record.retries?`${record.retries} ambiguous draw${record.retries===1?' was':'s were'} discarded before this reversible spelling. All consumed cards remain in the draw record.`:record.plain.length===1?`${record.plain} uses the unigram entry in table ${C.LABELS[record.cards[0].table]}.`:`${record.plain[0]} supplies a prefix; ${record.plain[1]} supplies a suffix. Spaces separate complete ciphertext words.`);
+    } else {set('substitution-display','Draw the cards to choose a spelling.');set('rule-note',record.plain.length===1?'This chunk needs one card and one unigram entry.':'This chunk needs two successive cards: prefix first, suffix second.');}
+  }
+
+  function renderNormalized() {
+    const text=engine?.text||C.normalize($('plaintext').value).stream,pos=engine?.position||0;
+    const active=selectedIndex!==null?engine?.records[selectedIndex]:engine?.pending;
+    const start=active?.position??pos,end=start+(active?.plain.length||0);
+    const left=Math.max(0,start-240),right=Math.min(text.length,Math.max(1500,start+600));
+    const box=$('normalized');box.replaceChildren();
+    if(!text) {box.textContent='Your normalized letter stream will appear here.';return;}
+    if(left) box.append(element('span','','…'));
+    const before=element('span','processed',text.slice(left,start));box.append(before);
+    if(end>start) box.append(element('mark','current',text.slice(start,end)));
+    box.append(document.createTextNode(text.slice(end,right)));
+    if(right<text.length) box.append(element('span','','…'));
+    box.setAttribute('aria-label',`Normalized plaintext; ${text.length} letters. Highlighting positions ${start+1} to ${end||start}.`);
+  }
+
+  function renderCiphertext() {
+    const box=$('cipher-output'),records=engine?.records||[],wasAtBottom=box.scrollTop+box.clientHeight>=box.scrollHeight-50;
+    const frag=document.createDocumentFragment();
+    if(!records.length) frag.append(element('span','cipher-empty','Your first word is waiting in the cards.'));
+    const start=Math.max(0,records.length-500);
+    if(start) frag.append(element('span','small-copy',`Showing the latest 500 of ${records.length} words. Copy or export for the full transcript. `));
+    records.slice(start).forEach((r,i)=>{
+      const idx=start+i,token=element('button','cipher-token',glyphMode&&fontReady?C.glyphPresentation(r.word):r.word);
+      token.type='button';token.dataset.index=String(idx);
+      token.title=`Word ${idx+1}; ${r.word} → ${r.plain}. Select to inspect its roll and cards.`;
+      token.setAttribute('aria-label',`Word ${idx+1}, ${r.word}; inspect encoding of ${r.plain}`);
+      if(idx===selectedIndex) token.classList.add('selected');
+      else if(idx===records.length-1) token.classList.add('current');
+      frag.append(token,document.createTextNode(' '));
+    });
+    box.replaceChildren(frag);box.classList.toggle('glyph-view',glyphMode&&fontReady);
+    if(wasAtBottom) box.scrollTop=box.scrollHeight;
+    set('token-count',`${records.length.toLocaleString()} word${records.length===1?'':'s'}`);
+    $('copy-btn').disabled=!records.length;$('download-btn').disabled=!records.length;$('verify-btn').disabled=!records.length;
+  }
+
+  function renderJournal() {
+    const records=engine?.records||[],body=$('journal');body.replaceChildren();
+    records.slice(-12).reverse().forEach(r=>{
+      const row=document.createElement('tr');
+      for(const value of [r.sequence,r.dice.join(' / '),r.plain,r.cards.map(c=>`${c.face} ${c.symbol} → ${C.LABELS[c.table]}`).join(' · ')+(r.retries?` · ${r.retries} redraw${r.retries===1?'':'s'}`:''),r.word]) row.append(element('td','',value));
+      body.append(row);
+    });
+    set('journal-summary',records.length?`Latest ${Math.min(12,records.length)} of ${records.length} completed chunks. ${engine.retries} ambiguity redraws. Export includes all dice, accepted and discarded cards, and reshuffle numbers.`:'Every completed chunk will have a record here.');
+  }
+
+  function verifyRoundTrip(announce=false) {
+    const count=engine?.records.length||0;
+    if(!count) {set('roundtrip-status','Waiting for ciphertext');set('decrypted','The recovered letters will appear here.');return;}
+    try {
+      // Crucially use the ciphertext string and reverse codebook, never the
+      // record's saved plaintext to produce the recovered message.
+      const decoded=book.decode(engine.ciphertext).text,expected=engine.text.slice(0,engine.position);
+      const equal=decoded===expected;
+      set('decrypted',decoded);set('roundtrip-status',equal?`${engine.complete?'100% verified':'Processed prefix verified'} · ${decoded.length} / ${engine.text.length} normalized letters`:'Mismatch detected');
+      $('roundtrip-status').dataset.error=String(!equal);
+      if(announce) message(equal?`Independent decoding verified ${decoded.length} normalized letters from the EVA ciphertext and active tables.`:'The independent decoder found a mismatch.',!equal);
+    } catch(e) {readFail('roundtrip-status',e);if(announce) message(e.message,true);}
+  }
+
+  function renderPhase() {
+    const current=engine?.phase||'normalize';
+    const stage=current==='normalize'?1:current==='roll'?2:current==='draw'?2:current==='write'?3:4;
+    for(let i=1;i<=4;i++) {const n=$(`stage-${i}`);n.classList.toggle('active',i===stage);n.classList.toggle('done',!!engine&&(i===1||engine.complete));}
+    // After write, keep the substitution stage lit until the next dice roll.
+    if(engine?.phase==='roll'&&lastRecord&&!engine.pending) {$('stage-2').classList.remove('active');$('stage-4').classList.add('active');}
+    const names={normalize:'01 · PREPARE',roll:'02 · READY TO ROLL',draw:'02 · DICE ROLLED',write:'03 · CARDS DRAWN',done:'04 · COMPLETE'};
+    set('phase-label',selectedIndex!==null?`INSPECTING WORD ${selectedIndex+1}`:names[current]);
+    const n=C.normalize($('plaintext').value);const canStart=!!n.stream&&!n.unsupported.length;
+    $('step-btn').disabled=playing||finishing||engine?.complete||!canStart;
+    $('finish-btn').disabled=finishing||engine?.complete||!canStart;
+    $('play-btn').disabled=finishing||engine?.complete||!canStart;
+    $('normalize-btn').disabled=finishing||!canStart;
+    set('play-btn',playing?'Ⅱ Pause':'▶ Play');
+    const labels={normalize:'Prepare text →',roll:'Roll dice →',draw:'Draw cards →',write:'Write word →',done:'Text complete'};
+    set('step-btn',labels[current]);
+    $('progress').max=engine?.text.length||Math.max(1,n.stream.length);$('progress').value=engine?.position||0;
+    set('progress-label',`${(engine?.position||0).toLocaleString()} / ${(engine?.text.length||n.stream.length).toLocaleString()} letters`);
+    const inspected=selectedIndex!==null?engine?.records[selectedIndex]:null;
+    const finalCard=inspected?.cards.at(-1);
+    set('deck-remaining',finalCard?`At word ${selectedIndex+1}: ${engine.deck.size-finalCard.position} / ${engine.deck.size} cards remained · pack ${finalCard.round}`:engine?`${engine.deck.remaining} / ${engine.deck.size} cards remain · pack ${engine.deck.round}`:`${$('deck-select').value} cards · freshly shuffled when prepared`);
+  }
+
+  function render(forceStats=false) {
+    renderPhase();renderNormalized();renderRecord(displayedRecord());
+    renderCiphertext();renderJournal();verifyRoundTrip();renderMetrics(forceStats);
+  }
+
+  function stop() {playing=false;finishing=false;clearTimeout(timer);timer=null;}
+  function reset(note='Ready. Prepare the text, then roll, draw, and write.') {
+    stop();epoch++;engine=null;lastRecord=null;selectedIndex=null;inspectMessage='';metricsVersion='';
+    clearTimeout(neighborTimer);lastNeighborTokens=-1;
+    const normalized=C.normalize($('plaintext').value);
+    set('normalization-note',`${normalized.stream.length.toLocaleString()} normalized letters. J → I, K → C, W → UU; U and V remain distinct. ${normalized.unsupported.length?'Unsupported letters: '+normalized.unsupported.join(' ')+'.':'Original spaces, punctuation, accents and case are removed.'}`);
+    message(note,normalized.unsupported.length>0);render(true);
+  }
+
+  function prepare() {
+    stop();epoch++;clearTimeout(neighborTimer);selectedIndex=null;lastRecord=null;
+    engine=new C.Engine($('plaintext').value,book,Number($('deck-select').value));
+    metricsVersion='';lastNeighborTokens=-1;
+    message(`Prepared ${engine.text.length} letters. Roll the two dice to choose the first chunk.`);
+  }
+
+  function advance() {
+    selectedIndex=null;
+    if(!engine) {prepare();return;}
+    const phase=engine.phase;
+    if(phase==='done') return;
+    const record=engine.step();
+    if(phase==='roll') {
+      message(`Rolled ${record.dice.join(' and ')}. ${record.plain} is ${record.plain.length===1?'one letter':'a letter pair'}; draw ${record.plain.length} card${record.plain.length===1?'':'s'}.`);
+      for(const id of ['dice-one','dice-two']) {const die=$(id);die.classList.remove('just-rolled');void die.offsetWidth;die.classList.add('just-rolled');}
+    }
+    if(phase==='draw') message(`Cards selected ${record.cards.map(c=>C.LABELS[c.table]).join(' and ')}. Write ${record.word}${record.retries?` (${record.retries} ambiguity redraws)`:''}.`);
+    if(phase==='write') {lastRecord=record;message(engine.complete?`Complete. ${engine.records.length} words preserve all ${engine.text.length} normalized letters. Select any ciphertext word to inspect it.`:`Wrote ${record.word}. Roll again for the next chunk.`);}
+  }
+
+  function guarded(action) {
+    try {action();} catch(e) {stop();message(e.message||String(e),true);}render();
+  }
+
+  function play() {
+    if(playing) {stop();renderPhase();message('Paused. Continue at your own pace.');return;}
+    if(!engine) {try{prepare();}catch(e){message(e.message,true);render();return;}}
+    playing=true;const runEpoch=epoch;render();
+    function tick() {
+      if(!playing||runEpoch!==epoch) return;
+      try{advance();}catch(e){stop();message(e.message,true);}
+      if(engine?.complete) stop();render();
+      if(playing) timer=setTimeout(tick,Number($('speed').value));
+    }
+    timer=setTimeout(tick,Number($('speed').value));
+  }
+
+  async function finish() {
+    stop();
+    try{if(!engine) prepare();}catch(e){message(e.message,true);render();return;}
+    finishing=true;selectedIndex=null;const runEpoch=epoch;renderPhase();
+    message('Completing the remaining text; the dice and cards are still recorded.');
+    try {
+      while(!engine.complete) {
+        for(let i=0;i<300&&!engine.complete;i++) {const phase=engine.phase,record=engine.step();if(phase==='write')lastRecord=record;}
+        render();await new Promise(resolve=>setTimeout(resolve,0));
+        if(runEpoch!==epoch||!finishing) return;
+      }
+      finishing=false;message(`Complete. ${engine.records.length.toLocaleString()} words recover all ${engine.text.length.toLocaleString()} normalized letters. ${engine.retries} ambiguous draws were redrawn.`);render(true);
+    } catch(e) {stop();message(e.message,true);render();}
+  }
+
+  function download(name,text,type='application/json') {
+    const url=URL.createObjectURL(new Blob([text],{type})),link=element('a');
+    link.href=url;link.download=name;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }
+
+  function renderWeights() {
+    const map52=['Ace–5','6, 7','8, 9','10, Jack','Queen','King'];
+    const map78=['Clubs or Swords','Cups','Fool or trumps 1–10','Trumps 11–21','Coins 1–7','Coins 8–14'];
+    const body=$('table-weights');body.replaceChildren();
+    C.TABLES.forEach((table,i)=>{const row=element('tr');for(const value of [C.LABELS[table],`${C.WEIGHTS[52][i]}/52 · ${(100*C.WEIGHTS[52][i]/52).toFixed(2)}%`,map52[i],`${C.WEIGHTS[78][i]}/78 · ${(100*C.WEIGHTS[78][i]/78).toFixed(2)}%`,map78[i]])row.append(element('td','',value));body.append(row);});
+  }
+
+  function tableStatus() {
+    set('table-status',`${book.label}: ${book.rows.length} mappings validated. ${book.minimumSafeVariants} or more distinct safe spellings per plaintext bigram; ambiguity checks active.`);
+    $('table-status').dataset.error='false';
+  }
+
+  function baselineStatus() {
+    if(!baseline) {set('baseline-status','No reference loaded.');return;}
+    const el=$('baseline-status');el.replaceChildren(document.createTextNode(`${baseline.label}: ${baseline.tokens.toLocaleString()} words; ${baseline.types.toLocaleString()} types. `));
+    if(baseline.source) {const a=element('a','','Reference data provenance ↗');a.href=baseline.source;a.target='_blank';a.rel='noopener noreferrer';el.append(a);}
+    if(baseline.excluded)el.append(document.createTextNode(` ${baseline.excluded.toLocaleString()} uncertain / separator tokens were excluded.`));
+    el.dataset.error='false';
+  }
+
+  function showFontStatus(note) {set('font-status',note|| (fontReady?'EVA glyph font ready · ASCII remains the stored text.':'EVA ASCII fallback · load a local EVA font under Curator controls.'));
+    $('view-eva').setAttribute('aria-pressed',String(!glyphMode));$('view-glyph').setAttribute('aria-pressed',String(glyphMode));
+    $('view-eva').classList.toggle('active',!glyphMode);$('view-glyph').classList.toggle('active',glyphMode);
+  }
+  async function loadInstalledFont(quiet=false) {
+    try {
+      if(typeof FontFace==='undefined')throw new Error('Font loading is unavailable; EVA ASCII remains available.');
+      const name=$('font-name').value.trim()||'EVA Hand 1';
+      const face=new FontFace('Imported EVA',`local(${JSON.stringify(name)})`);await face.load();document.fonts.add(face);fontReady=true;
+      showFontStatus(`Installed font “${name}” loaded locally. Use glyph view to display it.`);renderRecord(displayedRecord());renderCiphertext();
+    } catch(e) {if(!quiet)showFontStatus('Installed EVA font unavailable. Load a compatible font file or keep the ASCII fallback.');}
+  }
+
+  function bind() {
+    $('plaintext').addEventListener('input',()=>reset('Text changed. The previous run was cleared; prepare this version to begin.'));
+    $('sample-select').addEventListener('change',()=>{$('plaintext').value=SAMPLES[$('sample-select').value];reset('Sample loaded. These are original period-inspired examples.');});
+    $('deck-select').addEventListener('change',()=>reset('Deck changed. A new run will use the selected card mapping.'));
+    $('normalize-btn').addEventListener('click',()=>guarded(prepare));$('reset-btn').addEventListener('click',()=>reset());
+    $('step-btn').addEventListener('click',()=>guarded(advance));$('play-btn').addEventListener('click',play);$('finish-btn').addEventListener('click',finish);
+    $('speed').addEventListener('input',()=>set('speed-label',`${$('speed').value} ms`));
+    $('roundtrip-toggle').addEventListener('change',()=>{$('roundtrip-panel').hidden=!$('roundtrip-toggle').checked;});
+    $('verify-btn').addEventListener('click',()=>verifyRoundTrip(true));
+    $('cipher-output').addEventListener('click',e=>{const token=e.target.closest('[data-index]');if(!token)return;stop();selectedIndex=Number(token.dataset.index);message(`Inspecting word ${selectedIndex+1}. ${engine.complete?'Select another word or prepare a new run.':'Continue with the playback controls.'}`);render();});
+    $('view-eva').addEventListener('click',()=>{glyphMode=false;showFontStatus();renderCiphertext();renderRecord(displayedRecord());});
+    $('view-glyph').addEventListener('click',()=>{glyphMode=true;showFontStatus();renderCiphertext();renderRecord(displayedRecord());});
+    $('copy-btn').addEventListener('click',async()=>{
+      if(!engine?.records.length)return;
+      try {
+        if(navigator.clipboard?.writeText) await navigator.clipboard.writeText(engine.ciphertext);
+        else {const ta=element('textarea');ta.value=engine.ciphertext;ta.style.position='fixed';ta.style.left='-10000px';document.body.append(ta);ta.select();const ok=document.execCommand('copy');ta.remove();if(!ok)throw new Error('Clipboard unavailable. Use Export run.');}
+        message('The complete lowercase EVA ciphertext was copied, with word spaces preserved.');
+      }catch(e){message('Clipboard permission was unavailable. Export run contains the complete EVA ciphertext.',true);}
+    });
+    $('download-btn').addEventListener('click',()=>{
+      if(!engine?.records.length)return;
+      const words=engine.records.map(r=>r.word);
+      const data={schema:'cipher-museum-naibbe-run-v1',exhibit:'CL13141',createdAt:new Date().toISOString(),
+        tableSource:book.label===C.SOURCE.label?C.SOURCE:{label:book.label,kind:'local import'},
+        tables:book.rows,deckSize:engine.deck.size,drawMode:'without replacement; reshuffle at exhaustion',
+        diceRule:'Left die odd = unigram; even = bigram; (1,1) = bigram; final lone letter = unigram',
+        normalization:'NFD; expand Latin ligatures; J→I,K→C,W→UU; retain U/V; remove nonletters',
+        normalizedPlaintext:engine.text,processedLetters:engine.position,complete:engine.complete,
+        ciphertext:engine.ciphertext,recoveredPlaintext:book.decode(engine.ciphertext).text,
+        roundTripVerified:book.decode(engine.ciphertext).text===engine.text.slice(0,engine.position),
+        stats:C.summarizeStats(C.countStats(words)),neighborMetric:C.neighborRate(words),
+        metricDefinition:'Empirical within-word H(next EVA ASCII character | current), no spaces/boundaries; H1 over all EVA ASCII chars; TTR=types/tokens; one-edit types use ordered halves.',
+        reference:baseline,records:engine.records};
+      download('CL13141-Naibbe-run.json',JSON.stringify(data,null,2));message('Exported the full run, tables, dice and card trace, and metric definitions.');
+    });
+    $('table-file').addEventListener('change',async e=>{
+      const file=e.target.files?.[0];if(!file)return;stop();renderPhase();
+      try {if(file.size>1000000)throw new Error('Table files must be smaller than 1 MB.');
+        const next=new C.Codebook(C.parseTables(await file.text(),file.name),`Imported: ${file.name}`);
+        book=next;reset('Imported tables validated. Start a new run with these mappings.');tableStatus();
+      }catch(err){readFail('table-status',err);message('The table import was rejected; the previous tables and run remain available.',true);renderPhase();}
+      e.target.value='';
+    });
+    $('restore-tables-btn').addEventListener('click',()=>{book=new C.Codebook(C.BUILTIN_ROWS);reset('Published tables restored.');tableStatus();});
+    $('export-tables-btn').addEventListener('click',()=>download('CL13141-Naibbe-tables.json',JSON.stringify({schema:'naibbe-tables-v1',label:book.label,source:C.SOURCE,rows:book.rows},null,2)));
+    $('baseline-file').addEventListener('change',async e=>{
+      const file=e.target.files?.[0];if(!file)return;
+      try {if(file.size>2000000)throw new Error('Reference text must be smaller than 2 MB.');
+        const words=C.parseCorpus(await file.text()),s=C.countStats(words);
+        baseline={...C.summarizeStats(s),label:$('baseline-name').value.trim()||file.name,kind:'local',source:'',preprocessing:'User-supplied cleaned lowercase EVA; within-word character pairs; no boundary markers.'};
+        baselineVersion++;baselineStatus();renderMetrics(true);
+      }catch(err){readFail('baseline-status',err);}
+      e.target.value='';
+    });
+    $('clear-baseline-btn').addEventListener('click',()=>{baseline=referenceFromBuiltin();baselineVersion++;baselineStatus();renderMetrics(true);});
+    $('font-load-btn').addEventListener('click',()=>loadInstalledFont());
+    $('font-file').addEventListener('change',async e=>{
+      const file=e.target.files?.[0];if(!file)return;
+      try {if(file.size>10000000)throw new Error('Use an EVA font smaller than 10 MB.');
+        const font=new FontFace('Imported EVA',await file.arrayBuffer());await font.load();document.fonts.add(font);fontReady=true;glyphMode=true;
+        showFontStatus(`Local font “${file.name}” loaded. Glyph view changes presentation only.`);renderRecord(displayedRecord());renderCiphertext();
+      }catch(err){showFontStatus(`Font not loaded: ${err.message}. EVA ASCII remains available.`);}
+      e.target.value='';
+    });
+    $('decode-btn').addEventListener('click',()=>{
+      try{const d=book.decode($('decode-input').value);set('decode-result',d.text);set('decode-status',d.tokens?`Decoded ${d.tokens} ciphertext words into ${d.text.length} normalized letters, using only the active tables.`:'Paste at least one EVA word.');$('decode-status').dataset.error='false';}
+      catch(e){set('decode-result','');readFail('decode-status',e);}
+    });
+    document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing){stop();message('Playback paused while the tab was hidden.');renderPhase();}});
+  }
+
+  try {
+    book=new C.Codebook(C.BUILTIN_ROWS);baseline=referenceFromBuiltin();
+    $('plaintext').value=SAMPLES.herbal;bind();renderWeights();tableStatus();baselineStatus();reset();showFontStatus();
+    // Merely tests an installed font; it performs no network request.
+    loadInstalledFont(true);
+    // Read-only integration hooks for museum hosting and meaningful tests.
+    globalThis.NaibbeExhibit=Object.freeze({
+      getState:()=>({phase:engine?.phase||'normalize',normalized:engine?.text||C.normalize($('plaintext').value).stream,
+        ciphertext:engine?.ciphertext||'',recovered:engine?.recovered||'',records:engine?.records.length||0,
+        complete:engine?.complete||false,playing,finishing,deckSize:Number($('deck-select').value),tableLabel:book.label}),
+      getMetrics:()=>lastMetricData?{cipher:C.summarizeStats(lastMetricData.stats),plaintext:C.summarizeStats(lastMetricData.plain)}:null
+    });
+  } catch(e) {message(`Exhibit could not initialize: ${e.message}`,true);console.error(e);}
+})();
+
+</script>
+</body>
+</html>

@@ -111,6 +111,8 @@ const HAND_BUILT = new Set(['caesar.html', 'playfair.html', 'vigenere.html', 'zo
   'bible-code.html', 'enigma.html']);
 // Pure-content modern-crypto, unsolved pages, and biography pages with no interactive demo:
 const STATIC_PAGES = new Set([
+  // Self-contained Naibbe workbench: tests/naibbe covers its inline engine and UI.
+  'naibbe.html',
   'ika.html',
   'gripenstierna.html',
 
