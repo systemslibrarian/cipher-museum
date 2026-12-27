@@ -78,10 +78,11 @@ the corpus.
   to improve this cipher.
 - Most remaining Swagman failures have every row right in the wrong order. The
   key cannot settle this: swapping rows of the key square along with rows of
-  the message gives the same ciphertext. Where a row break falls between two
-  sentences, whole sentences can trade places and still read as English, so
-  some of these messages have no unique answer from ciphertext alone. Short
-  messages under tall squares also fail to recover their rows.
+  the message gives the same ciphertext, so the order has to come from the
+  language. On the 60 development messages, every wrong order split a sentence
+  at a word boundary and read as nonsense to a person ("NEAR THE READ THE
+  MESSAGE"); the museum's small prose model could not tell. Short messages
+  under tall squares also fail to recover their rows.
 - Quagmire IV still fails on most messages whose two keywords hold 14 or more
   distinct letters between them. On those public failures, the true key always
   scores far above what the search found, so the search, not the scoring, is
