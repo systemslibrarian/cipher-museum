@@ -9513,8 +9513,8 @@
     {
       "path": "secret-writing-gallery.html",
       "title": "Secret Writing: Manuscripts, Markets and Messages — The Cipher Museum",
-      "words": 3689,
-      "sha256": "0bb6f7114b45a6471ec9485d623be0f0cbdc1e367222aa8af982f5a68a89022d",
+      "words": 3699,
+      "sha256": "0c27e3bbf991c670d4b4ba317ab9a1ca4a5d8cfa71a90979313a510f5d7c32ca",
       "status": "Bounded historical-content and static integration review complete",
       "sources": [
         "SECRET-CRYPTIANA-OROZCO",
@@ -9543,9 +9543,10 @@
       "current_revision": {
         "date": "2026-12-27",
         "change_type": "historical-objects-gallery",
-        "validation": "Static source-label, local-link/anchor, search-entry and checksum review complete. Independent editorial review checked all eight cases and corrected source-link and object-label wording. Existing CI will run on the pushed commit; no manual browser review is claimed.",
+        "validation": "Static source-label, local-link/anchor, search-entry and checksum review complete. Independent editorial review checked all eight cases. The existing accessibility audit and direct-ebook-link scan passed against the corrected gallery in V8 with a read-only file adapter. Full CI reruns on the correction; no manual browser review is claimed.",
         "word_count_method": "Whitespace-delimited body text after removing comments, script/style elements and tags; numeric and common named references decoded. Tag boundaries treated as spaces; attributes and head excluded. Static non-DOM count.",
-        "limits": "Local executor unavailable. No local Node/npm suite or manual browser rendering was run. Prior browser/release fields describe earlier snapshots; documentary research is bounded to the linked records and passages."
+        "limits": "Local executor unavailable. No local Node/npm suite or manual browser rendering was run. Prior browser/release fields describe earlier snapshots; documentary research is bounded to the linked records and passages.",
+        "notes": "CI identified direct ebook links and image-only anchors. Removed the direct ebook/catalogue anchors while preserving the credited illustration and complete plain-text edition citation; gave the remaining linked image an explicit accessible name. Existing tests and link rules are unchanged."
       }
     }
   ],
