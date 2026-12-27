@@ -2926,5 +2926,243 @@
       "Historical subject index and author/coauthor statement"
     ],
     "scope": "Resource description and author attribution for the Further Reading card and gallery reading trail."
+  },
+  "SECRET-CRYPTIANA-OROZCO": {
+    "title": "A Memorial in Line Segment Cipher from Peru (1604)",
+    "authors": [
+      "Satoshi Tomokiyo"
+    ],
+    "url": "https://cryptiana.web.fc2.com/code/orozco.htm",
+    "passages_read": [
+      "Document description and historical context"
+    ],
+    "scope": "Orozco and his son, the Callao journey in 1604, mining proposal and graphic form; modern research account.",
+    "accessed": "2026-12-27"
+  },
+  "SECRET-HELMER-1960": {
+    "title": "La clef du mystère (papiers chiffrés relatifs aux mines d’argent du Pérou)",
+    "authors": [
+      "Marie Helmer"
+    ],
+    "year": 1960,
+    "url": "https://www.persee.fr/doc/hispa_0007-4640_1960_num_62_4_3681",
+    "passages_read": [
+      "Bibliographic record and opening page, p. 428"
+    ],
+    "scope": "Historical Madrid manuscript 944 locator. Remaining page images/PDF and current BNE item catalogue were not independently inspected.",
+    "accessed": "2026-12-27"
+  },
+  "SECRET-CRYPTIANA-GLAMORGAN": {
+    "title": "Glamorgan’s Line Segment Cipher (1645)",
+    "authors": [
+      "Satoshi Tomokiyo"
+    ],
+    "url": "https://cryptiana.web.fc2.com/code/glamorgan.htm",
+    "passages_read": [
+      "Historical context, date and distinctions between geometric examples"
+    ],
+    "scope": "Glamorgan–Ormonde correspondence and context; the separate Worcester schemes are not conflated with the displayed letter.",
+    "accessed": "2026-12-27"
+  },
+  "SECRET-DIRCKS-1865": {
+    "title": "The Life, Times, and Scientific Labours of the Second Marquis of Worcester",
+    "authors": [
+      "Henry Dircks"
+    ],
+    "year": 1865,
+    "url": "https://www.gutenberg.org/cache/epub/51903/pg51903-images.html",
+    "passages_read": [
+      "Letter facsimile p. 180; corrected identification in addenda p. 553; associated historical account"
+    ],
+    "scope": "Primary printed edition and engraved tracing; correction to Dublin, 29 September 1645. Current Bodleian item shelfmark not verified.",
+    "accessed": "2026-12-27"
+  },
+  "SECRET-DIRCKS-IMAGE": {
+    "title": "Project Gutenberg eBook 51903: catalogue and facsimile",
+    "authors": [
+      "Project Gutenberg"
+    ],
+    "url": "https://www.gutenberg.org/ebooks/51903",
+    "passages_read": [
+      "Edition catalogue, public-domain-in-USA statement and p180.jpg facsimile"
+    ],
+    "scope": "Image credit and reuse basis for the 1865 tracing; not a photograph of the 1645 manuscript.",
+    "accessed": "2026-12-27"
+  },
+  "SECRET-CRYPTIANA-FONTANA": {
+    "title": "Giovanni Fontana’s Cipher Disk (ca. 1430) in an Encrypted Booklet",
+    "authors": [
+      "Satoshi Tomokiyo"
+    ],
+    "url": "https://cryptiana.web.fc2.com/code/fontana.htm",
+    "passages_read": [
+      "Separate Secretum and Bellicorum manuscripts; memory-device description and possible cipher use"
+    ],
+    "scope": "Related BnF NAL 635 reference, proposed cipher use and absence of evidence of influence on Alberti. The Gallica viewer was not independently accessible.",
+    "accessed": "2026-12-27"
+  },
+  "SECRET-BSB-FONTANA": {
+    "title": "Bellicorum instrumentorum liber cum figuris — BSB Cod.icon. 242",
+    "authors": [
+      "Bayerische Staatsbibliothek"
+    ],
+    "url": "https://daten.digitale-sammlungen.de/~db/0001/bsb00013084/images/",
+    "passages_read": [
+      "Catalogue date, place, shelfmark and contents; folio 34v record"
+    ],
+    "scope": "Venice, 1420–1430; manuscript identity and folio subject. Folio record: https://codicon.digitale-sammlungen.de/Blatt_bsb00013084,00073.html .",
+    "accessed": "2026-12-27"
+  },
+  "SECRET-FONTANA-IMAGE": {
+    "title": "Fontana — Bellicorum instrumentorum, fol. 34v",
+    "authors": [
+      "Giovanni Fontana",
+      "Wikimedia Commons"
+    ],
+    "url": "https://commons.wikimedia.org/wiki/File:Fontana_-_Bellicorum_instrumentorum_fol._34v.jpg",
+    "passages_read": [
+      "Image, file provenance and Public Domain Mark 1.0 statement"
+    ],
+    "scope": "Embedded Commons reproduction credited to BSB Cod.icon. 242. The legacy CodIcon endpoint has a different rights notice; the Commons file record governs the selected image.",
+    "accessed": "2026-12-27"
+  },
+  "SECRET-CAMBRIDGE-WESTWYK": {
+    "title": "Peterhouse MS 75.I: The Equatorie of the Planetis",
+    "authors": [
+      "Cambridge University Library"
+    ],
+    "url": "https://medieval.lib.cam.ac.uk/catalogue/Peterhouse/MS-PETERHOUSE-00075-00001",
+    "passages_read": [
+      "Catalogue introduction, Westwyk attribution and cipher-annotation description"
+    ],
+    "scope": "c. 1393 treatise; John Westwyk attribution and prior Chaucer association; only some annotations are described as cipher.",
+    "accessed": "2026-12-27"
+  },
+  "SECRET-CRYPTIANA-PRICE": {
+    "title": "Merchant Price Codes",
+    "authors": [
+      "Satoshi Tomokiyo"
+    ],
+    "url": "https://cryptiana.web.fc2.com/code/pricecodes.htm",
+    "passages_read": [
+      "Osaka 1890 chart, trade varieties, numerical notation and book-trade references"
+    ],
+    "scope": "Osaka chart and research context. Kept separate from the Tokyo 1893 chart.",
+    "accessed": "2026-12-27"
+  },
+  "SECRET-NDL-PRICE-1893": {
+    "title": "諸商人通用符帳",
+    "authors": [
+      "National Diet Library Search",
+      "Kyushu University Library"
+    ],
+    "year": 1893,
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000092-I2324_7167808",
+    "passages_read": [
+      "Publication date/place, holding collection and reuse notice"
+    ],
+    "scope": "Tokyo 1893 chart held by Kyushu, discovered through NDL Search. Its digitization is linked, not reproduced.",
+    "accessed": "2026-12-27"
+  },
+  "SECRET-KIDD-PRICE-2015": {
+    "title": "The Price-Code ‘CUMBERLAND’",
+    "authors": [
+      "Peter Kidd"
+    ],
+    "year": 2015,
+    "url": "https://mssprovenance.blogspot.com/2015/03/the-price-code-cumberland.html",
+    "passages_read": [
+      "Search-retrieved article text on Fitch’s 1836 notation and recurring keyword"
+    ],
+    "scope": "Documented book-trade notation. Full article was returned in search retrieval; direct opening was unavailable.",
+    "accessed": "2026-12-27"
+  },
+  "SECRET-CRYPTIANA-ISABELLA": {
+    "title": "Ciphers of Isabella d’Este (1510)",
+    "authors": [
+      "Satoshi Tomokiyo"
+    ],
+    "url": "https://cryptiana.web.fc2.com/code/isabella.htm",
+    "passages_read": [
+      "Captivity context, dated letters and separate confidential postscript"
+    ],
+    "scope": "Research lead and historical context for letters addressed to Isabella.",
+    "accessed": "2026-12-27"
+  },
+  "SECRET-COCKRAM-2009": {
+    "title": "Epistolary Masks: Self-Presentation and Dissimulation in the Letters of Isabella d’Este",
+    "authors": [
+      "Sarah Cockram"
+    ],
+    "year": 2009,
+    "url": "https://doi.org/10.1179/174861809X405773",
+    "passages_read": [
+      "Author-posted text, discussion of Figures 4–5 and note 21"
+    ],
+    "scope": "Italian Studies 64(1), pp. 20–37. Exact Mantua locators and physical arrangement of d’Atri’s 6 June 1510 main letter and postscripts. Original diagram follows references; no archive images reproduced.",
+    "accessed": "2026-12-27"
+  },
+  "SECRET-CRYPTIANA-KOREAN": {
+    "title": "Korean Cryptography",
+    "authors": [
+      "Satoshi Tomokiyo"
+    ],
+    "url": "https://cryptiana.web.fc2.com/code/korean2.htm",
+    "passages_read": [
+      "W-K section and references to Kim’s testimony"
+    ],
+    "scope": "English-language research context for the 1945 tables and unrealized operation. Disputed expansion of W-K omitted.",
+    "accessed": "2026-12-27"
+  },
+  "SECRET-KOREAN-MEMORIAL": {
+    "title": "불후의 광복군: Kim Woo-jeon and the W-K Korean tables",
+    "authors": [
+      "Lee Eun-young",
+      "National Memorial of the Korean Provisional Government"
+    ],
+    "url": "https://www.nmkpg.go.kr/webzine/story/cn.do?rid=309",
+    "passages_read": [
+      "Kim’s role, 12 June 1945 completion, A/B table reproductions and 1995 source citation"
+    ],
+    "scope": "Institutional reproduction of Kim’s 1995 account, 한국독립운동사연구 9, pp. 391–392. Its erroneous August 9 surrender date and disputed initials explanation are not repeated; no NARA item locator claimed.",
+    "accessed": "2026-12-27"
+  },
+  "SECRET-CLEMENTS-MASK": {
+    "title": "Mask Letter — Spy Letters of the American Revolution",
+    "authors": [
+      "William L. Clements Library",
+      "University of Michigan"
+    ],
+    "url": "https://clements.umich.edu/exhibit/spy-letters-of-the-american-revolution/secret-methods/mask-letter/",
+    "passages_read": [
+      "Historical object context and whole-letter/masked-reading comparison"
+    ],
+    "scope": "Relationship of the letter and companion paper mask; supports new historical Cardano panel and gallery interpretation.",
+    "accessed": "2026-12-27"
+  },
+  "SECRET-CLEMENTS-CLINTON": {
+    "title": "Henry Clinton Mask Letter to John Burgoyne, August 18, 1777",
+    "authors": [
+      "William L. Clements Library",
+      "University of Michigan"
+    ],
+    "url": "https://clements.umich.edu/exhibit/spy-letters-of-the-american-revolution/gallery-of-letters/clinton-burgoyne-mask-letter/",
+    "passages_read": [
+      "Object heading, collection and letter presentation"
+    ],
+    "scope": "Henry Clinton Papers and Clements’s 18 August date. Gallery uses August 1777 and records disagreement with Cryptiana’s 10 August.",
+    "accessed": "2026-12-27"
+  },
+  "SECRET-CRYPTIANA-CLINTON": {
+    "title": "Sir Henry Clinton’s Hourglass Cipher",
+    "authors": [
+      "Satoshi Tomokiyo"
+    ],
+    "url": "https://cryptiana.web.fc2.com/code/hourglass.htm",
+    "passages_read": [
+      "August 1777 letter context, mask description and 10 August date"
+    ],
+    "scope": "Research lead and explicit date comparison with Clements. No exact-day resolution is claimed.",
+    "accessed": "2026-12-27"
   }
 }

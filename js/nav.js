@@ -33,6 +33,8 @@
   var ALIASES = {
     'index.html': null,
     'museum-map.html': 'Explore',
+    'scripts-and-diplomatic-letters.html': 'Explore',
+    'secret-writing-gallery.html': 'Explore',
     'timeline.html': 'Timeline',
     'glossary.html': 'Learn',
     'modern.html': 'Learn',

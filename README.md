@@ -10,7 +10,7 @@ The Cipher Museum is part digital exhibit, part cipher playground, and part code
 
 **[Live Museum →](https://ciphermuseum.com)**
 
-**[Independent audit reading pack — 239-page export](https://github.com/systemslibrarian/cipher-museum/releases/tag/audit-pack-latest)** — a downloadable snapshot for independent human or AI review.
+**[Independent audit reading pack — 240-page export](https://github.com/systemslibrarian/cipher-museum/releases/tag/audit-pack-latest)** — a downloadable snapshot for independent human or AI review.
 
 [![DOI](https://zenodo.org/badge/1182903273.svg)](https://doi.org/10.5281/zenodo.23298940)
 [![Cipher Corpus dataset v0.6 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23297920.svg)](https://doi.org/10.5281/zenodo.23297920)
@@ -51,6 +51,14 @@ The companion mystery can be started directly online or opened with the book's f
 ---
 
 ## 📰 Recent Changes
+
+### Secret Writing gallery — 27 December 2026
+
+- Added [Secret Writing: Manuscripts, Markets and Messages](https://ciphermuseum.com/secret-writing-gallery.html): eight historical cases covering Orozco, Glamorgan, Fontana, Westwyk, merchant and bookseller marks, Isabella d’Este, Kim Woo-jeon’s W-K tables and Clinton’s hourglass letter.
+- Includes eight observation questions, six original diagrams and two credited archival illustrations. The cases distinguish manuscript objects, later editions and modern interpretations, including unresolved date and attribution questions.
+- Added the Clinton case to the [Cardano Grille exhibit](https://ciphermuseum.com/ciphers/cardano-grille.html#clinton-hourglass), plus routes from the Museum Map, Learn, Further Reading, the existing correspondence gallery and related cipher exhibits. The two historical galleries now select Explore in the navigation.
+- Registered the new gallery in search, the sitemap and the audit coverage ledger. These are historical case studies linked to existing cipher families; collection numbering is unchanged.
+
 
 This section summarizes changes readers can see or use, and its links open the live museum. The [commit history](https://github.com/systemslibrarian/cipher-museum/commits/main/) also records smaller wording, citation, and maintenance edits, and the [docs folder](https://github.com/systemslibrarian/cipher-museum/tree/main/docs) keeps the implementation and verification notes.
 

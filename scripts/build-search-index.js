@@ -361,6 +361,7 @@ const TOP_LEVEL = [
   'lab/intercept-to-intelligence.html',
   'lab/modern-attack-evidence.html',
   'scripts-and-diplomatic-letters.html',
+  'secret-writing-gallery.html',
 ];
 
 function processTopPage(file) {

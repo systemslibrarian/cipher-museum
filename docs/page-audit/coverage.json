@@ -427,11 +427,12 @@
     {
       "path": "ciphers/alberti-disk.html",
       "title": "Alberti Cipher Disk — The Cipher Museum",
-      "words": 655,
-      "sha256": "61733ff5f285d5dd6a7434da20ce7af895639707c635696e22a6ad3fb2365e5b",
+      "words": 733,
+      "sha256": "1f1f788f3315c24f892fd0ecf29fddb56bc2d08bf8ddc51d03c282c841b60919",
       "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [
-        "KAHN-1996"
+        "KAHN-1996",
+        "SECRET-CRYPTIANA-FONTANA"
       ],
       "notes": "2026-12-13: Added original guided practice to make the procedure observable (Catch the disk turning). Static body word count. See tests/test-handwork.js for interaction checks. Older review statements concern the prior revision. Final exhibit_final_read consistency reread covered the complete public prose, metadata, displayed examples, sidebars and related cards. Corrections and exact review limits are recorded in tmp/exhibit-final-handoff.md. Existing source checks apply only to their recorded passages; no every-fact certification. 5 November 2026: the status line was a duplicate of the Broken By fact (\"Index of Coincidence · Frequency analysis\") and qualified nothing; it now reads \"Teaching model: the widget uses a 26-letter alphabet. Alberti’s disk used 20 letters and the digits 1–4.\" (the widget runs the 26-letter alberti engine in js/ciphers/all-engines.js; the body already says the historical outer ring had 20 letters and the digits 1–4). The Broken By fact and its print-table copy gain \" — general methods for polyalphabetic substitution\". The registry note, README catalogue row, search index and artifact card carry the same text; no other prose changed.",
       "browser_smoke": "Seventh batch:1280/390page loads without script errors or document overflow; four classical vectors and puzzle controls exercised. See browser-puzzles-seventh.json.",
@@ -465,15 +466,12 @@
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
       },
       "current_revision": {
-        "date": "2026-12-26",
-        "previous_sha256": "07030733826368088ec8d6413116a34fa913275ce52bd20ec29d2f56b4bf4334",
-        "previous_status": "bounded review and local release validation complete",
-        "comparison_baseline": "6a716b5",
-        "change_type": "companion-navigation",
-        "notes": "Exhibit totals changed from 174 to 184. Added a Hebern companion panel linking hand-turned disks to the early reciprocal rotor model and identifying its demonstration wiring.",
-        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
-        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
-        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
+        "date": "2026-12-27",
+        "change_type": "historical-gallery-integration",
+        "validation": "Static source-label, local-link/anchor, search-entry and checksum review. Existing CI will run on the pushed commit; this entry does not claim an unperformed browser review.",
+        "word_count_method": "Whitespace-delimited body text after removing comments, script/style elements and tags; numeric and common named references decoded. Tag boundaries treated as spaces; attributes and head excluded. Static non-DOM count.",
+        "limits": "Local executor unavailable. No local Node/npm suite or manual browser rendering was run. Prior browser/release fields describe earlier snapshots; documentary research is bounded to the linked records and passages.",
+        "notes": "Added a contextual route to the eight-case Secret Writing gallery. Existing exhibit content and prior review records otherwise preserved."
       }
     },
     {
@@ -1492,11 +1490,14 @@
     {
       "path": "ciphers/cardano-grille.html",
       "title": "Cardano Grille (1550 · steganography by template) — The Cipher Museum",
-      "words": 730,
-      "sha256": "9ffaade174bdb8fc07b6af88c15ef34b65f82f77ea5e94a17a55f73a627cecec",
+      "words": 928,
+      "sha256": "16cf463e1e475295252bd8c21a0ae4f868e8ec4e8242531cf3ef5e26d9d5efc0",
       "status": "bounded review and local release validation complete",
       "sources": [
-        "KAHN-1996"
+        "KAHN-1996",
+        "SECRET-CLEMENTS-MASK",
+        "SECRET-CLEMENTS-CLINTON",
+        "SECRET-CRYPTIANA-CLINTON"
       ],
       "notes": "Defaultsevenholemask count480700 checked; capturelimitedtosamekey/convention; fixedgrille versus turninggrille and steganography versus confidentiality clarified. Final public-prose consistency reread completed by exhibit_final_read; source and runtime limits remain separate.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
@@ -1515,7 +1516,15 @@
         "evidence": "docs/page-audit/browser-final.json",
         "scope": "HTTP200, no uncaught script error or document overflow; external requests blocked; this is not factual certification."
       },
-      "release_validation": "Local checks and GitHub CI passed; complete artifact deployed.26representative live files checked separately in live-verification.json."
+      "release_validation": "Local checks and GitHub CI passed; complete artifact deployed.26representative live files checked separately in live-verification.json.",
+      "current_revision": {
+        "date": "2026-12-27",
+        "change_type": "historical-gallery-integration",
+        "validation": "Static source-label, local-link/anchor, search-entry and checksum review. Existing CI will run on the pushed commit; this entry does not claim an unperformed browser review.",
+        "word_count_method": "Whitespace-delimited body text after removing comments, script/style elements and tags; numeric and common named references decoded. Tag boundaries treated as spaces; attributes and head excluded. Static non-DOM count.",
+        "limits": "Local executor unavailable. No local Node/npm suite or manual browser rendering was run. Prior browser/release fields describe earlier snapshots; documentary research is bounded to the linked records and passages.",
+        "notes": "Added a sourced August 1777 Clinton hourglass-letter panel, with the 18/10 August source discrepancy explicit and a link to the complete object study. Existing model and historical text otherwise preserved."
+      }
     },
     {
       "path": "ciphers/chaocipher.html",
@@ -1600,13 +1609,15 @@
     {
       "path": "ciphers/chinese-telegraph.html",
       "title": "Chinese Telegraph Code (Standard Telegraph Codebook · 1881) — The Cipher Museum",
-      "words": 666,
-      "sha256": "ba499f47a3309e5597d64e6426b9d81642fd684aef58c20c6a946887d6264e0c",
+      "words": 771,
+      "sha256": "855ad5cc36c7c9dd2555aa4f6a89a5ec7dee82b9598c3903c6c11dff1386b463",
       "status": "bounded review and local release validation complete",
       "sources": [
         "CTC-JHU",
         "CTC-NSA",
-        "HK-IDENTITY-PARTICULARS"
+        "HK-IDENTITY-PARTICULARS",
+        "SECRET-KOREAN-MEMORIAL",
+        "SECRET-CRYPTIANA-KOREAN"
       ],
       "notes": "Encoding, editions,1881revision and additive arithmetic distinguished; invented widget remains explicit. Final public-prose consistency reread completed by exhibit_final_read; source and runtime limits remain separate.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
@@ -1626,7 +1637,15 @@
         "evidence": "docs/page-audit/browser-final.json",
         "scope": "HTTP200, no uncaught script error or document overflow; external requests blocked; this is not factual certification."
       },
-      "release_validation": "Local checks and GitHub CI passed; complete artifact deployed.26representative live files checked separately in live-verification.json."
+      "release_validation": "Local checks and GitHub CI passed; complete artifact deployed.26representative live files checked separately in live-verification.json.",
+      "current_revision": {
+        "date": "2026-12-27",
+        "change_type": "historical-gallery-integration",
+        "validation": "Static source-label, local-link/anchor, search-entry and checksum review. Existing CI will run on the pushed commit; this entry does not claim an unperformed browser review.",
+        "word_count_method": "Whitespace-delimited body text after removing comments, script/style elements and tags; numeric and common named references decoded. Tag boundaries treated as spaces; attributes and head excluded. Static non-DOM count.",
+        "limits": "Local executor unavailable. No local Node/npm suite or manual browser rendering was run. Prior browser/release fields describe earlier snapshots; documentary research is bounded to the linked records and passages.",
+        "notes": "Added a contextual route to the eight-case Secret Writing gallery. Existing exhibit content and prior review records otherwise preserved."
+      }
     },
     {
       "path": "ciphers/cicada-3301.html",
@@ -1789,14 +1808,17 @@
     {
       "path": "ciphers/commercial-codebooks.html",
       "title": "Commercial Telegraph Codebooks (ABC, Bentley’s, Lieber’s · 1870s–1930s) — The Cipher Museum",
-      "words": 1014,
-      "sha256": "6916ecf8e5028d46d5d0b998f48a8cd028c88f581810e2295e8c51d7ac75b0cc",
+      "words": 1106,
+      "sha256": "7f1883dd2fcdc2ca299aa7e203b38b32d172d4a1ce45a7a1fd9ec3dc30282132",
       "status": "codebook-order teaching addition reviewed; automated publication checks tracked separately",
       "sources": [
         "KAHN-1996",
         "RFC7541",
         "NEWTON-1997",
-        "MILLER-1882"
+        "MILLER-1882",
+        "SECRET-CRYPTIANA-PRICE",
+        "SECRET-NDL-PRICE-1893",
+        "SECRET-KIDD-PRICE-2015"
       ],
       "notes": "Read tariff/codeword history in Kahn Ch22; distinguished variable historic forms from the20-consonant museum model. 200000 model combinations versus231525 with21 consonants. HPACK length-based leakage corrected. Final public-prose consistency reread completed by exhibit_final_read; source and runtime limits remain separate.\n4 December 2026: Source-based additions reviewed against MILLER-1882.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
@@ -1824,7 +1846,15 @@
         "validation": "Checked sorted plaintext, increasing one-part groups, the shuffled reuse of the same group set, preserved demo controls and unique HTML IDs. Static body word count excludes script/style contents.",
         "limits": "Review covers this teaching addition and its surrounding explanation. Earlier prose, browser and release records describe their earlier snapshots; this entry does not extend those claims or assert deployment."
       },
-      "teaching_addition_2026_12_13": "Invented BAPOR exercise distinguishes detection from unique correction. Bellovin, pp. 380–382, Figure 6, supports the ambiguity principle."
+      "teaching_addition_2026_12_13": "Invented BAPOR exercise distinguishes detection from unique correction. Bellovin, pp. 380–382, Figure 6, supports the ambiguity principle.",
+      "current_revision": {
+        "date": "2026-12-27",
+        "change_type": "historical-gallery-integration",
+        "validation": "Static source-label, local-link/anchor, search-entry and checksum review. Existing CI will run on the pushed commit; this entry does not claim an unperformed browser review.",
+        "word_count_method": "Whitespace-delimited body text after removing comments, script/style elements and tags; numeric and common named references decoded. Tag boundaries treated as spaces; attributes and head excluded. Static non-DOM count.",
+        "limits": "Local executor unavailable. No local Node/npm suite or manual browser rendering was run. Prior browser/release fields describe earlier snapshots; documentary research is bounded to the linked records and passages.",
+        "notes": "Added a contextual route to the eight-case Secret Writing gallery. Existing exhibit content and prior review records otherwise preserved."
+      }
     },
     {
       "path": "ciphers/confederate-vigenere.html",
@@ -3274,12 +3304,14 @@
     {
       "path": "ciphers/homophonic.html",
       "title": "Homophonic Substitution — The Cipher Museum",
-      "words": 989,
-      "sha256": "ac859fd7dbf6b384c020de79bfa6a005477d20a8ac080aec33c438bffd9f4dce",
+      "words": 1036,
+      "sha256": "7fd0337270f12dcbe1d7023aeca19393dd0d8628f9be803c79d1bdfd071ba459",
       "status": "Historical-gallery link addition reviewed; earlier review records remain evidence for their recorded snapshots.",
       "sources": [
         "HAC-1997",
-        "KAHN-1996"
+        "KAHN-1996",
+        "SECRET-COCKRAM-2009",
+        "SECRET-CRYPTIANA-ISABELLA"
       ],
       "notes": "2026-12-13: Added original guided practice to make the procedure observable (One letter with many disguises). Static body word count. See tests/test-handwork.js for interaction checks. Older review statements concern the prior revision. HAC proportional/random homophone model and Kahn Mantua1401 checked; example E/T/Z allocations are not uniform. Final metadata removes conflation of Mary1586 and GreatCipher1893 with one simple letter scheme. 29 Oct 2026 research review R10: added a panel on how many codes one fixed key actually holds, with the log2(130) bound and why a pooled corpus statistic measures something else.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
@@ -3319,12 +3351,12 @@
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
       },
       "current_revision": {
-        "date": "2026-12-26",
-        "change_type": "historical-gallery",
-        "validation": "Static IDs, ARIA targets, native-details structure and links checked in tool JavaScript. Existing search module exercised with 14 name queries; new index entry matches the repository generator. Integrity hashes and cache version recomputed from exact repository bytes.",
-        "word_count_method": "Whitespace-delimited body text after removing comments, script/style elements and tags; numeric and common named references decoded. Tag boundaries are treated as spaces; attributes and head excluded. This is a non-DOM static count.",
-        "limits": "Local executor unavailable. No browser rendering or local Node/npm suite run. Prior browser/release records in existing entries concern their earlier snapshots; no independent manuscript transcription or universal verification is claimed.",
-        "notes": "Added links to the Toledo homophonic alphabet and Richelieu mixed system; existing demonstrations unchanged."
+        "date": "2026-12-27",
+        "change_type": "historical-gallery-integration",
+        "validation": "Static source-label, local-link/anchor, search-entry and checksum review. Existing CI will run on the pushed commit; this entry does not claim an unperformed browser review.",
+        "word_count_method": "Whitespace-delimited body text after removing comments, script/style elements and tags; numeric and common named references decoded. Tag boundaries treated as spaces; attributes and head excluded. Static non-DOM count.",
+        "limits": "Local executor unavailable. No local Node/npm suite or manual browser rendering was run. Prior browser/release fields describe earlier snapshots; documentary research is bounded to the linked records and passages.",
+        "notes": "Added a contextual route to the eight-case Secret Writing gallery. Existing exhibit content and prior review records otherwise preserved."
       }
     },
     {
@@ -4121,11 +4153,13 @@
     {
       "path": "ciphers/monoalphabetic.html",
       "title": "Monoalphabetic Substitution — The Cipher Museum",
-      "words": 656,
-      "sha256": "41f337bd9dd0cf96dc02740bb4221ac07323215bd3743e31caa1e0cdc2635444",
+      "words": 728,
+      "sha256": "e1c27140e59963968132a37e9e64c02e9ef7f842f65addc6eb088e0fd0673d0a",
       "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [
-        "HAC-1997"
+        "HAC-1997",
+        "SECRET-BSB-FONTANA",
+        "SECRET-CAMBRIDGE-WESTWYK"
       ],
       "notes": "2026-12-13: Added original guided practice to make the procedure observable (Find the two identical letters, Build a keyword alphabet, Does the order of operations matter?). Static body word count. See tests/test-handwork.js for interaction checks. Older review statements concern the prior revision. HAC pp.239–240 supports permutation and retained frequency distributions. Final metadata/body/SVG/sidebar read qualifies short-message ambiguity and ninth-century al-Kindi attribution, and distinguishes fixed S-box relabelling from full AES rounds/modes.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
@@ -4159,15 +4193,12 @@
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
       },
       "current_revision": {
-        "date": "2026-12-26",
-        "previous_sha256": "c1dc3447b751836c7afdd4c2c247977df865bf0284df3ad295f325682ea0f86d",
-        "previous_status": "bounded review and local release validation complete",
-        "comparison_baseline": "6a716b5",
-        "change_type": "generated-counts",
-        "notes": "Only generated exhibit ordinal totals changed from 174 to 184; baseline-to-current HTML contains only those substitutions.",
-        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
-        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
-        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
+        "date": "2026-12-27",
+        "change_type": "historical-gallery-integration",
+        "validation": "Static source-label, local-link/anchor, search-entry and checksum review. Existing CI will run on the pushed commit; this entry does not claim an unperformed browser review.",
+        "word_count_method": "Whitespace-delimited body text after removing comments, script/style elements and tags; numeric and common named references decoded. Tag boundaries treated as spaces; attributes and head excluded. Static non-DOM count.",
+        "limits": "Local executor unavailable. No local Node/npm suite or manual browser rendering was run. Prior browser/release fields describe earlier snapshots; documentary research is bounded to the linked records and passages.",
+        "notes": "Added a contextual route to the eight-case Secret Writing gallery. Existing exhibit content and prior review records otherwise preserved."
       }
     },
     {
@@ -4750,11 +4781,13 @@
     {
       "path": "ciphers/pigpen.html",
       "title": "Pigpen Cipher — The Cipher Museum",
-      "words": 827,
-      "sha256": "d1f9b50bdd788e8aa818069523907fd5c555b06be814e77ce72a0e88ce89a4f6",
+      "words": 870,
+      "sha256": "88689d95cbaa195a2fcf495c315ef5ff64136af1994cbb63138680204220efd5",
       "status": "Historical-gallery link addition reviewed; earlier review records remain evidence for their recorded snapshots.",
       "sources": [
-        "KAHN-1996"
+        "KAHN-1996",
+        "SECRET-CRYPTIANA-OROZCO",
+        "SECRET-CRYPTIANA-GLAMORGAN"
       ],
       "notes": "2026-12-13: Added original guided practice to make the procedure observable (Read the walls and dots). Static body word count. See tests/test-handwork.js for interaction checks. Older review statements concern the prior revision. Leeson1794source checked; Washingtonpersonaluse removed; drawnS–Zvariant disclosed; publiclookupversussecretsubstitution. Final public-prose consistency reread completed by research_cases; source and runtime limits remain separate.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
@@ -4788,12 +4821,12 @@
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
       },
       "current_revision": {
-        "date": "2026-12-26",
-        "change_type": "historical-gallery",
-        "validation": "Static IDs, ARIA targets, native-details structure and links checked in tool JavaScript. Existing search module exercised with 14 name queries; new index entry matches the repository generator. Integrity hashes and cache version recomputed from exact repository bytes.",
-        "word_count_method": "Whitespace-delimited body text after removing comments, script/style elements and tags; numeric and common named references decoded. Tag boundaries are treated as spaces; attributes and head excluded. This is a non-DOM static count.",
-        "limits": "Local executor unavailable. No browser rendering or local Node/npm suite run. Prior browser/release records in existing entries concern their earlier snapshots; no independent manuscript transcription or universal verification is claimed.",
-        "notes": "Added a Needham 1587 historical case link with a separate-layout qualification; existing Pigpen demonstration unchanged."
+        "date": "2026-12-27",
+        "change_type": "historical-gallery-integration",
+        "validation": "Static source-label, local-link/anchor, search-entry and checksum review. Existing CI will run on the pushed commit; this entry does not claim an unperformed browser review.",
+        "word_count_method": "Whitespace-delimited body text after removing comments, script/style elements and tags; numeric and common named references decoded. Tag boundaries treated as spaces; attributes and head excluded. Static non-DOM count.",
+        "limits": "Local executor unavailable. No local Node/npm suite or manual browser rendering was run. Prior browser/release fields describe earlier snapshots; documentary research is bounded to the linked records and passages.",
+        "notes": "Added a contextual route to the eight-case Secret Writing gallery. Existing exhibit content and prior review records otherwise preserved."
       }
     },
     {
@@ -7249,8 +7282,8 @@
     {
       "path": "further-reading.html",
       "title": "Further Reading — The Cipher Museum",
-      "words": 6200,
-      "sha256": "d9dead60de99024cd20d162c4c4bdc0d3afbe745ffba018c0925a39db0f6435a",
+      "words": 6229,
+      "sha256": "2711de69c40dd22ef28cfaeb6fef41cd6ac1f4bea0328a726dd8ebb4a8e80516",
       "status": "2026-11-02 beginner lesson integration: bounded source and DOM review",
       "sources": [
         "KAHN-1996",
@@ -7292,12 +7325,12 @@
         "verification": "tests/test-reading-trails.js guards every case-study stop for a location, an edition, its exhibit link and no external copy; seven new mutation checks each fail with their own message."
       },
       "current_revision": {
-        "date": "2026-12-26",
-        "change_type": "historical-resource-links",
-        "validation": "Both destination pages and author credits read. New fragment targets, external link attributes and internal gallery crosslinks checked. Existing indexed title, eyebrow, description and pills are unchanged.",
-        "word_count_method": "Whitespace-delimited body text after removing comments, script/style elements and tags; numeric and common named references decoded. Tag boundaries are treated as spaces; attributes and head excluded.",
-        "scope": "Two historical research website cards and a wayfinding link. Existing book trails and other resource descriptions retain their earlier review scope.",
-        "notes": "Added Cyphersolver and Cryptiana together in Historical Cipher Research; retained the earlier Cryptiana link in Satoshi Tomokiyo’s researcher profile."
+        "date": "2026-12-27",
+        "change_type": "historical-gallery-integration",
+        "validation": "Static source-label, local-link/anchor, search-entry and checksum review. Existing CI will run on the pushed commit; this entry does not claim an unperformed browser review.",
+        "word_count_method": "Whitespace-delimited body text after removing comments, script/style elements and tags; numeric and common named references decoded. Tag boundaries treated as spaces; attributes and head excluded. Static non-DOM count.",
+        "limits": "Local executor unavailable. No local Node/npm suite or manual browser rendering was run. Prior browser/release fields describe earlier snapshots; documentary research is bounded to the linked records and passages.",
+        "notes": "Added a contextual route to the eight-case Secret Writing gallery. Existing exhibit content and prior review records otherwise preserved."
       }
     },
     {
@@ -8844,15 +8877,16 @@
     {
       "path": "learn.html",
       "title": "Learn — The Cipher Museum",
-      "words": 669,
-      "sha256": "fe6f1b178b2c19327f4c9ffcbe41c992796a33049172089e0703e674b6372faf",
+      "words": 712,
+      "sha256": "8f2bef2c362094cbbeea59d274d1e737e2bac926f088fd2d41c92ca9fe62b1c6",
       "status": "Historical-gallery link addition reviewed; earlier review records remain evidence for their recorded snapshots.",
       "sources": [
         "HOLDEN-2017",
         "HAC-1997",
         "SHANNON-1949",
         "ANDERSON-2020",
-        "WONG-2021"
+        "WONG-2021",
+        "CRYPTIANA-SITE"
       ],
       "notes": "Complete learning summaries and metadata reread. Direct classical-to-AES lineage removed; OTP uniformity, independence, secrecy and nonreuse stated; conceptual comparisons distinguished from historical transmission.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
@@ -8891,12 +8925,12 @@
         "verification": "Full npm test passed; 220-page HTML lint and release validation passed. Focused arithmetic/DOM/print-separation checks and desktop/narrow browser checks are scoped in docs/first-codebreak-review.md."
       },
       "current_revision": {
-        "date": "2026-12-26",
-        "change_type": "historical-gallery",
-        "validation": "Static IDs, ARIA targets, native-details structure and links checked in tool JavaScript. Existing search module exercised with 14 name queries; new index entry matches the repository generator. Integrity hashes and cache version recomputed from exact repository bytes.",
-        "word_count_method": "Whitespace-delimited body text after removing comments, script/style elements and tags; numeric and common named references decoded. Tag boundaries are treated as spaces; attributes and head excluded. This is a non-DOM static count.",
-        "limits": "Local executor unavailable. No browser rendering or local Node/npm suite run. Prior browser/release records in existing entries concern their earlier snapshots; no independent manuscript transcription or universal verification is claimed.",
-        "notes": "Added a visible route to the seven-case gallery and its document-interpretation questions."
+        "date": "2026-12-27",
+        "change_type": "historical-gallery-integration",
+        "validation": "Static source-label, local-link/anchor, search-entry and checksum review. Existing CI will run on the pushed commit; this entry does not claim an unperformed browser review.",
+        "word_count_method": "Whitespace-delimited body text after removing comments, script/style elements and tags; numeric and common named references decoded. Tag boundaries treated as spaces; attributes and head excluded. Static non-DOM count.",
+        "limits": "Local executor unavailable. No local Node/npm suite or manual browser rendering was run. Prior browser/release fields describe earlier snapshots; documentary research is bounded to the linked records and passages.",
+        "notes": "Added a contextual route to the eight-case Secret Writing gallery. Existing exhibit content and prior review records otherwise preserved."
       }
     },
     {
@@ -8955,10 +8989,12 @@
     {
       "path": "museum-map.html",
       "title": "Museum Map — The Cipher Museum",
-      "words": 1693,
-      "sha256": "9df4755f1042c18c5a42c7afd8504cd16956e47e8ae16ec228c7275bc475c666",
+      "words": 1741,
+      "sha256": "75a0c20405fae3d24d004a4d06ea91543b08c2992990b711424988041db6538a",
       "status": "Historical-gallery link addition reviewed; earlier review records remain evidence for their recorded snapshots.",
-      "sources": [],
+      "sources": [
+        "CRYPTIANA-SITE"
+      ],
       "notes": "Navigation/tour final reread reconciled dates, card summaries, count categories, teaching-model limits and mathematical assumptions with corrected exhibits. Five tours/51stops,12flow routes, quizzes and normal/blocked/malformed storage checked in targeted tests.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
       "final_prose_review": {
@@ -8991,12 +9027,12 @@
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
       },
       "current_revision": {
-        "date": "2026-12-26",
-        "change_type": "historical-gallery",
-        "validation": "Static IDs, ARIA targets, native-details structure and links checked in tool JavaScript. Existing search module exercised with 14 name queries; new index entry matches the repository generator. Integrity hashes and cache version recomputed from exact repository bytes.",
-        "word_count_method": "Whitespace-delimited body text after removing comments, script/style elements and tags; numeric and common named references decoded. Tag boundaries are treated as spaces; attributes and head excluded. This is a non-DOM static count.",
-        "limits": "Local executor unavailable. No browser rendering or local Node/npm suite run. Prior browser/release records in existing entries concern their earlier snapshots; no independent manuscript transcription or universal verification is claimed.",
-        "notes": "Added a visible gallery link naming all seven cases; registered exhibit totals unchanged."
+        "date": "2026-12-27",
+        "change_type": "historical-gallery-integration",
+        "validation": "Static source-label, local-link/anchor, search-entry and checksum review. Existing CI will run on the pushed commit; this entry does not claim an unperformed browser review.",
+        "word_count_method": "Whitespace-delimited body text after removing comments, script/style elements and tags; numeric and common named references decoded. Tag boundaries treated as spaces; attributes and head excluded. Static non-DOM count.",
+        "limits": "Local executor unavailable. No local Node/npm suite or manual browser rendering was run. Prior browser/release fields describe earlier snapshots; documentary research is bounded to the linked records and passages.",
+        "notes": "Added a contextual route to the eight-case Secret Writing gallery. Existing exhibit content and prior review records otherwise preserved."
       }
     },
     {
@@ -9108,8 +9144,8 @@
     {
       "path": "scripts-and-diplomatic-letters.html",
       "title": "Scripts and Diplomatic Letters — The Cipher Museum",
-      "words": 2266,
-      "sha256": "8594a842bcb34756998077815c67e3c12f44b5fbf09f716ef07232805b60853e",
+      "words": 2299,
+      "sha256": "0d6dd7badbd65b4a3c7a450d6053f0fcbb59078bd40045ed377099b98db91d6a",
       "status": "Bounded historical-content and static integration review complete",
       "sources": [
         "GALLERY-PENN-LJS51",
@@ -9130,12 +9166,12 @@
       ],
       "notes": "New original seven-case historical gallery with native curator questions and a labeled tree schematic. Distinguishes historical Arabic from the credited 2026 English adaptation; separates documentary dates, places, copies, editions and partial modern readings. Credits Cyphersolver and named contributors, links to the external writer, and uses no third-party manuscript images, key tables or composer code.",
       "current_revision": {
-        "date": "2026-12-26",
-        "change_type": "historical-gallery-attribution",
-        "validation": "Static attribution and direct external-link checks completed. Page title, description and indexed pills are unchanged; the search entry is unchanged. The gallery HTML is served network-first and is outside the service-worker static-asset hash inputs.",
-        "word_count_method": "Whitespace-delimited body text after removing comments, script/style elements and tags; numeric and common named references decoded. Tag boundaries are treated as spaces; attributes and head excluded. This is a non-DOM static count.",
-        "limits": "Local executor unavailable. No browser rendering or local Node/npm suite run. Prior browser/release records in existing entries concern their earlier snapshots; no independent manuscript transcription or universal verification is claimed.",
-        "notes": "New original seven-case historical gallery with native curator questions and a labeled tree schematic. Distinguishes historical Arabic from the credited 2026 English adaptation; separates documentary dates, places, copies, editions and partial modern readings. Credits Cyphersolver and named contributors, links to the external writer, and uses no third-party manuscript images, key tables or composer code. Added a normal-size HTML legend so branch counts remain readable on narrow screens; small SVG labels are hidden there. Explicitly names Cyphersolver’s English adaptation as December 2026 and links directly to its English-tree writer and whole-letter composer. Places the Arabic worked example with the historical material, followed by a distinct English-adaptation subsection. Added both research-site home/index links and a crosslink to the new Further Reading resource section."
+        "date": "2026-12-27",
+        "change_type": "historical-gallery-integration",
+        "validation": "Static source-label, local-link/anchor, search-entry and checksum review. Existing CI will run on the pushed commit; this entry does not claim an unperformed browser review.",
+        "word_count_method": "Whitespace-delimited body text after removing comments, script/style elements and tags; numeric and common named references decoded. Tag boundaries treated as spaces; attributes and head excluded. Static non-DOM count.",
+        "limits": "Local executor unavailable. No local Node/npm suite or manual browser rendering was run. Prior browser/release fields describe earlier snapshots; documentary research is bounded to the linked records and passages.",
+        "notes": "Added a contextual route to the eight-case Secret Writing gallery. Existing exhibit content and prior review records otherwise preserved."
       }
     },
     {
@@ -9472,6 +9508,44 @@
         "verification": "tests/test-working-not-secure.js and tests/test-navigation-audit.js.",
         "limits": "Registration only.",
         "record": "docs/WORKING_NOT_SECURE.md"
+      }
+    },
+    {
+      "path": "secret-writing-gallery.html",
+      "title": "Secret Writing: Manuscripts, Markets and Messages — The Cipher Museum",
+      "words": 3689,
+      "sha256": "0bb6f7114b45a6471ec9485d623be0f0cbdc1e367222aa8af982f5a68a89022d",
+      "status": "Bounded historical-content and static integration review complete",
+      "sources": [
+        "SECRET-CRYPTIANA-OROZCO",
+        "SECRET-HELMER-1960",
+        "SECRET-CRYPTIANA-GLAMORGAN",
+        "SECRET-DIRCKS-1865",
+        "SECRET-DIRCKS-IMAGE",
+        "SECRET-CRYPTIANA-FONTANA",
+        "SECRET-BSB-FONTANA",
+        "SECRET-FONTANA-IMAGE",
+        "SECRET-CAMBRIDGE-WESTWYK",
+        "SECRET-CRYPTIANA-PRICE",
+        "SECRET-NDL-PRICE-1893",
+        "SECRET-KIDD-PRICE-2015",
+        "SECRET-CRYPTIANA-ISABELLA",
+        "SECRET-COCKRAM-2009",
+        "SECRET-CRYPTIANA-KOREAN",
+        "SECRET-KOREAN-MEMORIAL",
+        "SECRET-CLEMENTS-MASK",
+        "SECRET-CLEMENTS-CLINTON",
+        "SECRET-CRYPTIANA-CLINTON",
+        "CRYPTIANA-SITE",
+        "CYPHERSOLVER-SITE"
+      ],
+      "notes": "Eight original historical object studies, eight native observation questions, six labeled conceptual SVGs and two credited archival illustrations. Separates historical objects, facsimiles and modern interpretations; records exact-date and attribution limits. Connected to existing exhibit families without new family numbering.",
+      "current_revision": {
+        "date": "2026-12-27",
+        "change_type": "historical-objects-gallery",
+        "validation": "Static source-label, local-link/anchor, search-entry and checksum review complete. Independent editorial review checked all eight cases and corrected source-link and object-label wording. Existing CI will run on the pushed commit; no manual browser review is claimed.",
+        "word_count_method": "Whitespace-delimited body text after removing comments, script/style elements and tags; numeric and common named references decoded. Tag boundaries treated as spaces; attributes and head excluded. Static non-DOM count.",
+        "limits": "Local executor unavailable. No local Node/npm suite or manual browser rendering was run. Prior browser/release fields describe earlier snapshots; documentary research is bounded to the linked records and passages."
       }
     }
   ],
