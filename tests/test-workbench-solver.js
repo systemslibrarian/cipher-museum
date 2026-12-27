@@ -36,6 +36,23 @@ for (const type of ['rockex', 'siemens_t43', 'floradora']) {
 const scopes = new Set(additions.filter(r => r.evaluation_scope === 'ciphertext_attack').map(r => r.cipher_type));
 assert.deepEqual([...scopes].sort(), [...supportedTypes].sort(), 'a baseline exists for every type open to attack');
 
+// The word model is counted from exhibit prose, never from the corpus. A blind
+// sentence quoted on an exhibit page would enter it as a chain of word pairs.
+// Common pairs link at most 4 words of any blind frame today; 6 means a quote.
+const texts = require('../scripts/corpus-v09-texts.js');
+const wordModel = JSON.parse(fs.readFileSync(path.join(root, 'data/solver-models/word-model.json'), 'utf8'));
+assert.ok(wordModel.sources.length > 100 && wordModel.sources.every(source => /^ciphers\/[^/]+\.html$/.test(source.path)),
+  'the word model reads exhibit pages only');
+const wordIndex = new Map(wordModel.words.map(([word], i) => [word, i]));
+const linked = new Set(wordModel.pairs.map(([a, b]) => `${a},${b}`));
+for (const frame of texts.BLIND_FRAMES) for (const stretch of frame.toUpperCase().split(/\{\w+\}/)) {
+  const words = stretch.replace(/[^A-Z]+/g, ' ').trim().split(' ').filter(Boolean);
+  for (let i = 1, run = 1; i < words.length; i++) {
+    run = linked.has(`${wordIndex.get(words[i - 1])},${wordIndex.get(words[i])}`) ? run + 1 : 1;
+    assert.ok(run < 6, `the word model links "${words.slice(i - run + 1, i + 1).join(' ')}" from a blind sentence frame; an exhibit page may quote the corpus`);
+  }
+}
+
 const check = spawnSync(process.execPath, ['scripts/evaluate-workbench-solver.js', '--check'], { cwd: root, encoding: 'utf8' });
 assert.equal(check.status, 0, check.stdout + check.stderr);
 const report = JSON.parse(fs.readFileSync(path.join(root, 'data/solver-evaluation/workbench-v0.9.json'), 'utf8'));

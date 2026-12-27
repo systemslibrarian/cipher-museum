@@ -10,7 +10,8 @@
  * These are textbook methods on historical and hobby ciphers: exhaustive
  * search where the key space is small, and simulated annealing with English
  * four-letter statistics where it is not. The language model is the museum's
- * own prose model, which was built without any corpus fixture. All searches
+ * own prose model, which was built without any corpus fixture; Swagman also
+ * uses word counts from the same exhibit prose. All searches
  * use a fixed seed and a fixed step budget, so results repeat exactly.
  *
  * Unsupported types return the ciphertext unchanged with supported: false.
@@ -59,6 +60,77 @@ function paddedScore(t) {
   while (end > 4 && t[end - 1] === 23) end--;
   return quadScore(t, end) - 4 * (t.length - end);
 }
+/**
+ * Word segmentation with the museum's own word counts (same exhibit prose as
+ * the four-letter model). A string the counts do not hold costs more the
+ * longer it is, so the best split prefers real words without demanding that
+ * every word be known. Four-letter windows only see a few letters either side
+ * of a join; this sees whether the join splits a word plausibly.
+ */
+let TRIE = null, WORD_FLOOR = 0, WORD = null;
+const MAX_WORD = 20, SMOOTH = 10, PAIR_WEIGHT = 1, START_WEIGHT = 2;
+/** The counts as a letter tree: child[node * 26 + letter], and id[node] for a word ending there (else -1). */
+function loadWords() {
+  if (TRIE) return;
+  const model = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/solver-models/word-model.json'), 'utf8'));
+  let child = new Int32Array(26 * 4096), id = new Int32Array(4096).fill(-1), nodes = 1;
+  model.words.forEach(([word], w) => {
+    if (word.length > MAX_WORD) return;
+    let node = 0;
+    for (let i = 0; i < word.length; i++) {
+      const at = node * 26 + word.charCodeAt(i) - 65;
+      if (!child[at]) {
+        if (nodes === id.length) {
+          const c = new Int32Array(child.length * 2); c.set(child); child = c;
+          const d = new Int32Array(id.length * 2).fill(-1); d.set(id); id = d;
+        }
+        child[at] = nodes++;
+      }
+      node = child[at];
+    }
+    id[node] = w;
+  });
+  TRIE = { child, id };
+  const count = Float64Array.from(model.words, ([, n]) => n), start = new Float64Array(count.length);
+  for (const [w, n] of model.starts) start[w] = n;
+  WORD = { total: model.total, sentences: model.sentences, count, start,
+    log: Float64Array.from(count, n => Math.log10(n / model.total)), pair: new Map(model.pairs.map(([a, b, n]) => [a * count.length + b, n])) };
+  WORD_FLOOR = Math.log10(10 / model.total);
+}
+/**
+ * Best split of t[0..n) into counted words and unknown strings; unknown
+ * strings cost more the longer they are. With `grammar`, the chosen split is
+ * also judged by which words follow which and by how the text opens, each as a
+ * gain over the words' own frequencies, smoothed toward them.
+ */
+function wordScore(t, n = t.length, grammar = false) {
+  const best = new Float64Array(n + 1).fill(-Infinity), from = new Int32Array(n + 1), word = new Int32Array(n + 1), { child, id } = TRIE;
+  best[0] = 0;
+  for (let start = 0; start < n; start++) {
+    const base = best[start];
+    let node = 0;
+    for (let end = start + 1; end <= n && end - start <= MAX_WORD; end++) {
+      node = node >= 0 ? child[node * 26 + t[end - 1]] || -1 : -1;
+      const w = node > 0 ? id[node] : -1, value = base + (w >= 0 ? WORD.log[w] : WORD_FLOOR - 1.5 * (end - start));
+      if (value > best[end]) { best[end] = value; from[end] = start; word[end] = w; }
+    }
+  }
+  if (!grammar) return best[n];
+  const words = [];
+  for (let end = n; end > 0; end = from[end]) words.push(word[end]);
+  words.reverse();
+  const { count, start, log, pair, sentences } = WORD, V = count.length, lift = (seen, context, w) =>
+    Math.log10((seen + SMOOTH * 10 ** log[w]) / (context + SMOOTH)) - log[w];
+  let gain = words[0] >= 0 ? START_WEIGHT * lift(start[words[0]], sentences, words[0]) : 0;
+  for (let i = 1; i < words.length; i++) {
+    const a = words[i - 1], b = words[i];
+    if (a >= 0 && b >= 0) gain += PAIR_WEIGHT * lift(pair.get(a * V + b) || 0, count[a], b);
+  }
+  return best[n] + gain;
+}
+/** Text without its closing run of X padding, as paddedScore treats it. */
+function unpadded(t) { let end = t.length; while (end > 4 && t[end - 1] === 23) end--; return end; }
+
 /** Mean four-letter score that only running English reaches in these searches. */
 const ENGLISH = -4.65;
 
@@ -372,6 +444,15 @@ function permutations(n) {
 }
 
 // ── Swagman: rebuild the rows of the key square ────────────────────────────
+const ORDER_LEADERS = 300;
+/** Swap two cells in one column, or in a run of columns to slide a whole fragment. */
+const swagmanMove = height => (s, random) => {
+  const row = Math.floor(random() * height); let other = Math.floor(random() * (height - 1)); if (other >= row) other++;
+  const from = Math.floor(random() * height), size = random();
+  const run = size < 0.55 ? 1 : size < 0.9 ? 1 + Math.floor(random() * height) : height;
+  const undo = Array.from({ length: run }, (_, k) => swapUndo(s[(from + k) % height], row, other));
+  return () => undo.forEach(f => f());
+};
 function swagman(text) {
   const c = codes(text), n = c.length, plain = new Uint8Array(n);
   let best = { score: -Infinity };
@@ -389,21 +470,21 @@ function swagman(text) {
     const found = anneal({
       start: random => Array.from({ length: height }, () => shuffled(height, random)),
       score: s => quadScore(decrypt(s)),
-      move(s, random) {
-        const row = Math.floor(random() * height); let other = Math.floor(random() * (height - 1)); if (other >= row) other++;
-        // Swap two cells in one column, or in a run of columns to slide a whole fragment.
-        const from = Math.floor(random() * height), size = random();
-        const run = size < 0.55 ? 1 : size < 0.9 ? 1 + Math.floor(random() * height) : height;
-        const undo = Array.from({ length: run }, (_, k) => swapUndo(s[(from + k) % height], row, other));
-        return () => undo.forEach(f => f());
-      }
+      move: swagmanMove(height)
     }, { restarts: 10, steps: 120000, hot: 5, cold: 0.4, seed: 200 + height, enough: ENGLISH * (n - 3) });
-    // The rows now read correctly but may be stacked in the wrong order. Try all orders.
-    const rows = decrypt(found.state).slice();
-    for (const order of permutations(height)) {
+    // The rows now read correctly but may be stacked in the wrong order; the key
+    // cannot tell, because reordering the key's rows with the message's rows
+    // gives the same ciphertext. Rank every order by four-letter statistics,
+    // then judge the leaders with word splits as well.
+    const rows = decrypt(found.state).slice(), stack = order => {
       order.forEach((from, to) => plain.set(rows.subarray(from * width, (from + 1) * width), to * width));
-      const score = paddedScore(plain);
-      if (score > best.score) best = { score, plaintext: letters(plain), details: `order ${height}` };
+      return plain;
+    };
+    const ranked = permutations(height).map(order => ({ order, score: paddedScore(stack(order)) }))
+      .sort((a, b) => b.score - a.score).slice(0, ORDER_LEADERS);
+    for (const lead of ranked) {
+      const t = stack(lead.order), score = lead.score + wordScore(t, unpadded(t), true);
+      if (score > best.score) best = { score, plaintext: letters(t), details: `order ${height}` };
     }
   }
   return best;
@@ -476,6 +557,7 @@ function solve(record) {
   const method = METHODS[record.cipher_type];
   if (!method) return { plaintext: record.ciphertext, score: 0, supported: false, details: 'Not a supported cipher type; ciphertext returned.' };
   loadModel();
+  if (record.cipher_type === 'swagman') loadWords();
   const result = method(String(record.ciphertext));
   return { plaintext: result.plaintext ?? '', score: Number.isFinite(result.score) ? result.score : null, supported: true, details: result.details || '' };
 }

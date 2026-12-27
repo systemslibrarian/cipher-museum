@@ -7,7 +7,8 @@ the ciphertext. It never sees a key, a plaintext or a note.
 ## Results
 
 All 30 `blind` records of each type, run once after the method was fixed
-(Quagmire IV was run a second time with a revised search; see below):
+(Quagmire IV and Swagman were each run a second time with a revised method;
+see below):
 
 | `cipher_type` | Solved exactly | Letters right | Fragments recovered |
 |---|---:|---:|---:|
@@ -20,7 +21,7 @@ All 30 `blind` records of each type, run once after the method was fixed
 | `gromark` | 30/30 | 100.0% | 100.0% |
 | `ragbaby` | 30/30 | 100.0% | 100.0% |
 | `hebern` | 30/30 | 100.0% | 100.0% |
-| `swagman` | 6/30 | 39.8% | 82.1% |
+| `swagman` | 17/30 | 70.8% | 90.0% |
 | `cadenus` | 27/30 | 90.8% | 99.2% |
 | `naibbe` | 30/30 | 100.0% | 100.0% |
 
@@ -45,12 +46,17 @@ including every failure.
 | Gromark | Rebuilds the running key from the public primer, then searches the mixed alphabet. |
 | Ragbaby | Every shift is known from word and letter positions, so only the 24-letter alphabet is searched. |
 | Hebern | Searches the 13 wire pairs. |
-| Swagman | Searches the key-square columns, then tries every order of the recovered rows. |
+| Swagman | Searches the key-square columns, then ranks every order of the recovered rows by four-letter statistics and rescores the best 300 by word splits, word pairs and how the message opens. |
 | Cadenus | Tries every column order and every rotation the keyword rule allows. |
 | Naibbe | Looks words up in its published tables. This is not a statistical attack. |
 
 Scoring uses the museum's own English letter model, built from exhibit text
-before these records existed. No corpus record is in it.
+before these records existed. No corpus record is in it. Swagman's row ordering
+also uses word, word-pair and sentence-start counts from the same exhibit
+prose ([`word-model.json`](../data/solver-models/word-model.json), built by
+`scripts/build-solver-word-model.js`). A test fails if that model links six or
+more words of any blind sentence frame, which would mean an exhibit page quotes
+the corpus.
 
 ## What these figures do not show
 
@@ -65,6 +71,17 @@ before these records existed. No corpus record is in it.
   run once on the blind records. Seeing the first blind score did influence
   the decision to improve this cipher. Quagmire I–III were rerun afterwards and
   gave identical results.
+- Swagman was also improved after its first blind run, which solved 6 of 30.
+  The revision was developed on 60 freshly generated messages (public sentence
+  frames, new seeds), then run once on the blind records. It solved 17 and lost
+  none of the first 6. Seeing the first blind score did influence the decision
+  to improve this cipher.
+- Most remaining Swagman failures have every row right in the wrong order. The
+  key cannot settle this: swapping rows of the key square along with rows of
+  the message gives the same ciphertext. Where a row break falls between two
+  sentences, whole sentences can trade places and still read as English, so
+  some of these messages have no unique answer from ciphertext alone. Short
+  messages under tall squares also fail to recover their rows.
 - Quagmire IV still fails on most messages whose two keywords hold 14 or more
   distinct letters between them. On those public failures, the true key always
   scores far above what the search found, so the search, not the scoring, is

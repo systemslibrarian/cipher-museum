@@ -3,8 +3,9 @@
   "corpus": "public/corpus/v0.9/additions.jsonl",
   "split": "blind",
   "inputs": {
-    "solver": "5f7d53daba9270206b6acb90071d526c8ce6462bf5c3daea6f512f582920a746",
+    "solver": "45d2ccbf5895a71b03bed20e1cdd72c4a9b79003c933e4148f2c11623f577892",
     "language_model": "5d7b3680d6671e49fa407d2db8020147a457c432e6730ab610902f87c7935f2e",
+    "word_model": "de62be224711c056895821a7dabc9182f6e47e094da66f1ae0f70c2873742a1b",
     "additions": "b5ba0417aa2bde6f3b7a214691ad5cb467817a7a223c39113ad2449a89e23963"
   },
   "scope": "Ciphertext-only baseline. The solver sees cipher_type and ciphertext, never a key, plaintext or note. Fixed seeds and step budgets; all failures are kept. Messages are short synthetic English built from a limited set of sentence frames, so rates do not transfer to historical traffic. Naibbe is a lookup in its published tables, not a statistical attack.",
@@ -85,9 +86,9 @@
     {
       "cipher_type": "swagman",
       "records": 30,
-      "exact": 6,
-      "mean_letter_accuracy": 0.3976,
-      "mean_fragment_recovery": 0.8212
+      "exact": 17,
+      "mean_letter_accuracy": 0.7084,
+      "mean_fragment_recovery": 0.8996
     },
     {
       "cipher_type": "cadenus",
@@ -2270,47 +2271,47 @@
       "cipher_type": "swagman",
       "letters": 88,
       "exact": false,
-      "letter_accuracy": 0.0455,
-      "fragment_recovery": 0
+      "letter_accuracy": 0.0114,
+      "fragment_recovery": 0.9136
     },
     {
       "id": "v09-swagman-072",
       "cipher_type": "swagman",
       "letters": 125,
-      "exact": false,
-      "letter_accuracy": 0.224,
-      "fragment_recovery": 0.822
+      "exact": true,
+      "letter_accuracy": 1,
+      "fragment_recovery": 1
     },
     {
       "id": "v09-swagman-073",
       "cipher_type": "swagman",
       "letters": 108,
-      "exact": false,
-      "letter_accuracy": 0.213,
-      "fragment_recovery": 0.8614
+      "exact": true,
+      "letter_accuracy": 1,
+      "fragment_recovery": 1
     },
     {
       "id": "v09-swagman-074",
       "cipher_type": "swagman",
       "letters": 105,
       "exact": false,
-      "letter_accuracy": 0.419,
-      "fragment_recovery": 0.3776
+      "letter_accuracy": 0.1905,
+      "fragment_recovery": 0.4184
     },
     {
       "id": "v09-swagman-075",
       "cipher_type": "swagman",
       "letters": 112,
       "exact": false,
-      "letter_accuracy": 0.2143,
-      "fragment_recovery": 0.0476
+      "letter_accuracy": 0.2679,
+      "fragment_recovery": 0.1048
     },
     {
       "id": "v09-swagman-076",
       "cipher_type": "swagman",
       "letters": 124,
       "exact": false,
-      "letter_accuracy": 0.5161,
+      "letter_accuracy": 0.3145,
       "fragment_recovery": 0.8803
     },
     {
@@ -2319,31 +2320,31 @@
       "letters": 105,
       "exact": false,
       "letter_accuracy": 0.2952,
-      "fragment_recovery": 0.8571
+      "fragment_recovery": 0.8776
     },
     {
       "id": "v09-swagman-078",
       "cipher_type": "swagman",
       "letters": 114,
-      "exact": false,
-      "letter_accuracy": 0.2105,
-      "fragment_recovery": 0.8692
+      "exact": true,
+      "letter_accuracy": 1,
+      "fragment_recovery": 1
     },
     {
       "id": "v09-swagman-079",
       "cipher_type": "swagman",
       "letters": 112,
       "exact": false,
-      "letter_accuracy": 0.0536,
-      "fragment_recovery": 0.4476
+      "letter_accuracy": 0.0804,
+      "fragment_recovery": 0.419
     },
     {
       "id": "v09-swagman-080",
       "cipher_type": "swagman",
       "letters": 152,
       "exact": false,
-      "letter_accuracy": 0.0921,
-      "fragment_recovery": 0.8621
+      "letter_accuracy": 0.0724,
+      "fragment_recovery": 0.9517
     },
     {
       "id": "v09-swagman-081",
@@ -2357,9 +2358,9 @@
       "id": "v09-swagman-082",
       "cipher_type": "swagman",
       "letters": 160,
-      "exact": false,
-      "letter_accuracy": 0.625,
-      "fragment_recovery": 0.8627
+      "exact": true,
+      "letter_accuracy": 1,
+      "fragment_recovery": 1
     },
     {
       "id": "v09-swagman-083",
@@ -2382,16 +2383,16 @@
       "cipher_type": "swagman",
       "letters": 168,
       "exact": false,
-      "letter_accuracy": 0.1726,
-      "fragment_recovery": 0.7578
+      "letter_accuracy": 0.9881,
+      "fragment_recovery": 0.9006
     },
     {
       "id": "v09-swagman-086",
       "cipher_type": "swagman",
       "letters": 160,
       "exact": false,
-      "letter_accuracy": 0.0875,
-      "fragment_recovery": 0.9542
+      "letter_accuracy": 0.525,
+      "fragment_recovery": 0.915
     },
     {
       "id": "v09-swagman-087",
@@ -2405,25 +2406,25 @@
       "id": "v09-swagman-088",
       "cipher_type": "swagman",
       "letters": 210,
-      "exact": false,
-      "letter_accuracy": 0.381,
-      "fragment_recovery": 0.931
+      "exact": true,
+      "letter_accuracy": 1,
+      "fragment_recovery": 1
     },
     {
       "id": "v09-swagman-089",
       "cipher_type": "swagman",
       "letters": 189,
       "exact": false,
-      "letter_accuracy": 0.164,
-      "fragment_recovery": 0.6923
+      "letter_accuracy": 0.9683,
+      "fragment_recovery": 0.7637
     },
     {
       "id": "v09-swagman-090",
       "cipher_type": "swagman",
       "letters": 232,
-      "exact": false,
-      "letter_accuracy": 0.6466,
-      "fragment_recovery": 0.9511
+      "exact": true,
+      "letter_accuracy": 1,
+      "fragment_recovery": 1
     },
     {
       "id": "v09-swagman-091",
@@ -2438,32 +2439,32 @@
       "cipher_type": "swagman",
       "letters": 240,
       "exact": false,
-      "letter_accuracy": 0.0583,
-      "fragment_recovery": 0.9099
+      "letter_accuracy": 0.0792,
+      "fragment_recovery": 0.9399
     },
     {
       "id": "v09-swagman-093",
       "cipher_type": "swagman",
       "letters": 252,
-      "exact": false,
-      "letter_accuracy": 0.2222,
-      "fragment_recovery": 0.9224
+      "exact": true,
+      "letter_accuracy": 1,
+      "fragment_recovery": 1
     },
     {
       "id": "v09-swagman-094",
       "cipher_type": "swagman",
       "letters": 224,
-      "exact": false,
-      "letter_accuracy": 0.0759,
-      "fragment_recovery": 0.9677
+      "exact": true,
+      "letter_accuracy": 1,
+      "fragment_recovery": 1
     },
     {
       "id": "v09-swagman-095",
       "cipher_type": "swagman",
       "letters": 240,
-      "exact": false,
-      "letter_accuracy": 0.2958,
-      "fragment_recovery": 0.9399
+      "exact": true,
+      "letter_accuracy": 1,
+      "fragment_recovery": 1
     },
     {
       "id": "v09-swagman-096",
@@ -2477,24 +2478,24 @@
       "id": "v09-swagman-097",
       "cipher_type": "swagman",
       "letters": 240,
-      "exact": false,
-      "letter_accuracy": 0.2417,
-      "fragment_recovery": 0.9442
+      "exact": true,
+      "letter_accuracy": 1,
+      "fragment_recovery": 1
     },
     {
       "id": "v09-swagman-098",
       "cipher_type": "swagman",
       "letters": 264,
-      "exact": false,
-      "letter_accuracy": 0.2386,
-      "fragment_recovery": 0.8755
+      "exact": true,
+      "letter_accuracy": 1,
+      "fragment_recovery": 1
     },
     {
       "id": "v09-swagman-099",
       "cipher_type": "swagman",
       "letters": 273,
       "exact": false,
-      "letter_accuracy": 0.0659,
+      "letter_accuracy": 0.0879,
       "fragment_recovery": 0.9737
     },
     {

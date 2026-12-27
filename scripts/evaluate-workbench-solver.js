@@ -14,7 +14,9 @@
  * The solver receives only cipher_type and ciphertext. Development used the
  * "public" split; the blind split was run after the method was fixed. Quagmire
  * IV was revised on the public split after its first blind run, then run once
- * more; docs/WORKBENCH_SOLVER_BASELINE.md says so beside its result. Both
+ * more. Swagman was revised after its first blind run on freshly generated
+ * messages (public sentence frames, a new seed), then run once more.
+ * docs/WORKBENCH_SOLVER_BASELINE.md says so beside both results. Both
  * splits are published, so this is a baseline and not a secret held-out test.
  */
 
@@ -56,7 +58,7 @@ function summarize(rows) {
 function reportFor(rows) {
   return {
     schema: 1, corpus: 'public/corpus/v0.9/additions.jsonl', split: 'blind',
-    inputs: { solver: digest('solvers/workbench.js'), language_model: digest('data/research/v1/language-model.json'), additions: digest('public/corpus/v0.9/additions.jsonl') },
+    inputs: { solver: digest('solvers/workbench.js'), language_model: digest('data/research/v1/language-model.json'), word_model: digest('data/solver-models/word-model.json'), additions: digest('public/corpus/v0.9/additions.jsonl') },
     scope: 'Ciphertext-only baseline. The solver sees cipher_type and ciphertext, never a key, plaintext or note. Fixed seeds and step budgets; all failures are kept. Messages are short synthetic English built from a limited set of sentence frames, so rates do not transfer to historical traffic. Naibbe is a lookup in its published tables, not a statistical attack.',
     metrics: {
       exact: 'Letters and digits equal expected_recovery.',
