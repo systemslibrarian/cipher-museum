@@ -18,7 +18,7 @@
  */
 'use strict';
 
-const VERSION = 'cipher-museum-56a4ecf0';
+const VERSION = 'cipher-museum-575dcd1d';
 
 const CORE = [
   '/ciphers/ika.html',

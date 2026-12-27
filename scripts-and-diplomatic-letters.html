@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scripts and Diplomatic Letters — The Cipher Museum</title>
+  <meta name="description" content="Explore Arabic tree script and six historical diplomatic ciphers: Toledo, Needham, Henri IV, Richelieu, Kauderbach and Armstrong. Sources, adaptations and museum questions.">
+  <meta property="og:title" content="Scripts and Diplomatic Letters — The Cipher Museum">
+  <meta property="og:description" content="Explore Arabic tree script and six historical diplomatic ciphers: Toledo, Needham, Henri IV, Richelieu, Kauderbach and Armstrong. Sources, adaptations and museum questions.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ciphermuseum.com/scripts-and-diplomatic-letters.html">
+  <meta property="og:image" content="https://ciphermuseum.com/images/og/og-default.png">
+  <meta property="og:image:alt" content="The Cipher Museum — an interactive history of encryption">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Scripts and Diplomatic Letters — The Cipher Museum">
+  <meta name="twitter:description" content="Explore Arabic tree script and six historical diplomatic ciphers: Toledo, Needham, Henri IV, Richelieu, Kauderbach and Armstrong. Sources, adaptations and museum questions.">
+  <meta name="twitter:image" content="https://ciphermuseum.com/images/og/og-default.png">
+  <meta name="theme-color" content="#060608">
+  <link rel="canonical" href="https://ciphermuseum.com/scripts-and-diplomatic-letters.html">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/museum.css">
+  <style>
+    .letters-gallery { max-width:1080px; margin:0 auto; padding:0 1.5rem 3rem; }
+    .letters-gallery .panel { margin:1.5rem 0; }
+    .letters-gallery p + p { margin-top:1rem; }
+    .letters-gallery h3 { margin:1.5rem 0 .7rem; }
+    .letters-gallery .panel-title { text-transform:none; line-height:1.4; font-size:clamp(1.1rem,2.4vw,1.45rem); }
+    .letters-gallery .panel-head { align-items:flex-start; gap:1rem; }
+    .letter-case, #gallery-index, #source-credit { scroll-margin-top:5rem; }
+    .letter-number { font-family:var(--fm); color:var(--gold); font-size:.85rem; padding-top:.1rem; }
+    .letter-date { color:var(--gold-lt); font-family:var(--fm); font-size:.8rem; line-height:1.7; margin-bottom:.65rem; }
+    .letter-form { margin-bottom:1rem; }
+    .letter-index { padding-left:1.5rem; }
+    .letter-index li { margin:.65rem 0; padding-left:.3rem; }
+    .letter-index a { text-decoration:underline; text-underline-offset:.2em; }
+    .letter-index small { display:block; color:var(--tx3); font-size:.95rem; }
+    .letter-object { margin:1.25rem 0; padding:1rem 1.25rem; border-left:3px solid var(--gold-dim); background:var(--s1); }
+    .letter-object dt { color:var(--gold-lt); font-weight:600; margin-top:.7rem; }
+    .letter-object dt:first-child { margin-top:0; }
+    .letter-object dd { color:var(--tx2); margin:.25rem 0 0; overflow-wrap:anywhere; }
+    .letter-question { margin:1rem 0; border:1px solid var(--gold-b); border-radius:var(--r); padding:1rem; background:var(--s2); }
+    .letter-question summary { cursor:pointer; color:var(--gold-lt); font-weight:600; line-height:1.6; }
+    .letter-question[open] summary { margin-bottom:.8rem; }
+    .letter-sources, .letter-related { font-size:1rem; overflow-wrap:anywhere; }
+    .letter-top { font-size:.95rem; }
+    .letters-gallery .pill { display:inline-block; margin-top:1rem; padding:.25rem .65rem; border:1px solid var(--gold-b); border-radius:var(--r); color:var(--tx3); font-family:var(--fm); font-size:.65rem; line-height:1.8; white-space:normal; }
+    .letter-figure { margin:1.25rem 0; padding:1rem; background:var(--s1); border:1px solid var(--gold-b); border-radius:var(--r); }
+    .letter-figure svg { display:block; width:100%; height:auto; max-width:600px; margin:auto; color:var(--gold); }
+    .tree-label { fill:var(--tx); font-family:var(--fb); font-size:20px; }
+    .tree-legend { padding:.75rem 0; font-size:1.05rem; }
+    .tree-legend p + p { margin-top:.25rem; }
+    .letter-figure figcaption { font-size:1rem; color:var(--tx3); margin-top:.75rem; }
+    @media(max-width:600px) { .letters-gallery { padding:0 .85rem 2rem; } .letters-gallery .panel-body { padding:1rem; } .letter-object { padding:.85rem; } .letter-figure { padding:.5rem; } .tree-label { display:none; } }
+    @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+    @media print { .museum-nav, footer, .letter-top { display:none; } .letters-gallery { max-width:none; padding:0; } .letter-case { break-inside:avoid; } }
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<nav class="museum-nav" aria-label="Primary">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo"><span class="nav-logo-text">The Cipher Museum</span></a>
+    <ul class="nav-links">
+      <li><a href="museum-map.html">Explore</a></li>
+      <li><a href="timeline.html">Timeline</a></li>
+      <li><a href="learn.html">Learn</a></li>
+      <li><a href="cipher-corpus.html">Cipher Corpus</a></li>
+      <li><a href="cryptanalysis.html">Cryptanalysis</a></li>
+      <li><a href="challenges.html">Challenges</a></li>
+      <li><a href="lab/workbench.html">Lab</a></li>
+      <li><a href="search.html">Search</a></li>
+    </ul>
+  </div>
+</nav>
+<main id="main-content" tabindex="-1">
+<div class="page-hero">
+  <div class="breadcrumb"><a href="index.html">Entrance</a><span>›</span><a href="museum-map.html">Museum Map</a><span>›</span>Scripts and Diplomatic Letters</div>
+  <span class="page-eyebrow">Historical correspondence gallery</span>
+  <h1 class="page-title">Scripts and Diplomatic Letters</h1>
+  <p class="page-tagline">Seven encounters with secret writing, the people who used it, and the documents that survived.</p>
+</div>
+<div class="letters-gallery">
+<section class="panel" id="gallery-index" aria-labelledby="gallery-index-title">
+<div class="panel-body">
+<h2 id="gallery-index-title">Choose a document</h2>
+<p>A script’s appearance is only one part of its history. The date, sender, copyist, archive and later editor help explain what we are looking at. These seven studies connect particular objects with the museum’s broader cipher exhibits.</p>
+<p>Each case includes a question you can open at your own pace. The historical Arabic tree script and Cyphersolver’s modern English adaptation receive separate labels. The diplomatic cases represent particular uses of wider cipher families.</p>
+<ol class="letter-index">
+<li><a href="#tree-script">Arabic tree script</a><small>Fourteenth-century description · fifteenth-century manuscript · Graphic alphabet · al-qalam al-mushajjar</small></li>
+<li><a href="#toledo-1565">García de Toledo to Philip II</a><small>Messina · 16 July 1565 · Homophonic numerical alphabet</small></li>
+<li><a href="#needham-1587">Francis Needham to Francis Walsingham</a><small>Low Countries · 28 July 1587 · Pigpen-type geometric alphabet</small></li>
+<li><a href="#henri-1603">Henri IV to Maurice of Hesse-Kassel</a><small>12 January 1603 · within correspondence of 1602–1609 · Numerical nomenclator with marked entries</small></li>
+<li><a href="#richelieu-1629">Richelieu to Monsieur de Rancé</a><small>Saint-Privat · 7 July 1629; companion letter undated · Homophonic alphabet with a nomenclator</small></li>
+<li><a href="#kauderbach-1755">Kauderbach to Friedrich August II</a><small>The Hague · 20 June 1755 · Numerical letter-and-syllable cipher</small></li>
+<li><a href="#armstrong-1808">John Armstrong to James Madison</a><small>Bourbon-l’Archambault · 30 August 1808 · Numerical word-and-syllable code</small></li>
+</ol>
+<p><a href="#source-credit">Read the research credits and explore Cyphersolver’s external letter-writing activity.</a></p>
+</div>
+</section>
+
+<article class="panel letter-case" id="tree-script" aria-labelledby="tree-script-title">
+<div class="panel-head"><span class="letter-number" aria-hidden="true">01</span><h2 class="panel-title" id="tree-script-title">Arabic tree script</h2></div>
+<div class="panel-body">
+<p class="letter-date">Fourteenth-century description · fifteenth-century manuscript</p>
+<p class="letter-form"><strong>Form:</strong> Graphic alphabet · al-qalam al-mushajjar</p>
+<p>Branching signs can carry letters as well as decoration. Ibn al-Durayhim’s fourteenth-century description explains an Arabic alphabet through branch counts. A later example survives in Penn’s LJS 51, a collection of encoded correspondence catalogued as a fifteenth-century manuscript, possibly from Syria.</p>
+<p>The description’s date and the surviving copy’s date tell different parts of the story. Cyphersolver proposes an identification of the compiler with Ibn al-Durayhim; the museum retains that identification as a proposal.</p>
+<h3>The English adaptation, 2026</h3><p>Daniel Bourdeau’s Cyphersolver also offers an English adaptation of the historical rule. That modern alphabet is covered here as an adaptation, alongside the Arabic tradition. Its English groupings are not evidence of medieval English practice.</p>
+<figure class="letter-figure">
+<svg viewBox="0 0 600 260" role="img" aria-labelledby="tree-title tree-desc">
+<title id="tree-title">A schematic tree for the Arabic letter mīm</title>
+<desc id="tree-desc">A central stem has four branches on the viewer’s right for the fourth abjad group, and three on the left for the third place within that group. The central stem is not counted.</desc>
+<g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M300 40V220M300 75L360 45M300 110L360 80M300 145L360 115M300 180L360 150M300 110L240 80M300 145L240 115M300 180L240 150"/></g>
+<g class="tree-label"><text x="130" y="102" text-anchor="middle">3 left branches</text><text x="130" y="132" text-anchor="middle">place in group</text><text x="470" y="102" text-anchor="middle">4 right branches</text><text x="470" y="132" text-anchor="middle">abjad group</text><text x="300" y="250" text-anchor="middle">mīm · م</text></g>
+</svg>
+<div class="tree-legend"><p><strong>Left: 3 branches</strong> — third place within the group.</p><p><strong>Right: 4 branches</strong> — fourth abjad group.</p><p><strong>The letter:</strong> mīm <span lang="ar" dir="rtl">م</span>.</p></div>
+<figcaption>Original museum schematic of the historical counting convention, not a tracing of the manuscript. For this example, mīm is third in the fourth abjad group. Count the side branches, excluding the central stem.</figcaption>
+</figure>
+<dl class="letter-object"><dt>Surviving object or edition</dt><dd>University of Pennsylvania, Kislak Center, LJS 51, folio 63v.</dd><dt>Evidence and limits</dt><dd>The manuscript catalogue supports the object’s date and language. Cyphersolver supplies the folio identification, comparison with historical descriptions, and modern English adaptation. This gallery does not reproduce the folio’s verse.</dd></dl>
+<details class="letter-question"><summary>Look closer: why does this object have two historical dates?</summary><p>A text can describe a practice long before the surviving copy was made. The fourteenth-century description, fifteenth-century manuscript and 2026 English adaptation belong on separate labels. None supplies a single invention date for every tree alphabet.</p></details>
+<p class="letter-sources"><strong>Sources and research credit:</strong> <a href="https://bibliophilly.library.upenn.edu/viewer.php?id=LJS+51" target="_blank" rel="noopener noreferrer">Penn manuscript catalogue</a> · <a href="https://openn.library.upenn.edu/Data/0001/html/ljs51.html" target="_blank" rel="noopener noreferrer">OPenn: LJS 51</a> · <a href="https://cyphersolver.com/ljs51-tree-script.html" target="_blank" rel="noopener noreferrer">Daniel Bourdeau, Cyphersolver: tree script</a>.</p>
+<p class="letter-related"><strong>Continue in the museum:</strong> <a href="ciphers/arabic-nomenclators.html">Arabic Nomenclators</a>.</p>
+<span class="pill">Tree script Ibn al-Durayhim</span>
+<p class="letter-top"><a href="#gallery-index">Return to the seven cases ↑</a></p>
+</div>
+</article>
+
+<article class="panel letter-case" id="toledo-1565" aria-labelledby="toledo-1565-title">
+<div class="panel-head"><span class="letter-number" aria-hidden="true">02</span><h2 class="panel-title" id="toledo-1565-title">García de Toledo to Philip II</h2></div>
+<div class="panel-body">
+<p class="letter-date">Messina · 16 July 1565</p>
+<p class="letter-form"><strong>Form:</strong> Homophonic numerical alphabet</p>
+<p>As Malta endured siege, García de Toledo sent Philip II reports from Messina. A surviving duplicate dispatch mixes Spanish prose with numerical passages. Its page records a clerk’s decision about which information to write openly and which to conceal.</p>
+<p>Cyphersolver describes a reconstructed letter alphabet with several alternatives for some letters. This particular alphabet is a homophonic substitution; the reconstruction does not establish a separate list of codewords. Calling every diplomatic number system a nomenclator would hide that distinction.</p>
+
+<dl class="letter-object"><dt>Surviving object or edition</dt><dd>Archivo General de Simancas, Estado, legajo 1394, no. 247; PARES record 3576569.</dd><dt>Evidence and limits</dt><dd>The archival locator and document description are supplied by Cyphersolver; its modern reading contains some uncertain wording. The original dispatch has not been located in that account. The museum has not independently transcribed the manuscript.</dd></dl>
+<details class="letter-question"><summary>Look closer: what does the word “duplicate” establish?</summary><p>It identifies the surviving object as another copy of a dispatch. It does not establish that every copying detail matches a lost original or that both copies followed the same route. A source label should identify the copy actually used.</p></details>
+<p class="letter-sources"><strong>Sources and research credit:</strong> <a href="https://pares.mcu.es/ParesBusquedas20/catalogo/description/3576569" target="_blank" rel="noopener noreferrer">PARES: duplicate dispatch, no. 247</a> · <a href="https://cyphersolver.com/toledo1565.html" target="_blank" rel="noopener noreferrer">Daniel Bourdeau, Cyphersolver: Toledo, 1565</a>.</p>
+<p class="letter-related"><strong>Continue in the museum:</strong> <a href="ciphers/homophonic.html">Homophonic Substitution</a>.</p>
+<span class="pill">García de Toledo Philip II</span>
+<p class="letter-top"><a href="#gallery-index">Return to the seven cases ↑</a></p>
+</div>
+</article>
+
+<article class="panel letter-case" id="needham-1587" aria-labelledby="needham-1587-title">
+<div class="panel-head"><span class="letter-number" aria-hidden="true">03</span><h2 class="panel-title" id="needham-1587-title">Francis Needham to Francis Walsingham</h2></div>
+<div class="panel-body">
+<p class="letter-date">Low Countries · 28 July 1587</p>
+<p class="letter-form"><strong>Form:</strong> Pigpen-type geometric alphabet</p>
+<p>Needham’s letter belongs to the correspondence surrounding Leicester’s unsuccessful attempt to relieve Sluys. Readable English appears alongside an alphabet of box-like signs and dots. It provides a particular Elizabethan object to compare with the later Masonic examples in the Pigpen exhibit.</p>
+<p>The modern reconstruction distinguishes plain signs, signs with a dot beneath, and signs with a dot inside. Each document needs its own alphabet: a familiar modern Pigpen chart should not be silently substituted for this layout.</p>
+
+<dl class="letter-object"><dt>Surviving object or edition</dt><dd>British Library, Harley MS 287, folios 39–40; DECODE record R8479.</dd><dt>Evidence and limits</dt><dd>DECODE records Needham, the date and shelfmark. Cyphersolver attributes the letter to Walsingham’s correspondence, leaves one word uncertain, and notes that a separately reported surviving key was not inspected. Its reconstruction is credited rather than presented as a fresh museum transcription.</dd></dl>
+<details class="letter-question"><summary>Look closer: does a matching date make two letters the same object?</summary><p>A separate dispatch of the same day is calendared from Flushing. That connection helps establish the setting, but does not make it identical to the Harley manuscript. This label uses the broader Low Countries setting instead of transferring a precise origin from the companion record.</p></details>
+<p class="letter-sources"><strong>Sources and research credit:</strong> <a href="https://de-crypt.org/decrypt-web/RecordsView/8479" target="_blank" rel="noopener noreferrer">DECODE: Harley MS 287</a> · <a href="https://www.british-history.ac.uk/cal-state-papers/foreign/vol21/no3/pp197-217" target="_blank" rel="noopener noreferrer">Calendar of State Papers: July 1587</a> · <a href="https://cyphersolver.com/needham1587.html" target="_blank" rel="noopener noreferrer">Daniel Bourdeau, Cyphersolver: Needham, 1587</a>.</p>
+<p class="letter-related"><strong>Continue in the museum:</strong> <a href="ciphers/pigpen.html">Pigpen Cipher</a> · <a href="ciphers/babington.html">Babington Plot</a>.</p>
+<span class="pill">Needham Walsingham</span>
+<p class="letter-top"><a href="#gallery-index">Return to the seven cases ↑</a></p>
+</div>
+</article>
+
+<article class="panel letter-case" id="henri-1603" aria-labelledby="henri-1603-title">
+<div class="panel-head"><span class="letter-number" aria-hidden="true">04</span><h2 class="panel-title" id="henri-1603-title">Henri IV to Maurice of Hesse-Kassel</h2></div>
+<div class="panel-body">
+<p class="letter-date">12 January 1603 · within correspondence of 1602–1609</p>
+<p class="letter-form"><strong>Form:</strong> Numerical nomenclator with marked entries</p>
+<p>Henri IV’s correspondence with Maurice, Landgrave of Hesse-Kassel, includes numerical passages amid French prose about European affairs. The letter of 12 January 1603 offers one entry into a longer exchange.</p>
+<p>This system includes letter alternatives and entries for larger units, including names and words. Marks attached to figures distinguish entries. Such small marks belong to the document’s meaningful writing, even when a modern reader first notices only the numbers.</p>
+
+<dl class="letter-object"><dt>Surviving object or edition</dt><dd>Christoph von Rommel’s 1840 edition, page 99; a related key was printed in 1846.</dd><dt>Evidence and limits</dt><dd>Rommel published the correspondence in 1840 and a related key in 1846. Arya Sanketbhai Patel’s Cyphersolver account works from these printed witnesses and states that the Marburg originals were not inspected. Some passages or names remain uncertain.</dd></dl>
+<details class="letter-question"><summary>Look closer: what changes when a manuscript becomes a printed edition?</summary><p>A printer must represent handwriting and unusual marks with available type. The printed page is a historical witness with its own limitations. Its publication date should remain separate from the date of the letter, and a modern explanation should name which witness it follows.</p></details>
+<p class="letter-sources"><strong>Sources and research credit:</strong> <a href="https://archive.org/details/correspondancein00henr" target="_blank" rel="noopener noreferrer">Rommel, Correspondance inédite (1840)</a> · <a href="https://archive.org/details/bub_gb_Zpc1AAAAMAAJ" target="_blank" rel="noopener noreferrer">Rommel’s published key (1846 volume)</a> · <a href="https://cyphersolver.com/hesse1603.html" target="_blank" rel="noopener noreferrer">Arya Sanketbhai Patel, Cyphersolver: Henri IV</a>.</p>
+<p class="letter-related"><strong>Continue in the museum:</strong> <a href="ciphers/nomenclator.html">Nomenclator</a>.</p>
+<span class="pill">Henri IV Hesse-Kassel</span>
+<p class="letter-top"><a href="#gallery-index">Return to the seven cases ↑</a></p>
+</div>
+</article>
+
+<article class="panel letter-case" id="richelieu-1629" aria-labelledby="richelieu-1629-title">
+<div class="panel-head"><span class="letter-number" aria-hidden="true">05</span><h2 class="panel-title" id="richelieu-1629-title">Richelieu to Monsieur de Rancé</h2></div>
+<div class="panel-body">
+<p class="letter-date">Saint-Privat · 7 July 1629; companion letter undated</p>
+<p class="letter-form"><strong>Form:</strong> Homophonic alphabet with a nomenclator</p>
+<p>Richelieu’s letters to Monsieur de Rancé combine readable French with numbers for sensitive language and names. Their subjects include court affairs and events in Languedoc. The first letter is dated 7 July 1629 at Saint-Privat; Avenel placed its undated companion in mid-July.</p>
+<p>A numerical alphabet and a vocabulary of names share the page. This mixture illustrates why identifying a letter’s actual system is more informative than treating every number as a substitute for one alphabet letter.</p>
+
+<dl class="letter-object"><dt>Surviving object or edition</dt><dd>Bibliothèque nationale de France, Français 3829, items 37–38, folios 87 and 89.</dd><dt>Evidence and limits</dt><dd>Avenel printed readings in 1858, volume III, nos. CXCIX and CCV. Cyphersolver credits Avenel, Satoshi Tomokiyo and Brice Dudout. The museum uses “Monsieur de Rancé” because the fuller identification in the modern account is explicitly unchecked.</dd></dl>
+<details class="letter-question"><summary>Look closer: can a catalogue label settle what has been published?</summary><p>A catalogue entry and a printed edition answer different questions. A catalogue may describe the manuscript without recording every later publication. Following the object into Avenel’s 1858 edition adds another historical witness and makes the earlier editor’s contribution visible.</p></details>
+<p class="letter-sources"><strong>Sources and research credit:</strong> <a href="https://de-crypt.org/decrypt-web/RecordsView/9461" target="_blank" rel="noopener noreferrer">DECODE: letter of 7 July 1629</a> · <a href="https://archive.org/details/bub_gb_OIQItRIybmIC" target="_blank" rel="noopener noreferrer">Avenel, Richelieu papers, volume III (1858)</a> · <a href="https://cyphersolver.com/richelieu.html" target="_blank" rel="noopener noreferrer">Cyphersolver: Richelieu correspondence</a>.</p>
+<p class="letter-related"><strong>Continue in the museum:</strong> <a href="ciphers/nomenclator.html">Nomenclator</a> · <a href="ciphers/homophonic.html">Homophonic Substitution</a>.</p>
+<span class="pill">Richelieu Rancé</span>
+<p class="letter-top"><a href="#gallery-index">Return to the seven cases ↑</a></p>
+</div>
+</article>
+
+<article class="panel letter-case" id="kauderbach-1755" aria-labelledby="kauderbach-1755-title">
+<div class="panel-head"><span class="letter-number" aria-hidden="true">06</span><h2 class="panel-title" id="kauderbach-1755-title">Kauderbach to Friedrich August II</h2></div>
+<div class="panel-body">
+<p class="letter-date">The Hague · 20 June 1755</p>
+<p class="letter-form"><strong>Form:</strong> Numerical letter-and-syllable cipher</p>
+<p>Johann Heinrich Kauderbach reported from The Hague for Saxony. His French dispatches include numerical passages, and Dutch-made intercepted copies survive in the Royal House Archive. A securely dated letter of 20 June 1755 anchors this case within a wider group from 1754–1756.</p>
+<p>His correspondent is Friedrich August II of Saxony, also Augustus III of Poland. The DECODE record’s receiver label is inconsistent with that identification. Judith Matzke’s institutional biography provides the biographical context, including Kauderbach’s brief service as chief librarian in Dresden in 1749–1750.</p>
+
+<dl class="letter-object"><dt>Surviving object or edition</dt><dd>Koninklijk Huisarchief, The Hague, Archief Prins Willem V, inventory 201; DECODE record R1958.</dd><dt>Evidence and limits</dt><dd>DECODE supplies the date and holding collection. Cyphersolver describes the letter-and-syllable system and reports partial readings. This case uses the dated R1958 item rather than transferring a disputed date from another record.</dd></dl>
+<details class="letter-question"><summary>Look closer: whose document survives in the archive?</summary><p>The sender composed a dispatch, but the surviving object can be a copy made by someone intercepting it. The sender, copyist and archive therefore occupy different places in its history. An annotation on such a copy needs its own attribution.</p></details>
+<p class="letter-sources"><strong>Sources and research credit:</strong> <a href="https://de-crypt.org/decrypt-web/RecordsView/1958" target="_blank" rel="noopener noreferrer">DECODE: dispatch of 20 June 1755</a> · <a href="https://saebi.isgv.de/biografie/24808" target="_blank" rel="noopener noreferrer">Judith Matzke, Sächsische Biografie</a> · <a href="https://cyphersolver.com/kauderbach1754.html" target="_blank" rel="noopener noreferrer">Daniel Bourdeau, Cyphersolver: Kauderbach</a>.</p>
+<p class="letter-related"><strong>Continue in the museum:</strong> <a href="ciphers/nomenclator.html">Nomenclator</a>.</p>
+<span class="pill">Kauderbach Friedrich August II</span>
+<p class="letter-top"><a href="#gallery-index">Return to the seven cases ↑</a></p>
+</div>
+</article>
+
+<article class="panel letter-case" id="armstrong-1808" aria-labelledby="armstrong-1808-title">
+<div class="panel-head"><span class="letter-number" aria-hidden="true">07</span><h2 class="panel-title" id="armstrong-1808-title">John Armstrong to James Madison</h2></div>
+<div class="panel-body">
+<p class="letter-date">Bourbon-l’Archambault · 30 August 1808</p>
+<p class="letter-form"><strong>Form:</strong> Numerical word-and-syllable code</p>
+<p>Armstrong wrote privately to Madison about American policy and the Paris consular office, then used numbers for much of a postscript. Readable words remain between some code groups. The letter shows a diplomat choosing which judgments to place openly on paper.</p>
+<p>Paris supplies part of the diplomatic setting, but this letter was written from Bourbon-l’Archambault. The historical system is a word-and-syllable code with missing entries in its modern reconstruction. The size of a modern demonstration table is not the size of the complete original code.</p>
+
+<dl class="letter-object"><dt>Surviving object or edition</dt><dd>Library of Congress, James Madison Papers, Series 1, reel 10, frames 0520–0522; postscript on frame 0521.</dd><dt>Evidence and limits</dt><dd>Founders Online identifies the letter and publishes its transcription. Cyphersolver marks the modern postscript reading as partial, with supplied or uncertain words, and credits Satoshi Tomokiyo, Feyseel Nur, Craig Vander Galien and contemporary documentary readings.</dd></dl>
+<details class="letter-question"><summary>Look closer: what does a place name in a letter establish?</summary><p>A letter can discuss one city while being written in another. Distinguish the author’s location, the recipient’s location and the places mentioned in the text before drawing a correspondence route. Here the dateline, rather than Armstrong’s diplomatic posting, supplies the origin.</p></details>
+<p class="letter-sources"><strong>Sources and research credit:</strong> <a href="https://founders.archives.gov/documents/Madison/99-01-02-3466" target="_blank" rel="noopener noreferrer">Founders Online: Armstrong to Madison</a> · <a href="https://www.loc.gov/item/mjm015002/" target="_blank" rel="noopener noreferrer">Library of Congress: manuscript</a> · <a href="https://cyphersolver.com/armstrong.html" target="_blank" rel="noopener noreferrer">Daniel Bourdeau, Cyphersolver: Armstrong</a>.</p>
+<p class="letter-related"><strong>Continue in the museum:</strong> <a href="ciphers/nomenclator.html">Nomenclator</a> · <a href="ciphers/culper-ring.html">Culper Ring</a>.</p>
+<span class="pill">Armstrong Madison</span>
+<p class="letter-top"><a href="#gallery-index">Return to the seven cases ↑</a></p>
+</div>
+</article>
+
+<section class="panel" id="source-credit" aria-labelledby="source-credit-title">
+<div class="panel-body">
+<h2 id="source-credit-title">Sources, credit and further exploration</h2>
+<p>This selection grew from <a href="https://cyphersolver.com/secret.html" target="_blank" rel="noopener noreferrer">Daniel Bourdeau’s Cyphersolver</a>. Its case studies supplied research leads, archival references and modern interpretations; individual contributors and earlier editions are credited beside the relevant objects. The museum’s prose, questions and tree schematic were written for this gallery.</p>
+<p>Source links distinguish manuscripts, catalogue records, printed editions and modern accounts. A partial reading stays partial, and a proposed identification stays a proposal. Linked records and scans may require access through their holding institution.</p>
+<p><strong>Try another creator’s activity:</strong> <a href="https://cyphersolver.com/secret.html" target="_blank" rel="noopener noreferrer">Write a historical-style secret letter at Cyphersolver</a>. The activity includes the credited 2026 English tree-script adaptation and historical numerical and geometric systems. It opens on the external site.</p>
+<p>Cyphersolver labels its text <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. This gallery gives original summaries with linked attribution. Its interpretation and diagrams are museum additions; no endorsement by Cyphersolver or the holding institutions is implied.</p>
+<p><a href="learn.html">Continue learning</a> · <a href="museum-map.html">Return to the museum map</a></p>
+</div>
+</section>
+</div>
+</main>
+<footer></footer>
+<script src="js/nav.js" defer></script>
+<script src="js/lightbox.js"></script>
+</body>
+</html>

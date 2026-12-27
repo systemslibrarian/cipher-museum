@@ -2746,5 +2746,158 @@
       "§§3–4"
     ],
     "scope": "Evidence of circulation and possible use."
+  },
+  "GALLERY-PENN-LJS51": {
+    "title": "LJS 51: Collection of alphabets and encoded correspondence",
+    "authors": [
+      "University of Pennsylvania Libraries"
+    ],
+    "url": "https://bibliophilly.library.upenn.edu/viewer.php?id=LJS+51",
+    "passages_read": [
+      "Manuscript overview, date and origin"
+    ],
+    "scope": "Catalogue evidence for the fifteenth-century Arabic manuscript and possible Syrian origin. Tree folio and branch convention are attributed separately to Cyphersolver."
+  },
+  "GALLERY-CYPHERSOLVER-TREE": {
+    "title": "The tree script in Penn LJS 51",
+    "authors": [
+      "Daniel Bourdeau"
+    ],
+    "year": 2026,
+    "url": "https://cyphersolver.com/ljs51-tree-script.html",
+    "passages_read": [
+      "Historical descriptions, manuscript identification, English adaptation"
+    ],
+    "scope": "Historical description and modern English adaptation only; museum schematic is original. Compiler attribution retained as proposed. No verse or manuscript image reproduced."
+  },
+  "GALLERY-CYPHERSOLVER-TOLEDO": {
+    "title": "García de Toledo to Philip II, 16 July 1565",
+    "authors": [
+      "Daniel Bourdeau"
+    ],
+    "year": 2026,
+    "url": "https://cyphersolver.com/toledo1565.html",
+    "passages_read": [
+      "Document description, provenance and uncertainty"
+    ],
+    "scope": "PARES locator, date, duplicate status and classification. PARES record was linked but not retrieved; no independent museum transcription claimed."
+  },
+  "GALLERY-DECODE-NEEDHAM": {
+    "title": "DECODE R8479: British Library Harley MS 287 ff. 39–40",
+    "authors": [
+      "DECODE database"
+    ],
+    "url": "https://de-crypt.org/decrypt-web/RecordsView/8479",
+    "passages_read": [
+      "Catalogue fields, date and image-rights note"
+    ],
+    "scope": "Date, author and shelfmark; the record does not independently identify the recipient or exact origin city. No image copied."
+  },
+  "GALLERY-CYPHERSOLVER-NEEDHAM": {
+    "title": "Francis Needham to Walsingham, 28 July 1587",
+    "authors": [
+      "Daniel Bourdeau"
+    ],
+    "year": 2026,
+    "url": "https://cyphersolver.com/needham1587.html",
+    "passages_read": [
+      "Letter context, geometric layout, attribution and uncertainties"
+    ],
+    "scope": "Historical case summary. Same-day Flushing companion kept separate from Harley item; modern reconstruction credited."
+  },
+  "GALLERY-CYPHERSOLVER-HENRI": {
+    "title": "Henri IV to Maurice of Hesse-Kassel, 1602–1609",
+    "authors": [
+      "Arya Sanketbhai Patel"
+    ],
+    "year": 2026,
+    "url": "https://cyphersolver.com/hesse1603.html",
+    "passages_read": [
+      "Documents, printed source references and limitations"
+    ],
+    "scope": "12 January 1603 letter in Rommel 1840 p.99, related 1846 key, classification and uninspected Marburg originals. Edition links provided; no independent transcript claimed."
+  },
+  "GALLERY-DECODE-RICHELIEU": {
+    "title": "DECODE R9461: Richelieu to de Rancé, 7 July 1629",
+    "authors": [
+      "DECODE database"
+    ],
+    "url": "https://de-crypt.org/decrypt-web/RecordsView/9461",
+    "passages_read": [
+      "Catalogue origin, date, recipient, shelfmark and image-rights note"
+    ],
+    "scope": "Independent catalogue confirmation of Saint-Privat, date and BnF Français3829 f.87. No image copied."
+  },
+  "GALLERY-CYPHERSOLVER-RICHELIEU": {
+    "title": "Richelieu to Monsieur de Rancé",
+    "authors": [
+      "Daniel Bourdeau"
+    ],
+    "year": 2026,
+    "url": "https://cyphersolver.com/richelieu.html",
+    "passages_read": [
+      "Historical context, source editions, credits and identification limits"
+    ],
+    "scope": "Avenel 1858; Satoshi Tomokiyo and Brice Dudout credited. Fuller Rancé identification omitted because source marks it unchecked."
+  },
+  "GALLERY-DECODE-KAUDERBACH": {
+    "title": "DECODE R1958: Kauderbach dispatch of 20 June 1755",
+    "authors": [
+      "DECODE database"
+    ],
+    "url": "https://de-crypt.org/decrypt-web/RecordsView/1958",
+    "passages_read": [
+      "Catalogue fields"
+    ],
+    "scope": "Date, The Hague, French and Royal House Archive collection. Inconsistent receiver label is flagged; biographical identification follows Matzke."
+  },
+  "GALLERY-MATZKE-KAUDERBACH": {
+    "title": "Johann Heinrich Kauderbach",
+    "authors": [
+      "Judith Matzke"
+    ],
+    "year": 2009,
+    "url": "https://saebi.isgv.de/biografie/24808",
+    "passages_read": [
+      "Institutional biography"
+    ],
+    "scope": "Diplomatic service, Friedrich August II/Polish royal context, and Dresden librarianship in 1749–1750."
+  },
+  "GALLERY-CYPHERSOLVER-KAUDERBACH": {
+    "title": "Johann Heinrich Kauderbach’s intercepted despatches, 1754–56",
+    "authors": [
+      "Daniel Bourdeau"
+    ],
+    "year": 2026,
+    "url": "https://cyphersolver.com/kauderbach1754.html",
+    "passages_read": [
+      "Document history, form and partial-reading status"
+    ],
+    "scope": "Intercepted-copy context and letter-and-syllable classification. No unknown-key analysis; disputed dating of R1959 not adopted."
+  },
+  "GALLERY-CYPHERSOLVER-ARMSTRONG": {
+    "title": "Armstrong’s coded postscript to Madison, 30 August 1808",
+    "authors": [
+      "Daniel Bourdeau"
+    ],
+    "year": 2026,
+    "url": "https://cyphersolver.com/armstrong.html",
+    "passages_read": [
+      "Document description, historical-edition references, credit and partial-reading status"
+    ],
+    "scope": "Bourbon-l’Archambault dateline, Library of Congress references, word-and-syllable classification. No full-code size inferred from modern generator table. Source scans were not independently transcribed."
+  },
+  "GALLERY-ARMSTRONG-EDITION": {
+    "title": "John Armstrong to James Madison, 30 August 1808",
+    "authors": [
+      "Founders Online",
+      "University of Virginia Press Rotunda"
+    ],
+    "year": 1808,
+    "url": "https://founders.archives.gov/documents/Madison/99-01-02-3466",
+    "passages_read": [
+      "Rotunda Early Access edition search result with dateline and opening"
+    ],
+    "scope": "Independent bibliographic/date/place corroboration; archive and Founders links identified, scans not inspected."
   }
 }

@@ -360,6 +360,7 @@ const TOP_LEVEL = [
   'lab/decipherment-cases.html',
   'lab/intercept-to-intelligence.html',
   'lab/modern-attack-evidence.html',
+  'scripts-and-diplomatic-letters.html',
 ];
 
 function processTopPage(file) {

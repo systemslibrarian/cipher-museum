@@ -561,9 +561,9 @@
     {
       "path": "ciphers/arabic-nomenclators.html",
       "title": "Arabic Nomenclators (al-Kindi Era) — The Cipher Museum",
-      "words": 414,
-      "sha256": "a3e0fff4325029257f1b4fa3aa421fd7a4541fb23132502f749e06f611c461c4",
-      "status": "bounded review and local release validation complete",
+      "words": 514,
+      "sha256": "ef36fdecbb5a0d6b9e18f65dc08ed4aafa3c7959e99eef86846dc7e0234cddf6",
+      "status": "Historical-gallery link addition reviewed; earlier review records remain evidence for their recorded snapshots.",
       "sources": [
         "KAHN-1996"
       ],
@@ -584,7 +584,15 @@
         "evidence": "docs/page-audit/browser-final.json",
         "scope": "HTTP200, no uncaught script error or document overflow; external requests blocked; this is not factual certification."
       },
-      "release_validation": "Local checks and GitHub CI passed; complete artifact deployed.26representative live files checked separately in live-verification.json."
+      "release_validation": "Local checks and GitHub CI passed; complete artifact deployed.26representative live files checked separately in live-verification.json.",
+      "current_revision": {
+        "date": "2026-12-26",
+        "change_type": "historical-gallery",
+        "validation": "Static IDs, ARIA targets, native-details structure and links checked in tool JavaScript. Existing search module exercised with 14 name queries; new index entry matches the repository generator. Integrity hashes and cache version recomputed from exact repository bytes.",
+        "word_count_method": "Whitespace-delimited body text after removing comments, script/style elements and tags; numeric and common named references decoded. Tag boundaries are treated as spaces; attributes and head excluded. This is a non-DOM static count.",
+        "limits": "Local executor unavailable. No browser rendering or local Node/npm suite run. Prior browser/release records in existing entries concern their earlier snapshots; no independent manuscript transcription or universal verification is claimed.",
+        "notes": "Added a historical-gallery link for Arabic tree script and its separately credited English adaptation; existing teaching model unchanged."
+      }
     },
     {
       "path": "ciphers/argenti.html",
@@ -3266,9 +3274,9 @@
     {
       "path": "ciphers/homophonic.html",
       "title": "Homophonic Substitution — The Cipher Museum",
-      "words": 921,
-      "sha256": "e6c57620c7ff58408d5eef57221cdf57515ea1ad0087d573498797091ce6f2fb",
-      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
+      "words": 989,
+      "sha256": "ac859fd7dbf6b384c020de79bfa6a005477d20a8ac080aec33c438bffd9f4dce",
+      "status": "Historical-gallery link addition reviewed; earlier review records remain evidence for their recorded snapshots.",
       "sources": [
         "HAC-1997",
         "KAHN-1996"
@@ -3312,14 +3320,11 @@
       },
       "current_revision": {
         "date": "2026-12-26",
-        "previous_sha256": "90562765a71d77991f65541a27a61c97f1e49538e430d7dd65b6185bb5c89b38",
-        "previous_status": "2026-11-02 beginner lesson integration: bounded source and DOM review",
-        "comparison_baseline": "6a716b5",
-        "change_type": "generated-counts",
-        "notes": "Only generated exhibit ordinal totals changed from 174 to 184; baseline-to-current HTML contains only those substitutions.",
-        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
-        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
-        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
+        "change_type": "historical-gallery",
+        "validation": "Static IDs, ARIA targets, native-details structure and links checked in tool JavaScript. Existing search module exercised with 14 name queries; new index entry matches the repository generator. Integrity hashes and cache version recomputed from exact repository bytes.",
+        "word_count_method": "Whitespace-delimited body text after removing comments, script/style elements and tags; numeric and common named references decoded. Tag boundaries are treated as spaces; attributes and head excluded. This is a non-DOM static count.",
+        "limits": "Local executor unavailable. No browser rendering or local Node/npm suite run. Prior browser/release records in existing entries concern their earlier snapshots; no independent manuscript transcription or universal verification is claimed.",
+        "notes": "Added links to the Toledo homophonic alphabet and Richelieu mixed system; existing demonstrations unchanged."
       }
     },
     {
@@ -4543,9 +4548,9 @@
     {
       "path": "ciphers/nomenclator.html",
       "title": "Nomenclator — The Cipher Museum",
-      "words": 1527,
-      "sha256": "5bca29457b6e3a03db49fae740c30e4bbe0f149175f571a994fe083edb16e44b",
-      "status": "bounded review and local release validation complete",
+      "words": 1572,
+      "sha256": "c2dca30c3ac7d1bbc3566cdf79838d6a9b3a4cedcf7bcd8a4b9f8ca5c26d4ced",
+      "status": "Historical-gallery link addition reviewed; earlier review records remain evidence for their recorded snapshots.",
       "sources": [
         "KAHN-1996",
         "LEIGHTON-1977"
@@ -4577,6 +4582,14 @@
         "date": "2026-11-02",
         "note": "Added regular/shuffled partial-key prediction exercise. Same message/inventory/selection rule; no ciphertext-only or practical-break claim.",
         "verification": "See docs/DOT_RESEARCH_ADDITIONS_2026-11-02.md; earlier browser/audit records describe earlier revisions."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "change_type": "historical-gallery",
+        "validation": "Static IDs, ARIA targets, native-details structure and links checked in tool JavaScript. Existing search module exercised with 14 name queries; new index entry matches the repository generator. Integrity hashes and cache version recomputed from exact repository bytes.",
+        "word_count_method": "Whitespace-delimited body text after removing comments, script/style elements and tags; numeric and common named references decoded. Tag boundaries are treated as spaces; attributes and head excluded. This is a non-DOM static count.",
+        "limits": "Local executor unavailable. No browser rendering or local Node/npm suite run. Prior browser/release records in existing entries concern their earlier snapshots; no independent manuscript transcription or universal verification is claimed.",
+        "notes": "Added named historical-gallery links to Henri IV, Richelieu, Kauderbach and Armstrong, without treating all as identical entry systems."
       }
     },
     {
@@ -4737,9 +4750,9 @@
     {
       "path": "ciphers/pigpen.html",
       "title": "Pigpen Cipher — The Cipher Museum",
-      "words": 749,
-      "sha256": "ec09a8a0ea91d57b26fcdec000a9271ade8bed9ffdb931b784ad0609958d3c8b",
-      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
+      "words": 827,
+      "sha256": "d1f9b50bdd788e8aa818069523907fd5c555b06be814e77ce72a0e88ce89a4f6",
+      "status": "Historical-gallery link addition reviewed; earlier review records remain evidence for their recorded snapshots.",
       "sources": [
         "KAHN-1996"
       ],
@@ -4776,14 +4789,11 @@
       },
       "current_revision": {
         "date": "2026-12-26",
-        "previous_sha256": "3e905fee26e58557d7eef1716eead8786b0c6c456f5ece2cf665d80e40293cfb",
-        "previous_status": "bounded review and local release validation complete",
-        "comparison_baseline": "6a716b5",
-        "change_type": "generated-counts",
-        "notes": "Only generated exhibit ordinal totals changed from 174 to 184; baseline-to-current HTML contains only those substitutions.",
-        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
-        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
-        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
+        "change_type": "historical-gallery",
+        "validation": "Static IDs, ARIA targets, native-details structure and links checked in tool JavaScript. Existing search module exercised with 14 name queries; new index entry matches the repository generator. Integrity hashes and cache version recomputed from exact repository bytes.",
+        "word_count_method": "Whitespace-delimited body text after removing comments, script/style elements and tags; numeric and common named references decoded. Tag boundaries are treated as spaces; attributes and head excluded. This is a non-DOM static count.",
+        "limits": "Local executor unavailable. No browser rendering or local Node/npm suite run. Prior browser/release records in existing entries concern their earlier snapshots; no independent manuscript transcription or universal verification is claimed.",
+        "notes": "Added a Needham 1587 historical case link with a separate-layout qualification; existing Pigpen demonstration unchanged."
       }
     },
     {
@@ -8824,9 +8834,9 @@
     {
       "path": "learn.html",
       "title": "Learn — The Cipher Museum",
-      "words": 614,
-      "sha256": "a61c33d6dc6eae71410f2728142760aa7febed657745f7d3a28953c1c97c0260",
-      "status": "2026-11-02 beginner lesson integration: bounded source and DOM review",
+      "words": 669,
+      "sha256": "fe6f1b178b2c19327f4c9ffcbe41c992796a33049172089e0703e674b6372faf",
+      "status": "Historical-gallery link addition reviewed; earlier review records remain evidence for their recorded snapshots.",
       "sources": [
         "HOLDEN-2017",
         "HAC-1997",
@@ -8869,6 +8879,14 @@
         "notes": "Added guided lesson, printable activities and topic-guide entry points.",
         "scope": "Original pedagogical examples and existing exhibit links; not new historical authentication or language-model calibration.",
         "verification": "Full npm test passed; 220-page HTML lint and release validation passed. Focused arithmetic/DOM/print-separation checks and desktop/narrow browser checks are scoped in docs/first-codebreak-review.md."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "change_type": "historical-gallery",
+        "validation": "Static IDs, ARIA targets, native-details structure and links checked in tool JavaScript. Existing search module exercised with 14 name queries; new index entry matches the repository generator. Integrity hashes and cache version recomputed from exact repository bytes.",
+        "word_count_method": "Whitespace-delimited body text after removing comments, script/style elements and tags; numeric and common named references decoded. Tag boundaries are treated as spaces; attributes and head excluded. This is a non-DOM static count.",
+        "limits": "Local executor unavailable. No browser rendering or local Node/npm suite run. Prior browser/release records in existing entries concern their earlier snapshots; no independent manuscript transcription or universal verification is claimed.",
+        "notes": "Added a visible route to the seven-case gallery and its document-interpretation questions."
       }
     },
     {
@@ -8927,9 +8945,9 @@
     {
       "path": "museum-map.html",
       "title": "Museum Map — The Cipher Museum",
-      "words": 1183,
-      "sha256": "2deed0409fd064097ed5fd75fd8ab9d0ecd6b17dec7faa7f07f4c1c0c2b5e93d",
-      "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
+      "words": 1693,
+      "sha256": "9df4755f1042c18c5a42c7afd8504cd16956e47e8ae16ec228c7275bc475c666",
+      "status": "Historical-gallery link addition reviewed; earlier review records remain evidence for their recorded snapshots.",
       "sources": [],
       "notes": "Navigation/tour final reread reconciled dates, card summaries, count categories, teaching-model limits and mathematical assumptions with corrected exhibits. Five tours/51stops,12flow routes, quizzes and normal/blocked/malformed storage checked in targeted tests.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
@@ -8964,14 +8982,11 @@
       },
       "current_revision": {
         "date": "2026-12-26",
-        "previous_sha256": "85ec661dce7e7c4ea93a586537f7229404ed608fcf9bb526278c1af5e627247b",
-        "previous_status": "4 November 2026 research-follow-up implementation; validation scoped in the linked receipt",
-        "comparison_baseline": "6a716b5",
-        "change_type": "map-roster-navigation",
-        "notes": "Updated collection totals 174 to 184 and cipher/history totals 154 to 164, and added roster entries 175–184 with hall assignments and trust labels.",
-        "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
-        "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
-        "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
+        "change_type": "historical-gallery",
+        "validation": "Static IDs, ARIA targets, native-details structure and links checked in tool JavaScript. Existing search module exercised with 14 name queries; new index entry matches the repository generator. Integrity hashes and cache version recomputed from exact repository bytes.",
+        "word_count_method": "Whitespace-delimited body text after removing comments, script/style elements and tags; numeric and common named references decoded. Tag boundaries are treated as spaces; attributes and head excluded. This is a non-DOM static count.",
+        "limits": "Local executor unavailable. No browser rendering or local Node/npm suite run. Prior browser/release records in existing entries concern their earlier snapshots; no independent manuscript transcription or universal verification is claimed.",
+        "notes": "Added a visible gallery link naming all seven cases; registered exhibit totals unchanged."
       }
     },
     {
@@ -9079,6 +9094,37 @@
         "scope": "HTTP200, no uncaught script error or document overflow; external requests blocked; this is not factual certification."
       },
       "release_validation": "Local checks and GitHub CI passed; complete artifact deployed.26representative live files checked separately in live-verification.json."
+    },
+    {
+      "path": "scripts-and-diplomatic-letters.html",
+      "title": "Scripts and Diplomatic Letters — The Cipher Museum",
+      "words": 2205,
+      "sha256": "e3ce102ff85d6c987999fcc4640e822541646f94e6f182146556a050634974b1",
+      "status": "Bounded historical-content and static integration review complete",
+      "sources": [
+        "GALLERY-PENN-LJS51",
+        "GALLERY-CYPHERSOLVER-TREE",
+        "GALLERY-CYPHERSOLVER-TOLEDO",
+        "GALLERY-DECODE-NEEDHAM",
+        "GALLERY-CYPHERSOLVER-NEEDHAM",
+        "GALLERY-CYPHERSOLVER-HENRI",
+        "GALLERY-DECODE-RICHELIEU",
+        "GALLERY-CYPHERSOLVER-RICHELIEU",
+        "GALLERY-DECODE-KAUDERBACH",
+        "GALLERY-MATZKE-KAUDERBACH",
+        "GALLERY-CYPHERSOLVER-KAUDERBACH",
+        "GALLERY-CYPHERSOLVER-ARMSTRONG",
+        "GALLERY-ARMSTRONG-EDITION"
+      ],
+      "notes": "New original seven-case historical gallery with native curator questions and a labeled tree schematic. Distinguishes historical Arabic from the credited 2026 English adaptation; separates documentary dates, places, copies, editions and partial modern readings. Credits Cyphersolver and named contributors, links to the external writer, and uses no third-party manuscript images, key tables or composer code.",
+      "current_revision": {
+        "date": "2026-12-26",
+        "change_type": "historical-gallery",
+        "validation": "Static IDs, ARIA targets, native-details structure and links checked in tool JavaScript. Existing search module exercised with 14 name queries; new index entry matches the repository generator. Integrity hashes and cache version recomputed from exact repository bytes.",
+        "word_count_method": "Whitespace-delimited body text after removing comments, script/style elements and tags; numeric and common named references decoded. Tag boundaries are treated as spaces; attributes and head excluded. This is a non-DOM static count.",
+        "limits": "Local executor unavailable. No browser rendering or local Node/npm suite run. Prior browser/release records in existing entries concern their earlier snapshots; no independent manuscript transcription or universal verification is claimed.",
+        "notes": "New original seven-case historical gallery with native curator questions and a labeled tree schematic. Distinguishes historical Arabic from the credited 2026 English adaptation; separates documentary dates, places, copies, editions and partial modern readings. Credits Cyphersolver and named contributors, links to the external writer, and uses no third-party manuscript images, key tables or composer code. Added a normal-size HTML legend so branch counts remain readable on narrow screens; small SVG labels are hidden there."
+      }
     },
     {
       "path": "sealed-letter.html",
