@@ -9098,8 +9098,8 @@
     {
       "path": "scripts-and-diplomatic-letters.html",
       "title": "Scripts and Diplomatic Letters — The Cipher Museum",
-      "words": 2205,
-      "sha256": "e3ce102ff85d6c987999fcc4640e822541646f94e6f182146556a050634974b1",
+      "words": 2244,
+      "sha256": "a3e8a7d4abd24d0ddeab5369afa458d46e79f2becbfeda3edb1383565af9c6a0",
       "status": "Bounded historical-content and static integration review complete",
       "sources": [
         "GALLERY-PENN-LJS51",
@@ -9119,11 +9119,11 @@
       "notes": "New original seven-case historical gallery with native curator questions and a labeled tree schematic. Distinguishes historical Arabic from the credited 2026 English adaptation; separates documentary dates, places, copies, editions and partial modern readings. Credits Cyphersolver and named contributors, links to the external writer, and uses no third-party manuscript images, key tables or composer code.",
       "current_revision": {
         "date": "2026-12-26",
-        "change_type": "historical-gallery",
-        "validation": "Static IDs, ARIA targets, native-details structure and links checked in tool JavaScript. Existing search module exercised with 14 name queries; new index entry matches the repository generator. Integrity hashes and cache version recomputed from exact repository bytes.",
+        "change_type": "historical-gallery-attribution",
+        "validation": "Static attribution and direct external-link checks completed. Page title, description and indexed pills are unchanged; the search entry is unchanged. The gallery HTML is served network-first and is outside the service-worker static-asset hash inputs.",
         "word_count_method": "Whitespace-delimited body text after removing comments, script/style elements and tags; numeric and common named references decoded. Tag boundaries are treated as spaces; attributes and head excluded. This is a non-DOM static count.",
         "limits": "Local executor unavailable. No browser rendering or local Node/npm suite run. Prior browser/release records in existing entries concern their earlier snapshots; no independent manuscript transcription or universal verification is claimed.",
-        "notes": "New original seven-case historical gallery with native curator questions and a labeled tree schematic. Distinguishes historical Arabic from the credited 2026 English adaptation; separates documentary dates, places, copies, editions and partial modern readings. Credits Cyphersolver and named contributors, links to the external writer, and uses no third-party manuscript images, key tables or composer code. Added a normal-size HTML legend so branch counts remain readable on narrow screens; small SVG labels are hidden there."
+        "notes": "New original seven-case historical gallery with native curator questions and a labeled tree schematic. Distinguishes historical Arabic from the credited 2026 English adaptation; separates documentary dates, places, copies, editions and partial modern readings. Credits Cyphersolver and named contributors, links to the external writer, and uses no third-party manuscript images, key tables or composer code. Added a normal-size HTML legend so branch counts remain readable on narrow screens; small SVG labels are hidden there. Explicitly names Cyphersolver’s English adaptation as December 2026 and links directly to its English-tree writer and whole-letter composer. Places the Arabic worked example with the historical material, followed by a distinct English-adaptation subsection."
       }
     },
     {
