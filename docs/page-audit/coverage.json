@@ -7249,8 +7249,8 @@
     {
       "path": "further-reading.html",
       "title": "Further Reading — The Cipher Museum",
-      "words": 5836,
-      "sha256": "324939c44af80d6961a59295b7e17c2b01d7e4ffa0cbcdd485c9e6d6248e13f0",
+      "words": 6200,
+      "sha256": "d9dead60de99024cd20d162c4c4bdc0d3afbe745ffba018c0925a39db0f6435a",
       "status": "2026-11-02 beginner lesson integration: bounded source and DOM review",
       "sources": [
         "KAHN-1996",
@@ -7259,7 +7259,9 @@
         "HAC-1997",
         "BONEH-SHOUP-2023",
         "LASRY-2018",
-        "CODEBREAKING-2020"
+        "CODEBREAKING-2020",
+        "CYPHERSOLVER-SITE",
+        "CRYPTIANA-SITE"
       ],
       "notes": "All book cards and reading trails reread. Full authors/titles/edition years and selected ISBNs reconciled against bibliographic records. Public ebook destinations removed while primary papers/manuals and catalogue links remain; ten prohibited and four allowed destination cases tested.\n3 November 2026: Added four case-study reading trails (traffic analysis, ancient scripts, Purple, working is not secure) for the fifteen books cited by the newer lab pages. Each stop names the edition, gives a chapter, section or printed page range, and links the exhibit that cites it; citations copied from those pages, which were checked against the user's copies. Books are cited, not linked.\n3 November 2026, later: at the owner's request the four case-study trails cite their books by title and edition only; chapter, section and page references were removed, and tests/test-reading-trails.js now rejects them there.\n4 November 2026 follow-up: corrected the unverified Rowlett quotation on both public pages, retained the memoir date discrepancy, and added seven title-only reading routes. See docs/SOURCE_READING_FOLLOWUPS_2026-11-04.md for bounded source verification and regression coverage.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
@@ -7288,6 +7290,14 @@
         "date": "2026-11-03",
         "scope": "Bibliographic routing only: titles, editions and locations as cited on lab/traffic-analysis.html, lab/decipherment-cases.html, lab/purple-diagnosis.html and lab/working-is-not-secure.html. Reading questions are original. No new historical claim.",
         "verification": "tests/test-reading-trails.js guards every case-study stop for a location, an edition, its exhibit link and no external copy; seven new mutation checks each fail with their own message."
+      },
+      "current_revision": {
+        "date": "2026-12-26",
+        "change_type": "historical-resource-links",
+        "validation": "Both destination pages and author credits read. New fragment targets, external link attributes and internal gallery crosslinks checked. Existing indexed title, eyebrow, description and pills are unchanged.",
+        "word_count_method": "Whitespace-delimited body text after removing comments, script/style elements and tags; numeric and common named references decoded. Tag boundaries are treated as spaces; attributes and head excluded.",
+        "scope": "Two historical research website cards and a wayfinding link. Existing book trails and other resource descriptions retain their earlier review scope.",
+        "notes": "Added Cyphersolver and Cryptiana together in Historical Cipher Research; retained the earlier Cryptiana link in Satoshi Tomokiyo’s researcher profile."
       }
     },
     {
@@ -9098,8 +9108,8 @@
     {
       "path": "scripts-and-diplomatic-letters.html",
       "title": "Scripts and Diplomatic Letters — The Cipher Museum",
-      "words": 2244,
-      "sha256": "a3e8a7d4abd24d0ddeab5369afa458d46e79f2becbfeda3edb1383565af9c6a0",
+      "words": 2266,
+      "sha256": "8594a842bcb34756998077815c67e3c12f44b5fbf09f716ef07232805b60853e",
       "status": "Bounded historical-content and static integration review complete",
       "sources": [
         "GALLERY-PENN-LJS51",
@@ -9114,7 +9124,9 @@
         "GALLERY-MATZKE-KAUDERBACH",
         "GALLERY-CYPHERSOLVER-KAUDERBACH",
         "GALLERY-CYPHERSOLVER-ARMSTRONG",
-        "GALLERY-ARMSTRONG-EDITION"
+        "GALLERY-ARMSTRONG-EDITION",
+        "CYPHERSOLVER-SITE",
+        "CRYPTIANA-SITE"
       ],
       "notes": "New original seven-case historical gallery with native curator questions and a labeled tree schematic. Distinguishes historical Arabic from the credited 2026 English adaptation; separates documentary dates, places, copies, editions and partial modern readings. Credits Cyphersolver and named contributors, links to the external writer, and uses no third-party manuscript images, key tables or composer code.",
       "current_revision": {
@@ -9123,7 +9135,7 @@
         "validation": "Static attribution and direct external-link checks completed. Page title, description and indexed pills are unchanged; the search entry is unchanged. The gallery HTML is served network-first and is outside the service-worker static-asset hash inputs.",
         "word_count_method": "Whitespace-delimited body text after removing comments, script/style elements and tags; numeric and common named references decoded. Tag boundaries are treated as spaces; attributes and head excluded. This is a non-DOM static count.",
         "limits": "Local executor unavailable. No browser rendering or local Node/npm suite run. Prior browser/release records in existing entries concern their earlier snapshots; no independent manuscript transcription or universal verification is claimed.",
-        "notes": "New original seven-case historical gallery with native curator questions and a labeled tree schematic. Distinguishes historical Arabic from the credited 2026 English adaptation; separates documentary dates, places, copies, editions and partial modern readings. Credits Cyphersolver and named contributors, links to the external writer, and uses no third-party manuscript images, key tables or composer code. Added a normal-size HTML legend so branch counts remain readable on narrow screens; small SVG labels are hidden there. Explicitly names Cyphersolver’s English adaptation as December 2026 and links directly to its English-tree writer and whole-letter composer. Places the Arabic worked example with the historical material, followed by a distinct English-adaptation subsection."
+        "notes": "New original seven-case historical gallery with native curator questions and a labeled tree schematic. Distinguishes historical Arabic from the credited 2026 English adaptation; separates documentary dates, places, copies, editions and partial modern readings. Credits Cyphersolver and named contributors, links to the external writer, and uses no third-party manuscript images, key tables or composer code. Added a normal-size HTML legend so branch counts remain readable on narrow screens; small SVG labels are hidden there. Explicitly names Cyphersolver’s English adaptation as December 2026 and links directly to its English-tree writer and whole-letter composer. Places the Arabic worked example with the historical material, followed by a distinct English-adaptation subsection. Added both research-site home/index links and a crosslink to the new Further Reading resource section."
       }
     },
     {

@@ -2899,5 +2899,32 @@
       "Rotunda Early Access edition search result with dateline and opening"
     ],
     "scope": "Independent bibliographic/date/place corroboration; archive and Founders links identified, scans not inspected."
+  },
+  "CYPHERSOLVER-SITE": {
+    "title": "Cyphersolver: an open ledger of historical ciphers",
+    "authors": [
+      "Daniel Bourdeau",
+      "Brice Dudout",
+      "George Lasry",
+      "contributors"
+    ],
+    "year": 2026,
+    "url": "https://cyphersolver.com/index.html",
+    "passages_read": [
+      "About the project, contributor credit, historical-library navigation and letter-writing activity"
+    ],
+    "scope": "Resource description and author attribution for the Further Reading card and gallery source link."
+  },
+  "CRYPTIANA-SITE": {
+    "title": "Cryptiana: Articles on Historical Cryptography",
+    "authors": [
+      "Satoshi Tomokiyo"
+    ],
+    "year": 2026,
+    "url": "https://cryptiana.web.fc2.com/code/crypto.htm",
+    "passages_read": [
+      "Historical subject index and author/coauthor statement"
+    ],
+    "scope": "Resource description and author attribution for the Further Reading card and gallery reading trail."
   }
 }
