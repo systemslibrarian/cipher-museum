@@ -461,6 +461,7 @@
   }
 
   function showFontStatus(note) {set('font-status',note|| (fontReady?'EVA glyph font ready · ASCII remains the stored text.':glyphMode?'Glyphs: simplified drawings made for this exhibit, not the manuscript’s handwriting · the stored text stays EVA.':'EVA transcription · switch to Glyphs to see the letter shapes.'));
+    set('eva-explanation-view',glyphMode?'You are viewing Glyphs: each word is drawn in simplified versions of the manuscript’s letter forms. Switch to EVA to see the transcription labels; the underlying text does not change.':'The letters you see here are labels, not the original glyph shapes. Switch to Glyphs to see each word drawn in the manuscript’s letter forms; the underlying text does not change.');
     $('view-eva').setAttribute('aria-pressed',String(!glyphMode));$('view-glyph').setAttribute('aria-pressed',String(glyphMode));
     $('view-eva').classList.toggle('active',!glyphMode);$('view-glyph').classList.toggle('active',glyphMode);
   }

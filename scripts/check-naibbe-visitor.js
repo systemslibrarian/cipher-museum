@@ -231,10 +231,14 @@ async function orientation(page) {
   assert(drawn.every((word, i) => word.paths > 0 && word.text === '' && word.label === `EVA ${evaText[i]}`),
     'Glyph view must draw every word without showing its EVA letters');
   assert.match(await page.locator('#font-status').innerText(), /simplified drawings/);
+  const glyphNote = await page.locator('#eva-explanation').innerText();
+  assert(/Switch to EVA/.test(glyphNote) && !/Switch to Glyphs/.test(glyphNote),
+    'With Glyphs selected, the explanation must point back to EVA, not tell the visitor to switch to Glyphs');
   await screenshot(page, 'desktop-glyphs.png', '#cipher-output');
   await page.locator('#view-eva').click();
   assert.deepEqual(await words.allInnerTexts(), evaText, 'EVA view must restore the same words');
   assert.equal(await page.locator('#cipher-output svg').count(), 0);
+  assert.match(await page.locator('#eva-explanation').innerText(), /Switch to Glyphs/);
   return { appearance: initialAppearance, fixedExampleRecovery: 'I', nativeDisclosure: 'pointer and keyboard',
     glyphWordsDrawn: drawn.length };
 }
