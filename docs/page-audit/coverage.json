@@ -3917,11 +3917,12 @@
     {
       "path": "ciphers/m-94.html",
       "title": "M-94 / CSP-488 (US Army strip / disk cipher · 1922) — The Cipher Museum",
-      "words": 612,
-      "sha256": "9e208c585a60f053854053d7e0ac855be4452278c12122b8ab6ed18bb27914ac",
+      "words": 638,
+      "sha256": "7305b5917630d33a5c4eb4d790d23e29f4abcb4c9e46828a2f8256797a560936",
       "status": "bounded review and local release validation complete",
       "sources": [
-        "ROHRBACH-1979"
+        "ROHRBACH-1979",
+        "CYPHERSOLVER-MAUBORGNE-1915"
       ],
       "notes": "Final teaching_pages consistency reread covered the complete public prose, metadata, displayed examples, sidebars and related cards. Corrections and exact review limits are recorded in tmp/teaching-hm-finalread-handoff.md. Existing source checks apply only to their recorded passages; no every-fact certification.\n4 December 2026: Source-based additions reviewed against ROHRBACH-1979.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
@@ -3940,7 +3941,13 @@
         "evidence": "docs/page-audit/browser-final.json",
         "scope": "HTTP200, no uncaught script error or document overflow; external requests blocked; this is not factual certification."
       },
-      "release_validation": "Local checks and GitHub CI passed; complete artifact deployed.26representative live files checked separately in live-verification.json."
+      "release_validation": "Local checks and GitHub CI passed; complete artifact deployed.26representative live files checked separately in live-verification.json.",
+      "mauborgne_1915_2027_01_02": {
+        "date": "2027-01-02",
+        "scope": "Added one sentence routing to the Mauborgne 1915 panel.",
+        "verification": "Cyphersolver page read in full; cipher decoded independently. Local test suite and Chromium rendering at 1280 and 390 px.",
+        "limits": "Bounded to the changed passages; the printed sources were not examined."
+      }
     },
     {
       "path": "ciphers/m209.html",
@@ -5521,10 +5528,12 @@
     {
       "path": "ciphers/running-key.html",
       "title": "Running Key Cipher — The Cipher Museum",
-      "words": 668,
-      "sha256": "cc4a104954c2b553f81de2f4ad6866b14f9692f619c08f23ea44e2e65d85291b",
+      "words": 1036,
+      "sha256": "f7203bce6e10f7ac0806d0ece984df8dbe823d046f4bdf4bfa126822a909c4ac",
       "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
-      "sources": [],
+      "sources": [
+        "CYPHERSOLVER-MAUBORGNE-1915"
+      ],
       "notes": "2026-12-13: Added original guided practice to make the procedure observable (When does the passage run out?). Static body word count. See tests/test-handwork.js for interaction checks. Older review statements concern the prior revision. Unsupported1850sdate removed; modernkeystreamreuseisusagecondition notgeneratedguarantee. Final public-prose consistency reread completed by research_cases; source and runtime limits remain separate.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
       "final_prose_review": {
@@ -5566,6 +5575,12 @@
         "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
         "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
         "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
+      },
+      "mauborgne_1915_2027_01_02": {
+        "date": "2027-01-02",
+        "scope": "Added the Mauborgne 1915 panel: history, worked ten-letter example, credits and limits.",
+        "verification": "Cyphersolver page read in full; cipher decoded independently. Local test suite and Chromium rendering at 1280 and 390 px.",
+        "limits": "Bounded to the changed passages; the printed sources were not examined."
       }
     },
     {

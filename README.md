@@ -52,6 +52,10 @@ The companion mystery can be started directly online or opened with the book's f
 
 ## 📰 Recent Changes
 
+### Mauborgne's 1915 challenge cipher — 2 January 2027
+
+- Added [A 1915 Army challenge, read in 2026](https://ciphermuseum.com/ciphers/running-key.html#mauborgne-1915) to the Running Key exhibit, with a worked ten-letter example, the published solution credited to Jacob Houtrouw and Claude Fable 5.2 through Cyphersolver, and its open questions. Linked from the [M-94](https://ciphermuseum.com/ciphers/m-94.html).
+
 ### Zurich window cipher — 2 January 2027
 
 - Added [Jali: a cipher in a Zurich window](https://ciphermuseum.com/secret-writing-gallery.html#zurich-jali-2015) as the ninth case in the Secret Writing gallery. Urs Beat Roth's 2015 window panels use an invented geometric alphabet; the case follows Doga Tekin's published 2026 solution, where the same attack failed with German and worked with Latin.

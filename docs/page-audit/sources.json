@@ -3216,5 +3216,19 @@
     ],
     "scope": "Resource card on Further Reading; individual map entries were not reviewed.",
     "accessed": "2027-01-02"
+  },
+  "CYPHERSOLVER-MAUBORGNE-1915": {
+    "title": "J. O. Mauborgne's 1915 challenge cipher, Manila, 21 October 1915",
+    "authors": [
+      "Jacob Houtrouw",
+      "Cyphersolver"
+    ],
+    "year": 2026,
+    "url": "https://cyphersolver.com/mauborgne1915.html",
+    "passages_read": [
+      "Complete page; key.txt, cipher.txt, plaintext.txt and decode.py in targets/mauborgne1915"
+    ],
+    "scope": "System, key text, reading, credits and stated limits. Independently decoded with separate museum code: 489 of 499 letters match, differences at 69, 88, 122, 194, 238, 255, 397, 443, 457, 462; 333 of 498 parity alternations. Kruh (1993), Bauer (2017) and the manual were not examined; statements about them follow this page.",
+    "accessed": "2027-01-02"
   }
 }
