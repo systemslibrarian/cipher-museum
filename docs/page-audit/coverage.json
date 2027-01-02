@@ -6755,8 +6755,8 @@
     {
       "path": "ciphers/voynich.html",
       "title": "The Voynich Manuscript (c. 1404–1438) — The Cipher Museum",
-      "words": 1772,
-      "sha256": "3d26d17125e4ac6cef313ac66463d79a8862257cf4aa855d29da33208cf1d8e4",
+      "words": 1786,
+      "sha256": "64beec4a093f9cf6c615e6c1627bd4f1871089a894c281e6e3b43a3d90c2babd",
       "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [
         "REDDY-KNIGHT-2011",
@@ -6766,7 +6766,8 @@
         "BRISTOL-2019",
         "YALE-MS408-PHYSICAL",
         "HODGINS-2009",
-        "KINNISON-VOYNICH-2026"
+        "KINNISON-VOYNICH-2026",
+        "CYPHERSOLVER-LIBRARY"
       ],
       "notes": "Final corpus_utilities consistency reread covered the complete public prose, metadata, displayed examples, sidebars and related cards. Corrections and exact review limits are recorded in tmp/final-s-z-handoff.md. Existing source checks apply only to their recorded passages; no every-fact certification. 28 November 2026: Added an optional Naibbe comparison using the all-folio Takahashi and constructed Latin cipher results in Kinnison’s preprint, with distinct-word overlap distinguished from token-weighted overlap.",
       "browser_smoke": "Seventh batch:1280/390page loads without script errors or document overflow; four classical vectors and puzzle controls exercised. See browser-puzzles-seventh.json.",
@@ -6815,6 +6816,12 @@
         "validation": "Compared the changed HTML with the pre-work baseline, classified the change scope, and refreshed the exact byte hash and static word count. No new whole-page historical, security or browser audit is claimed.",
         "word_count_method": "Whitespace-delimited static body text after excluding script and style elements; runtime-generated text excluded.",
         "prior_evidence": "Existing notes, prose review, browser review and release-validation fields describe earlier snapshots and are retained as historical records."
+      },
+      "cyphersolver_library_2027_01_02": {
+        "date": "2027-01-02",
+        "scope": "Added one link to the Library edition of MS 408.",
+        "verification": "Link and source-label review; local test suite.",
+        "limits": "Bounded to the added links and text."
       }
     },
     {
@@ -7313,8 +7320,8 @@
     {
       "path": "further-reading.html",
       "title": "Further Reading — The Cipher Museum",
-      "words": 6276,
-      "sha256": "d4427a66b30fe75e07dff8884141ad4d084fc665a1d534bd24785e9b43f5dd68",
+      "words": 6295,
+      "sha256": "f23f73d52e8a07dbe95e59f8a2c1d09917036e765fc7a78b38dcf868e4b5c68a",
       "status": "2026-11-02 beginner lesson integration: bounded source and DOM review",
       "sources": [
         "KAHN-1996",
@@ -7326,7 +7333,8 @@
         "CODEBREAKING-2020",
         "CYPHERSOLVER-SITE",
         "CRYPTIANA-SITE",
-        "CRYPTOLOGIC-TRAVEL-GUIDE"
+        "CRYPTOLOGIC-TRAVEL-GUIDE",
+        "CYPHERSOLVER-LIBRARY"
       ],
       "notes": "All book cards and reading trails reread. Full authors/titles/edition years and selected ISBNs reconciled against bibliographic records. Public ebook destinations removed while primary papers/manuals and catalogue links remain; ten prohibited and four allowed destination cases tested.\n3 November 2026: Added four case-study reading trails (traffic analysis, ancient scripts, Purple, working is not secure) for the fifteen books cited by the newer lab pages. Each stop names the edition, gives a chapter, section or printed page range, and links the exhibit that cites it; citations copied from those pages, which were checked against the user's copies. Books are cited, not linked.\n3 November 2026, later: at the owner's request the four case-study trails cite their books by title and edition only; chapter, section and page references were removed, and tests/test-reading-trails.js now rejects them there.\n4 November 2026 follow-up: corrected the unverified Rowlett quotation on both public pages, retained the memoir date discrepancy, and added seven title-only reading routes. See docs/SOURCE_READING_FOLLOWUPS_2026-11-04.md for bounded source verification and regression coverage.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
@@ -7369,6 +7377,12 @@
         "scope": "Gallery case count changed to nine; added the Cryptologic Travel Guide resource card.",
         "verification": "Sources read in full except where sources.json says otherwise. Local test suite and Chromium rendering at 1280 and 390 px.",
         "limits": "Bounded to the changed passages; earlier review records describe their own snapshots."
+      },
+      "cyphersolver_library_2027_01_02": {
+        "date": "2027-01-02",
+        "scope": "Added the Library to the Cyphersolver card.",
+        "verification": "Link and source-label review; local test suite.",
+        "limits": "Bounded to the added links and text."
       }
     },
     {
@@ -9202,8 +9216,8 @@
     {
       "path": "scripts-and-diplomatic-letters.html",
       "title": "Scripts and Diplomatic Letters — The Cipher Museum",
-      "words": 2303,
-      "sha256": "86ae54b18019272a3042a63cbce42b2385e8436e3f4bfae139ecc93f6705840b",
+      "words": 2410,
+      "sha256": "4c916fe9fb32b41d839fcfb08f16eb7c368108509377993ed9eb503e8146e9af",
       "status": "Bounded historical-content and static integration review complete",
       "sources": [
         "GALLERY-PENN-LJS51",
@@ -9220,7 +9234,8 @@
         "GALLERY-CYPHERSOLVER-ARMSTRONG",
         "GALLERY-ARMSTRONG-EDITION",
         "CYPHERSOLVER-SITE",
-        "CRYPTIANA-SITE"
+        "CRYPTIANA-SITE",
+        "CYPHERSOLVER-LIBRARY"
       ],
       "notes": "New original seven-case historical gallery with native curator questions and a labeled tree schematic. Distinguishes historical Arabic from the credited 2026 English adaptation; separates documentary dates, places, copies, editions and partial modern readings. Credits Cyphersolver and named contributors, links to the external writer, and uses no third-party manuscript images, key tables or composer code.",
       "current_revision": {
@@ -9236,6 +9251,12 @@
         "scope": "Companion-gallery case count and summary updated to nine cases.",
         "verification": "Sources read in full except where sources.json says otherwise. Local test suite and Chromium rendering at 1280 and 390 px.",
         "limits": "Bounded to the changed passages; earlier review records describe their own snapshots."
+      },
+      "cyphersolver_library_2027_01_02": {
+        "date": "2027-01-02",
+        "scope": "Added the LJS 51 Library link with date, compiler and AI-translation cautions.",
+        "verification": "Link and source-label review; local test suite.",
+        "limits": "Bounded to the added links and text."
       }
     },
     {

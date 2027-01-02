@@ -52,6 +52,10 @@ The companion mystery can be started directly online or opened with the book's f
 
 ## 📰 Recent Changes
 
+### Manuscripts you can page through — 2 January 2027
+
+- Linked Cyphersolver's 3D Library from the [Arabic tree script case](https://ciphermuseum.com/scripts-and-diplomatic-letters.html#tree-script) (Penn LJS 51), the [Voynich exhibit](https://ciphermuseum.com/ciphers/voynich.html) and [Further Reading](https://ciphermuseum.com/further-reading.html#historical-research-websites), with a note on where its LJS 51 date and attribution differ from Penn's catalogue.
+
 ### Mauborgne's 1915 challenge cipher — 2 January 2027
 
 - Added [A 1915 Army challenge, read in 2026](https://ciphermuseum.com/ciphers/running-key.html#mauborgne-1915) to the Running Key exhibit, with a worked ten-letter example, the published solution credited to Jacob Houtrouw and Claude Fable 5.2 through Cyphersolver, and its open questions. Linked from the [M-94](https://ciphermuseum.com/ciphers/m-94.html).

@@ -3230,5 +3230,17 @@
     ],
     "scope": "System, key text, reading, credits and stated limits. Independently decoded with separate museum code: 489 of 499 letters match, differences at 69, 88, 122, 194, 238, 255, 397, 443, 457, 462; 333 of 498 parity alternations. Kruh (1993), Bauer (2017) and the manual were not examined; statements about them follow this page.",
     "accessed": "2027-01-02"
+  },
+  "CYPHERSOLVER-LIBRARY": {
+    "title": "The Library",
+    "authors": [
+      "Cyphersolver"
+    ],
+    "url": "https://cyphersolver.com/library/index.html",
+    "passages_read": [
+      "Library page text and controls, public page source, and the LJS 51 opening in a visitor's screenshot; OPenn LJS 51 record for date, compiler and image rights"
+    ],
+    "scope": "External resource links. Labels compared with Penn's record (14--, no named compiler). The 3D view did not load in the review browser; translations were not assessed.",
+    "accessed": "2027-01-02"
   }
 }
