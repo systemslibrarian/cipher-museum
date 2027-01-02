@@ -4153,13 +4153,15 @@
     {
       "path": "ciphers/monoalphabetic.html",
       "title": "Monoalphabetic Substitution — The Cipher Museum",
-      "words": 728,
-      "sha256": "e1c27140e59963968132a37e9e64c02e9ef7f842f65addc6eb088e0fd0673d0a",
+      "words": 760,
+      "sha256": "dd5a78f940bd26951200ac48f0422dd66d42751c30cbfab3958ec521dcd591ea",
       "status": "Current bounded changes recorded; earlier whole-page review evidence retained.",
       "sources": [
         "HAC-1997",
         "SECRET-BSB-FONTANA",
-        "SECRET-CAMBRIDGE-WESTWYK"
+        "SECRET-CAMBRIDGE-WESTWYK",
+        "SECRET-TEKIN-JALI-2026",
+        "SECRET-SCHMEH-JALI-2027"
       ],
       "notes": "2026-12-13: Added original guided practice to make the procedure observable (Find the two identical letters, Build a keyword alphabet, Does the order of operations matter?). Static body word count. See tests/test-handwork.js for interaction checks. Older review statements concern the prior revision. HAC pp.239–240 supports permutation and retained frequency distributions. Final metadata/body/SVG/sidebar read qualifies short-message ambiguity and ninth-century al-Kindi attribution, and distinguishes fixed S-box relabelling from full AES rounds/modes.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
@@ -4199,6 +4201,12 @@
         "word_count_method": "Whitespace-delimited body text after removing comments, script/style elements and tags; numeric and common named references decoded. Tag boundaries treated as spaces; attributes and head excluded. Static non-DOM count.",
         "limits": "Local executor unavailable. No local Node/npm suite or manual browser rendering was run. Prior browser/release fields describe earlier snapshots; documentary research is bounded to the linked records and passages.",
         "notes": "Added a contextual route to the eight-case Secret Writing gallery. Existing exhibit content and prior review records otherwise preserved."
+      },
+      "zurich_jali_2027_01_02": {
+        "date": "2027-01-02",
+        "scope": "Added a contextual route to the Zurich window case.",
+        "verification": "Sources read in full except where sources.json says otherwise. Local test suite and Chromium rendering at 1280 and 390 px.",
+        "limits": "Bounded to the changed passages; earlier review records describe their own snapshots."
       }
     },
     {
@@ -7178,8 +7186,8 @@
     {
       "path": "cryptanalysis.html",
       "title": "Cryptanalysis Techniques — The Cipher Museum",
-      "words": 2462,
-      "sha256": "18d07468b6f4b41ea0fe90da440b49c693f70f6858b3b95ec1bbb7852938a99a",
+      "words": 2481,
+      "sha256": "a6f762fc0abcd7c4770428dbd8cdf7f2b035e565459e1717a9b1adb923e2d754",
       "status": "4 November 2026 research-follow-up implementation; validation scoped in the linked receipt",
       "sources": [
         "HOLDEN-2017",
@@ -7188,7 +7196,9 @@
         "BENSON-VENONA",
         "COPPERSMITH-1994",
         "LASRY-2018",
-        "ERSKINE-PURPLE-1997"
+        "ERSKINE-PURPLE-1997",
+        "SECRET-TEKIN-JALI-2026",
+        "SECRET-SCHMEH-JALI-2027"
       ],
       "notes": "Complete static/SVG/dynamic explanation review. Frequency and IC overclaims removed; Kasiski final-substring and annealing current-state acceptance bugs corrected; candidate HTML escaped. Playground 137/137, IC 0/1 and short-input checks, Kasiski endpoint, additive known answer and independent seeded annealing trace passed. 28 November 2026: Corrected the name of the U.S. Army Signal Intelligence Service in the Purple account.\n17 December 2026: Retitled the Al-Kindi entry as an account of a method, and summarized his rules for corroborating frequency guesses; 1987 Damascus Arabic edition, pp. 216–218. No interactive change. Earlier full-page and release evidence applies to its prior snapshot.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
@@ -7237,6 +7247,12 @@
         "scope": "Broadened the historical-investigations link label so it does not imply the destination still contains only the original three cases.",
         "evidence": "docs/DOT_FOLLOWUPS_2026-11-04.md",
         "limits": "Selected passages and bounded implementation checks. Earlier prose/browser/release records describe earlier snapshots; no new full-paper reading or full-site historical certification."
+      },
+      "zurich_jali_2027_01_02": {
+        "date": "2027-01-02",
+        "scope": "Added one sentence to Technique 07 linking the Zurich window case as an example of a wrong-language run.",
+        "verification": "Sources read in full except where sources.json says otherwise. Local test suite and Chromium rendering at 1280 and 390 px.",
+        "limits": "Bounded to the changed passages; earlier review records describe their own snapshots."
       }
     },
     {
@@ -7282,8 +7298,8 @@
     {
       "path": "further-reading.html",
       "title": "Further Reading — The Cipher Museum",
-      "words": 6229,
-      "sha256": "2711de69c40dd22ef28cfaeb6fef41cd6ac1f4bea0328a726dd8ebb4a8e80516",
+      "words": 6276,
+      "sha256": "d4427a66b30fe75e07dff8884141ad4d084fc665a1d534bd24785e9b43f5dd68",
       "status": "2026-11-02 beginner lesson integration: bounded source and DOM review",
       "sources": [
         "KAHN-1996",
@@ -7294,7 +7310,8 @@
         "LASRY-2018",
         "CODEBREAKING-2020",
         "CYPHERSOLVER-SITE",
-        "CRYPTIANA-SITE"
+        "CRYPTIANA-SITE",
+        "CRYPTOLOGIC-TRAVEL-GUIDE"
       ],
       "notes": "All book cards and reading trails reread. Full authors/titles/edition years and selected ISBNs reconciled against bibliographic records. Public ebook destinations removed while primary papers/manuals and catalogue links remain; ten prohibited and four allowed destination cases tested.\n3 November 2026: Added four case-study reading trails (traffic analysis, ancient scripts, Purple, working is not secure) for the fifteen books cited by the newer lab pages. Each stop names the edition, gives a chapter, section or printed page range, and links the exhibit that cites it; citations copied from those pages, which were checked against the user's copies. Books are cited, not linked.\n3 November 2026, later: at the owner's request the four case-study trails cite their books by title and edition only; chapter, section and page references were removed, and tests/test-reading-trails.js now rejects them there.\n4 November 2026 follow-up: corrected the unverified Rowlett quotation on both public pages, retained the memoir date discrepancy, and added seven title-only reading routes. See docs/SOURCE_READING_FOLLOWUPS_2026-11-04.md for bounded source verification and regression coverage.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
@@ -7331,6 +7348,12 @@
         "word_count_method": "Whitespace-delimited body text after removing comments, script/style elements and tags; numeric and common named references decoded. Tag boundaries treated as spaces; attributes and head excluded. Static non-DOM count.",
         "limits": "Local executor unavailable. No local Node/npm suite or manual browser rendering was run. Prior browser/release fields describe earlier snapshots; documentary research is bounded to the linked records and passages.",
         "notes": "Added a contextual route to the eight-case Secret Writing gallery. Existing exhibit content and prior review records otherwise preserved."
+      },
+      "zurich_jali_2027_01_02": {
+        "date": "2027-01-02",
+        "scope": "Gallery case count changed to nine; added the Cryptologic Travel Guide resource card.",
+        "verification": "Sources read in full except where sources.json says otherwise. Local test suite and Chromium rendering at 1280 and 390 px.",
+        "limits": "Bounded to the changed passages; earlier review records describe their own snapshots."
       }
     },
     {
@@ -8877,8 +8900,8 @@
     {
       "path": "learn.html",
       "title": "Learn — The Cipher Museum",
-      "words": 712,
-      "sha256": "8f2bef2c362094cbbeea59d274d1e737e2bac926f088fd2d41c92ca9fe62b1c6",
+      "words": 715,
+      "sha256": "c16c06059c4d054df1451bc259b2b0d78502bdf2dedd5cd9f880301fbb7b2001",
       "status": "Historical-gallery link addition reviewed; earlier review records remain evidence for their recorded snapshots.",
       "sources": [
         "HOLDEN-2017",
@@ -8931,6 +8954,12 @@
         "word_count_method": "Whitespace-delimited body text after removing comments, script/style elements and tags; numeric and common named references decoded. Tag boundaries treated as spaces; attributes and head excluded. Static non-DOM count.",
         "limits": "Local executor unavailable. No local Node/npm suite or manual browser rendering was run. Prior browser/release fields describe earlier snapshots; documentary research is bounded to the linked records and passages.",
         "notes": "Added a contextual route to the eight-case Secret Writing gallery. Existing exhibit content and prior review records otherwise preserved."
+      },
+      "zurich_jali_2027_01_02": {
+        "date": "2027-01-02",
+        "scope": "Gallery case count and summary updated to nine cases.",
+        "verification": "Sources read in full except where sources.json says otherwise. Local test suite and Chromium rendering at 1280 and 390 px.",
+        "limits": "Bounded to the changed passages; earlier review records describe their own snapshots."
       }
     },
     {
@@ -8989,8 +9018,8 @@
     {
       "path": "museum-map.html",
       "title": "Museum Map — The Cipher Museum",
-      "words": 1741,
-      "sha256": "75a0c20405fae3d24d004a4d06ea91543b08c2992990b711424988041db6538a",
+      "words": 1745,
+      "sha256": "d95e81d6ed8f519e12e59827b0a4fea73114669c07f9377a1947851e087d0ab5",
       "status": "Historical-gallery link addition reviewed; earlier review records remain evidence for their recorded snapshots.",
       "sources": [
         "CRYPTIANA-SITE"
@@ -9033,6 +9062,12 @@
         "word_count_method": "Whitespace-delimited body text after removing comments, script/style elements and tags; numeric and common named references decoded. Tag boundaries treated as spaces; attributes and head excluded. Static non-DOM count.",
         "limits": "Local executor unavailable. No local Node/npm suite or manual browser rendering was run. Prior browser/release fields describe earlier snapshots; documentary research is bounded to the linked records and passages.",
         "notes": "Added a contextual route to the eight-case Secret Writing gallery. Existing exhibit content and prior review records otherwise preserved."
+      },
+      "zurich_jali_2027_01_02": {
+        "date": "2027-01-02",
+        "scope": "Gallery case count and summary updated to nine cases.",
+        "verification": "Sources read in full except where sources.json says otherwise. Local test suite and Chromium rendering at 1280 and 390 px.",
+        "limits": "Bounded to the changed passages; earlier review records describe their own snapshots."
       }
     },
     {
@@ -9091,11 +9126,13 @@
       "path": "popular-culture-survey.html",
       "title": "Popular Culture Survey — The Cipher Museum",
       "words": 80,
-      "sha256": "42c53fa9e4bfb6105c0b03ad6e1d4629b74cacb157bbb41abe595264d9d7b5c3",
+      "sha256": "42e15d375261f7b9f19a94d12f8534ae65fdcc2a6674e540254a8e108f2bf6c8",
       "status": "bounded review and local release validation complete",
       "sources": [
         "Z340-2024",
-        "MIT-HUNT-2015"
+        "MIT-HUNT-2015",
+        "SECRET-TEKIN-JALI-2026",
+        "SECRET-SCHMEH-JALI-2027"
       ],
       "notes": "Root reread entire static page and inline14-card DATA/filter logic. Audience-size and Bach generalizations qualified;2010s+ display reconciled with2020Tenet. Source limitations remain those of the linked exhibits; no measured education or audience impact claimed.",
       "browser_smoke": "Local Chromium loaded without script errors or horizontal overflow; external resources blocked. Not a historical verification.",
@@ -9113,7 +9150,13 @@
         "evidence": "docs/page-audit/browser-final.json",
         "scope": "HTTP200, no uncaught script error or document overflow; external requests blocked; this is not factual certification."
       },
-      "release_validation": "Local checks and GitHub CI passed; complete artifact deployed.26representative live files checked separately in live-verification.json."
+      "release_validation": "Local checks and GitHub CI passed; complete artifact deployed.26representative live files checked separately in live-verification.json.",
+      "zurich_jali_2027_01_02": {
+        "date": "2027-01-02",
+        "scope": "Added one art entry for the Zurich window installation; now 15 cards.",
+        "verification": "Sources read in full except where sources.json says otherwise. Local test suite and Chromium rendering at 1280 and 390 px.",
+        "limits": "Bounded to the changed passages; earlier review records describe their own snapshots."
+      }
     },
     {
       "path": "public/reports/benchmark-baselines.html",
@@ -9144,8 +9187,8 @@
     {
       "path": "scripts-and-diplomatic-letters.html",
       "title": "Scripts and Diplomatic Letters — The Cipher Museum",
-      "words": 2299,
-      "sha256": "0d6dd7badbd65b4a3c7a450d6053f0fcbb59078bd40045ed377099b98db91d6a",
+      "words": 2303,
+      "sha256": "86ae54b18019272a3042a63cbce42b2385e8436e3f4bfae139ecc93f6705840b",
       "status": "Bounded historical-content and static integration review complete",
       "sources": [
         "GALLERY-PENN-LJS51",
@@ -9172,6 +9215,12 @@
         "word_count_method": "Whitespace-delimited body text after removing comments, script/style elements and tags; numeric and common named references decoded. Tag boundaries treated as spaces; attributes and head excluded. Static non-DOM count.",
         "limits": "Local executor unavailable. No local Node/npm suite or manual browser rendering was run. Prior browser/release fields describe earlier snapshots; documentary research is bounded to the linked records and passages.",
         "notes": "Added a contextual route to the eight-case Secret Writing gallery. Existing exhibit content and prior review records otherwise preserved."
+      },
+      "zurich_jali_2027_01_02": {
+        "date": "2027-01-02",
+        "scope": "Companion-gallery case count and summary updated to nine cases.",
+        "verification": "Sources read in full except where sources.json says otherwise. Local test suite and Chromium rendering at 1280 and 390 px.",
+        "limits": "Bounded to the changed passages; earlier review records describe their own snapshots."
       }
     },
     {
@@ -9513,8 +9562,8 @@
     {
       "path": "secret-writing-gallery.html",
       "title": "Secret Writing: Manuscripts, Markets and Messages — The Cipher Museum",
-      "words": 3699,
-      "sha256": "0c27e3bbf991c670d4b4ba317ab9a1ca4a5d8cfa71a90979313a510f5d7c32ca",
+      "words": 4375,
+      "sha256": "8ae10846cec87c8640b52ba8ccfd3fe144d2ac65993a720374e8badd4c984674",
       "status": "Bounded historical-content and static integration review complete",
       "sources": [
         "SECRET-CRYPTIANA-OROZCO",
@@ -9537,7 +9586,10 @@
         "SECRET-CLEMENTS-CLINTON",
         "SECRET-CRYPTIANA-CLINTON",
         "CRYPTIANA-SITE",
-        "CYPHERSOLVER-SITE"
+        "CYPHERSOLVER-SITE",
+        "SECRET-TEKIN-JALI-2026",
+        "SECRET-SCHMEH-JALI-2027",
+        "SECRET-ROTH-BOOK-2025"
       ],
       "notes": "Eight original historical object studies, eight native observation questions, six labeled conceptual SVGs and two credited archival illustrations. Separates historical objects, facsimiles and modern interpretations; records exact-date and attribution limits. Connected to existing exhibit families without new family numbering.",
       "current_revision": {
@@ -9547,6 +9599,12 @@
         "word_count_method": "Whitespace-delimited body text after removing comments, script/style elements and tags; numeric and common named references decoded. Tag boundaries treated as spaces; attributes and head excluded. Static non-DOM count.",
         "limits": "Local executor unavailable. No local Node/npm suite or manual browser rendering was run. Prior browser/release fields describe earlier snapshots; documentary research is bounded to the linked records and passages.",
         "notes": "CI identified direct ebook links and image-only anchors. Removed the direct ebook/catalogue anchors while preserving the credited illustration and complete plain-text edition citation; gave the remaining linked image an explicit accessible name. Existing tests and link rules are unchanged."
+      },
+      "zurich_jali_2027_01_02": {
+        "date": "2027-01-02",
+        "scope": "Added the ninth case, Jali (Zurich, 2015), with one observation question and one original schematic; updated case counts, index, metadata and credits.",
+        "verification": "Sources read in full except where sources.json says otherwise. Local test suite and Chromium rendering at 1280 and 390 px.",
+        "limits": "Bounded to the changed passages; earlier review records describe their own snapshots."
       }
     }
   ],

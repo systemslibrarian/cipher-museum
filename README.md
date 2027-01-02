@@ -52,6 +52,11 @@ The companion mystery can be started directly online or opened with the book's f
 
 ## 📰 Recent Changes
 
+### Zurich window cipher — 2 January 2027
+
+- Added [Jali: a cipher in a Zurich window](https://ciphermuseum.com/secret-writing-gallery.html#zurich-jali-2015) as the ninth case in the Secret Writing gallery. Urs Beat Roth's 2015 window panels use an invented geometric alphabet; the case follows Doga Tekin's published 2026 solution, where the same attack failed with German and worked with Latin.
+- Linked it from the [Popular Culture Survey](https://ciphermuseum.com/popular-culture-survey.html), [Monoalphabetic Substitution](https://ciphermuseum.com/ciphers/monoalphabetic.html) and [Cryptanalysis Techniques](https://ciphermuseum.com/cryptanalysis.html#simulated-annealing), and added the Cryptologic Travel Guide to [Further Reading](https://ciphermuseum.com/further-reading.html).
+
 ### Secret Writing gallery — 27 December 2026
 
 - Added [Secret Writing: Manuscripts, Markets and Messages](https://ciphermuseum.com/secret-writing-gallery.html): eight historical cases covering Orozco, Glamorgan, Fontana, Westwyk, merchant and bookseller marks, Isabella d’Este, Kim Woo-jeon’s W-K tables and Clinton’s hourglass letter.

@@ -3164,5 +3164,57 @@
     ],
     "scope": "Research lead and explicit date comparison with Clements. No exact-day resolution is claimed.",
     "accessed": "2026-12-27"
+  },
+  "SECRET-TEKIN-JALI-2026": {
+    "title": "Cracking the cryptogram in a Zürich law firm's window",
+    "authors": [
+      "Doga Tekin"
+    ],
+    "year": 2026,
+    "url": "https://www.dogatekin.com/blog/zurich-cryptogram/",
+    "passages_read": [
+      "Complete post: sign system, Panel 1 transcription, German and Latin attempts, colophon, Panels 2–6 reading, recovered alphabet, title and artist"
+    ],
+    "scope": "Primary source for the solution, key, panel order, possible panel errors and the title Jali. The published key was applied to the published Panel 1 transcription; all 208 letters agree with the colophon.",
+    "accessed": "2027-01-02"
+  },
+  "SECRET-SCHMEH-JALI-2027": {
+    "title": "The Walder Wyss crypto installation",
+    "authors": [
+      "Klaus Schmeh"
+    ],
+    "year": 2027,
+    "url": "https://klausschmeh.net/the-walder-wyss-crypto-installation/",
+    "passages_read": [
+      "Complete post"
+    ],
+    "scope": "Location, report of Tekin's solution and explanation of the Latin names; also the Cryptologic Travel Guide description (creators, 200+ places, kinds of site).",
+    "accessed": "2027-01-02"
+  },
+  "SECRET-ROTH-BOOK-2025": {
+    "title": "Urs B. Roth: Die Liebe zur Geometrie",
+    "authors": [
+      "Laurent Nicolet (editor)"
+    ],
+    "year": 2025,
+    "url": "https://www.scheidegger-spiess.ch/produkt/urs-b-roth/1694",
+    "passages_read": [
+      "Publisher's catalogue record only"
+    ],
+    "scope": "Bibliographic record and artist description. The book itself was not examined; the title Jali follows Tekin's report of it.",
+    "accessed": "2027-01-02"
+  },
+  "CRYPTOLOGIC-TRAVEL-GUIDE": {
+    "title": "Cryptologic Travel Guide",
+    "authors": [
+      "Klaus Schmeh",
+      "Christian Baumann"
+    ],
+    "url": "https://cryptologictravelguide.com/map/",
+    "passages_read": [
+      "Site description and Schmeh's 2 January 2027 account of its coverage"
+    ],
+    "scope": "Resource card on Further Reading; individual map entries were not reviewed.",
+    "accessed": "2027-01-02"
   }
 }
