@@ -3242,5 +3242,125 @@
     ],
     "scope": "External resource links. Labels compared with Penn's record (14--, no named compiler). The 3D view did not load in the review browser; translations were not assessed.",
     "accessed": "2027-01-02"
+  },
+  "CYPHERSOLVER-MCCLELLAN1862": {
+    "title": "Union route-cipher telegrams, January to March 1862",
+    "authors": [
+      "Cyphersolver"
+    ],
+    "url": "https://cyphersolver.com/mcclellan1862.html",
+    "passages_read": [
+      "Summary, credits, method and open-question passages relevant to the museum text"
+    ],
+    "scope": "External published reading or resource; claims are attributed to it. Not independently decoded by the museum, and not academically peer-reviewed by the site's own account.",
+    "accessed": "2027-01-02"
+  },
+  "CYPHERSOLVER-LJS51CORPUS": {
+    "title": "Ibn al-Durayhim’s Cipher Casebook (Penn LJS 51)",
+    "authors": [
+      "Cyphersolver"
+    ],
+    "url": "https://cyphersolver.com/ljs51corpus.html",
+    "passages_read": [
+      "Summary, credits, method and open-question passages relevant to the museum text"
+    ],
+    "scope": "External published reading or resource; claims are attributed to it. Not independently decoded by the museum, and not academically peer-reviewed by the site's own account.",
+    "accessed": "2027-01-02"
+  },
+  "CYPHERSOLVER-ORPO1942": {
+    "title": "German police double-box radiograms of 27 February 1942",
+    "authors": [
+      "Cyphersolver"
+    ],
+    "url": "https://cyphersolver.com/orpo1942.html",
+    "passages_read": [
+      "Summary, credits, method and open-question passages relevant to the museum text"
+    ],
+    "scope": "External published reading or resource; claims are attributed to it. Not independently decoded by the museum, and not academically peer-reviewed by the site's own account.",
+    "accessed": "2027-01-02"
+  },
+  "CYPHERSOLVER-CHENMI1916": {
+    "title": "Huang Xing’s 辰密 telegrams, June 1916",
+    "authors": [
+      "Cyphersolver"
+    ],
+    "url": "https://cyphersolver.com/chenmi1916.html",
+    "passages_read": [
+      "Summary, credits, method and open-question passages relevant to the museum text"
+    ],
+    "scope": "External published reading or resource; claims are attributed to it. Not independently decoded by the museum, and not academically peer-reviewed by the site's own account.",
+    "accessed": "2027-01-02"
+  },
+  "CYPHERSOLVER-BURR1804": {
+    "title": "Aaron Burr to Joseph Alston, July 1804",
+    "authors": [
+      "Cyphersolver"
+    ],
+    "url": "https://cyphersolver.com/burr1804.html",
+    "passages_read": [
+      "Summary, credits, method and open-question passages relevant to the museum text"
+    ],
+    "scope": "External published reading or resource; claims are attributed to it. Not independently decoded by the museum, and not academically peer-reviewed by the site's own account.",
+    "accessed": "2027-01-02"
+  },
+  "CYPHERSOLVER-TOP25": {
+    "title": "Top 25 unsolved ciphers",
+    "authors": [
+      "Cyphersolver"
+    ],
+    "url": "https://cyphersolver.com/top25.html",
+    "passages_read": [
+      "Summary, credits, method and open-question passages relevant to the museum text"
+    ],
+    "scope": "External published reading or resource; claims are attributed to it. Not independently decoded by the museum, and not academically peer-reviewed by the site's own account.",
+    "accessed": "2027-01-02"
+  },
+  "CYPHERSOLVER-KEYEVOLUTION": {
+    "title": "How cipher keys changed",
+    "authors": [
+      "Cyphersolver"
+    ],
+    "url": "https://cyphersolver.com/key-evolution.html",
+    "passages_read": [
+      "Summary, credits, method and open-question passages relevant to the museum text"
+    ],
+    "scope": "External published reading or resource; claims are attributed to it. Not independently decoded by the museum, and not academically peer-reviewed by the site's own account.",
+    "accessed": "2027-01-02"
+  },
+  "CYPHERSOLVER-SECRETWORLD": {
+    "title": "Where the world’s secret writing survives",
+    "authors": [
+      "Cyphersolver"
+    ],
+    "url": "https://cyphersolver.com/secret-world/index.html",
+    "passages_read": [
+      "Summary, credits, method and open-question passages relevant to the museum text"
+    ],
+    "scope": "External published reading or resource; claims are attributed to it. Not independently decoded by the museum, and not academically peer-reviewed by the site's own account.",
+    "accessed": "2027-01-02"
+  },
+  "CYPHERSOLVER-REPLICAS": {
+    "title": "Twelve replica pages of the Voynich manuscript",
+    "authors": [
+      "Cyphersolver"
+    ],
+    "url": "https://cyphersolver.com/voynich-replicas.html",
+    "passages_read": [
+      "Summary, credits, method and open-question passages relevant to the museum text"
+    ],
+    "scope": "External published reading or resource; claims are attributed to it. Not independently decoded by the museum, and not academically peer-reviewed by the site's own account.",
+    "accessed": "2027-01-02"
+  },
+  "CYPHERSOLVER-METHOD": {
+    "title": "Method and review",
+    "authors": [
+      "Cyphersolver"
+    ],
+    "url": "https://cyphersolver.com/method.html",
+    "passages_read": [
+      "Summary, credits, method and open-question passages relevant to the museum text"
+    ],
+    "scope": "External published reading or resource; claims are attributed to it. Not independently decoded by the museum, and not academically peer-reviewed by the site's own account.",
+    "accessed": "2027-01-02"
   }
 }

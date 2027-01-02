@@ -52,6 +52,11 @@ The companion mystery can be started directly online or opened with the book's f
 
 ## 📰 Recent Changes
 
+### Real messages beside the ciphers — 2 January 2027
+
+- Linked published Cyphersolver readings from six pages: Union telegrams of 1862 ([Stager](https://ciphermuseum.com/ciphers/stager.html#union-telegrams-1862)), the LJS 51 casebook ([Arabic Nomenclators](https://ciphermuseum.com/ciphers/arabic-nomenclators.html#ljs51-casebook)), German police messages of 1942 ([Double Playfair](https://ciphermuseum.com/ciphers/double-playfair.html)), Huang Xing's 1916 telegrams ([Chinese Telegraph Code](https://ciphermuseum.com/ciphers/chinese-telegraph.html#chenmi-1916)), Burr's 1804 letter ([Monoalphabetic](https://ciphermuseum.com/ciphers/monoalphabetic.html#burr-alston-1804)) and a survey of unsolved ciphers ([Hall XII](https://ciphermuseum.com/halls/unsolved.html)). Each credits its solvers and states its limits.
+- Added Cyphersolver's key chart, secret-writing globe and imitation Voynich pages to [Learn](https://ciphermuseum.com/learn.html), [Nomenclator](https://ciphermuseum.com/ciphers/nomenclator.html) and [Naibbe](https://ciphermuseum.com/ciphers/naibbe.html), and noted in [Further Reading](https://ciphermuseum.com/further-reading.html#historical-research-websites) that the site's results are not peer-reviewed.
+
 ### Manuscripts you can page through — 2 January 2027
 
 - Linked Cyphersolver's 3D Library from the [Arabic tree script case](https://ciphermuseum.com/scripts-and-diplomatic-letters.html#tree-script) (Penn LJS 51), the [Voynich exhibit](https://ciphermuseum.com/ciphers/voynich.html) and [Further Reading](https://ciphermuseum.com/further-reading.html#historical-research-websites), with a note on where its LJS 51 date and attribution differ from Penn's catalogue.
